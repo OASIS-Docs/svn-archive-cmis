@@ -4,7 +4,6 @@ package org.oasis_open.docs.ns.cmis.ws._200901;
 import java.util.List;
 import javax.jws.WebMethod;
 import javax.jws.WebParam;
-import javax.jws.WebResult;
 import javax.jws.WebService;
 import javax.xml.bind.annotation.XmlSeeAlso;
 import javax.xml.ws.Holder;
@@ -12,6 +11,7 @@ import javax.xml.ws.RequestWrapper;
 import javax.xml.ws.ResponseWrapper;
 import org.oasis_open.docs.ns.cmis.core._200901.CmisAccessControlListType;
 import org.oasis_open.docs.ns.cmis.core._200901.EnumACLPropagation;
+import org.oasis_open.docs.ns.cmis.messaging._200901.CmisExtensionType;
 
 
 /**
@@ -22,37 +22,41 @@ import org.oasis_open.docs.ns.cmis.core._200901.EnumACLPropagation;
  */
 @WebService(name = "ACLServicePort", targetNamespace = "http://docs.oasis-open.org/ns/cmis/ws/200901")
 @XmlSeeAlso({
-    org.oasis_open.docs.ns.cmis.messaging._200901.ObjectFactory.class,
-    org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory.class
+    org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory.class,
+    org.oasis_open.docs.ns.cmis.messaging._200901.ObjectFactory.class
 })
 public interface ACLServicePort {
 
 
     /**
      * 
+     * @param extension
+     * @param acl
      * @param objectId
      * @param onlyBasicPermissions
      * @param repositoryId
-     * @return
-     *     returns org.oasis_open.docs.ns.cmis.core._200901.CmisAccessControlListType
      * @throws CmisException
      */
     @WebMethod
-    @WebResult(name = "acl", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
     @RequestWrapper(localName = "getACL", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", className = "org.oasis_open.docs.ns.cmis.messaging._200901.GetACL")
     @ResponseWrapper(localName = "getACLResponse", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", className = "org.oasis_open.docs.ns.cmis.messaging._200901.GetACLResponse")
-    public CmisAccessControlListType getACL(
+    public void getACL(
         @WebParam(name = "repositoryId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         String repositoryId,
         @WebParam(name = "objectId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         String objectId,
         @WebParam(name = "onlyBasicPermissions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
-        boolean onlyBasicPermissions)
+        boolean onlyBasicPermissions,
+        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.INOUT)
+        Holder<CmisExtensionType> extension,
+        @WebParam(name = "acl", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
+        Holder<CmisAccessControlListType> acl)
         throws CmisException
     ;
 
     /**
      * 
+     * @param extension
      * @param addACEs
      * @param propogationType
      * @param acl
@@ -76,6 +80,8 @@ public interface ACLServicePort {
         CmisAccessControlListType removeACEs,
         @WebParam(name = "propogationType", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         EnumACLPropagation propogationType,
+        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.INOUT)
+        Holder<CmisExtensionType> extension,
         @WebParam(name = "ACL", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
         Holder<List<CmisAccessControlListType>> acl,
         @WebParam(name = "exact", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)

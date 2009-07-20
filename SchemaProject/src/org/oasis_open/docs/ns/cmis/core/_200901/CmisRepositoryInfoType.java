@@ -35,7 +35,7 @@ import org.w3c.dom.Element;
  *         &lt;element name="productName" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="productVersion" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="rootFolderId" type="{http://www.w3.org/2001/XMLSchema}string"/>
- *         &lt;element name="latestChangeToken" type="{http://www.w3.org/2001/XMLSchema}string"/>
+ *         &lt;element name="latestChangeLogToken" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="capabilities" type="{http://docs.oasis-open.org/ns/cmis/core/200901}cmisRepositoryCapabilitiesType"/>
  *         &lt;element name="aclCapability" type="{http://docs.oasis-open.org/ns/cmis/core/200901}cmisACLCapabilityType" minOccurs="0"/>
  *         &lt;element name="cmisVersionSupported" type="{http://www.w3.org/2001/XMLSchema}decimal"/>
@@ -61,7 +61,7 @@ import org.w3c.dom.Element;
     "productName",
     "productVersion",
     "rootFolderId",
-    "latestChangeToken",
+    "latestChangeLogToken",
     "capabilities",
     "aclCapability",
     "cmisVersionSupported",
@@ -88,7 +88,7 @@ public class CmisRepositoryInfoType {
     @XmlElement(required = true)
     protected String rootFolderId;
     @XmlElement(required = true)
-    protected String latestChangeToken;
+    protected String latestChangeLogToken;
     @XmlElement(required = true)
     protected CmisRepositoryCapabilitiesType capabilities;
     protected CmisACLCapabilityType aclCapability;
@@ -295,27 +295,27 @@ public class CmisRepositoryInfoType {
     }
 
     /**
-     * Gets the value of the latestChangeToken property.
+     * Gets the value of the latestChangeLogToken property.
      * 
      * @return
      *     possible object is
      *     {@link String }
      *     
      */
-    public String getLatestChangeToken() {
-        return latestChangeToken;
+    public String getLatestChangeLogToken() {
+        return latestChangeLogToken;
     }
 
     /**
-     * Sets the value of the latestChangeToken property.
+     * Sets the value of the latestChangeLogToken property.
      * 
      * @param value
      *     allowed object is
      *     {@link String }
      *     
      */
-    public void setLatestChangeToken(String value) {
-        this.latestChangeToken = value;
+    public void setLatestChangeLogToken(String value) {
+        this.latestChangeLogToken = value;
     }
 
     /**

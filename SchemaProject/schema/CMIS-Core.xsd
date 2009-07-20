@@ -167,7 +167,8 @@
 	<xs:simpleType name="enumPropertiesFolder">
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="cmis:ParentId" />
-			<xs:enumeration value="cmis:AllowedChildObjectTypeNames" />
+			<xs:enumeration value="cmis:AllowedChildObjectTypeIds" />
+			<xs:enumeration value="cmis:Path" />
 		</xs:restriction>
 	</xs:simpleType>
 
@@ -954,7 +955,7 @@
 			<xs:element name="productVersion" type="xs:string"
 				minOccurs="1" maxOccurs="1" />
 			<xs:element name="rootFolderId" type="xs:string" />
-			<xs:element name="latestChangeToken" type="xs:string" />
+			<xs:element name="latestChangeLogToken" type="xs:string" />
 			<xs:element name="capabilities" type="cmis:cmisRepositoryCapabilitiesType"
 				minOccurs="1" maxOccurs="1" />
 			<xs:element name="aclCapability" type="cmis:cmisACLCapabilityType"

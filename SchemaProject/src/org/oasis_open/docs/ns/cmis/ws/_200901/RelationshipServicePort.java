@@ -13,6 +13,7 @@ import javax.xml.ws.ResponseWrapper;
 import org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType;
 import org.oasis_open.docs.ns.cmis.core._200901.EnumIncludeRelationships;
 import org.oasis_open.docs.ns.cmis.core._200901.EnumRelationshipDirection;
+import org.oasis_open.docs.ns.cmis.messaging._200901.CmisExtensionType;
 
 
 /**
@@ -23,26 +24,28 @@ import org.oasis_open.docs.ns.cmis.core._200901.EnumRelationshipDirection;
  */
 @WebService(name = "RelationshipServicePort", targetNamespace = "http://docs.oasis-open.org/ns/cmis/ws/200901")
 @XmlSeeAlso({
-    org.oasis_open.docs.ns.cmis.messaging._200901.ObjectFactory.class,
-    org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory.class
+    org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory.class,
+    org.oasis_open.docs.ns.cmis.messaging._200901.ObjectFactory.class
 })
 public interface RelationshipServicePort {
 
 
     /**
      * 
-     * @param hasMoreItems
      * @param direction
-     * @param objectId
      * @param object
      * @param includeRelationships
-     * @param includeAllowableActions
-     * @param skipCount
-     * @param maxItems
-     * @param typeId
      * @param repositoryId
-     * @param filter
+     * @param skipCount
      * @param includeSubRelationshipTypes
+     * @param numItems
+     * @param extension
+     * @param hasMoreItems
+     * @param objectId
+     * @param includeAllowableActions
+     * @param typeId
+     * @param maxItems
+     * @param filter
      * @throws CmisException
      */
     @WebMethod
@@ -69,10 +72,14 @@ public interface RelationshipServicePort {
         BigInteger maxItems,
         @WebParam(name = "skipCount", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         BigInteger skipCount,
+        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.INOUT)
+        Holder<CmisExtensionType> extension,
         @WebParam(name = "object", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
         Holder<List<CmisObjectType>> object,
         @WebParam(name = "hasMoreItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
-        Holder<Boolean> hasMoreItems)
+        Holder<Boolean> hasMoreItems,
+        @WebParam(name = "numItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
+        Holder<BigInteger> numItems)
         throws CmisException
     ;
 

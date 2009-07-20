@@ -25,6 +25,7 @@ import org.oasis_open.docs.ns.cmis.core._200901.EnumUnfileObject;
  *         &lt;element name="folderId" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="unfileObject" type="{http://docs.oasis-open.org/ns/cmis/core/200901}enumUnfileObject"/>
  *         &lt;element name="continueOnFailure" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
+ *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200901}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
  *   &lt;/complexContent>
@@ -38,7 +39,8 @@ import org.oasis_open.docs.ns.cmis.core._200901.EnumUnfileObject;
     "repositoryId",
     "folderId",
     "unfileObject",
-    "continueOnFailure"
+    "continueOnFailure",
+    "extension"
 })
 @XmlRootElement(name = "deleteTree")
 public class DeleteTree {
@@ -51,6 +53,8 @@ public class DeleteTree {
     protected EnumUnfileObject unfileObject;
     @XmlElementRef(name = "continueOnFailure", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
     protected JAXBElement<Boolean> continueOnFailure;
+    @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
+    protected JAXBElement<CmisExtensionType> extension;
 
     /**
      * Gets the value of the repositoryId property.
@@ -146,6 +150,30 @@ public class DeleteTree {
      */
     public void setContinueOnFailure(JAXBElement<Boolean> value) {
         this.continueOnFailure = ((JAXBElement<Boolean> ) value);
+    }
+
+    /**
+     * Gets the value of the extension property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link CmisExtensionType }{@code >}
+     *     
+     */
+    public JAXBElement<CmisExtensionType> getExtension() {
+        return extension;
+    }
+
+    /**
+     * Sets the value of the extension property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link CmisExtensionType }{@code >}
+     *     
+     */
+    public void setExtension(JAXBElement<CmisExtensionType> value) {
+        this.extension = ((JAXBElement<CmisExtensionType> ) value);
     }
 
 }

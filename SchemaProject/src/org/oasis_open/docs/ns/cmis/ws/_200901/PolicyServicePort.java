@@ -4,12 +4,13 @@ package org.oasis_open.docs.ns.cmis.ws._200901;
 import java.util.List;
 import javax.jws.WebMethod;
 import javax.jws.WebParam;
-import javax.jws.WebResult;
 import javax.jws.WebService;
 import javax.xml.bind.annotation.XmlSeeAlso;
+import javax.xml.ws.Holder;
 import javax.xml.ws.RequestWrapper;
 import javax.xml.ws.ResponseWrapper;
 import org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType;
+import org.oasis_open.docs.ns.cmis.messaging._200901.CmisExtensionType;
 
 
 /**
@@ -20,14 +21,15 @@ import org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType;
  */
 @WebService(name = "PolicyServicePort", targetNamespace = "http://docs.oasis-open.org/ns/cmis/ws/200901")
 @XmlSeeAlso({
-    org.oasis_open.docs.ns.cmis.messaging._200901.ObjectFactory.class,
-    org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory.class
+    org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory.class,
+    org.oasis_open.docs.ns.cmis.messaging._200901.ObjectFactory.class
 })
 public interface PolicyServicePort {
 
 
     /**
      * 
+     * @param extension
      * @param policyId
      * @param objectId
      * @param repositoryId
@@ -42,12 +44,15 @@ public interface PolicyServicePort {
         @WebParam(name = "policyId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         String policyId,
         @WebParam(name = "objectId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
-        String objectId)
+        String objectId,
+        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.INOUT)
+        Holder<CmisExtensionType> extension)
         throws CmisException
     ;
 
     /**
      * 
+     * @param extension
      * @param policyId
      * @param objectId
      * @param repositoryId
@@ -62,30 +67,35 @@ public interface PolicyServicePort {
         @WebParam(name = "policyId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         String policyId,
         @WebParam(name = "objectId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
-        String objectId)
+        String objectId,
+        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.INOUT)
+        Holder<CmisExtensionType> extension)
         throws CmisException
     ;
 
     /**
      * 
+     * @param extension
      * @param objectId
+     * @param object
      * @param repositoryId
      * @param filter
-     * @return
-     *     returns java.util.List<org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType>
      * @throws CmisException
      */
     @WebMethod
-    @WebResult(name = "object", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
     @RequestWrapper(localName = "getAppliedPolicies", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", className = "org.oasis_open.docs.ns.cmis.messaging._200901.GetAppliedPolicies")
     @ResponseWrapper(localName = "getAppliedPoliciesResponse", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", className = "org.oasis_open.docs.ns.cmis.messaging._200901.GetAppliedPoliciesResponse")
-    public List<CmisObjectType> getAppliedPolicies(
+    public void getAppliedPolicies(
         @WebParam(name = "repositoryId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         String repositoryId,
         @WebParam(name = "objectId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         String objectId,
         @WebParam(name = "filter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
-        String filter)
+        String filter,
+        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.INOUT)
+        Holder<CmisExtensionType> extension,
+        @WebParam(name = "object", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
+        Holder<List<CmisObjectType>> object)
         throws CmisException
     ;
 

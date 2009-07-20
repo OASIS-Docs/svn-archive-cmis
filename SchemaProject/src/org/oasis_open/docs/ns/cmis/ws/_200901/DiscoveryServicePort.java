@@ -12,6 +12,7 @@ import javax.xml.ws.RequestWrapper;
 import javax.xml.ws.ResponseWrapper;
 import org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType;
 import org.oasis_open.docs.ns.cmis.core._200901.EnumIncludeRelationships;
+import org.oasis_open.docs.ns.cmis.messaging._200901.CmisExtensionType;
 
 
 /**
@@ -22,14 +23,15 @@ import org.oasis_open.docs.ns.cmis.core._200901.EnumIncludeRelationships;
  */
 @WebService(name = "DiscoveryServicePort", targetNamespace = "http://docs.oasis-open.org/ns/cmis/ws/200901")
 @XmlSeeAlso({
-    org.oasis_open.docs.ns.cmis.messaging._200901.ObjectFactory.class,
-    org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory.class
+    org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory.class,
+    org.oasis_open.docs.ns.cmis.messaging._200901.ObjectFactory.class
 })
 public interface DiscoveryServicePort {
 
 
     /**
      * 
+     * @param extension
      * @param statement
      * @param searchAllVersions
      * @param hasMoreItems
@@ -40,6 +42,7 @@ public interface DiscoveryServicePort {
      * @param skipCount
      * @param maxItems
      * @param repositoryId
+     * @param numItems
      * @throws CmisException
      */
     @WebMethod
@@ -62,21 +65,28 @@ public interface DiscoveryServicePort {
         EnumIncludeRelationships includeRelationships,
         @WebParam(name = "includeRenditions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         Boolean includeRenditions,
+        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.INOUT)
+        Holder<CmisExtensionType> extension,
         @WebParam(name = "object", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
         Holder<List<CmisObjectType>> object,
         @WebParam(name = "hasMoreItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
-        Holder<Boolean> hasMoreItems)
+        Holder<Boolean> hasMoreItems,
+        @WebParam(name = "numItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
+        Holder<BigInteger> numItems)
         throws CmisException
     ;
 
     /**
      * 
+     * @param extension
+     * @param hasMoreItems
      * @param changeToken
      * @param includeProperties
      * @param changedObject
      * @param maxItems
      * @param repositoryId
      * @param filter
+     * @param numItems
      * @param includeACL
      * @throws CmisException
      */
@@ -96,8 +106,14 @@ public interface DiscoveryServicePort {
         Boolean includeProperties,
         @WebParam(name = "filter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         String filter,
+        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.INOUT)
+        Holder<CmisExtensionType> extension,
         @WebParam(name = "changedObject", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
-        Holder<List<CmisObjectType>> changedObject)
+        Holder<List<CmisObjectType>> changedObject,
+        @WebParam(name = "hasMoreItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
+        Holder<Boolean> hasMoreItems,
+        @WebParam(name = "numItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
+        Holder<BigInteger> numItems)
         throws CmisException
     ;
 

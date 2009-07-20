@@ -1,10 +1,13 @@
 
 package org.oasis_open.docs.ns.cmis.messaging._200901;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
+import javax.xml.bind.JAXBElement;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElementRef;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import org.oasis_open.docs.ns.cmis.core._200901.CmisTypeDefinitionType;
@@ -22,6 +25,8 @@ import org.oasis_open.docs.ns.cmis.core._200901.CmisTypeDefinitionType;
  *       &lt;sequence>
  *         &lt;element name="type" type="{http://docs.oasis-open.org/ns/cmis/core/200901}cmisTypeDefinitionType" maxOccurs="unbounded" minOccurs="0"/>
  *         &lt;element name="hasMoreItems" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
+ *         &lt;element name="numItems" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
+ *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200901}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
  *   &lt;/complexContent>
@@ -33,13 +38,18 @@ import org.oasis_open.docs.ns.cmis.core._200901.CmisTypeDefinitionType;
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
     "type",
-    "hasMoreItems"
+    "hasMoreItems",
+    "numItems",
+    "extension"
 })
 @XmlRootElement(name = "getTypeChildrenResponse")
 public class GetTypeChildrenResponse {
 
     protected List<CmisTypeDefinitionType> type;
     protected boolean hasMoreItems;
+    protected BigInteger numItems;
+    @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
+    protected JAXBElement<CmisExtensionType> extension;
 
     /**
      * Gets the value of the type property.
@@ -84,6 +94,54 @@ public class GetTypeChildrenResponse {
      */
     public void setHasMoreItems(boolean value) {
         this.hasMoreItems = value;
+    }
+
+    /**
+     * Gets the value of the numItems property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link BigInteger }
+     *     
+     */
+    public BigInteger getNumItems() {
+        return numItems;
+    }
+
+    /**
+     * Sets the value of the numItems property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link BigInteger }
+     *     
+     */
+    public void setNumItems(BigInteger value) {
+        this.numItems = value;
+    }
+
+    /**
+     * Gets the value of the extension property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link CmisExtensionType }{@code >}
+     *     
+     */
+    public JAXBElement<CmisExtensionType> getExtension() {
+        return extension;
+    }
+
+    /**
+     * Sets the value of the extension property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link CmisExtensionType }{@code >}
+     *     
+     */
+    public void setExtension(JAXBElement<CmisExtensionType> value) {
+        this.extension = ((JAXBElement<CmisExtensionType> ) value);
     }
 
 }

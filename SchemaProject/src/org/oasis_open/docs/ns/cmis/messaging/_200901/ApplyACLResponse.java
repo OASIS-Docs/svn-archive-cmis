@@ -3,9 +3,11 @@ package org.oasis_open.docs.ns.cmis.messaging._200901;
 
 import java.util.ArrayList;
 import java.util.List;
+import javax.xml.bind.JAXBElement;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlElementRef;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import org.oasis_open.docs.ns.cmis.core._200901.CmisAccessControlListType;
@@ -23,6 +25,7 @@ import org.oasis_open.docs.ns.cmis.core._200901.CmisAccessControlListType;
  *       &lt;sequence>
  *         &lt;element name="ACL" type="{http://docs.oasis-open.org/ns/cmis/core/200901}cmisAccessControlListType" maxOccurs="unbounded"/>
  *         &lt;element name="exact" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
+ *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200901}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
  *   &lt;/complexContent>
@@ -34,7 +37,8 @@ import org.oasis_open.docs.ns.cmis.core._200901.CmisAccessControlListType;
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
     "acl",
-    "exact"
+    "exact",
+    "extension"
 })
 @XmlRootElement(name = "applyACLResponse")
 public class ApplyACLResponse {
@@ -42,6 +46,8 @@ public class ApplyACLResponse {
     @XmlElement(name = "ACL", required = true)
     protected List<CmisAccessControlListType> acl;
     protected boolean exact;
+    @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
+    protected JAXBElement<CmisExtensionType> extension;
 
     /**
      * Gets the value of the acl property.
@@ -86,6 +92,30 @@ public class ApplyACLResponse {
      */
     public void setExact(boolean value) {
         this.exact = value;
+    }
+
+    /**
+     * Gets the value of the extension property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link CmisExtensionType }{@code >}
+     *     
+     */
+    public JAXBElement<CmisExtensionType> getExtension() {
+        return extension;
+    }
+
+    /**
+     * Sets the value of the extension property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link CmisExtensionType }{@code >}
+     *     
+     */
+    public void setExtension(JAXBElement<CmisExtensionType> value) {
+        this.extension = ((JAXBElement<CmisExtensionType> ) value);
     }
 
 }

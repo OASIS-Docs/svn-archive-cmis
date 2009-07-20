@@ -22,7 +22,6 @@
 		extended, so not constrained.
 	-->
 	<xs:attribute name="repositoryRelationship" type="xs:string" />
-	<xs:attribute name="collectionType" type="cmisra:enumCollectionType" />
 	<xs:attribute name="id" type="xs:string" />
 	<xs:attribute name="renditionType" type="xs:string" />
 
@@ -33,6 +32,20 @@
 				used to contain CMIS repository information
 				inside an AtomPub
 				workspace element inside an AtomPub Service document
+			</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+
+	<xs:element name="collectionType" type="xs:string">
+		<xs:annotation>
+			<xs:documentation>
+				This is the AtomPub extension element that will be
+				used to express the CMIS collection type.
+				This is only valid inside an app:collection element.
+				Valid values are in
+				enumCollectionType. If the value is not in enumCollectionType, then
+				it denotes a repository-specific relationship.
+				
 			</xs:documentation>
 		</xs:annotation>
 	</xs:element>
@@ -57,6 +70,19 @@
 		</xs:annotation>
 	</xs:element>
 
+	<xs:element name="numItems" type="xs:integer">
+		<xs:annotation>
+			<xs:documentation>
+				This is the Atom extension element that will be
+				used to express the number of items in a feed if known.
+				
+				This may only be used as an extension to the Feed.
+				
+				Reference - numItems from Part I.
+			</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	
 	<xs:simpleType name="enumCollectionType">
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="root" />

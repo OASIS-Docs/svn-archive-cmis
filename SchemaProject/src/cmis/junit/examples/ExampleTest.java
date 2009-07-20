@@ -1120,7 +1120,7 @@ public class ExampleTest extends TestCase {
 					.getPropertyDefinition()
 					.add(
 							getIdPropertyDefinition(
-									EnumPropertiesFolder.CMIS_ALLOWED_CHILD_OBJECT_TYPE_NAMES
+									EnumPropertiesFolder.CMIS_ALLOWED_CHILD_OBJECT_TYPE_IDS
 									.value(),
 									EnumUpdatability.READWRITE,
 									EnumCardinality.MULTI));
@@ -1285,7 +1285,7 @@ public class ExampleTest extends TestCase {
 
 		crit.setChangesIncomplete(Boolean.TRUE);
 
-		crit.setLatestChangeToken("token-" + (new Date()).toString());
+		crit.setLatestChangeLogToken("token-" + (new Date()).toString());
 
 		// save it
 		awt.getAny().add(raFactory.createRepositoryInfo(crit));
