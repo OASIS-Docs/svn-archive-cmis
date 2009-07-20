@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="CMIS Schema Generic Atom" default="compile" basedir=".">
+	
+	<property name="eclipse.path" value="/Java/eclipse" />
+	<property name="jaxws.output" value="src" />
+	<property name="jaxws.home" value="c:/java/jaxws-ri" />
+
+
+
+	<target name="compile">
+		<antcall target="GenerateJaxb" />
+		<antcall target="GenerateJaxws" />
+	</target>
+
+	<!-- jaxb -->
+	<taskdef name="xjc" classname="com.sun.tools.xjc.XJCTask">
+		<classpath>
+			<fileset dir="${eclipse.path}/plugins/org.jvnet.jaxbw.eclipse_1.1.0/lib"
+			         includes="*.jar"
+			         excludes="ant.jar"
+			/>
+			<fileset dir="../../..">
+				<include name="jaxp/**/*.jar" />
+				<include name="jwsdp-shared/lib/**/*.jar" />
+			</fileset>
+		</classpath>
+	</taskdef>
+
+	<target name="GenerateJaxb">
+		<!-- Create build directories as needed -->
+		<echo message="Starting the xjc stub generation." />
+		<!-- mkdir dir="${basedir}\src.generated" / -->
+		<xjc destdir="${basedir}\src"
+		     schema="${basedir}\schema\APP.xsd"
+		     extension="true"
+		     removeOldOutput="yes"
+		/>
+	</target>
+	
+	<target name="GenerateJaxws">
+
+		<!-- jaxws -->
+		<taskdef name="wsimport" classname="com.sun.tools.ws.ant.WsImport">
+			<classpath>
+				<fileset dir="${jaxws.home}">
+					<include name="**/*.jar" />
+				</fileset>
+			</classpath>
+		</taskdef>
+		
+		<wsimport wsdl="./schema/CMISWS-Service.wsdl"
+				          destdir="${jaxws.output}"
+				          sourcedestdir="src"
+				          keep="true"
+				          extension="false"
+				          verbose="true"
+				          wsdllocation="CMISWS-Service.wsdl"
+				>
+				</wsimport>
+		
+		<!-- Create build directories as needed -->
+		<echo message="Starting the WSDL stub generation." />
+	</target>
+
+</project>
