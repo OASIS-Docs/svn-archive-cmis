@@ -31,6 +31,7 @@ import org.w3c.dom.Element;
  *             &lt;/complexContent>
  *           &lt;/complexType>
  *         &lt;/element>
+ *         &lt;element name="choice" type="{http://docs.oasis-open.org/ns/cmis/core/200901}cmisChoiceXhtml" maxOccurs="unbounded" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/extension>
  *   &lt;/complexContent>
@@ -41,13 +42,15 @@ import org.w3c.dom.Element;
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "cmisChoiceXhtml", propOrder = {
-    "value"
+    "value",
+    "choice"
 })
 public class CmisChoiceXhtml
     extends CmisChoice
 {
 
     protected List<CmisChoiceXhtml.Value> value;
+    protected List<CmisChoiceXhtml> choice;
 
     /**
      * Gets the value of the value property.
@@ -76,6 +79,35 @@ public class CmisChoiceXhtml
             value = new ArrayList<CmisChoiceXhtml.Value>();
         }
         return this.value;
+    }
+
+    /**
+     * Gets the value of the choice property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the choice property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getChoice().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link CmisChoiceXhtml }
+     * 
+     * 
+     */
+    public List<CmisChoiceXhtml> getChoice() {
+        if (choice == null) {
+            choice = new ArrayList<CmisChoiceXhtml>();
+        }
+        return this.choice;
     }
 
 

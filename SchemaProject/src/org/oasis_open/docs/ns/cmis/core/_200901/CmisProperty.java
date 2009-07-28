@@ -24,8 +24,8 @@ import javax.xml.namespace.QName;
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;attGroup ref="{http://docs.oasis-open.org/ns/cmis/core/200901}cmisUndefinedAttribute"/>
  *       &lt;attribute name="pdid" use="required" type="{http://www.w3.org/2001/XMLSchema}anySimpleType" />
- *       &lt;attribute name="localname" type="{http://www.w3.org/2001/XMLSchema}anySimpleType" />
- *       &lt;attribute name="displayname" type="{http://www.w3.org/2001/XMLSchema}anySimpleType" />
+ *       &lt;attribute name="localName" type="{http://www.w3.org/2001/XMLSchema}anySimpleType" />
+ *       &lt;attribute name="displayName" type="{http://www.w3.org/2001/XMLSchema}anySimpleType" />
  *     &lt;/restriction>
  *   &lt;/complexContent>
  * &lt;/complexType>
@@ -54,10 +54,10 @@ public class CmisProperty {
     protected String pdid;
     @XmlAttribute
     @XmlSchemaType(name = "anySimpleType")
-    protected String localname;
+    protected String localName;
     @XmlAttribute
     @XmlSchemaType(name = "anySimpleType")
-    protected String displayname;
+    protected String displayName;
     @XmlAnyAttribute
     private Map<QName, String> otherAttributes = new HashMap<QName, String>();
 
@@ -86,51 +86,51 @@ public class CmisProperty {
     }
 
     /**
-     * Gets the value of the localname property.
+     * Gets the value of the localName property.
      * 
      * @return
      *     possible object is
      *     {@link String }
      *     
      */
-    public String getLocalname() {
-        return localname;
+    public String getLocalName() {
+        return localName;
     }
 
     /**
-     * Sets the value of the localname property.
+     * Sets the value of the localName property.
      * 
      * @param value
      *     allowed object is
      *     {@link String }
      *     
      */
-    public void setLocalname(String value) {
-        this.localname = value;
+    public void setLocalName(String value) {
+        this.localName = value;
     }
 
     /**
-     * Gets the value of the displayname property.
+     * Gets the value of the displayName property.
      * 
      * @return
      *     possible object is
      *     {@link String }
      *     
      */
-    public String getDisplayname() {
-        return displayname;
+    public String getDisplayName() {
+        return displayName;
     }
 
     /**
-     * Sets the value of the displayname property.
+     * Sets the value of the displayName property.
      * 
      * @param value
      *     allowed object is
      *     {@link String }
      *     
      */
-    public void setDisplayname(String value) {
-        this.displayname = value;
+    public void setDisplayName(String value) {
+        this.displayName = value;
     }
 
     /**

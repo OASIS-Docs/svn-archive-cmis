@@ -5,48 +5,48 @@
         <atom:uri>http://www.ibm.com/</atom:uri>
         <atom:email>albertcbrown@us.ibm.com</atom:email>
     </atom:author>
-    <atom:content src="http://cmisexample.oasis-open.org/rep1/a67eec97-b867-401b-91a4-eb634d8ab0af"/>
-    <atom:id>urn:uuid:a67eec97-b867-401b-91a4-eb634d8ab0af</atom:id>
-    <atom:link rel="self" href="http://cmisexample.oasis-open.org/rep1/a67eec97-b867-401b-91a4-eb634d8ab0af"/>
-    <atom:link rel="edit" href="http://cmisexample.oasis-open.org/rep1/a67eec97-b867-401b-91a4-eb634d8ab0af"/>
-    <atom:link type="application/cmis+xml;type=allowableActions" rel="allowableactions" href="http://cmisexample.oasis-open.org/rep1/a67eec97-b867-401b-91a4-eb634d8ab0af/allowableactions"/>
-    <atom:link type="application/atom+xml;type=entry" rel="type" href="http://cmisexample.oasis-open.org/rep1/a67eec97-b867-401b-91a4-eb634d8ab0af/type"/>
-    <atom:published>2009-07-20T15:39:13.218-07:00</atom:published>
-    <atom:summary type="html">HTML summary of Entry  a67eec97-b867-401b-91a4-eb634d8ab0af</atom:summary>
+    <atom:content src="http://cmisexample.oasis-open.org/rep1/c735a798-7525-457f-a68f-7a4fcdb3c046"/>
+    <atom:id>urn:uuid:c735a798-7525-457f-a68f-7a4fcdb3c046</atom:id>
+    <atom:link rel="self" href="http://cmisexample.oasis-open.org/rep1/c735a798-7525-457f-a68f-7a4fcdb3c046"/>
+    <atom:link rel="edit" href="http://cmisexample.oasis-open.org/rep1/c735a798-7525-457f-a68f-7a4fcdb3c046"/>
+    <atom:link type="application/cmis+xml;type=allowableActions" rel="allowableactions" href="http://cmisexample.oasis-open.org/rep1/c735a798-7525-457f-a68f-7a4fcdb3c046/allowableactions"/>
+    <atom:link type="application/atom+xml;type=entry" rel="type" href="http://cmisexample.oasis-open.org/rep1/c735a798-7525-457f-a68f-7a4fcdb3c046/type"/>
+    <atom:published>2009-07-28T16:20:06.328-07:00</atom:published>
+    <atom:summary type="html">HTML summary of Entry  c735a798-7525-457f-a68f-7a4fcdb3c046</atom:summary>
     <atom:title type="text">CMIS Example Folder as Customer type</atom:title>
-    <atom:updated>2009-07-20T15:39:13.218-07:00</atom:updated>
-    <atom:link type="application/atom+xml;type=feed" rel="relationships" href="http://cmisexample.oasis-open.org/rep1/a67eec97-b867-401b-91a4-eb634d8ab0af/relationships"/>
-    <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/a67eec97-b867-401b-91a4-eb634d8ab0af/up"/>
-    <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/a67eec97-b867-401b-91a4-eb634d8ab0af/children/flat"/>
-    <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/a67eec97-b867-401b-91a4-eb634d8ab0af/children/tree"/>
+    <atom:updated>2009-07-28T16:20:06.328-07:00</atom:updated>
+    <atom:link type="application/atom+xml;type=feed" rel="relationships" href="http://cmisexample.oasis-open.org/rep1/c735a798-7525-457f-a68f-7a4fcdb3c046/relationships"/>
+    <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/c735a798-7525-457f-a68f-7a4fcdb3c046/up"/>
+    <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/c735a798-7525-457f-a68f-7a4fcdb3c046/children/flat"/>
+    <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/c735a798-7525-457f-a68f-7a4fcdb3c046/children/tree"/>
     <cmisra:object>
         <cmis:properties>
-            <cmis:propertyBoolean localname="rep-cmis:IsImmutable" pdid="cmis:IsImmutable">
+            <cmis:propertyBoolean localName="rep-cmis:IsImmutable" pdid="cmis:IsImmutable">
                 <cmis:value>false</cmis:value>
             </cmis:propertyBoolean>
-            <cmis:propertyDateTime localname="rep-cmis:CreationDate" pdid="cmis:CreationDate">
-                <cmis:value>2009-07-20T15:39:13.218-07:00</cmis:value>
+            <cmis:propertyDateTime localName="rep-cmis:CreationDate" pdid="cmis:CreationDate">
+                <cmis:value>2009-07-28T16:20:06.328-07:00</cmis:value>
             </cmis:propertyDateTime>
-            <cmis:propertyDateTime localname="rep-cmis:LastModificationDate" pdid="cmis:LastModificationDate">
-                <cmis:value>2009-07-20T15:39:13.218-07:00</cmis:value>
+            <cmis:propertyDateTime localName="rep-cmis:LastModificationDate" pdid="cmis:LastModificationDate">
+                <cmis:value>2009-07-28T16:20:06.328-07:00</cmis:value>
             </cmis:propertyDateTime>
-            <cmis:propertyId localname="rep-cmis:ObjectId" pdid="cmis:ObjectId">
-                <cmis:value>a67eec97-b867-401b-91a4-eb634d8ab0af</cmis:value>
+            <cmis:propertyId localName="rep-cmis:ObjectId" pdid="cmis:ObjectId">
+                <cmis:value>c735a798-7525-457f-a68f-7a4fcdb3c046</cmis:value>
             </cmis:propertyId>
-            <cmis:propertyId localname="rep-cmis:ObjectTypeId" pdid="cmis:ObjectTypeId">
+            <cmis:propertyId localName="rep-cmis:ObjectTypeId" pdid="cmis:ObjectTypeId">
                 <cmis:value>customer</cmis:value>
             </cmis:propertyId>
-            <cmis:propertyId localname="rep-cmis:BaseTypeId" pdid="cmis:BaseTypeId">
+            <cmis:propertyId localName="rep-cmis:BaseTypeId" pdid="cmis:BaseTypeId">
                 <cmis:value>cmis:folder</cmis:value>
             </cmis:propertyId>
-            <cmis:propertyString localname="rep-cmis:LastModifiedBy" pdid="cmis:LastModifiedBy">
+            <cmis:propertyString localName="rep-cmis:LastModifiedBy" pdid="cmis:LastModifiedBy">
                 <cmis:value>Al Brown</cmis:value>
             </cmis:propertyString>
-            <cmis:propertyString localname="rep-cmis:CreatedBy" pdid="cmis:CreatedBy">
+            <cmis:propertyString localName="rep-cmis:CreatedBy" pdid="cmis:CreatedBy">
                 <cmis:value>Al Brown</cmis:value>
             </cmis:propertyString>
-            <cmis:propertyId localname="rep-cmis:ParentId" pdid="cmis:ParentId">
-                <cmis:value>a67eec97-b867-401b-91a4-eb634d8ab0afup</cmis:value>
+            <cmis:propertyId localName="rep-cmis:ParentId" pdid="cmis:ParentId">
+                <cmis:value>c735a798-7525-457f-a68f-7a4fcdb3c046up</cmis:value>
             </cmis:propertyId>
         </cmis:properties>
         <cmis:allowableActions>

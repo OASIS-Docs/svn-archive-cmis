@@ -243,13 +243,12 @@ public class ExampleTest extends TestCase {
 		return atc;
 	}
 
-	private static AppCollectionType getCollectionType(
+	private AppCollectionType getCollectionType(
 			EnumCollectionType cType, String title, String href) {
 		AppCollectionType act = new AppCollectionType();
 
-		act.getOtherAttributes().put(
-				new QName("http://docs.oasis-open.org/ns/cmis/restatom/200901",
-				"CollectionType"), cType.value());
+		act.getAny().add(raFactory.createCollectionType(cType.value()));
+
 		// act.setCollectionType(cType);
 		act.setHref(href);
 		act.setTitle(getAtomText(title, "text"));
@@ -301,7 +300,7 @@ public class ExampleTest extends TestCase {
 
 	private static CmisProperty getPropertyBoolean(String pName, boolean b) {
 		CmisPropertyBoolean p = new CmisPropertyBoolean();
-		p.setLocalname("rep-" + pName);
+		p.setLocalName("rep-" + pName);
 		p.setPdid(pName);
 		p.getValue().add(b);
 
@@ -310,7 +309,7 @@ public class ExampleTest extends TestCase {
 
 	private static CmisProperty getPropertyDate(String pName, Date date) {
 		CmisPropertyDateTime p = new CmisPropertyDateTime();
-		p.setLocalname("rep-" + pName);
+		p.setLocalName("rep-" + pName);
 		p.setPdid(pName);
 
 		GregorianCalendar c = new GregorianCalendar();
@@ -328,7 +327,7 @@ public class ExampleTest extends TestCase {
 
 	private static CmisProperty getPropertyId(String pName, String v) {
 		CmisPropertyId p = new CmisPropertyId();
-		p.setLocalname("rep-" + pName);
+		p.setLocalName("rep-" + pName);
 		p.setPdid(pName);
 		p.getValue().add(v);
 
@@ -337,7 +336,7 @@ public class ExampleTest extends TestCase {
 
 	private static CmisProperty getPropertyInt(String pName, int v) {
 		CmisPropertyInteger p = new CmisPropertyInteger();
-		p.setLocalname("rep-" + pName);
+		p.setLocalName("rep-" + pName);
 		p.setPdid(pName);
 		p.getValue().add(BigInteger.valueOf(v));
 
@@ -346,7 +345,7 @@ public class ExampleTest extends TestCase {
 
 	private static CmisPropertyString getPropertyString(String pName, String v) {
 		CmisPropertyString p = new CmisPropertyString();
-		p.setLocalname("rep-" + pName);
+		p.setLocalName("rep-" + pName);
 		p.setPdid(pName);
 		p.getValue().add(v);
 
@@ -355,7 +354,7 @@ public class ExampleTest extends TestCase {
 
 	private static CmisProperty getPropertyUri(String pName, String b) {
 		CmisPropertyUri p = new CmisPropertyUri();
-		p.setLocalname("rep-" + pName);
+		p.setLocalName("rep-" + pName);
 		p.setPdid(pName);
 		p.getValue().add(b);
 
@@ -569,8 +568,8 @@ public class ExampleTest extends TestCase {
 			// provide an MVP for a doc - keywords
 			CmisPropertyString cps = new CmisPropertyString();
 			cps.setPdid("keywords");
-			cps.setLocalname("keywords");
-			cps.setDisplayname("Keywords for Document");
+			cps.setLocalName("keywords");
+			cps.setDisplayName("Keywords for Document");
 			cps.getValue().add("document");
 			cps.getValue().add("example");
 			cps.getValue().add("sample");
@@ -911,6 +910,7 @@ public class ExampleTest extends TestCase {
 
 		CmisTypeDefinitionType ctdt = null;
 
+		
 		switch (bot) {
 		case CMIS_DOCUMENT:
 			CmisTypeDocumentDefinitionType dt = new CmisTypeDocumentDefinitionType();
@@ -948,6 +948,9 @@ public class ExampleTest extends TestCase {
 		}
 
 		if (ctdt != null) {
+			// set base type id
+			ctdt.setBaseId(bot);
+			
 			ctdt.setId("dt" + name);
 			ctdt.setLocalName("myrepname-" + name);
 			ctdt.setQueryName(name);

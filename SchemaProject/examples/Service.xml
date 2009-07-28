@@ -2,26 +2,32 @@
 <app:service xmlns:cmis="http://docs.oasis-open.org/ns/cmis/core/200901" xmlns:cmism="http://docs.oasis-open.org/ns/cmis/messaging/200901" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:app="http://www.w3.org/2007/app" xmlns:cmisra="http://docs.oasis-open.org/ns/cmis/restatom/200901">
     <app:workspace>
         <atom:title type="text">CMIS Repository</atom:title>
-        <app:collection href="http://cmisexample.oasis-open.org/rep1//checkedout" cmisra:CollectionType="checkedout">
+        <app:collection href="http://cmisexample.oasis-open.org/rep1//checkedout">
             <atom:title type="text">Checkedout collection</atom:title>
             <app:accept>application/atom+xml;type=entry</app:accept>
+            <cmisra:collectionType>checkedout</cmisra:collectionType>
         </app:collection>
-        <app:collection href="http://cmisexample.oasis-open.org/rep1//query" cmisra:CollectionType="query">
+        <app:collection href="http://cmisexample.oasis-open.org/rep1//query">
             <atom:title type="text">Query collection</atom:title>
             <app:accept>application/cmisquery+xml</app:accept>
+            <cmisra:collectionType>query</cmisra:collectionType>
         </app:collection>
-        <app:collection href="http://cmisexample.oasis-open.org/rep1//rootc" cmisra:CollectionType="root">
+        <app:collection href="http://cmisexample.oasis-open.org/rep1//rootc">
             <atom:title type="text">Root children collection</atom:title>
+            <cmisra:collectionType>root</cmisra:collectionType>
         </app:collection>
-        <app:collection href="http://cmisexample.oasis-open.org/rep1//typec" cmisra:CollectionType="types">
+        <app:collection href="http://cmisexample.oasis-open.org/rep1//typec">
             <atom:title type="text">Types children collection</atom:title>
+            <cmisra:collectionType>types</cmisra:collectionType>
         </app:collection>
-        <app:collection href="http://cmisexample.oasis-open.org/rep1//unfiled" cmisra:CollectionType="unfiled">
+        <app:collection href="http://cmisexample.oasis-open.org/rep1//unfiled">
             <atom:title type="text">Unfiled collection</atom:title>
             <app:accept>application/atom+xml;type=entry</app:accept>
+            <cmisra:collectionType>unfiled</cmisra:collectionType>
         </app:collection>
-        <app:collection href="http://cmisexample.oasis-open.org/rep1//changes" cmisra:CollectionType="changes">
+        <app:collection href="http://cmisexample.oasis-open.org/rep1//changes">
             <atom:title type="text">changes collection</atom:title>
+            <cmisra:collectionType>changes</cmisra:collectionType>
         </app:collection>
         <atom:link title="Types Descendants feed" type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200901/typesdescendants" href="http://cmisexample.oasis-open.org/rep1//typesdescendants"/>
         <atom:link title="Folder Tree feed for root folder" type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200901/foldertree" href="http://cmisexample.oasis-open.org/rep1//foldertree"/>
@@ -34,7 +40,7 @@
             <cmis:productName>CMIS Prototype for VendorX</cmis:productName>
             <cmis:productVersion>0.62</cmis:productVersion>
             <cmis:rootFolderId>rootfolder</cmis:rootFolderId>
-            <cmis:latestChangeLogToken>token-Mon Jul 20 15:39:13 PDT 2009</cmis:latestChangeLogToken>
+            <cmis:latestChangeLogToken>token-Tue Jul 28 16:20:06 PDT 2009</cmis:latestChangeLogToken>
             <cmis:capabilities>
                 <cmis:capabilityACL>manage</cmis:capabilityACL>
                 <cmis:capabilityAllVersionsSearchable>true</cmis:capabilityAllVersionsSearchable>

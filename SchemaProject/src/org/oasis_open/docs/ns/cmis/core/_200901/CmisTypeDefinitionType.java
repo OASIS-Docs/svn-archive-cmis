@@ -34,7 +34,7 @@ import org.w3c.dom.Element;
  *         &lt;element name="displayName" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="queryName" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="description" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
- *         &lt;element name="baseTypeId" type="{http://docs.oasis-open.org/ns/cmis/core/200901}enumBaseObjectTypeIds"/>
+ *         &lt;element name="baseId" type="{http://docs.oasis-open.org/ns/cmis/core/200901}enumBaseObjectTypeIds"/>
  *         &lt;element name="parentId" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="creatable" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
  *         &lt;element name="fileable" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
@@ -73,7 +73,7 @@ import org.w3c.dom.Element;
     "displayName",
     "queryName",
     "description",
-    "baseTypeId",
+    "baseId",
     "parentId",
     "creatable",
     "fileable",
@@ -103,7 +103,7 @@ public class CmisTypeDefinitionType {
     protected String queryName;
     protected String description;
     @XmlElement(required = true)
-    protected EnumBaseObjectTypeIds baseTypeId;
+    protected EnumBaseObjectTypeIds baseId;
     protected String parentId;
     protected boolean creatable;
     protected boolean fileable;
@@ -114,16 +114,16 @@ public class CmisTypeDefinitionType {
     protected boolean controllablePolicy;
     protected boolean controllableACL;
     @XmlElements({
-        @XmlElement(name = "propertyIntegerDefinition", type = CmisPropertyIntegerDefinitionType.class),
-        @XmlElement(name = "propertyDateTimeDefinition", type = CmisPropertyDateTimeDefinitionType.class),
-        @XmlElement(name = "propertyXhtmlDefinition", type = CmisPropertyXhtmlDefinitionType.class),
-        @XmlElement(name = "propertyBooleanDefinition", type = CmisPropertyBooleanDefinitionType.class),
-        @XmlElement(name = "propertyXmlDefinition", type = CmisPropertyXmlDefinitionType.class),
-        @XmlElement(name = "propertyStringDefinition", type = CmisPropertyStringDefinitionType.class),
-        @XmlElement(name = "propertyHtmlDefinition", type = CmisPropertyHtmlDefinitionType.class),
-        @XmlElement(name = "propertyUriDefinition", type = CmisPropertyUriDefinitionType.class),
         @XmlElement(name = "propertyDecimalDefinition", type = CmisPropertyDecimalDefinitionType.class),
-        @XmlElement(name = "propertyIdDefinition", type = CmisPropertyIdDefinitionType.class)
+        @XmlElement(name = "propertyDateTimeDefinition", type = CmisPropertyDateTimeDefinitionType.class),
+        @XmlElement(name = "propertyXmlDefinition", type = CmisPropertyXmlDefinitionType.class),
+        @XmlElement(name = "propertyXhtmlDefinition", type = CmisPropertyXhtmlDefinitionType.class),
+        @XmlElement(name = "propertyIdDefinition", type = CmisPropertyIdDefinitionType.class),
+        @XmlElement(name = "propertyHtmlDefinition", type = CmisPropertyHtmlDefinitionType.class),
+        @XmlElement(name = "propertyStringDefinition", type = CmisPropertyStringDefinitionType.class),
+        @XmlElement(name = "propertyBooleanDefinition", type = CmisPropertyBooleanDefinitionType.class),
+        @XmlElement(name = "propertyUriDefinition", type = CmisPropertyUriDefinitionType.class),
+        @XmlElement(name = "propertyIntegerDefinition", type = CmisPropertyIntegerDefinitionType.class)
     })
     protected List<CmisPropertyDefinitionType> propertyDefinition;
     @XmlAnyElement(lax = true)
@@ -276,27 +276,27 @@ public class CmisTypeDefinitionType {
     }
 
     /**
-     * Gets the value of the baseTypeId property.
+     * Gets the value of the baseId property.
      * 
      * @return
      *     possible object is
      *     {@link EnumBaseObjectTypeIds }
      *     
      */
-    public EnumBaseObjectTypeIds getBaseTypeId() {
-        return baseTypeId;
+    public EnumBaseObjectTypeIds getBaseId() {
+        return baseId;
     }
 
     /**
-     * Sets the value of the baseTypeId property.
+     * Sets the value of the baseId property.
      * 
      * @param value
      *     allowed object is
      *     {@link EnumBaseObjectTypeIds }
      *     
      */
-    public void setBaseTypeId(EnumBaseObjectTypeIds value) {
-        this.baseTypeId = value;
+    public void setBaseId(EnumBaseObjectTypeIds value) {
+        this.baseId = value;
     }
 
     /**
@@ -453,16 +453,16 @@ public class CmisTypeDefinitionType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link CmisPropertyIntegerDefinitionType }
-     * {@link CmisPropertyDateTimeDefinitionType }
-     * {@link CmisPropertyXhtmlDefinitionType }
-     * {@link CmisPropertyBooleanDefinitionType }
-     * {@link CmisPropertyXmlDefinitionType }
-     * {@link CmisPropertyStringDefinitionType }
-     * {@link CmisPropertyHtmlDefinitionType }
-     * {@link CmisPropertyUriDefinitionType }
      * {@link CmisPropertyDecimalDefinitionType }
+     * {@link CmisPropertyDateTimeDefinitionType }
+     * {@link CmisPropertyXmlDefinitionType }
+     * {@link CmisPropertyXhtmlDefinitionType }
      * {@link CmisPropertyIdDefinitionType }
+     * {@link CmisPropertyHtmlDefinitionType }
+     * {@link CmisPropertyStringDefinitionType }
+     * {@link CmisPropertyBooleanDefinitionType }
+     * {@link CmisPropertyUriDefinitionType }
+     * {@link CmisPropertyIntegerDefinitionType }
      * 
      * 
      */

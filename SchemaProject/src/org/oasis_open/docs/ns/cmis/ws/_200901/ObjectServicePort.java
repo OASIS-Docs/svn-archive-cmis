@@ -31,8 +31,8 @@ import org.oasis_open.docs.ns.cmis.messaging._200901.CmisExtensionType;
  */
 @WebService(name = "ObjectServicePort", targetNamespace = "http://docs.oasis-open.org/ns/cmis/ws/200901")
 @XmlSeeAlso({
-    org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory.class,
-    org.oasis_open.docs.ns.cmis.messaging._200901.ObjectFactory.class
+    org.oasis_open.docs.ns.cmis.messaging._200901.ObjectFactory.class,
+    org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory.class
 })
 public interface ObjectServicePort {
 
@@ -452,8 +452,8 @@ public interface ObjectServicePort {
         Holder<String> documentId,
         @WebParam(name = "overwriteFlag", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         Boolean overwriteFlag,
-        @WebParam(name = "changeToken", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
-        String changeToken,
+        @WebParam(name = "changeToken", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.INOUT)
+        Holder<String> changeToken,
         @WebParam(name = "contentStream", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         CmisContentStreamType contentStream,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.INOUT)

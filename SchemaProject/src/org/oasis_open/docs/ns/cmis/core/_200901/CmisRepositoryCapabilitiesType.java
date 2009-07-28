@@ -28,7 +28,7 @@ import org.w3c.dom.Element;
  *         &lt;element name="capabilityACL" type="{http://docs.oasis-open.org/ns/cmis/core/200901}enumCapabilityACL" minOccurs="0"/>
  *         &lt;element name="capabilityAllVersionsSearchable" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
  *         &lt;element name="capabilityChanges" type="{http://docs.oasis-open.org/ns/cmis/core/200901}enumCapabilityChanges"/>
- *         &lt;element name="capabilityChangesOnType" type="{http://docs.oasis-open.org/ns/cmis/core/200901}enumBaseObjectTypeIds" maxOccurs="unbounded"/>
+ *         &lt;element name="capabilityChangesOnType" type="{http://docs.oasis-open.org/ns/cmis/core/200901}enumBaseObjectTypeIds" maxOccurs="unbounded" minOccurs="0"/>
  *         &lt;element name="capabilityContentStreamUpdatability" type="{http://docs.oasis-open.org/ns/cmis/core/200901}enumCapabilityContentStreamUpdates"/>
  *         &lt;element name="capabilityGetDescendants" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
  *         &lt;element name="capabilityMultifiling" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
@@ -73,7 +73,6 @@ public class CmisRepositoryCapabilitiesType {
     protected boolean capabilityAllVersionsSearchable;
     @XmlElement(required = true)
     protected EnumCapabilityChanges capabilityChanges;
-    @XmlElement(required = true)
     protected List<EnumBaseObjectTypeIds> capabilityChangesOnType;
     @XmlElement(required = true)
     protected EnumCapabilityContentStreamUpdates capabilityContentStreamUpdatability;
