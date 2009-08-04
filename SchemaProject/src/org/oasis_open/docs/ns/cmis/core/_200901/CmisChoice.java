@@ -39,9 +39,7 @@ import javax.xml.namespace.QName;
     CmisChoiceDecimal.class,
     CmisChoiceString.class,
     CmisChoiceDateTime.class,
-    CmisChoiceXml.class,
     CmisChoiceId.class,
-    CmisChoiceXhtml.class,
     CmisChoiceBoolean.class,
     CmisChoiceUri.class
 })

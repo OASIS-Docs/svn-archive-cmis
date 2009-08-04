@@ -1328,7 +1328,7 @@ public class ExampleTest extends TestCase {
 		crct.setCapabilityJoin(EnumCapabilityJoin.INNERANDOUTER);
 		crct.setCapabilityMultifiling(true);
 		crct.setCapabilityPWCSearchable(true);
-		crct.setCapabilityPWCUpdateable(true);
+		crct.setCapabilityPWCUpdatable(true);
 		crct.setCapabilityQuery(EnumCapabilityQuery.BOTHCOMBINED);
 		crct.setCapabilityUnfiling(true);
 		crct.setCapabilityVersionSpecificFiling(true);
@@ -1343,9 +1343,10 @@ public class ExampleTest extends TestCase {
 
 		// Unified Search Proposal
 		crct.setCapabilityChanges(EnumCapabilityChanges.ALL);
-		crct.getCapabilityChangesOnType().add(
+
+		crit.getChangesOnType().add(
 				EnumBaseObjectTypeIds.CMIS_DOCUMENT);
-		crct.getCapabilityChangesOnType()
+		crit.getChangesOnType()
 		.add(EnumBaseObjectTypeIds.CMIS_FOLDER);
 
 		// renditions

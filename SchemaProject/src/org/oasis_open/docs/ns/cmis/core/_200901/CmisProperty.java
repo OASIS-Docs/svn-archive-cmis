@@ -40,9 +40,7 @@ import javax.xml.namespace.QName;
     CmisPropertyDecimal.class,
     CmisPropertyDateTime.class,
     CmisPropertyId.class,
-    CmisPropertyXhtml.class,
     CmisPropertyString.class,
-    CmisPropertyXml.class,
     CmisPropertyUri.class,
     CmisPropertyBoolean.class,
     CmisPropertyInteger.class

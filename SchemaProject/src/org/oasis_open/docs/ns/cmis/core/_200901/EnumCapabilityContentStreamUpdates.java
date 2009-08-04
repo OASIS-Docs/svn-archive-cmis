@@ -16,6 +16,7 @@ import javax.xml.bind.annotation.XmlType;
  *   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}string">
  *     &lt;enumeration value="anytime"/>
  *     &lt;enumeration value="pwc-only"/>
+ *     &lt;enumeration value="none"/>
  *   &lt;/restriction>
  * &lt;/simpleType>
  * </pre>
@@ -28,7 +29,9 @@ public enum EnumCapabilityContentStreamUpdates {
     @XmlEnumValue("anytime")
     ANYTIME("anytime"),
     @XmlEnumValue("pwc-only")
-    PWC_ONLY("pwc-only");
+    PWC_ONLY("pwc-only"),
+    @XmlEnumValue("none")
+    NONE("none");
     private final String value;
 
     EnumCapabilityContentStreamUpdates(String v) {

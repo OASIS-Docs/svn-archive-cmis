@@ -41,6 +41,7 @@ import org.w3c.dom.Element;
  *         &lt;element name="cmisVersionSupported" type="{http://www.w3.org/2001/XMLSchema}decimal"/>
  *         &lt;element name="thinClientURI" type="{http://www.w3.org/2001/XMLSchema}anyURI" minOccurs="0"/>
  *         &lt;element name="changesIncomplete" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
+ *         &lt;element name="changesOnType" type="{http://docs.oasis-open.org/ns/cmis/core/200901}enumBaseObjectTypeIds" maxOccurs="unbounded" minOccurs="0"/>
  *         &lt;any/>
  *       &lt;/sequence>
  *       &lt;attGroup ref="{http://docs.oasis-open.org/ns/cmis/core/200901}cmisUndefinedAttribute"/>
@@ -67,6 +68,7 @@ import org.w3c.dom.Element;
     "cmisVersionSupported",
     "thinClientURI",
     "changesIncomplete",
+    "changesOnType",
     "any"
 })
 public class CmisRepositoryInfoType {
@@ -97,6 +99,7 @@ public class CmisRepositoryInfoType {
     @XmlSchemaType(name = "anyURI")
     protected String thinClientURI;
     protected Boolean changesIncomplete;
+    protected List<EnumBaseObjectTypeIds> changesOnType;
     @XmlAnyElement(lax = true)
     protected List<Object> any;
     @XmlAnyAttribute
@@ -439,6 +442,35 @@ public class CmisRepositoryInfoType {
     }
 
     /**
+     * Gets the value of the changesOnType property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the changesOnType property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getChangesOnType().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link EnumBaseObjectTypeIds }
+     * 
+     * 
+     */
+    public List<EnumBaseObjectTypeIds> getChangesOnType() {
+        if (changesOnType == null) {
+            changesOnType = new ArrayList<EnumBaseObjectTypeIds>();
+        }
+        return this.changesOnType;
+    }
+
+    /**
      * Gets the value of the any property.
      * 
      * <p>
@@ -456,8 +488,8 @@ public class CmisRepositoryInfoType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link Object }
      * {@link Element }
+     * {@link Object }
      * 
      * 
      */

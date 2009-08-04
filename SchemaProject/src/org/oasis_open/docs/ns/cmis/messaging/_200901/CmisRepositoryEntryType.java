@@ -10,7 +10,6 @@ import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlAnyAttribute;
 import javax.xml.bind.annotation.XmlAnyElement;
 import javax.xml.bind.annotation.XmlElement;
-import javax.xml.bind.annotation.XmlSchemaType;
 import javax.xml.bind.annotation.XmlType;
 import javax.xml.namespace.QName;
 import org.w3c.dom.Element;
@@ -29,7 +28,6 @@ import org.w3c.dom.Element;
  *         &lt;element name="id" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="name" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="relationship" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
- *         &lt;element name="thinClientURI" type="{http://www.w3.org/2001/XMLSchema}anyURI" minOccurs="0"/>
  *         &lt;any/>
  *       &lt;/sequence>
  *       &lt;attGroup ref="{http://docs.oasis-open.org/ns/cmis/core/200901}cmisUndefinedAttribute"/>
@@ -45,7 +43,6 @@ import org.w3c.dom.Element;
     "id",
     "name",
     "relationship",
-    "thinClientURI",
     "any"
 })
 public class CmisRepositoryEntryType {
@@ -55,8 +52,6 @@ public class CmisRepositoryEntryType {
     @XmlElement(required = true)
     protected String name;
     protected String relationship;
-    @XmlSchemaType(name = "anyURI")
-    protected String thinClientURI;
     @XmlAnyElement(lax = true)
     protected List<Object> any;
     @XmlAnyAttribute
@@ -135,30 +130,6 @@ public class CmisRepositoryEntryType {
     }
 
     /**
-     * Gets the value of the thinClientURI property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
-     */
-    public String getThinClientURI() {
-        return thinClientURI;
-    }
-
-    /**
-     * Sets the value of the thinClientURI property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
-     */
-    public void setThinClientURI(String value) {
-        this.thinClientURI = value;
-    }
-
-    /**
      * Gets the value of the any property.
      * 
      * <p>
@@ -176,8 +147,8 @@ public class CmisRepositoryEntryType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link Object }
      * {@link Element }
+     * {@link Object }
      * 
      * 
      */

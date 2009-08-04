@@ -70,11 +70,9 @@ import org.w3c.dom.Element;
     "any"
 })
 @XmlSeeAlso({
-    CmisPropertyXmlDefinitionType.class,
     CmisPropertyDateTimeDefinitionType.class,
     CmisPropertyUriDefinitionType.class,
     CmisPropertyDecimalDefinitionType.class,
-    CmisPropertyXhtmlDefinitionType.class,
     CmisPropertyIntegerDefinitionType.class,
     CmisPropertyBooleanDefinitionType.class,
     CmisPropertyHtmlDefinitionType.class,
@@ -438,8 +436,8 @@ public class CmisPropertyDefinitionType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link Object }
      * {@link Element }
+     * {@link Object }
      * 
      * 
      */

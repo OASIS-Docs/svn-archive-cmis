@@ -19,8 +19,8 @@ import org.oasis_open.docs.ns.cmis.messaging._200901.CmisExtensionType;
  */
 @WebService(name = "MultiFilingServicePort", targetNamespace = "http://docs.oasis-open.org/ns/cmis/ws/200901")
 @XmlSeeAlso({
-    org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory.class,
-    org.oasis_open.docs.ns.cmis.messaging._200901.ObjectFactory.class
+    org.oasis_open.docs.ns.cmis.messaging._200901.ObjectFactory.class,
+    org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory.class
 })
 public interface MultiFilingServicePort {
 
@@ -28,6 +28,7 @@ public interface MultiFilingServicePort {
     /**
      * 
      * @param extension
+     * @param allVersions
      * @param objectId
      * @param repositoryId
      * @param folderId
@@ -43,6 +44,8 @@ public interface MultiFilingServicePort {
         String objectId,
         @WebParam(name = "folderId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         String folderId,
+        @WebParam(name = "allVersions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
+        String allVersions,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension)
         throws CmisException
