@@ -880,6 +880,9 @@
 			<xs:element name="changesIncomplete" type="xs:boolean"
 				maxOccurs="1" minOccurs="0" />
 
+			<xs:element name="supportedBaseTypes" type="cmis:enumBaseObjectTypeIds"
+				minOccurs="0" maxOccurs="unbounded" />
+
 			<xs:element name="changesOnType" type="cmis:enumBaseObjectTypeIds"
 				minOccurs="0" maxOccurs="unbounded" />
 				
