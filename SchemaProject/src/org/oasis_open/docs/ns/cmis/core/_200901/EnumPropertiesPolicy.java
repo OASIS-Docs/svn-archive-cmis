@@ -14,7 +14,7 @@ import javax.xml.bind.annotation.XmlType;
  * <pre>
  * &lt;simpleType name="enumPropertiesPolicy">
  *   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}string">
- *     &lt;enumeration value="cmis:PolicyText"/>
+ *     &lt;enumeration value="cmis:policyText"/>
  *   &lt;/restriction>
  * &lt;/simpleType>
  * </pre>
@@ -24,8 +24,8 @@ import javax.xml.bind.annotation.XmlType;
 @XmlEnum
 public enum EnumPropertiesPolicy {
 
-    @XmlEnumValue("cmis:PolicyText")
-    CMIS_POLICY_TEXT("cmis:PolicyText");
+    @XmlEnumValue("cmis:policyText")
+    CMIS_POLICY_TEXT("cmis:policyText");
     private final String value;
 
     EnumPropertiesPolicy(String v) {

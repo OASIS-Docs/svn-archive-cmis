@@ -115,6 +115,7 @@ public class ExampleTest extends TestCase {
 	public static final String MIMETYPE_TEXT = "text/plain";
 	public static final String MIMETYPE_HTML = "text/html";
 	public static final String MIMETYPE_CMISTREE = "application/cmistree+xml";
+	public static final String MIMETYPE_CMISACL = "application/cmisacl+xml";
 	private static String _PRODUCT_NAME = "CMIS Prototype for VendorX";
 	private static String _PRODUCT_VERSION = _CMIS_VERSION.toString();
 
@@ -443,16 +444,18 @@ public class ExampleTest extends TestCase {
 		// <atom:link rel="cmis-allowableactions"
 		// href="http://www.cmis.org/rep1/document-entry/actions" />
 		e.getItems().add(
-				getAtomLink("allowableactions", URL_BASE + objectId
+				getAtomLink(EnumLinkRelations.CMIS_ALLOWABLEACTIONS.value(), URL_BASE + objectId
 						+ "/allowableactions", MIMETYPE_ALLOWABLEACTIONS, null,
 						null, null));
 
-		// <atom:link rel="cmis-type" href="http://www.cmis.org/rep1/type/email"
-		// />
 		e.getItems().add(
-				getAtomLink("type", URL_BASE + objectId + "/type",
+				getAtomLink(EnumLinkRelations.DESCRIBEDBY.value(), URL_BASE + objectId + "/type",
 						MIMETYPE_ATOMENTRY, null, null, null));
 
+		e.getItems().add(
+				getAtomLink(EnumLinkRelations.SERVICE.value(), URL_BASE + "/service",
+						MIMETYPE_APPSERVICE, null, null, null));
+		
 		// <!-- createdDate -->
 		// <atom:published>2001-12-31T12:00:00</atom:published>
 		e.getItems().add(
@@ -585,7 +588,7 @@ public class ExampleTest extends TestCase {
 			// <atom:link rel="alternate"
 			// href="http://www.cmis.org/rep1/media/document-entry" />
 			e.getItems().add(
-					getAtomLink("alternate",
+					getAtomLink(EnumLinkRelations.ALTERNATE.value(),
 							URL_BASE + objectId + "/alternate", null, null,
 							null, null));
 
@@ -593,35 +596,41 @@ public class ExampleTest extends TestCase {
 			// <atom:link rel="cmis-parents"
 			// href="http://www.cmis.org/rep1/document-entry/parents" />
 			e.getItems().add(
-					getAtomLink("parents", URL_BASE + objectId + "/parents",
+					getAtomLink(EnumLinkRelations.UP.value(), URL_BASE + objectId + "/parents",
 							MIMETYPE_ATOMFEED, null, null, null));
 
 			// <atom:link rel="cmis-allversions"
 			// href="http://www.cmis.org/rep1/document-entry/allversions" />
 			e.getItems().add(
-					getAtomLink("allversions", URL_BASE + objectId
+					getAtomLink(EnumLinkRelations.VERSION_HISTORY.value(), URL_BASE + objectId
 							+ "/allversions", MIMETYPE_ATOMFEED, null, null,
 							null));
 
 			// <atom:link rel="cmis-latestversion"
 			// href="http://www.cmis.org/rep1/document-entry/latestversion" />
 			e.getItems().add(
-					getAtomLink("latestversion", URL_BASE + objectId
-							+ "/latestversions", MIMETYPE_ATOMENTRY, null,
+					getAtomLink(EnumLinkRelations.CURRENT_VERSION.value(), URL_BASE + objectId
+							+ "/latest", MIMETYPE_ATOMENTRY, null,
 							null, null));
 
-			// <atom:link rel="cmis-stream"
-			// href="http://www.cmis.org/rep1/media/document-entry" />
-			e.getItems().add(
-					getAtomLink("stream", URL_BASE + objectId + "media",
-							CS_MIMETYPE, CS_LENGTH, null, null));
 			// <atom:link rel="cmis-relationships"
 			// href="http://www.cmis.org/rep1/document-entry/relationships" />
 			e.getItems().add(
-					getAtomLink("relationships", URL_BASE + objectId
+					getAtomLink(EnumLinkRelations.CMIS_RELATIONSHIPS.value(), URL_BASE + objectId
 							+ "/relationships", MIMETYPE_ATOMFEED, null, null,
 							null));
 
+			e.getItems().add(
+					getAtomLink(EnumLinkRelations.CMIS_POLICIES.value(), URL_BASE + objectId
+							+ "/policies", MIMETYPE_ATOMFEED, null, null,
+							null));
+
+			e.getItems().add(
+					getAtomLink(EnumLinkRelations.CMIS_ACL.value(), URL_BASE + objectId
+							+ "/acl", MIMETYPE_CMISACL, null, null,
+							null));
+
+			
 			if (checkedout) {
 				cpt
 				.getProperty()
@@ -636,24 +645,17 @@ public class ExampleTest extends TestCase {
 								EnumPropertiesDocument.CMIS_VERSION_SERIES_CHECKED_OUT_BY
 								.value(), AUTHOR_NAME));
 				e.getItems().add(
-						getAtomLink("pwc", URL_BASE + objectId + "/pwc",
+						getAtomLink(EnumLinkRelations.WORKING_COPY.value(), URL_BASE + objectId + "/pwc",
 								MIMETYPE_ATOMFEED, null, null, null));
 
 			}
 
 			break;
 		case CMIS_FOLDER:
-			// <atom:link rel="cmis-relationships"
-			// href="http://www.cmis.org/rep1/document-entry/relationships" />
-			e.getItems().add(
-					getAtomLink("relationships", URL_BASE + objectId
-							+ "/relationships", MIMETYPE_ATOMFEED, null, null,
-							null));
-
 			// <atom:link rel="cmis-parent"
 			// href="http://www.cmis.org/rep1/folder-entry/parent" />
 			e.getItems().add(
-					getAtomLink("up", URL_BASE + objectId + "/up",
+					getAtomLink(EnumLinkRelations.UP.value(), URL_BASE + objectId + "/up",
 							MIMETYPE_ATOMENTRY, null, null, null));
 
 			// <cmis:propertyId
@@ -675,35 +677,63 @@ public class ExampleTest extends TestCase {
 							+ objectId + "/children/tree", MIMETYPE_CMISTREE,
 							null, null, null));
 
+			e.getItems().add(
+					getAtomLink(EnumLinkRelations.CMIS_RELATIONSHIPS.value(), URL_BASE + objectId
+							+ "/relationships", MIMETYPE_ATOMFEED, null, null,
+							null));
+
+			e.getItems().add(
+					getAtomLink(EnumLinkRelations.CMIS_POLICIES.value(), URL_BASE + objectId
+							+ "/policies", MIMETYPE_ATOMFEED, null, null,
+							null));
+
+			e.getItems().add(
+					getAtomLink(EnumLinkRelations.CMIS_ACL.value(), URL_BASE + objectId
+							+ "/acl", MIMETYPE_CMISACL, null, null,
+							null));
 			break;
 		case CMIS_POLICY:
 			// <!-- CMIS Links -->
 			// <atom:link rel="cmis-parents"
 			// href="http://www.cmis.org/rep1/document-entry/parents" />
 			e.getItems().add(
-					getAtomLink("parents", URL_BASE + objectId + "/parents",
+					getAtomLink(EnumLinkRelations.UP.value(), URL_BASE + objectId + "/parents",
 							MIMETYPE_ATOMFEED, null, null, null));
 
 			// <atom:link rel="cmis-relationships"
 			// href="http://www.cmis.org/rep1/document-entry/relationships" />
 			e.getItems().add(
-					getAtomLink("relationships", URL_BASE + objectId
+					getAtomLink(EnumLinkRelations.CMIS_RELATIONSHIPS.value(), URL_BASE + objectId
 							+ "/relationships", MIMETYPE_ATOMFEED, null, null,
 							null));
 
+			e.getItems().add(
+					getAtomLink(EnumLinkRelations.CMIS_ACL.value(), URL_BASE + objectId
+							+ "/acl", MIMETYPE_CMISACL, null, null,
+							null));
 			break;
 		case CMIS_RELATIONSHIP:
 			// <atom:link rel="cmis-source"
 			// href="http://www.cmis.org/rep1/policy-entry/source" />
 			e.getItems().add(
-					getAtomLink("source", URL_BASE + objectId + "/source",
+					getAtomLink(EnumLinkRelations.CMIS_SOURCE.value(), URL_BASE + objectId + "/source",
 							MIMETYPE_ATOMENTRY, null, null, null));
 
 			// <atom:link rel="cmis-target"
 			// href="http://www.cmis.org/rep1/policy-entry/target" />
 			e.getItems().add(
-					getAtomLink("target", URL_BASE + objectId + "/target",
+					getAtomLink(EnumLinkRelations.CMIS_TARGET.value(), URL_BASE + objectId + "/target",
 							MIMETYPE_ATOMENTRY, null, null, null));
+
+			e.getItems().add(
+					getAtomLink(EnumLinkRelations.CMIS_POLICIES.value(), URL_BASE + objectId
+							+ "/policies", MIMETYPE_ATOMFEED, null, null,
+							null));
+
+			e.getItems().add(
+					getAtomLink(EnumLinkRelations.CMIS_ACL.value(), URL_BASE + objectId
+							+ "/acl", MIMETYPE_CMISACL, null, null,
+							null));
 			break;
 		}
 

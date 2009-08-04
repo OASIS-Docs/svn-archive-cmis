@@ -114,16 +114,16 @@ public class CmisTypeDefinitionType {
     protected boolean controllablePolicy;
     protected boolean controllableACL;
     @XmlElements({
-        @XmlElement(name = "propertyDecimalDefinition", type = CmisPropertyDecimalDefinitionType.class),
-        @XmlElement(name = "propertyDateTimeDefinition", type = CmisPropertyDateTimeDefinitionType.class),
-        @XmlElement(name = "propertyXmlDefinition", type = CmisPropertyXmlDefinitionType.class),
-        @XmlElement(name = "propertyXhtmlDefinition", type = CmisPropertyXhtmlDefinitionType.class),
-        @XmlElement(name = "propertyIdDefinition", type = CmisPropertyIdDefinitionType.class),
         @XmlElement(name = "propertyHtmlDefinition", type = CmisPropertyHtmlDefinitionType.class),
+        @XmlElement(name = "propertyIdDefinition", type = CmisPropertyIdDefinitionType.class),
+        @XmlElement(name = "propertyXmlDefinition", type = CmisPropertyXmlDefinitionType.class),
         @XmlElement(name = "propertyStringDefinition", type = CmisPropertyStringDefinitionType.class),
-        @XmlElement(name = "propertyBooleanDefinition", type = CmisPropertyBooleanDefinitionType.class),
         @XmlElement(name = "propertyUriDefinition", type = CmisPropertyUriDefinitionType.class),
-        @XmlElement(name = "propertyIntegerDefinition", type = CmisPropertyIntegerDefinitionType.class)
+        @XmlElement(name = "propertyBooleanDefinition", type = CmisPropertyBooleanDefinitionType.class),
+        @XmlElement(name = "propertyIntegerDefinition", type = CmisPropertyIntegerDefinitionType.class),
+        @XmlElement(name = "propertyXhtmlDefinition", type = CmisPropertyXhtmlDefinitionType.class),
+        @XmlElement(name = "propertyDecimalDefinition", type = CmisPropertyDecimalDefinitionType.class),
+        @XmlElement(name = "propertyDateTimeDefinition", type = CmisPropertyDateTimeDefinitionType.class)
     })
     protected List<CmisPropertyDefinitionType> propertyDefinition;
     @XmlAnyElement(lax = true)
@@ -453,16 +453,16 @@ public class CmisTypeDefinitionType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
+     * {@link CmisPropertyHtmlDefinitionType }
+     * {@link CmisPropertyIdDefinitionType }
+     * {@link CmisPropertyXmlDefinitionType }
+     * {@link CmisPropertyStringDefinitionType }
+     * {@link CmisPropertyUriDefinitionType }
+     * {@link CmisPropertyBooleanDefinitionType }
+     * {@link CmisPropertyIntegerDefinitionType }
+     * {@link CmisPropertyXhtmlDefinitionType }
      * {@link CmisPropertyDecimalDefinitionType }
      * {@link CmisPropertyDateTimeDefinitionType }
-     * {@link CmisPropertyXmlDefinitionType }
-     * {@link CmisPropertyXhtmlDefinitionType }
-     * {@link CmisPropertyIdDefinitionType }
-     * {@link CmisPropertyHtmlDefinitionType }
-     * {@link CmisPropertyStringDefinitionType }
-     * {@link CmisPropertyBooleanDefinitionType }
-     * {@link CmisPropertyUriDefinitionType }
-     * {@link CmisPropertyIntegerDefinitionType }
      * 
      * 
      */
@@ -491,8 +491,8 @@ public class CmisTypeDefinitionType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link Element }
      * {@link Object }
+     * {@link Element }
      * 
      * 
      */

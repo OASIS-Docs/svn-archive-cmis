@@ -13,11 +13,11 @@
     <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/type/security-policy/parent"/>
     <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/security-policy/children/flat"/>
     <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/security-policy/children/tree"/>
-    <atom:published>2009-07-28T16:20:06.656-07:00</atom:published>
+    <atom:published>2009-07-30T21:38:42.968-07:00</atom:published>
     <atom:summary type="html">HTML summary of Type Definition  security-policy</atom:summary>
     <atom:title type="text">Type Definition - security-policy</atom:title>
-    <atom:updated>2009-07-28T16:20:06.656-07:00</atom:updated>
-    <app:edited>2009-07-28T16:20:06.656-07:00</app:edited>
+    <atom:updated>2009-07-30T21:38:42.968-07:00</atom:updated>
+    <app:edited>2009-07-30T21:38:42.968-07:00</app:edited>
     <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypePolicyDefinitionType">
         <cmis:id>dtsecurity-policy</cmis:id>
         <cmis:localName>myrepname-security-policy</cmis:localName>
@@ -34,10 +34,10 @@
         <cmis:controllablePolicy>true</cmis:controllablePolicy>
         <cmis:controllableACL>true</cmis:controllableACL>
         <cmis:propertyIdDefinition>
-            <cmis:id>cmis:BaseTypeId</cmis:id>
-            <cmis:localName>rep-cmis:BaseTypeId</cmis:localName>
-            <cmis:displayName>cmis:BaseTypeId</cmis:displayName>
-            <cmis:description>Description for cmis:BaseTypeId</cmis:description>
+            <cmis:id>cmis:baseTypeId</cmis:id>
+            <cmis:localName>rep-cmis:baseTypeId</cmis:localName>
+            <cmis:displayName>cmis:baseTypeId</cmis:displayName>
+            <cmis:description>Description for cmis:baseTypeId</cmis:description>
             <cmis:propertyType>id</cmis:propertyType>
             <cmis:cardinality>single</cmis:cardinality>
             <cmis:updatability>readonly</cmis:updatability>
@@ -48,10 +48,10 @@
             <cmis:openChoice>false</cmis:openChoice>
         </cmis:propertyIdDefinition>
         <cmis:propertyStringDefinition>
-            <cmis:id>cmis:Name</cmis:id>
-            <cmis:localName>rep-cmis:Name</cmis:localName>
-            <cmis:displayName>cmis:Name</cmis:displayName>
-            <cmis:description>Description for cmis:Name</cmis:description>
+            <cmis:id>cmis:name</cmis:id>
+            <cmis:localName>rep-cmis:name</cmis:localName>
+            <cmis:displayName>cmis:name</cmis:displayName>
+            <cmis:description>Description for cmis:name</cmis:description>
             <cmis:propertyType>string</cmis:propertyType>
             <cmis:cardinality>single</cmis:cardinality>
             <cmis:updatability>readwrite</cmis:updatability>
@@ -63,10 +63,10 @@
             <cmis:maxLength>128</cmis:maxLength>
         </cmis:propertyStringDefinition>
         <cmis:propertyIdDefinition>
-            <cmis:id>cmis:ObjectId</cmis:id>
-            <cmis:localName>rep-cmis:ObjectId</cmis:localName>
-            <cmis:displayName>cmis:ObjectId</cmis:displayName>
-            <cmis:description>Description for cmis:ObjectId</cmis:description>
+            <cmis:id>cmis:objectId</cmis:id>
+            <cmis:localName>rep-cmis:objectId</cmis:localName>
+            <cmis:displayName>cmis:objectId</cmis:displayName>
+            <cmis:description>Description for cmis:objectId</cmis:description>
             <cmis:propertyType>id</cmis:propertyType>
             <cmis:cardinality>single</cmis:cardinality>
             <cmis:updatability>readonly</cmis:updatability>
@@ -77,10 +77,10 @@
             <cmis:openChoice>false</cmis:openChoice>
         </cmis:propertyIdDefinition>
         <cmis:propertyStringDefinition>
-            <cmis:id>cmis:ObjectTypeId</cmis:id>
-            <cmis:localName>rep-cmis:ObjectTypeId</cmis:localName>
-            <cmis:displayName>cmis:ObjectTypeId</cmis:displayName>
-            <cmis:description>Description for cmis:ObjectTypeId</cmis:description>
+            <cmis:id>cmis:objectTypeId</cmis:id>
+            <cmis:localName>rep-cmis:objectTypeId</cmis:localName>
+            <cmis:displayName>cmis:objectTypeId</cmis:displayName>
+            <cmis:description>Description for cmis:objectTypeId</cmis:description>
             <cmis:propertyType>string</cmis:propertyType>
             <cmis:cardinality>single</cmis:cardinality>
             <cmis:updatability>readonly</cmis:updatability>
@@ -92,10 +92,10 @@
             <cmis:maxLength>128</cmis:maxLength>
         </cmis:propertyStringDefinition>
         <cmis:propertyStringDefinition>
-            <cmis:id>cmis:BaseTypeId</cmis:id>
-            <cmis:localName>rep-cmis:BaseTypeId</cmis:localName>
-            <cmis:displayName>cmis:BaseTypeId</cmis:displayName>
-            <cmis:description>Description for cmis:BaseTypeId</cmis:description>
+            <cmis:id>cmis:baseTypeId</cmis:id>
+            <cmis:localName>rep-cmis:baseTypeId</cmis:localName>
+            <cmis:displayName>cmis:baseTypeId</cmis:displayName>
+            <cmis:description>Description for cmis:baseTypeId</cmis:description>
             <cmis:propertyType>string</cmis:propertyType>
             <cmis:cardinality>single</cmis:cardinality>
             <cmis:updatability>readonly</cmis:updatability>
@@ -107,39 +107,10 @@
             <cmis:maxLength>128</cmis:maxLength>
         </cmis:propertyStringDefinition>
         <cmis:propertyStringDefinition>
-            <cmis:id>cmis:CreatedBy</cmis:id>
-            <cmis:localName>rep-cmis:CreatedBy</cmis:localName>
-            <cmis:displayName>cmis:CreatedBy</cmis:displayName>
-            <cmis:description>Description for cmis:CreatedBy</cmis:description>
-            <cmis:propertyType>string</cmis:propertyType>
-            <cmis:cardinality>single</cmis:cardinality>
-            <cmis:updatability>readonly</cmis:updatability>
-            <cmis:inherited>true</cmis:inherited>
-            <cmis:required>false</cmis:required>
-            <cmis:queryable>true</cmis:queryable>
-            <cmis:orderable>true</cmis:orderable>
-            <cmis:openChoice>false</cmis:openChoice>
-            <cmis:maxLength>128</cmis:maxLength>
-        </cmis:propertyStringDefinition>
-        <cmis:propertyDateTimeDefinition>
-            <cmis:id>cmis:CreationDate</cmis:id>
-            <cmis:localName>rep-cmis:CreationDate</cmis:localName>
-            <cmis:displayName>cmis:CreationDate</cmis:displayName>
-            <cmis:description>Description for cmis:CreationDate</cmis:description>
-            <cmis:propertyType>datetime</cmis:propertyType>
-            <cmis:cardinality>single</cmis:cardinality>
-            <cmis:updatability>readonly</cmis:updatability>
-            <cmis:inherited>true</cmis:inherited>
-            <cmis:required>false</cmis:required>
-            <cmis:queryable>true</cmis:queryable>
-            <cmis:orderable>true</cmis:orderable>
-            <cmis:openChoice>false</cmis:openChoice>
-        </cmis:propertyDateTimeDefinition>
-        <cmis:propertyStringDefinition>
-            <cmis:id>cmis:LastModifiedBy</cmis:id>
-            <cmis:localName>rep-cmis:LastModifiedBy</cmis:localName>
-            <cmis:displayName>cmis:LastModifiedBy</cmis:displayName>
-            <cmis:description>Description for cmis:LastModifiedBy</cmis:description>
+            <cmis:id>cmis:createdBy</cmis:id>
+            <cmis:localName>rep-cmis:createdBy</cmis:localName>
+            <cmis:displayName>cmis:createdBy</cmis:displayName>
+            <cmis:description>Description for cmis:createdBy</cmis:description>
             <cmis:propertyType>string</cmis:propertyType>
             <cmis:cardinality>single</cmis:cardinality>
             <cmis:updatability>readonly</cmis:updatability>
@@ -151,10 +122,10 @@
             <cmis:maxLength>128</cmis:maxLength>
         </cmis:propertyStringDefinition>
         <cmis:propertyDateTimeDefinition>
-            <cmis:id>cmis:LastModificationDate</cmis:id>
-            <cmis:localName>rep-cmis:LastModificationDate</cmis:localName>
-            <cmis:displayName>cmis:LastModificationDate</cmis:displayName>
-            <cmis:description>Description for cmis:LastModificationDate</cmis:description>
+            <cmis:id>cmis:creationDate</cmis:id>
+            <cmis:localName>rep-cmis:creationDate</cmis:localName>
+            <cmis:displayName>cmis:creationDate</cmis:displayName>
+            <cmis:description>Description for cmis:creationDate</cmis:description>
             <cmis:propertyType>datetime</cmis:propertyType>
             <cmis:cardinality>single</cmis:cardinality>
             <cmis:updatability>readonly</cmis:updatability>
@@ -165,10 +136,39 @@
             <cmis:openChoice>false</cmis:openChoice>
         </cmis:propertyDateTimeDefinition>
         <cmis:propertyStringDefinition>
-            <cmis:id>cmis:ChangeToken</cmis:id>
-            <cmis:localName>rep-cmis:ChangeToken</cmis:localName>
-            <cmis:displayName>cmis:ChangeToken</cmis:displayName>
-            <cmis:description>Description for cmis:ChangeToken</cmis:description>
+            <cmis:id>cmis:lastModifiedBy</cmis:id>
+            <cmis:localName>rep-cmis:lastModifiedBy</cmis:localName>
+            <cmis:displayName>cmis:lastModifiedBy</cmis:displayName>
+            <cmis:description>Description for cmis:lastModifiedBy</cmis:description>
+            <cmis:propertyType>string</cmis:propertyType>
+            <cmis:cardinality>single</cmis:cardinality>
+            <cmis:updatability>readonly</cmis:updatability>
+            <cmis:inherited>true</cmis:inherited>
+            <cmis:required>false</cmis:required>
+            <cmis:queryable>true</cmis:queryable>
+            <cmis:orderable>true</cmis:orderable>
+            <cmis:openChoice>false</cmis:openChoice>
+            <cmis:maxLength>128</cmis:maxLength>
+        </cmis:propertyStringDefinition>
+        <cmis:propertyDateTimeDefinition>
+            <cmis:id>cmis:lastModificationDate</cmis:id>
+            <cmis:localName>rep-cmis:lastModificationDate</cmis:localName>
+            <cmis:displayName>cmis:lastModificationDate</cmis:displayName>
+            <cmis:description>Description for cmis:lastModificationDate</cmis:description>
+            <cmis:propertyType>datetime</cmis:propertyType>
+            <cmis:cardinality>single</cmis:cardinality>
+            <cmis:updatability>readonly</cmis:updatability>
+            <cmis:inherited>true</cmis:inherited>
+            <cmis:required>false</cmis:required>
+            <cmis:queryable>true</cmis:queryable>
+            <cmis:orderable>true</cmis:orderable>
+            <cmis:openChoice>false</cmis:openChoice>
+        </cmis:propertyDateTimeDefinition>
+        <cmis:propertyStringDefinition>
+            <cmis:id>cmis:changeToken</cmis:id>
+            <cmis:localName>rep-cmis:changeToken</cmis:localName>
+            <cmis:displayName>cmis:changeToken</cmis:displayName>
+            <cmis:description>Description for cmis:changeToken</cmis:description>
             <cmis:propertyType>string</cmis:propertyType>
             <cmis:cardinality>single</cmis:cardinality>
             <cmis:updatability>readonly</cmis:updatability>
@@ -180,10 +180,10 @@
             <cmis:maxLength>128</cmis:maxLength>
         </cmis:propertyStringDefinition>
         <cmis:propertyStringDefinition>
-            <cmis:id>cmis:PolicyText</cmis:id>
-            <cmis:localName>rep-cmis:PolicyText</cmis:localName>
-            <cmis:displayName>cmis:PolicyText</cmis:displayName>
-            <cmis:description>Description for cmis:PolicyText</cmis:description>
+            <cmis:id>cmis:policyText</cmis:id>
+            <cmis:localName>rep-cmis:policyText</cmis:localName>
+            <cmis:displayName>cmis:policyText</cmis:displayName>
+            <cmis:description>Description for cmis:policyText</cmis:description>
             <cmis:propertyType>string</cmis:propertyType>
             <cmis:cardinality>single</cmis:cardinality>
             <cmis:updatability>readwrite</cmis:updatability>

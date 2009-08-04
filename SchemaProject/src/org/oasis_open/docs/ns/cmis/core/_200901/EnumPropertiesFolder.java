@@ -14,9 +14,9 @@ import javax.xml.bind.annotation.XmlType;
  * <pre>
  * &lt;simpleType name="enumPropertiesFolder">
  *   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}string">
- *     &lt;enumeration value="cmis:ParentId"/>
- *     &lt;enumeration value="cmis:AllowedChildObjectTypeIds"/>
- *     &lt;enumeration value="cmis:Path"/>
+ *     &lt;enumeration value="cmis:parentId"/>
+ *     &lt;enumeration value="cmis:allowedChildObjectTypeIds"/>
+ *     &lt;enumeration value="cmis:path"/>
  *   &lt;/restriction>
  * &lt;/simpleType>
  * </pre>
@@ -26,12 +26,12 @@ import javax.xml.bind.annotation.XmlType;
 @XmlEnum
 public enum EnumPropertiesFolder {
 
-    @XmlEnumValue("cmis:ParentId")
-    CMIS_PARENT_ID("cmis:ParentId"),
-    @XmlEnumValue("cmis:AllowedChildObjectTypeIds")
-    CMIS_ALLOWED_CHILD_OBJECT_TYPE_IDS("cmis:AllowedChildObjectTypeIds"),
-    @XmlEnumValue("cmis:Path")
-    CMIS_PATH("cmis:Path");
+    @XmlEnumValue("cmis:parentId")
+    CMIS_PARENT_ID("cmis:parentId"),
+    @XmlEnumValue("cmis:allowedChildObjectTypeIds")
+    CMIS_ALLOWED_CHILD_OBJECT_TYPE_IDS("cmis:allowedChildObjectTypeIds"),
+    @XmlEnumValue("cmis:path")
+    CMIS_PATH("cmis:path");
     private final String value;
 
     EnumPropertiesFolder(String v) {
