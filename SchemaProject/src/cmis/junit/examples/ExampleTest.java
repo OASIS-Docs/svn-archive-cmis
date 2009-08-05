@@ -163,6 +163,7 @@ public class ExampleTest extends TestCase {
 
 		return aa;
 	}
+
 	private static AtomDateConstruct getAtomDateConstruct(Date d) {
 		AtomDateConstruct adc = new AtomDateConstruct();
 
@@ -182,6 +183,7 @@ public class ExampleTest extends TestCase {
 
 		return adc;
 	}
+
 	/**
 	 * @author abrown
 	 * 
@@ -203,13 +205,14 @@ public class ExampleTest extends TestCase {
 		// add in CMIS specific info (if applicable)
 		if (id != null)
 			l
-			.getOtherAttributes()
-			.put(
-					new QName(
-							"http://docs.oasis-open.org/ns/cmis/restatom/200901",
-					"id"), id);
+					.getOtherAttributes()
+					.put(
+							new QName(
+									"http://docs.oasis-open.org/ns/cmis/restatom/200901",
+									"id"), id);
 		return l;
 	}
+
 	/**
 	 * @author abrown
 	 * 
@@ -244,8 +247,8 @@ public class ExampleTest extends TestCase {
 		return atc;
 	}
 
-	private AppCollectionType getCollectionType(
-			EnumCollectionType cType, String title, String href) {
+	private AppCollectionType getCollectionType(EnumCollectionType cType,
+			String title, String href) {
 		AppCollectionType act = new AppCollectionType();
 
 		act.getAny().add(raFactory.createCollectionType(cType.value()));
@@ -271,6 +274,7 @@ public class ExampleTest extends TestCase {
 
 		return act;
 	}
+
 	private static void getMarshaller() {
 		try {
 			jaxbContext = JAXBContext.newInstance(JAXB_PACKAGE_LIST);
@@ -302,7 +306,7 @@ public class ExampleTest extends TestCase {
 	private static CmisProperty getPropertyBoolean(String pName, boolean b) {
 		CmisPropertyBoolean p = new CmisPropertyBoolean();
 		p.setLocalName("rep-" + pName);
-		p.setPdid(pName);
+		p.setPropertyDefinitionId(pName);
 		p.getValue().add(b);
 
 		return p;
@@ -311,7 +315,7 @@ public class ExampleTest extends TestCase {
 	private static CmisProperty getPropertyDate(String pName, Date date) {
 		CmisPropertyDateTime p = new CmisPropertyDateTime();
 		p.setLocalName("rep-" + pName);
-		p.setPdid(pName);
+		p.setPropertyDefinitionId(pName);
 
 		GregorianCalendar c = new GregorianCalendar();
 		c.setTime(date);
@@ -329,7 +333,7 @@ public class ExampleTest extends TestCase {
 	private static CmisProperty getPropertyId(String pName, String v) {
 		CmisPropertyId p = new CmisPropertyId();
 		p.setLocalName("rep-" + pName);
-		p.setPdid(pName);
+		p.setPropertyDefinitionId(pName);
 		p.getValue().add(v);
 
 		return p;
@@ -338,16 +342,23 @@ public class ExampleTest extends TestCase {
 	private static CmisProperty getPropertyInt(String pName, int v) {
 		CmisPropertyInteger p = new CmisPropertyInteger();
 		p.setLocalName("rep-" + pName);
-		p.setPdid(pName);
+		p.setPropertyDefinitionId(pName);
 		p.getValue().add(BigInteger.valueOf(v));
 
 		return p;
 	}
 
-	private static CmisPropertyString getPropertyString(String pName, String v) {
+	private static CmisPropertyString getPropertyString(String pName,
+			String v) {
+		return getPropertyString(pName, pName, v);
+	}
+			
+	private static CmisPropertyString getPropertyString(String pName,
+			String pdId, String v) {
 		CmisPropertyString p = new CmisPropertyString();
 		p.setLocalName("rep-" + pName);
-		p.setPdid(pName);
+		if (pdId != null)
+			p.setPropertyDefinitionId(pName);
 		p.getValue().add(v);
 
 		return p;
@@ -356,7 +367,7 @@ public class ExampleTest extends TestCase {
 	private static CmisProperty getPropertyUri(String pName, String b) {
 		CmisPropertyUri p = new CmisPropertyUri();
 		p.setLocalName("rep-" + pName);
-		p.setPdid(pName);
+		p.setPropertyDefinitionId(pName);
 		p.getValue().add(b);
 
 		return p;
@@ -393,7 +404,7 @@ public class ExampleTest extends TestCase {
 	private final org.w3._2007.app.ObjectFactory appFactory = new org.w3._2007.app.ObjectFactory();
 
 	private static final String JAXB_PACKAGE_LIST = _CORE + ":" + _MSG + ":"
-	+ _ATOM + ":" + _APP + ":" + _RA;
+			+ _ATOM + ":" + _APP + ":" + _RA;
 
 	private static Marshaller marshaller;
 
@@ -430,32 +441,33 @@ public class ExampleTest extends TestCase {
 		// <atom:link rel='self' href="http://www.cmis.org/rep1/document-entry"
 		// />
 		e.getItems()
-		.add(
-				getAtomLink("self", URL_BASE + objectId, null, null,
-						null, null));
+				.add(
+						getAtomLink("self", URL_BASE + objectId, null, null,
+								null, null));
 
 		// <atom:link rel="edit" href="http://www.cmis.org/rep1/document-entry"
 		// />
 		e.getItems()
-		.add(
-				getAtomLink("edit", URL_BASE + objectId, null, null,
-						null, null));
+				.add(
+						getAtomLink("edit", URL_BASE + objectId, null, null,
+								null, null));
 
 		// <atom:link rel="cmis-allowableactions"
 		// href="http://www.cmis.org/rep1/document-entry/actions" />
 		e.getItems().add(
-				getAtomLink(EnumLinkRelations.CMIS_ALLOWABLEACTIONS.value(), URL_BASE + objectId
-						+ "/allowableactions", MIMETYPE_ALLOWABLEACTIONS, null,
-						null, null));
+				getAtomLink(EnumLinkRelations.CMIS_ALLOWABLEACTIONS.value(),
+						URL_BASE + objectId + "/allowableactions",
+						MIMETYPE_ALLOWABLEACTIONS, null, null, null));
 
 		e.getItems().add(
-				getAtomLink(EnumLinkRelations.DESCRIBEDBY.value(), URL_BASE + objectId + "/type",
-						MIMETYPE_ATOMENTRY, null, null, null));
+				getAtomLink(EnumLinkRelations.DESCRIBEDBY.value(), URL_BASE
+						+ objectId + "/type", MIMETYPE_ATOMENTRY, null, null,
+						null));
 
 		e.getItems().add(
-				getAtomLink(EnumLinkRelations.SERVICE.value(), URL_BASE + "/service",
-						MIMETYPE_APPSERVICE, null, null, null));
-		
+				getAtomLink(EnumLinkRelations.SERVICE.value(), URL_BASE
+						+ "/service", MIMETYPE_APPSERVICE, null, null, null));
+
 		// <!-- createdDate -->
 		// <atom:published>2001-12-31T12:00:00</atom:published>
 		e.getItems().add(
@@ -527,50 +539,50 @@ public class ExampleTest extends TestCase {
 			cpt.getProperty().add(
 					getPropertyBoolean(
 							EnumPropertiesDocument.CMIS_IS_LATEST_VERSION
-							.value(), true));
+									.value(), true));
 			cpt
-			.getProperty()
-			.add(
-					getPropertyBoolean(
-							EnumPropertiesDocument.CMIS_IS_VERSION_SERIES_CHECKED_OUT
-							.value(), checkedout));
+					.getProperty()
+					.add(
+							getPropertyBoolean(
+									EnumPropertiesDocument.CMIS_IS_VERSION_SERIES_CHECKED_OUT
+											.value(), checkedout));
 			cpt.getProperty().add(
 					getPropertyBoolean(
 							EnumPropertiesDocument.CMIS_IS_MAJOR_VERSION
-							.value(), false));
+									.value(), false));
 			cpt.getProperty().add(
 					getPropertyBoolean(
 							EnumPropertiesDocument.CMIS_IS_LATEST_MAJOR_VERSION
-							.value(), false));
+									.value(), false));
 
 			cpt.getProperty()
-			.add(
-					getPropertyString(
-							EnumPropertiesDocument.CMIS_CHECKIN_COMMENT
-							.value(), "Checkin comment"));
+					.add(
+							getPropertyString(
+									EnumPropertiesDocument.CMIS_CHECKIN_COMMENT
+											.value(), "Checkin comment"));
 			cpt.getProperty().add(
 					getPropertyString(EnumPropertiesDocument.CMIS_VERSION_LABEL
 							.value(), "0.1"));
 			cpt
-			.getProperty()
-			.add(
-					getPropertyString(
-							EnumPropertiesDocument.CMIS_CONTENT_STREAM_MIME_TYPE
-							.value(), "text/plain"));
+					.getProperty()
+					.add(
+							getPropertyString(
+									EnumPropertiesDocument.CMIS_CONTENT_STREAM_MIME_TYPE
+											.value(), "text/plain"));
 			cpt
-			.getProperty()
-			.add(
-					getPropertyString(
-							EnumPropertiesDocument.CMIS_CONTENT_STREAM_FILE_NAME
-							.value(), "text.txt"));
+					.getProperty()
+					.add(
+							getPropertyString(
+									EnumPropertiesDocument.CMIS_CONTENT_STREAM_FILE_NAME
+											.value(), "text.txt"));
 			cpt.getProperty().add(
 					getPropertyInt(
 							EnumPropertiesDocument.CMIS_CONTENT_STREAM_LENGTH
-							.value(), 4234));
+									.value(), 4234));
 
 			// provide an MVP for a doc - keywords
 			CmisPropertyString cps = new CmisPropertyString();
-			cps.setPdid("keywords");
+			cps.setPropertyDefinitionId("keywords");
 			cps.setLocalName("keywords");
 			cps.setDisplayName("Keywords for Document");
 			cps.getValue().add("document");
@@ -588,64 +600,64 @@ public class ExampleTest extends TestCase {
 			// <atom:link rel="alternate"
 			// href="http://www.cmis.org/rep1/media/document-entry" />
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.ALTERNATE.value(),
-							URL_BASE + objectId + "/alternate", null, null,
-							null, null));
+					getAtomLink(EnumLinkRelations.ALTERNATE.value(), URL_BASE
+							+ objectId + "/alternate", null, null, null, null));
 
 			// <!-- CMIS Links -->
 			// <atom:link rel="cmis-parents"
 			// href="http://www.cmis.org/rep1/document-entry/parents" />
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.UP.value(), URL_BASE + objectId + "/parents",
-							MIMETYPE_ATOMFEED, null, null, null));
+					getAtomLink(EnumLinkRelations.UP.value(), URL_BASE
+							+ objectId + "/parents", MIMETYPE_ATOMFEED, null,
+							null, null));
 
 			// <atom:link rel="cmis-allversions"
 			// href="http://www.cmis.org/rep1/document-entry/allversions" />
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.VERSION_HISTORY.value(), URL_BASE + objectId
-							+ "/allversions", MIMETYPE_ATOMFEED, null, null,
-							null));
+					getAtomLink(EnumLinkRelations.VERSION_HISTORY.value(),
+							URL_BASE + objectId + "/allversions",
+							MIMETYPE_ATOMFEED, null, null, null));
 
 			// <atom:link rel="cmis-latestversion"
 			// href="http://www.cmis.org/rep1/document-entry/latestversion" />
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CURRENT_VERSION.value(), URL_BASE + objectId
-							+ "/latest", MIMETYPE_ATOMENTRY, null,
-							null, null));
+					getAtomLink(EnumLinkRelations.CURRENT_VERSION.value(),
+							URL_BASE + objectId + "/latest",
+							MIMETYPE_ATOMENTRY, null, null, null));
 
 			// <atom:link rel="cmis-relationships"
 			// href="http://www.cmis.org/rep1/document-entry/relationships" />
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_RELATIONSHIPS.value(), URL_BASE + objectId
-							+ "/relationships", MIMETYPE_ATOMFEED, null, null,
-							null));
+					getAtomLink(EnumLinkRelations.CMIS_RELATIONSHIPS.value(),
+							URL_BASE + objectId + "/relationships",
+							MIMETYPE_ATOMFEED, null, null, null));
 
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_POLICIES.value(), URL_BASE + objectId
-							+ "/policies", MIMETYPE_ATOMFEED, null, null,
-							null));
+					getAtomLink(EnumLinkRelations.CMIS_POLICIES.value(),
+							URL_BASE + objectId + "/policies",
+							MIMETYPE_ATOMFEED, null, null, null));
 
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_ACL.value(), URL_BASE + objectId
-							+ "/acl", MIMETYPE_CMISACL, null, null,
+					getAtomLink(EnumLinkRelations.CMIS_ACL.value(), URL_BASE
+							+ objectId + "/acl", MIMETYPE_CMISACL, null, null,
 							null));
 
-			
 			if (checkedout) {
 				cpt
-				.getProperty()
-				.add(
-						getPropertyId(
-								EnumPropertiesDocument.CMIS_VERSION_SERIES_CHECKED_OUT_ID
-								.value(), "vs-" + objectId));
+						.getProperty()
+						.add(
+								getPropertyId(
+										EnumPropertiesDocument.CMIS_VERSION_SERIES_CHECKED_OUT_ID
+												.value(), "vs-" + objectId));
 				cpt
-				.getProperty()
-				.add(
-						getPropertyString(
-								EnumPropertiesDocument.CMIS_VERSION_SERIES_CHECKED_OUT_BY
-								.value(), AUTHOR_NAME));
+						.getProperty()
+						.add(
+								getPropertyString(
+										EnumPropertiesDocument.CMIS_VERSION_SERIES_CHECKED_OUT_BY
+												.value(), AUTHOR_NAME));
 				e.getItems().add(
-						getAtomLink(EnumLinkRelations.WORKING_COPY.value(), URL_BASE + objectId + "/pwc",
+						getAtomLink(EnumLinkRelations.WORKING_COPY.value(),
+								URL_BASE + objectId + "/pwc",
 								MIMETYPE_ATOMFEED, null, null, null));
 
 			}
@@ -655,8 +667,9 @@ public class ExampleTest extends TestCase {
 			// <atom:link rel="cmis-parent"
 			// href="http://www.cmis.org/rep1/folder-entry/parent" />
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.UP.value(), URL_BASE + objectId + "/up",
-							MIMETYPE_ATOMENTRY, null, null, null));
+					getAtomLink(EnumLinkRelations.UP.value(), URL_BASE
+							+ objectId + "/up", MIMETYPE_ATOMENTRY, null, null,
+							null));
 
 			// <cmis:propertyId
 			// cmis:name="parentId"><cmis:value>parentFolderId1<
@@ -678,18 +691,18 @@ public class ExampleTest extends TestCase {
 							null, null, null));
 
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_RELATIONSHIPS.value(), URL_BASE + objectId
-							+ "/relationships", MIMETYPE_ATOMFEED, null, null,
-							null));
+					getAtomLink(EnumLinkRelations.CMIS_RELATIONSHIPS.value(),
+							URL_BASE + objectId + "/relationships",
+							MIMETYPE_ATOMFEED, null, null, null));
 
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_POLICIES.value(), URL_BASE + objectId
-							+ "/policies", MIMETYPE_ATOMFEED, null, null,
-							null));
+					getAtomLink(EnumLinkRelations.CMIS_POLICIES.value(),
+							URL_BASE + objectId + "/policies",
+							MIMETYPE_ATOMFEED, null, null, null));
 
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_ACL.value(), URL_BASE + objectId
-							+ "/acl", MIMETYPE_CMISACL, null, null,
+					getAtomLink(EnumLinkRelations.CMIS_ACL.value(), URL_BASE
+							+ objectId + "/acl", MIMETYPE_CMISACL, null, null,
 							null));
 			break;
 		case CMIS_POLICY:
@@ -697,42 +710,45 @@ public class ExampleTest extends TestCase {
 			// <atom:link rel="cmis-parents"
 			// href="http://www.cmis.org/rep1/document-entry/parents" />
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.UP.value(), URL_BASE + objectId + "/parents",
-							MIMETYPE_ATOMFEED, null, null, null));
+					getAtomLink(EnumLinkRelations.UP.value(), URL_BASE
+							+ objectId + "/parents", MIMETYPE_ATOMFEED, null,
+							null, null));
 
 			// <atom:link rel="cmis-relationships"
 			// href="http://www.cmis.org/rep1/document-entry/relationships" />
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_RELATIONSHIPS.value(), URL_BASE + objectId
-							+ "/relationships", MIMETYPE_ATOMFEED, null, null,
-							null));
+					getAtomLink(EnumLinkRelations.CMIS_RELATIONSHIPS.value(),
+							URL_BASE + objectId + "/relationships",
+							MIMETYPE_ATOMFEED, null, null, null));
 
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_ACL.value(), URL_BASE + objectId
-							+ "/acl", MIMETYPE_CMISACL, null, null,
+					getAtomLink(EnumLinkRelations.CMIS_ACL.value(), URL_BASE
+							+ objectId + "/acl", MIMETYPE_CMISACL, null, null,
 							null));
 			break;
 		case CMIS_RELATIONSHIP:
 			// <atom:link rel="cmis-source"
 			// href="http://www.cmis.org/rep1/policy-entry/source" />
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_SOURCE.value(), URL_BASE + objectId + "/source",
-							MIMETYPE_ATOMENTRY, null, null, null));
+					getAtomLink(EnumLinkRelations.CMIS_SOURCE.value(), URL_BASE
+							+ objectId + "/source", MIMETYPE_ATOMENTRY, null,
+							null, null));
 
 			// <atom:link rel="cmis-target"
 			// href="http://www.cmis.org/rep1/policy-entry/target" />
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_TARGET.value(), URL_BASE + objectId + "/target",
-							MIMETYPE_ATOMENTRY, null, null, null));
+					getAtomLink(EnumLinkRelations.CMIS_TARGET.value(), URL_BASE
+							+ objectId + "/target", MIMETYPE_ATOMENTRY, null,
+							null, null));
 
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_POLICIES.value(), URL_BASE + objectId
-							+ "/policies", MIMETYPE_ATOMFEED, null, null,
-							null));
+					getAtomLink(EnumLinkRelations.CMIS_POLICIES.value(),
+							URL_BASE + objectId + "/policies",
+							MIMETYPE_ATOMFEED, null, null, null));
 
 			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_ACL.value(), URL_BASE + objectId
-							+ "/acl", MIMETYPE_CMISACL, null, null,
+					getAtomLink(EnumLinkRelations.CMIS_ACL.value(), URL_BASE
+							+ objectId + "/acl", MIMETYPE_CMISACL, null, null,
 							null));
 			break;
 		}
@@ -901,17 +917,17 @@ public class ExampleTest extends TestCase {
 
 		// down
 		e.getItems()
-		.add(
-				getAtomLink(EnumLinkRelations.DOWN.value(), selfUrl
-						+ "/children/flat", MIMETYPE_ATOMFEED, null,
-						null, null));
+				.add(
+						getAtomLink(EnumLinkRelations.DOWN.value(), selfUrl
+								+ "/children/flat", MIMETYPE_ATOMFEED, null,
+								null, null));
 
 		// down tree
 		e.getItems()
-		.add(
-				getAtomLink(EnumLinkRelations.DOWN.value(), selfUrl
-						+ "/children/tree", MIMETYPE_CMISTREE, null,
-						null, null));
+				.add(
+						getAtomLink(EnumLinkRelations.DOWN.value(), selfUrl
+								+ "/children/tree", MIMETYPE_CMISTREE, null,
+								null, null));
 
 		// <!-- createdDate -->
 		// <atom:published>2001-12-31T12:00:00</atom:published>
@@ -936,11 +952,11 @@ public class ExampleTest extends TestCase {
 				atomFactory.createUpdated(getAtomDateConstruct(new Date())));
 
 		// add app:edited
-		e.getAnyOther().add(appFactory.createEdited(getAtomDateConstruct(new Date())));
+		e.getAnyOther().add(
+				appFactory.createEdited(getAtomDateConstruct(new Date())));
 
 		CmisTypeDefinitionType ctdt = null;
 
-		
 		switch (bot) {
 		case CMIS_DOCUMENT:
 			CmisTypeDocumentDefinitionType dt = new CmisTypeDocumentDefinitionType();
@@ -980,7 +996,7 @@ public class ExampleTest extends TestCase {
 		if (ctdt != null) {
 			// set base type id
 			ctdt.setBaseId(bot);
-			
+
 			ctdt.setId("dt" + name);
 			ctdt.setLocalName("myrepname-" + name);
 			ctdt.setQueryName(name);
@@ -1029,12 +1045,12 @@ public class ExampleTest extends TestCase {
 				ctdt.getPropertyDefinition().add(
 						getStringPropertyDefinition(
 								EnumPropertiesBase.CMIS_LAST_MODIFIED_BY
-								.value(), EnumUpdatability.READONLY,
+										.value(), EnumUpdatability.READONLY,
 								false, false));
 				ctdt.getPropertyDefinition().add(
 						getDatePropertyDefinition(
 								EnumPropertiesBase.CMIS_LAST_MODIFICATION_DATE
-								.value(), EnumUpdatability.READONLY));
+										.value(), EnumUpdatability.READONLY));
 				ctdt.getPropertyDefinition().add(
 						getStringPropertyDefinition(
 								EnumPropertiesBase.CMIS_CHANGE_TOKEN.value(),
@@ -1044,97 +1060,97 @@ public class ExampleTest extends TestCase {
 				case CMIS_DOCUMENT:
 					// properties
 					ctdt
-					.getPropertyDefinition()
-					.add(
-							getBooleanPropertyDefinition(
-									EnumPropertiesDocument.CMIS_IS_IMMUTABLE
-									.value(),
-									EnumUpdatability.READONLY));
+							.getPropertyDefinition()
+							.add(
+									getBooleanPropertyDefinition(
+											EnumPropertiesDocument.CMIS_IS_IMMUTABLE
+													.value(),
+											EnumUpdatability.READONLY));
 					ctdt
-					.getPropertyDefinition()
-					.add(
-							getBooleanPropertyDefinition(
-									EnumPropertiesDocument.CMIS_IS_LATEST_VERSION
-									.value(),
-									EnumUpdatability.READONLY));
+							.getPropertyDefinition()
+							.add(
+									getBooleanPropertyDefinition(
+											EnumPropertiesDocument.CMIS_IS_LATEST_VERSION
+													.value(),
+											EnumUpdatability.READONLY));
 					ctdt
-					.getPropertyDefinition()
-					.add(
-							getBooleanPropertyDefinition(
-									EnumPropertiesDocument.CMIS_IS_MAJOR_VERSION
-									.value(),
-									EnumUpdatability.READONLY));
+							.getPropertyDefinition()
+							.add(
+									getBooleanPropertyDefinition(
+											EnumPropertiesDocument.CMIS_IS_MAJOR_VERSION
+													.value(),
+											EnumUpdatability.READONLY));
 					ctdt
-					.getPropertyDefinition()
-					.add(
-							getBooleanPropertyDefinition(
-									EnumPropertiesDocument.CMIS_IS_LATEST_MAJOR_VERSION
-									.value(),
-									EnumUpdatability.READONLY));
+							.getPropertyDefinition()
+							.add(
+									getBooleanPropertyDefinition(
+											EnumPropertiesDocument.CMIS_IS_LATEST_MAJOR_VERSION
+													.value(),
+											EnumUpdatability.READONLY));
 					ctdt.getPropertyDefinition().add(
 							getStringPropertyDefinition(
 									EnumPropertiesDocument.CMIS_VERSION_LABEL
-									.value(),
+											.value(),
 									EnumUpdatability.READONLY, false, false));
 					ctdt
-					.getPropertyDefinition()
-					.add(
-							getIdPropertyDefinition(
-									EnumPropertiesDocument.CMIS_VERSION_SERIES_ID
-									.value(),
-									EnumUpdatability.READONLY));
+							.getPropertyDefinition()
+							.add(
+									getIdPropertyDefinition(
+											EnumPropertiesDocument.CMIS_VERSION_SERIES_ID
+													.value(),
+											EnumUpdatability.READONLY));
 					ctdt
-					.getPropertyDefinition()
-					.add(
-							getBooleanPropertyDefinition(
-									EnumPropertiesDocument.CMIS_IS_VERSION_SERIES_CHECKED_OUT
-									.value(),
-									EnumUpdatability.READONLY));
+							.getPropertyDefinition()
+							.add(
+									getBooleanPropertyDefinition(
+											EnumPropertiesDocument.CMIS_IS_VERSION_SERIES_CHECKED_OUT
+													.value(),
+											EnumUpdatability.READONLY));
 					ctdt
-					.getPropertyDefinition()
-					.add(
-							getStringPropertyDefinition(
-									EnumPropertiesDocument.CMIS_VERSION_SERIES_CHECKED_OUT_BY
-									.value(),
-									EnumUpdatability.READONLY, false,
-									false));
+							.getPropertyDefinition()
+							.add(
+									getStringPropertyDefinition(
+											EnumPropertiesDocument.CMIS_VERSION_SERIES_CHECKED_OUT_BY
+													.value(),
+											EnumUpdatability.READONLY, false,
+											false));
 					ctdt
-					.getPropertyDefinition()
-					.add(
-							getIdPropertyDefinition(
-									EnumPropertiesDocument.CMIS_VERSION_SERIES_CHECKED_OUT_ID
-									.value(),
-									EnumUpdatability.READONLY));
+							.getPropertyDefinition()
+							.add(
+									getIdPropertyDefinition(
+											EnumPropertiesDocument.CMIS_VERSION_SERIES_CHECKED_OUT_ID
+													.value(),
+											EnumUpdatability.READONLY));
 					ctdt.getPropertyDefinition().add(
 							getStringPropertyDefinition(
 									EnumPropertiesDocument.CMIS_CHECKIN_COMMENT
-									.value(),
+											.value(),
 									EnumUpdatability.READONLY, false, false));
 
 					// cs stream
 					ctdt
-					.getPropertyDefinition()
-					.add(
-							getIntegerPropertyDefinition(
-									EnumPropertiesDocument.CMIS_CONTENT_STREAM_LENGTH
-									.value(),
-									EnumUpdatability.READONLY));
+							.getPropertyDefinition()
+							.add(
+									getIntegerPropertyDefinition(
+											EnumPropertiesDocument.CMIS_CONTENT_STREAM_LENGTH
+													.value(),
+											EnumUpdatability.READONLY));
 					ctdt
-					.getPropertyDefinition()
-					.add(
-							getStringPropertyDefinition(
-									EnumPropertiesDocument.CMIS_CONTENT_STREAM_MIME_TYPE
-									.value(),
-									EnumUpdatability.READONLY, false,
-									false));
+							.getPropertyDefinition()
+							.add(
+									getStringPropertyDefinition(
+											EnumPropertiesDocument.CMIS_CONTENT_STREAM_MIME_TYPE
+													.value(),
+											EnumUpdatability.READONLY, false,
+											false));
 					ctdt
-					.getPropertyDefinition()
-					.add(
-							getStringPropertyDefinition(
-									EnumPropertiesDocument.CMIS_CONTENT_STREAM_FILE_NAME
-									.value(),
-									EnumUpdatability.READONLY, false,
-									false));
+							.getPropertyDefinition()
+							.add(
+									getStringPropertyDefinition(
+											EnumPropertiesDocument.CMIS_CONTENT_STREAM_FILE_NAME
+													.value(),
+											EnumUpdatability.READONLY, false,
+											false));
 
 					// add in some custom properties
 					ctdt.getPropertyDefinition().add(
@@ -1144,38 +1160,38 @@ public class ExampleTest extends TestCase {
 					break;
 				case CMIS_FOLDER:
 					ctdt.getPropertyDefinition()
-					.add(
-							getIdPropertyDefinition(
-									EnumPropertiesFolder.CMIS_PARENT_ID
-									.value(),
-									EnumUpdatability.READONLY));
+							.add(
+									getIdPropertyDefinition(
+											EnumPropertiesFolder.CMIS_PARENT_ID
+													.value(),
+											EnumUpdatability.READONLY));
 					ctdt
-					.getPropertyDefinition()
-					.add(
-							getIdPropertyDefinition(
-									EnumPropertiesFolder.CMIS_ALLOWED_CHILD_OBJECT_TYPE_IDS
-									.value(),
-									EnumUpdatability.READWRITE,
-									EnumCardinality.MULTI));
+							.getPropertyDefinition()
+							.add(
+									getIdPropertyDefinition(
+											EnumPropertiesFolder.CMIS_ALLOWED_CHILD_OBJECT_TYPE_IDS
+													.value(),
+											EnumUpdatability.READWRITE,
+											EnumCardinality.MULTI));
 
 					break;
 				case CMIS_POLICY:
 					ctdt.getPropertyDefinition().add(
 							getStringPropertyDefinition(
 									EnumPropertiesPolicy.CMIS_POLICY_TEXT
-									.value(),
+											.value(),
 									EnumUpdatability.READWRITE, false, false));
 					break;
 				case CMIS_RELATIONSHIP:
 					ctdt.getPropertyDefinition().add(
 							getIdPropertyDefinition(
 									EnumPropertiesRelationship.CMIS_SOURCE_ID
-									.value(),
+											.value(),
 									EnumUpdatability.READWRITE));
 					ctdt.getPropertyDefinition().add(
 							getIdPropertyDefinition(
 									EnumPropertiesRelationship.CMIS_TARGET_ID
-									.value(),
+											.value(),
 									EnumUpdatability.READWRITE));
 					break;
 				}
@@ -1293,12 +1309,12 @@ public class ExampleTest extends TestCase {
 
 		l = getAtomLink(EnumLinkRelations.CMIS_TYPESDESCENDANTS.value(),
 				URL_BASE + "/typesdescendants", MIMETYPE_ATOMFEED, null, null,
-		"Types Descendants feed");
+				"Types Descendants feed");
 
 		awt.getAny().add(l);
 		l = getAtomLink(EnumLinkRelations.CMIS_FOLDERTREE.value(), URL_BASE
 				+ "/foldertree", MIMETYPE_ATOMFEED, null, null,
-		"Folder Tree feed for root folder");
+				"Folder Tree feed for root folder");
 
 		awt.getAny().add(l);
 
@@ -1339,15 +1355,13 @@ public class ExampleTest extends TestCase {
 
 		// Content Stream Updates
 		crct
-		.setCapabilityContentStreamUpdatability(EnumCapabilityContentStreamUpdates.ANYTIME);
+				.setCapabilityContentStreamUpdatability(EnumCapabilityContentStreamUpdates.ANYTIME);
 
 		// Unified Search Proposal
 		crct.setCapabilityChanges(EnumCapabilityChanges.ALL);
 
-		crit.getChangesOnType().add(
-				EnumBaseObjectTypeIds.CMIS_DOCUMENT);
-		crit.getChangesOnType()
-		.add(EnumBaseObjectTypeIds.CMIS_FOLDER);
+		crit.getChangesOnType().add(EnumBaseObjectTypeIds.CMIS_DOCUMENT);
+		crit.getChangesOnType().add(EnumBaseObjectTypeIds.CMIS_FOLDER);
 
 		// renditions
 		crct.setCapabilityRenditions(EnumCapabilityRendition.READ);
@@ -1361,7 +1375,7 @@ public class ExampleTest extends TestCase {
 		cut.setType(EnumUriTemplateType.ENTRYBYID.value());
 		cut.setTemplate(URL_BASE + "entrybyid/{id}");
 		JAXBElement<CmisUriTemplateType> elUri = raFactory
-		.createUritemplate(cut);
+				.createUritemplate(cut);
 		awt.getAny().add(elUri);
 
 		cut = new CmisUriTemplateType();
@@ -1375,14 +1389,13 @@ public class ExampleTest extends TestCase {
 		cut.setMediatype(MIMETYPE_ATOMENTRY);
 		cut.setType(EnumUriTemplateType.QUERY.value());
 		cut
-		.setTemplate(URL_BASE
-				+ "query?q={path}&searchAllVersions={searchAllVersions}&maxItems={maxItems}&skipCount={skipCount}");
+				.setTemplate(URL_BASE
+						+ "query?q={path}&searchAllVersions={searchAllVersions}&maxItems={maxItems}&skipCount={skipCount}");
 		elUri = raFactory.createUritemplate(cut);
 		awt.getAny().add(elUri);
 
 		return ast;
 	}
-
 
 	public CmisPropertyStringDefinitionType getStringPropertyDefinition(
 			String name, EnumUpdatability eu, boolean includeChoice,
@@ -1422,7 +1435,7 @@ public class ExampleTest extends TestCase {
 		}
 
 		if (includeDefault) {
-			p.setDefaultValue(getPropertyString(name, "defaultvalue for "
+			p.setDefaultValue(getPropertyString(name, null, "defaultvalue for "
 					+ name));
 		}
 
@@ -1455,7 +1468,7 @@ public class ExampleTest extends TestCase {
 
 		// write it
 		JAXBElement<CmisAllowableActionsType> element = coreFactory
-		.createAllowableActions(aa);
+				.createAllowableActions(aa);
 		writeOutput("AllowableActions", element);
 	}
 
@@ -1501,7 +1514,7 @@ public class ExampleTest extends TestCase {
 
 		EntryType e = getAtomEntryType(u.toString(),
 				EnumBaseObjectTypeIds.CMIS_POLICY, "policy", true, true, false,
-		"CMIS Example Policy");
+				"CMIS Example Policy");
 
 		// write it
 		JAXBElement<EntryType> element = atomFactory.createEntry(e);
@@ -1514,7 +1527,7 @@ public class ExampleTest extends TestCase {
 		EntryType e = getAtomEntryType(u.toString(),
 				EnumBaseObjectTypeIds.CMIS_RELATIONSHIP, "compounddocument",
 				true, true, false,
-		"CMIS Example Relationship as Compound Document type");
+				"CMIS Example Relationship as Compound Document type");
 
 		// write it
 		JAXBElement<EntryType> element = atomFactory.createEntry(e);
@@ -1560,7 +1573,7 @@ public class ExampleTest extends TestCase {
 		String fUUID = UUID.randomUUID().toString();
 		e = getAtomEntryType(fUUID, EnumBaseObjectTypeIds.CMIS_FOLDER,
 				"customer", true, true, false,
-		"CMIS Example Folder as Customer type");
+				"CMIS Example Folder as Customer type");
 
 		// folder1 has a couple of docs
 		FeedType f1 = getAtomFeedType(fUUID,
@@ -1643,7 +1656,7 @@ public class ExampleTest extends TestCase {
 	public void test30DocumentEntryWithChanges() {
 		EntryType e = getAtomEntryType(UUID.randomUUID().toString(),
 				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "loan", false, true, true,
-		"CMIS Example Document - Loan");
+				"CMIS Example Document - Loan");
 
 		// write it
 		JAXBElement<EntryType> element = atomFactory.createEntry(e);

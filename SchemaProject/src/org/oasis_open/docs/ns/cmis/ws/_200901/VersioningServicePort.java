@@ -10,9 +10,9 @@ import javax.xml.ws.Holder;
 import javax.xml.ws.RequestWrapper;
 import javax.xml.ws.ResponseWrapper;
 import org.oasis_open.docs.ns.cmis.core._200901.CmisAccessControlListType;
+import org.oasis_open.docs.ns.cmis.core._200901.CmisAllowableActionsType;
 import org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType;
 import org.oasis_open.docs.ns.cmis.core._200901.CmisPropertiesType;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumIncludeRelationships;
 import org.oasis_open.docs.ns.cmis.messaging._200901.CmisContentStreamType;
 import org.oasis_open.docs.ns.cmis.messaging._200901.CmisExtensionType;
 
@@ -25,8 +25,8 @@ import org.oasis_open.docs.ns.cmis.messaging._200901.CmisExtensionType;
  */
 @WebService(name = "VersioningServicePort", targetNamespace = "http://docs.oasis-open.org/ns/cmis/ws/200901")
 @XmlSeeAlso({
-    org.oasis_open.docs.ns.cmis.messaging._200901.ObjectFactory.class,
-    org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory.class
+    org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory.class,
+    org.oasis_open.docs.ns.cmis.messaging._200901.ObjectFactory.class
 })
 public interface VersioningServicePort {
 
@@ -118,12 +118,13 @@ public interface VersioningServicePort {
     /**
      * 
      * @param extension
+     * @param allowableActions
      * @param versionSeriesId
-     * @param object
+     * @param properties
+     * @param includeAllowableActions
      * @param repositoryId
      * @param filter
      * @param major
-     * @param includeACL
      * @throws CmisException
      */
     @WebMethod
@@ -138,12 +139,14 @@ public interface VersioningServicePort {
         boolean major,
         @WebParam(name = "filter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         String filter,
-        @WebParam(name = "includeACL", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
-        Boolean includeACL,
+        @WebParam(name = "includeAllowableActions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
+        Boolean includeAllowableActions,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
-        @WebParam(name = "object", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
-        Holder<CmisObjectType> object)
+        @WebParam(name = "properties", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
+        Holder<CmisPropertiesType> properties,
+        @WebParam(name = "allowableActions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
+        Holder<CmisAllowableActionsType> allowableActions)
         throws CmisException
     ;
 
@@ -152,7 +155,6 @@ public interface VersioningServicePort {
      * @param extension
      * @param versionSeriesId
      * @param object
-     * @param includeRelationships
      * @param includeAllowableActions
      * @param repositoryId
      * @param filter
@@ -170,8 +172,6 @@ public interface VersioningServicePort {
         String filter,
         @WebParam(name = "includeAllowableActions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         Boolean includeAllowableActions,
-        @WebParam(name = "includeRelationships", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
-        EnumIncludeRelationships includeRelationships,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
         @WebParam(name = "object", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)

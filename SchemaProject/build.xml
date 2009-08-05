@@ -35,6 +35,11 @@
 		     extension="true"
 		     removeOldOutput="yes"
 		/>
+		<xjc destdir="${basedir}\src"
+		     schema="${basedir}\schema\CMIS-RestAtom.xsd"
+		     extension="true"
+		     removeOldOutput="yes"
+		/>
 	</target>
 	
 	<target name="GenerateJaxws">

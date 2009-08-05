@@ -133,11 +133,11 @@
 		<part name="parameters" element="cmism:getPropertiesResponse" />
 	</message>
 
-	<message name="getFolderByPathRequest">
-		<part name="parameters" element="cmism:getFolderByPath" />
+	<message name="getObjectByPathRequest">
+		<part name="parameters" element="cmism:getObjectByPath" />
 	</message>
-	<message name="getFolderByPathResponse">
-		<part name="parameters" element="cmism:getFolderByPathResponse" />
+	<message name="getObjectByPathResponse">
+		<part name="parameters" element="cmism:getObjectByPathResponse" />
 	</message>
 
 	<message name="getContentStreamRequest">
@@ -371,9 +371,9 @@
 			<output message="cmisw:getRenditionsResponse" />
 			<fault message="cmisw:cmisException" name="cmisException" />
 		</operation>
-		<operation name="getFolderByPath">
-			<input message="cmisw:getFolderByPathRequest" />
-			<output message="cmisw:getFolderByPathResponse" />
+		<operation name="getObjectByPath">
+			<input message="cmisw:getObjectByPathRequest" />
+			<output message="cmisw:getObjectByPathResponse" />
 			<fault message="cmisw:cmisException" name="cmisException" />
 		</operation>
 		<operation name="getContentStream">
@@ -724,7 +724,7 @@
 				<soap:fault name="cmisException" use="literal" />
 			</fault>
 		</operation>
-		<operation name="getFolderByPath">
+		<operation name="getObjectByPath">
 			<soap:operation soapAction="" />
 			<input>
 				<soap:body use="literal" />

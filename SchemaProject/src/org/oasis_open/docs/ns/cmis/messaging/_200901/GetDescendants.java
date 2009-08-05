@@ -29,6 +29,7 @@ import org.oasis_open.docs.ns.cmis.core._200901.EnumIncludeRelationships;
  *         &lt;element name="includeAllowableActions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="includeRelationships" type="{http://docs.oasis-open.org/ns/cmis/core/200901}enumIncludeRelationships" minOccurs="0"/>
  *         &lt;element name="includeRenditions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
+ *         &lt;element name="includePathSegments" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="orderBy" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200901}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
@@ -48,6 +49,7 @@ import org.oasis_open.docs.ns.cmis.core._200901.EnumIncludeRelationships;
     "includeAllowableActions",
     "includeRelationships",
     "includeRenditions",
+    "includePathSegments",
     "orderBy",
     "extension"
 })
@@ -68,6 +70,8 @@ public class GetDescendants {
     protected JAXBElement<EnumIncludeRelationships> includeRelationships;
     @XmlElementRef(name = "includeRenditions", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
     protected JAXBElement<Boolean> includeRenditions;
+    @XmlElementRef(name = "includePathSegments", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
+    protected JAXBElement<Boolean> includePathSegments;
     protected String orderBy;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
     protected JAXBElement<CmisExtensionType> extension;
@@ -238,6 +242,30 @@ public class GetDescendants {
      */
     public void setIncludeRenditions(JAXBElement<Boolean> value) {
         this.includeRenditions = ((JAXBElement<Boolean> ) value);
+    }
+
+    /**
+     * Gets the value of the includePathSegments property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     
+     */
+    public JAXBElement<Boolean> getIncludePathSegments() {
+        return includePathSegments;
+    }
+
+    /**
+     * Sets the value of the includePathSegments property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     
+     */
+    public void setIncludePathSegments(JAXBElement<Boolean> value) {
+        this.includePathSegments = ((JAXBElement<Boolean> ) value);
     }
 
     /**

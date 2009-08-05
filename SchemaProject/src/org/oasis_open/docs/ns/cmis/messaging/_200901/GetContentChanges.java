@@ -25,6 +25,7 @@ import javax.xml.bind.annotation.XmlType;
  *         &lt;element name="changeToken" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="maxItems" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
  *         &lt;element name="includeACL" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
+ *         &lt;element name="includePolicyIds" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="includeProperties" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="filter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200901}cmisExtensionType" minOccurs="0"/>
@@ -42,6 +43,7 @@ import javax.xml.bind.annotation.XmlType;
     "changeToken",
     "maxItems",
     "includeACL",
+    "includePolicyIds",
     "includeProperties",
     "filter",
     "extension"
@@ -56,6 +58,8 @@ public class GetContentChanges {
     protected JAXBElement<BigInteger> maxItems;
     @XmlElementRef(name = "includeACL", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
     protected JAXBElement<Boolean> includeACL;
+    @XmlElementRef(name = "includePolicyIds", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
+    protected JAXBElement<Boolean> includePolicyIds;
     @XmlElementRef(name = "includeProperties", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
     protected JAXBElement<Boolean> includeProperties;
     protected String filter;
@@ -156,6 +160,30 @@ public class GetContentChanges {
      */
     public void setIncludeACL(JAXBElement<Boolean> value) {
         this.includeACL = ((JAXBElement<Boolean> ) value);
+    }
+
+    /**
+     * Gets the value of the includePolicyIds property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     
+     */
+    public JAXBElement<Boolean> getIncludePolicyIds() {
+        return includePolicyIds;
+    }
+
+    /**
+     * Sets the value of the includePolicyIds property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     
+     */
+    public void setIncludePolicyIds(JAXBElement<Boolean> value) {
+        this.includePolicyIds = ((JAXBElement<Boolean> ) value);
     }
 
     /**

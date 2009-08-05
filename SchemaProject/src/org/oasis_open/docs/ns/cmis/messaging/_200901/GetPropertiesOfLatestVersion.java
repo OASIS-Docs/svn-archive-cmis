@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlType;
  *         &lt;element name="versionSeriesId" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="major" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
  *         &lt;element name="filter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
- *         &lt;element name="includeACL" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
+ *         &lt;element name="includeAllowableActions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200901}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
@@ -40,7 +40,7 @@ import javax.xml.bind.annotation.XmlType;
     "versionSeriesId",
     "major",
     "filter",
-    "includeACL",
+    "includeAllowableActions",
     "extension"
 })
 @XmlRootElement(name = "getPropertiesOfLatestVersion")
@@ -53,8 +53,8 @@ public class GetPropertiesOfLatestVersion {
     protected boolean major;
     @XmlElementRef(name = "filter", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
     protected JAXBElement<String> filter;
-    @XmlElementRef(name = "includeACL", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
-    protected JAXBElement<Boolean> includeACL;
+    @XmlElementRef(name = "includeAllowableActions", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
+    protected JAXBElement<Boolean> includeAllowableActions;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
     protected JAXBElement<CmisExtensionType> extension;
 
@@ -147,27 +147,27 @@ public class GetPropertiesOfLatestVersion {
     }
 
     /**
-     * Gets the value of the includeACL property.
+     * Gets the value of the includeAllowableActions property.
      * 
      * @return
      *     possible object is
      *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
      *     
      */
-    public JAXBElement<Boolean> getIncludeACL() {
-        return includeACL;
+    public JAXBElement<Boolean> getIncludeAllowableActions() {
+        return includeAllowableActions;
     }
 
     /**
-     * Sets the value of the includeACL property.
+     * Sets the value of the includeAllowableActions property.
      * 
      * @param value
      *     allowed object is
      *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
      *     
      */
-    public void setIncludeACL(JAXBElement<Boolean> value) {
-        this.includeACL = ((JAXBElement<Boolean> ) value);
+    public void setIncludeAllowableActions(JAXBElement<Boolean> value) {
+        this.includeAllowableActions = ((JAXBElement<Boolean> ) value);
     }
 
     /**

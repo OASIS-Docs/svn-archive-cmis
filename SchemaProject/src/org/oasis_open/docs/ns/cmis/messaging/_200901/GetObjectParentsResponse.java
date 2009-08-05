@@ -9,7 +9,6 @@ import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElementRef;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType;
 
 
 /**
@@ -22,7 +21,7 @@ import org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType;
  *   &lt;complexContent>
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
- *         &lt;element name="object" type="{http://docs.oasis-open.org/ns/cmis/core/200901}cmisObjectType" maxOccurs="unbounded" minOccurs="0"/>
+ *         &lt;element name="parent" type="{http://docs.oasis-open.org/ns/cmis/messaging/200901}cmisObjectInFolderType" maxOccurs="unbounded" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200901}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
@@ -34,43 +33,43 @@ import org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType;
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
-    "object",
+    "parent",
     "extension"
 })
 @XmlRootElement(name = "getObjectParentsResponse")
 public class GetObjectParentsResponse {
 
-    protected List<CmisObjectType> object;
+    protected List<CmisObjectInFolderType> parent;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
     protected JAXBElement<CmisExtensionType> extension;
 
     /**
-     * Gets the value of the object property.
+     * Gets the value of the parent property.
      * 
      * <p>
      * This accessor method returns a reference to the live list,
      * not a snapshot. Therefore any modification you make to the
      * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the object property.
+     * This is why there is not a <CODE>set</CODE> method for the parent property.
      * 
      * <p>
      * For example, to add a new item, do as follows:
      * <pre>
-     *    getObject().add(newItem);
+     *    getParent().add(newItem);
      * </pre>
      * 
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link CmisObjectType }
+     * {@link CmisObjectInFolderType }
      * 
      * 
      */
-    public List<CmisObjectType> getObject() {
-        if (object == null) {
-            object = new ArrayList<CmisObjectType>();
+    public List<CmisObjectInFolderType> getParent() {
+        if (parent == null) {
+            parent = new ArrayList<CmisObjectInFolderType>();
         }
-        return this.object;
+        return this.parent;
     }
 
     /**

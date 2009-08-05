@@ -14,8 +14,7 @@
 		schemaLocation="CMIS-Core.xsd" />
 	<xs:import namespace="http://www.w3.org/2005/Atom"
 		schemaLocation="ATOM.xsd" />
-	<xs:import namespace="http://www.w3.org/XML/1998/namespace"
-		schemaLocation="xml.xsd" />
+
 
 	<!--
 		should be a member of enumRepositoryRelationship. However, it can be
@@ -130,6 +129,37 @@
 			<xs:documentation>
 				This is the AtomPub extension element that will be
 				used to contain a CMIS object instance inside an Atom entry element.
+			</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+
+	<xs:element name="pathSegment" type="xs:string">
+		<xs:annotation>
+			<xs:documentation>
+				This is the AtomPub extension element that will be
+				used to contain the path segment for this object in a particular
+				folder. This element MAY only be specified in an atom:entry inside
+			</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+
+	<xs:complexType name="cmisContentType">
+		<xs:sequence>
+			<xs:element name="mediatype" type="xs:string" />
+			<xs:element name="base64" type="xs:string" />
+			<xs:any processContents="lax" namespace="##other" minOccurs="0"
+				maxOccurs="unbounded" />
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:element name="content" type="cmisra:cmisContentType">
+		<xs:annotation>
+			<xs:documentation>
+				This is the AtomPub extension element that will be
+				used to contain the base64 content inside an atom entry.
+
+				This is used to convey the content on creation or update via AtomPub as
+				an alternate mechanism.
 			</xs:documentation>
 		</xs:annotation>
 	</xs:element>

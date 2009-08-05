@@ -23,9 +23,10 @@ import javax.xml.namespace.QName;
  *   &lt;complexContent>
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;attGroup ref="{http://docs.oasis-open.org/ns/cmis/core/200901}cmisUndefinedAttribute"/>
- *       &lt;attribute name="pdid" use="required" type="{http://www.w3.org/2001/XMLSchema}anySimpleType" />
+ *       &lt;attribute name="propertyDefinitionId" type="{http://www.w3.org/2001/XMLSchema}anySimpleType" />
  *       &lt;attribute name="localName" type="{http://www.w3.org/2001/XMLSchema}anySimpleType" />
  *       &lt;attribute name="displayName" type="{http://www.w3.org/2001/XMLSchema}anySimpleType" />
+ *       &lt;attribute name="queryName" type="{http://www.w3.org/2001/XMLSchema}anySimpleType" />
  *     &lt;/restriction>
  *   &lt;/complexContent>
  * &lt;/complexType>
@@ -47,40 +48,43 @@ import javax.xml.namespace.QName;
 })
 public class CmisProperty {
 
-    @XmlAttribute(required = true)
+    @XmlAttribute
     @XmlSchemaType(name = "anySimpleType")
-    protected String pdid;
+    protected String propertyDefinitionId;
     @XmlAttribute
     @XmlSchemaType(name = "anySimpleType")
     protected String localName;
     @XmlAttribute
     @XmlSchemaType(name = "anySimpleType")
     protected String displayName;
+    @XmlAttribute
+    @XmlSchemaType(name = "anySimpleType")
+    protected String queryName;
     @XmlAnyAttribute
     private Map<QName, String> otherAttributes = new HashMap<QName, String>();
 
     /**
-     * Gets the value of the pdid property.
+     * Gets the value of the propertyDefinitionId property.
      * 
      * @return
      *     possible object is
      *     {@link String }
      *     
      */
-    public String getPdid() {
-        return pdid;
+    public String getPropertyDefinitionId() {
+        return propertyDefinitionId;
     }
 
     /**
-     * Sets the value of the pdid property.
+     * Sets the value of the propertyDefinitionId property.
      * 
      * @param value
      *     allowed object is
      *     {@link String }
      *     
      */
-    public void setPdid(String value) {
-        this.pdid = value;
+    public void setPropertyDefinitionId(String value) {
+        this.propertyDefinitionId = value;
     }
 
     /**
@@ -129,6 +133,30 @@ public class CmisProperty {
      */
     public void setDisplayName(String value) {
         this.displayName = value;
+    }
+
+    /**
+     * Gets the value of the queryName property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getQueryName() {
+        return queryName;
+    }
+
+    /**
+     * Sets the value of the queryName property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setQueryName(String value) {
+        this.queryName = value;
     }
 
     /**

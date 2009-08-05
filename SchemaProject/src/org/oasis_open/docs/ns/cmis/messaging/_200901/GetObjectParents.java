@@ -23,6 +23,7 @@ import javax.xml.bind.annotation.XmlType;
  *         &lt;element name="repositoryId" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="objectId" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="filter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         &lt;element name="includePathSegments" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200901}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
@@ -37,6 +38,7 @@ import javax.xml.bind.annotation.XmlType;
     "repositoryId",
     "objectId",
     "filter",
+    "includePathSegments",
     "extension"
 })
 @XmlRootElement(name = "getObjectParents")
@@ -47,6 +49,7 @@ public class GetObjectParents {
     @XmlElement(required = true)
     protected String objectId;
     protected String filter;
+    protected Boolean includePathSegments;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
     protected JAXBElement<CmisExtensionType> extension;
 
@@ -120,6 +123,30 @@ public class GetObjectParents {
      */
     public void setFilter(String value) {
         this.filter = value;
+    }
+
+    /**
+     * Gets the value of the includePathSegments property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Boolean }
+     *     
+     */
+    public Boolean isIncludePathSegments() {
+        return includePathSegments;
+    }
+
+    /**
+     * Sets the value of the includePathSegments property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Boolean }
+     *     
+     */
+    public void setIncludePathSegments(Boolean value) {
+        this.includePathSegments = value;
     }
 
     /**

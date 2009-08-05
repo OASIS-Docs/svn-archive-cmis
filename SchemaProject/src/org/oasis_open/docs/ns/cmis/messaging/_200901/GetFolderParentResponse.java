@@ -7,7 +7,6 @@ import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElementRef;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType;
 
 
 /**
@@ -20,7 +19,7 @@ import org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType;
  *   &lt;complexContent>
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
- *         &lt;element name="object" type="{http://docs.oasis-open.org/ns/cmis/core/200901}cmisObjectType" minOccurs="0"/>
+ *         &lt;element name="object" type="{http://docs.oasis-open.org/ns/cmis/messaging/200901}cmisObjectInFolderType" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200901}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
@@ -38,7 +37,7 @@ import org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType;
 @XmlRootElement(name = "getFolderParentResponse")
 public class GetFolderParentResponse {
 
-    protected CmisObjectType object;
+    protected CmisObjectInFolderType object;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
     protected JAXBElement<CmisExtensionType> extension;
 
@@ -47,10 +46,10 @@ public class GetFolderParentResponse {
      * 
      * @return
      *     possible object is
-     *     {@link CmisObjectType }
+     *     {@link CmisObjectInFolderType }
      *     
      */
-    public CmisObjectType getObject() {
+    public CmisObjectInFolderType getObject() {
         return object;
     }
 
@@ -59,10 +58,10 @@ public class GetFolderParentResponse {
      * 
      * @param value
      *     allowed object is
-     *     {@link CmisObjectType }
+     *     {@link CmisObjectInFolderType }
      *     
      */
-    public void setObject(CmisObjectType value) {
+    public void setObject(CmisObjectInFolderType value) {
         this.object = value;
     }
 

@@ -13,6 +13,8 @@ import javax.xml.ws.ResponseWrapper;
 import org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType;
 import org.oasis_open.docs.ns.cmis.core._200901.EnumIncludeRelationships;
 import org.oasis_open.docs.ns.cmis.messaging._200901.CmisExtensionType;
+import org.oasis_open.docs.ns.cmis.messaging._200901.CmisObjectInFolderContainerType;
+import org.oasis_open.docs.ns.cmis.messaging._200901.CmisObjectInFolderType;
 
 
 /**
@@ -23,8 +25,8 @@ import org.oasis_open.docs.ns.cmis.messaging._200901.CmisExtensionType;
  */
 @WebService(name = "NavigationServicePort", targetNamespace = "http://docs.oasis-open.org/ns/cmis/ws/200901")
 @XmlSeeAlso({
-    org.oasis_open.docs.ns.cmis.messaging._200901.ObjectFactory.class,
-    org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory.class
+    org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory.class,
+    org.oasis_open.docs.ns.cmis.messaging._200901.ObjectFactory.class
 })
 public interface NavigationServicePort {
 
@@ -33,6 +35,7 @@ public interface NavigationServicePort {
      * 
      * @param extension
      * @param orderBy
+     * @param includePathSegments
      * @param includeRenditions
      * @param object
      * @param includeRelationships
@@ -62,12 +65,14 @@ public interface NavigationServicePort {
         EnumIncludeRelationships includeRelationships,
         @WebParam(name = "includeRenditions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         Boolean includeRenditions,
+        @WebParam(name = "includePathSegments", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
+        Boolean includePathSegments,
         @WebParam(name = "orderBy", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         String orderBy,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
         @WebParam(name = "object", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
-        Holder<List<CmisObjectType>> object,
+        Holder<List<CmisObjectInFolderContainerType>> object,
         @WebParam(name = "numItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
         Holder<BigInteger> numItems)
         throws CmisException
@@ -81,10 +86,11 @@ public interface NavigationServicePort {
      * @param includeRelationships
      * @param repositoryId
      * @param skipCount
-     * @param folderId
      * @param numItems
+     * @param folderId
      * @param extension
      * @param hasMoreItems
+     * @param includePathSegments
      * @param includeAllowableActions
      * @param maxItems
      * @param filter
@@ -106,6 +112,8 @@ public interface NavigationServicePort {
         EnumIncludeRelationships includeRelationships,
         @WebParam(name = "includeRenditions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         Boolean includeRenditions,
+        @WebParam(name = "includePathSegments", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
+        Boolean includePathSegments,
         @WebParam(name = "maxItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         BigInteger maxItems,
         @WebParam(name = "skipCount", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
@@ -115,7 +123,7 @@ public interface NavigationServicePort {
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
         @WebParam(name = "object", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
-        Holder<List<CmisObjectType>> object,
+        Holder<List<CmisObjectInFolderContainerType>> object,
         @WebParam(name = "hasMoreItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
         Holder<Boolean> hasMoreItems,
         @WebParam(name = "numItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
@@ -145,7 +153,7 @@ public interface NavigationServicePort {
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
         @WebParam(name = "object", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
-        Holder<CmisObjectType> object)
+        Holder<CmisObjectInFolderType> object)
         throws CmisException
     ;
 
@@ -187,8 +195,9 @@ public interface NavigationServicePort {
     /**
      * 
      * @param extension
+     * @param includePathSegments
      * @param objectId
-     * @param object
+     * @param parent
      * @param repositoryId
      * @param filter
      * @throws CmisException
@@ -203,10 +212,12 @@ public interface NavigationServicePort {
         String objectId,
         @WebParam(name = "filter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
         String filter,
+        @WebParam(name = "includePathSegments", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901")
+        Boolean includePathSegments,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
-        @WebParam(name = "object", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
-        Holder<List<CmisObjectType>> object)
+        @WebParam(name = "parent", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", mode = WebParam.Mode.OUT)
+        Holder<List<CmisObjectInFolderType>> parent)
         throws CmisException
     ;
 

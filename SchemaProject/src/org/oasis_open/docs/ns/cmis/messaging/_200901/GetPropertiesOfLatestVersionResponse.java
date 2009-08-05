@@ -8,7 +8,8 @@ import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlElementRef;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType;
+import org.oasis_open.docs.ns.cmis.core._200901.CmisAllowableActionsType;
+import org.oasis_open.docs.ns.cmis.core._200901.CmisPropertiesType;
 
 
 /**
@@ -21,7 +22,8 @@ import org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType;
  *   &lt;complexContent>
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
- *         &lt;element name="object" type="{http://docs.oasis-open.org/ns/cmis/core/200901}cmisObjectType"/>
+ *         &lt;element name="properties" type="{http://docs.oasis-open.org/ns/cmis/core/200901}cmisPropertiesType"/>
+ *         &lt;element name="allowableActions" type="{http://docs.oasis-open.org/ns/cmis/core/200901}cmisAllowableActionsType" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200901}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
@@ -33,39 +35,65 @@ import org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType;
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
-    "object",
+    "properties",
+    "allowableActions",
     "extension"
 })
 @XmlRootElement(name = "getPropertiesOfLatestVersionResponse")
 public class GetPropertiesOfLatestVersionResponse {
 
     @XmlElement(required = true)
-    protected CmisObjectType object;
+    protected CmisPropertiesType properties;
+    protected CmisAllowableActionsType allowableActions;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200901", type = JAXBElement.class)
     protected JAXBElement<CmisExtensionType> extension;
 
     /**
-     * Gets the value of the object property.
+     * Gets the value of the properties property.
      * 
      * @return
      *     possible object is
-     *     {@link CmisObjectType }
+     *     {@link CmisPropertiesType }
      *     
      */
-    public CmisObjectType getObject() {
-        return object;
+    public CmisPropertiesType getProperties() {
+        return properties;
     }
 
     /**
-     * Sets the value of the object property.
+     * Sets the value of the properties property.
      * 
      * @param value
      *     allowed object is
-     *     {@link CmisObjectType }
+     *     {@link CmisPropertiesType }
      *     
      */
-    public void setObject(CmisObjectType value) {
-        this.object = value;
+    public void setProperties(CmisPropertiesType value) {
+        this.properties = value;
+    }
+
+    /**
+     * Gets the value of the allowableActions property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link CmisAllowableActionsType }
+     *     
+     */
+    public CmisAllowableActionsType getAllowableActions() {
+        return allowableActions;
+    }
+
+    /**
+     * Sets the value of the allowableActions property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link CmisAllowableActionsType }
+     *     
+     */
+    public void setAllowableActions(CmisAllowableActionsType value) {
+        this.allowableActions = value;
     }
 
     /**

@@ -53,6 +53,29 @@
 			<xs:element name="type" type="cmis:cmisTypeDefinitionType" />
 			<xs:element name="children" type="cmism:cmisTypeContainer"
 				minOccurs="0" maxOccurs="unbounded" />
+			<xs:any namespace="##other" processContents="lax" minOccurs="0"
+				maxOccurs="unbounded" />
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="cmisObjectInFolderContainerType">
+		<xs:sequence>
+			<xs:element name="objectInFolder" type="cmism:cmisObjectInFolderType"
+				minOccurs="0" maxOccurs="unbounded" />
+			<xs:element name="children" type="cmism:cmisObjectInFolderContainerType"
+				minOccurs="0" maxOccurs="unbounded" />
+			<xs:any namespace="##other" processContents="lax" minOccurs="0"
+				maxOccurs="unbounded" />
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="cmisObjectInFolderType">
+		<xs:sequence>
+			<xs:element name="object" type="cmis:cmisObjectType" />
+			<xs:element name="pathSegment" type="xs:string" minOccurs="0"
+				maxOccurs="1" />
+			<xs:any namespace="##other" processContents="lax" minOccurs="0"
+				maxOccurs="unbounded" />
 		</xs:sequence>
 	</xs:complexType>
 
@@ -325,6 +348,8 @@
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includeRenditions" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
+				<xs:element name="includePathSegments" type="xs:boolean"
+					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="orderBy" type="xs:string" minOccurs="0" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"
@@ -344,7 +369,7 @@
 	<xs:element name="getDescendantsResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmis:cmisObjectType"
+				<xs:element name="object" type="cmism:cmisObjectInFolderContainerType"
 					minOccurs="0" maxOccurs="unbounded" />
 				<xs:element name="numItems" type="xs:integer" minOccurs="0"
 					maxOccurs="1" />
@@ -432,6 +457,8 @@
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includeRenditions" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
+				<xs:element name="includePathSegments" type="xs:boolean"
+					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="maxItems" type="xs:integer" minOccurs="0"
 					maxOccurs="1" nillable="true" />
 				<xs:element name="skipCount" type="xs:integer" minOccurs="0"
@@ -455,7 +482,7 @@
 	<xs:element name="getChildrenResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmis:cmisObjectType"
+				<xs:element name="object" type="cmism:cmisObjectInFolderContainerType"
 					minOccurs="0" maxOccurs="unbounded" />
 				<xs:element name="hasMoreItems" type="xs:boolean"
 					minOccurs="1" maxOccurs="1" />
@@ -505,7 +532,7 @@
 	<xs:element name="getFolderParentResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmis:cmisObjectType"
+				<xs:element name="object" type="cmism:cmisObjectInFolderType"
 					minOccurs="0" maxOccurs="1" />
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">
@@ -533,6 +560,9 @@
 				<xs:element name="filter" type="xs:string" minOccurs="0"
 					maxOccurs="1" />
 
+				<xs:element name="includePathSegments" type="xs:boolean"
+					minOccurs="0" maxOccurs="1" />
+
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">
 					<xs:annotation>
@@ -543,14 +573,13 @@
 					</xs:documentation>
 					</xs:annotation>
 				</xs:element>
-
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
 	<xs:element name="getObjectParentsResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmis:cmisObjectType"
+				<xs:element name="parent" type="cmism:cmisObjectInFolderType"
 					minOccurs="0" maxOccurs="unbounded" />
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">
@@ -562,7 +591,6 @@
 					</xs:documentation>
 					</xs:annotation>
 				</xs:element>
-
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -962,10 +990,6 @@
 					maxOccurs="1" nillable="true" />
 				<xs:element name="includeAllowableActions" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
-				<xs:element name="includeRelationships" type="cmis:enumIncludeRelationships"
-					minOccurs="0" maxOccurs="1" nillable="true" />
-				<xs:element name="includeACL" type="xs:boolean"
-					minOccurs="0" maxOccurs="1" nillable="true" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">
@@ -983,8 +1007,10 @@
 	<xs:element name="getPropertiesResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmis:cmisObjectType"
+				<xs:element name="properties" type="cmis:cmisPropertiesType"
 					minOccurs="1" maxOccurs="1" />
+				<xs:element name="allowableActions" type="cmis:cmisAllowableActionsType"
+					minOccurs="0" maxOccurs="1" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">
@@ -1005,7 +1031,7 @@
 		- - - - - - - - - - - - - - - - -
 	-->
 	<!-- getFolderByPath Operation -->
-	<xs:element name="getFolderByPath">
+	<xs:element name="getObjectByPath">
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element name="repositoryId" type="xs:string"
@@ -1019,6 +1045,8 @@
 				<xs:element name="includeRelationships" type="cmis:enumIncludeRelationships"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includeACL" type="xs:boolean"
+					minOccurs="0" maxOccurs="1" nillable="true" />
+				<xs:element name="includePolicyIds" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"
@@ -1034,10 +1062,10 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<xs:element name="getFolderByPathResponse">
+	<xs:element name="getObjectByPathResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmis:cmisObjectType"
+				<xs:element name="object" type="cmism:cmisObjectInFolderType"
 					minOccurs="1" maxOccurs="1" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"
@@ -1419,8 +1447,8 @@
 					maxOccurs="1" />
 				<xs:element name="folderId" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
-				<xs:element name="allVersions" type="xs:string" minOccurs="0"
-					maxOccurs="1" />
+				<xs:element name="allVersions" type="xs:string"
+					minOccurs="0" maxOccurs="1" />
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">
 					<xs:annotation>
@@ -1574,6 +1602,8 @@
 				<xs:element name="maxItems" type="xs:integer" minOccurs="0"
 					maxOccurs="1" nillable="true" />
 				<xs:element name="includeACL" type="xs:boolean"
+					minOccurs="0" maxOccurs="1" nillable="true" />
+				<xs:element name="includePolicyIds" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includeProperties" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
@@ -1784,7 +1814,7 @@
 					maxOccurs="1" />
 				<xs:element name="filter" type="xs:string" minOccurs="0"
 					maxOccurs="1" nillable="true" />
-				<xs:element name="includeACL" type="xs:boolean"
+				<xs:element name="includeAllowableActions" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">
@@ -1802,8 +1832,11 @@
 	<xs:element name="getPropertiesOfLatestVersionResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmis:cmisObjectType"
+				<xs:element name="properties" type="cmis:cmisPropertiesType"
 					minOccurs="1" maxOccurs="1" />
+				<xs:element name="allowableActions" type="cmis:cmisAllowableActionsType"
+					minOccurs="0" maxOccurs="1" />
+
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">
 					<xs:annotation>
@@ -1832,8 +1865,6 @@
 				<xs:element name="filter" type="xs:string" minOccurs="0"
 					maxOccurs="1" nillable="true" />
 				<xs:element name="includeAllowableActions" type="xs:boolean"
-					minOccurs="0" maxOccurs="1" nillable="true" />
-				<xs:element name="includeRelationships" type="cmis:enumIncludeRelationships"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"
