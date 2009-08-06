@@ -25,8 +25,8 @@ import org.oasis_open.docs.ns.cmis.messaging._200908.CmisExtensionType;
  */
 @WebService(name = "VersioningServicePort", targetNamespace = "http://docs.oasis-open.org/ns/cmis/ws/200908/")
 @XmlSeeAlso({
-    org.oasis_open.docs.ns.cmis.messaging._200908.ObjectFactory.class,
-    org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory.class
+    org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory.class,
+    org.oasis_open.docs.ns.cmis.messaging._200908.ObjectFactory.class
 })
 public interface VersioningServicePort {
 

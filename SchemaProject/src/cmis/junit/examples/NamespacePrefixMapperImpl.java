@@ -1,9 +1,9 @@
 package cmis.junit.examples;
 
 public class NamespacePrefixMapperImpl extends com.sun.xml.bind.marshaller.NamespacePrefixMapper {
-	private static final String _CORE = "http://docs.oasis-open.org/ns/cmis/core/200901";
-	private static final String _MSG = "http://docs.oasis-open.org/ns/cmis/messaging/200901";
-	private static final String _RA = "http://docs.oasis-open.org/ns/cmis/restatom/200901";
+	private static final String _CORE = "http://docs.oasis-open.org/ns/cmis/core/200908/";
+	private static final String _MSG = "http://docs.oasis-open.org/ns/cmis/messaging/200908/";
+	private static final String _RA = "http://docs.oasis-open.org/ns/cmis/restatom/200908/";
 	private static final String _ATOM = "http://www.w3.org/2005/Atom";
 	private static final String _APP = "http://www.w3.org/2007/app";
 	private static final String _XML = "http://www.w3.org/XML/1998/namespace";

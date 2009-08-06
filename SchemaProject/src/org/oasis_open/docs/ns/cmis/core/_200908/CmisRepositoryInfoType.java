@@ -34,7 +34,7 @@ import org.w3c.dom.Element;
  *         &lt;element name="productName" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="productVersion" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="rootFolderId" type="{http://www.w3.org/2001/XMLSchema}string"/>
- *         &lt;element name="latestChangeLogToken" type="{http://www.w3.org/2001/XMLSchema}string"/>
+ *         &lt;element name="latestChangeLogToken" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="capabilities" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisRepositoryCapabilitiesType"/>
  *         &lt;element name="aclCapability" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisACLCapabilityType" minOccurs="0"/>
  *         &lt;element name="cmisVersionSupported" type="{http://www.w3.org/2001/XMLSchema}decimal"/>
@@ -87,7 +87,6 @@ public class CmisRepositoryInfoType {
     protected String productVersion;
     @XmlElement(required = true)
     protected String rootFolderId;
-    @XmlElement(required = true)
     protected String latestChangeLogToken;
     @XmlElement(required = true)
     protected CmisRepositoryCapabilitiesType capabilities;

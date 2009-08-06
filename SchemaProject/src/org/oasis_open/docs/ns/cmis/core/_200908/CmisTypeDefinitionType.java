@@ -39,7 +39,7 @@ import org.w3c.dom.Element;
  *         &lt;element name="creatable" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
  *         &lt;element name="fileable" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
  *         &lt;element name="queryable" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
- *         &lt;element name="fulltextindexed" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
+ *         &lt;element name="fulltextIndexed" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
  *         &lt;element name="includedInSupertypeQuery" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
  *         &lt;element name="controllablePolicy" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
  *         &lt;element name="controllableACL" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
@@ -76,7 +76,7 @@ import org.w3c.dom.Element;
     "creatable",
     "fileable",
     "queryable",
-    "fulltextindexed",
+    "fulltextIndexed",
     "includedInSupertypeQuery",
     "controllablePolicy",
     "controllableACL",
@@ -106,19 +106,19 @@ public class CmisTypeDefinitionType {
     protected boolean creatable;
     protected boolean fileable;
     protected boolean queryable;
-    protected boolean fulltextindexed;
+    protected boolean fulltextIndexed;
     @XmlElement(defaultValue = "true")
     protected boolean includedInSupertypeQuery;
     protected boolean controllablePolicy;
     protected boolean controllableACL;
     @XmlElements({
-        @XmlElement(name = "propertyIntegerDefinition", type = CmisPropertyIntegerDefinitionType.class),
-        @XmlElement(name = "propertyDecimalDefinition", type = CmisPropertyDecimalDefinitionType.class),
-        @XmlElement(name = "propertyDateTimeDefinition", type = CmisPropertyDateTimeDefinitionType.class),
-        @XmlElement(name = "propertyUriDefinition", type = CmisPropertyUriDefinitionType.class),
         @XmlElement(name = "propertyHtmlDefinition", type = CmisPropertyHtmlDefinitionType.class),
         @XmlElement(name = "propertyIdDefinition", type = CmisPropertyIdDefinitionType.class),
+        @XmlElement(name = "propertyDateTimeDefinition", type = CmisPropertyDateTimeDefinitionType.class),
+        @XmlElement(name = "propertyUriDefinition", type = CmisPropertyUriDefinitionType.class),
         @XmlElement(name = "propertyStringDefinition", type = CmisPropertyStringDefinitionType.class),
+        @XmlElement(name = "propertyDecimalDefinition", type = CmisPropertyDecimalDefinitionType.class),
+        @XmlElement(name = "propertyIntegerDefinition", type = CmisPropertyIntegerDefinitionType.class),
         @XmlElement(name = "propertyBooleanDefinition", type = CmisPropertyBooleanDefinitionType.class)
     })
     protected List<CmisPropertyDefinitionType> propertyDefinition;
@@ -368,19 +368,19 @@ public class CmisTypeDefinitionType {
     }
 
     /**
-     * Gets the value of the fulltextindexed property.
+     * Gets the value of the fulltextIndexed property.
      * 
      */
-    public boolean isFulltextindexed() {
-        return fulltextindexed;
+    public boolean isFulltextIndexed() {
+        return fulltextIndexed;
     }
 
     /**
-     * Sets the value of the fulltextindexed property.
+     * Sets the value of the fulltextIndexed property.
      * 
      */
-    public void setFulltextindexed(boolean value) {
-        this.fulltextindexed = value;
+    public void setFulltextIndexed(boolean value) {
+        this.fulltextIndexed = value;
     }
 
     /**
@@ -449,13 +449,13 @@ public class CmisTypeDefinitionType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link CmisPropertyIntegerDefinitionType }
-     * {@link CmisPropertyDecimalDefinitionType }
-     * {@link CmisPropertyDateTimeDefinitionType }
-     * {@link CmisPropertyUriDefinitionType }
      * {@link CmisPropertyHtmlDefinitionType }
      * {@link CmisPropertyIdDefinitionType }
+     * {@link CmisPropertyDateTimeDefinitionType }
+     * {@link CmisPropertyUriDefinitionType }
      * {@link CmisPropertyStringDefinitionType }
+     * {@link CmisPropertyDecimalDefinitionType }
+     * {@link CmisPropertyIntegerDefinitionType }
      * {@link CmisPropertyBooleanDefinitionType }
      * 
      * 

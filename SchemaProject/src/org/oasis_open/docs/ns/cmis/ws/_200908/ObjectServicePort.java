@@ -31,8 +31,8 @@ import org.oasis_open.docs.ns.cmis.messaging._200908.CmisObjectInFolderType;
  */
 @WebService(name = "ObjectServicePort", targetNamespace = "http://docs.oasis-open.org/ns/cmis/ws/200908/")
 @XmlSeeAlso({
-    org.oasis_open.docs.ns.cmis.messaging._200908.ObjectFactory.class,
-    org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory.class
+    org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory.class,
+    org.oasis_open.docs.ns.cmis.messaging._200908.ObjectFactory.class
 })
 public interface ObjectServicePort {
 
@@ -267,14 +267,13 @@ public interface ObjectServicePort {
     /**
      * 
      * @param extension
-     * @param includePolicyIds
      * @param folderPath
      * @param object
      * @param includeRelationships
      * @param includeAllowableActions
      * @param repositoryId
+     * @param renditionFilter
      * @param filter
-     * @param includeACL
      * @throws CmisException
      */
     @WebMethod
@@ -291,10 +290,8 @@ public interface ObjectServicePort {
         Boolean includeAllowableActions,
         @WebParam(name = "includeRelationships", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         EnumIncludeRelationships includeRelationships,
-        @WebParam(name = "includeACL", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        Boolean includeACL,
-        @WebParam(name = "includePolicyIds", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        Boolean includePolicyIds,
+        @WebParam(name = "renditionFilter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        String renditionFilter,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
         @WebParam(name = "object", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<app:service xmlns:cmis="http://docs.oasis-open.org/ns/cmis/core/200901" xmlns:cmism="http://docs.oasis-open.org/ns/cmis/messaging/200901" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:app="http://www.w3.org/2007/app" xmlns:cmisra="http://docs.oasis-open.org/ns/cmis/restatom/200901">
+<app:service xmlns:cmis="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:cmism="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:app="http://www.w3.org/2007/app" xmlns:cmisra="http://docs.oasis-open.org/ns/cmis/restatom/200908/">
     <app:workspace>
         <atom:title type="text">CMIS Repository</atom:title>
         <app:collection href="http://cmisexample.oasis-open.org/rep1//checkedout">
@@ -34,13 +34,12 @@
         <cmisra:repositoryInfo>
             <cmis:repositoryId>repid1</cmis:repositoryId>
             <cmis:repositoryName>Repository1</cmis:repositoryName>
-            <cmis:repositoryRelationship>self</cmis:repositoryRelationship>
             <cmis:repositoryDescription>CMIS Repository Description</cmis:repositoryDescription>
             <cmis:vendorName>CMIS Vendor 1</cmis:vendorName>
             <cmis:productName>CMIS Prototype for VendorX</cmis:productName>
             <cmis:productVersion>0.62</cmis:productVersion>
             <cmis:rootFolderId>rootfolder</cmis:rootFolderId>
-            <cmis:latestChangeLogToken>token-Tue Aug 04 11:25:02 PDT 2009</cmis:latestChangeLogToken>
+            <cmis:latestChangeLogToken>token-Thu Aug 06 14:58:35 PDT 2009</cmis:latestChangeLogToken>
             <cmis:capabilities>
                 <cmis:capabilityACL>manage</cmis:capabilityACL>
                 <cmis:capabilityAllVersionsSearchable>true</cmis:capabilityAllVersionsSearchable>
