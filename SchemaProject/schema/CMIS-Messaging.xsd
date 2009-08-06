@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-	targetNamespace="http://docs.oasis-open.org/ns/cmis/messaging/200901"
-	xmlns:cmis="http://docs.oasis-open.org/ns/cmis/core/200901"
-	xmlns:cmism="http://docs.oasis-open.org/ns/cmis/messaging/200901"
+	targetNamespace="http://docs.oasis-open.org/ns/cmis/messaging/200908/"
+	xmlns:cmis="http://docs.oasis-open.org/ns/cmis/core/200908/"
+	xmlns:cmism="http://docs.oasis-open.org/ns/cmis/messaging/200908/"
 	xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" version="0.62g"
 	xmlns:xjc="http://java.sun.com/xml/ns/jaxb/xjc"
 	jaxb:extensionBindingPrefixes="xjc" jaxb:version="2.1"
 	elementFormDefault="qualified">
 
 	<xs:import schemaLocation="CMIS-Core.xsd"
-		namespace="http://docs.oasis-open.org/ns/cmis/core/200901" />
+		namespace="http://docs.oasis-open.org/ns/cmis/core/200908/" />
 
 	<!--Exceptions-->
 	<xs:complexType name="cmisFaultType">
@@ -85,8 +85,6 @@
 				maxOccurs="1" />
 			<xs:element name="name" type="xs:string" minOccurs="1"
 				maxOccurs="1" />
-			<xs:element name="relationship" type="xs:string"
-				minOccurs="0" maxOccurs="1" />
 			<xs:any namespace="##other" minOccurs="0" maxOccurs="unbounded"
 				processContents="lax" />
 		</xs:sequence>
@@ -346,7 +344,7 @@
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includeRelationships" type="cmis:enumIncludeRelationships"
 					minOccurs="0" maxOccurs="1" nillable="true" />
-				<xs:element name="includeRenditions" type="xs:boolean"
+				<xs:element name="renditionFilter" type="xs:string"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includePathSegments" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
@@ -455,7 +453,7 @@
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includeRelationships" type="cmis:enumIncludeRelationships"
 					minOccurs="0" maxOccurs="1" nillable="true" />
-				<xs:element name="includeRenditions" type="xs:boolean"
+				<xs:element name="renditionFilter" type="xs:string"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includePathSegments" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
@@ -1552,7 +1550,7 @@
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includeRelationships" type="cmis:enumIncludeRelationships"
 					minOccurs="0" maxOccurs="1" nillable="true" />
-				<xs:element name="includeRenditions" type="xs:boolean"
+				<xs:element name="renditionFilter" type="xs:string"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">

@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<definitions xmlns:cmis="http://docs.oasis-open.org/ns/cmis/core/200901"
-	xmlns:cmism="http://docs.oasis-open.org/ns/cmis/messaging/200901"
-	xmlns:cmisw="http://docs.oasis-open.org/ns/cmis/ws/200901" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+<definitions xmlns:cmis="http://docs.oasis-open.org/ns/cmis/core/200908/"
+	xmlns:cmism="http://docs.oasis-open.org/ns/cmis/messaging/200908/"
+	xmlns:cmisw="http://docs.oasis-open.org/ns/cmis/ws/200908/" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
 	xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns="http://schemas.xmlsoap.org/wsdl/"
-	xmlns:ns="http://schemas.xmlsoap.org/soap/encoding/" targetNamespace="http://docs.oasis-open.org/ns/cmis/ws/200901"
+	xmlns:ns="http://schemas.xmlsoap.org/soap/encoding/" targetNamespace="http://docs.oasis-open.org/ns/cmis/ws/200908/"
 	xmlns:jaxws="http://java.sun.com/xml/ns/jaxws" name="CMISWebServices">
 	<types>
 		<xsd:schema elementFormDefault="qualified"
-			targetNamespace="http://docs.oasis-open.org/ns/cmis/ws/200901">
+			targetNamespace="http://docs.oasis-open.org/ns/cmis/ws/200908/">
 			<xsd:import schemaLocation="CMIS-Core.xsd"
-				namespace="http://docs.oasis-open.org/ns/cmis/core/200901" />
+				namespace="http://docs.oasis-open.org/ns/cmis/core/200908/" />
 			<xsd:import schemaLocation="CMIS-Messaging.xsd"
-				namespace="http://docs.oasis-open.org/ns/cmis/messaging/200901" />
+				namespace="http://docs.oasis-open.org/ns/cmis/messaging/200908/" />
 		</xsd:schema>
 	</types>
 
