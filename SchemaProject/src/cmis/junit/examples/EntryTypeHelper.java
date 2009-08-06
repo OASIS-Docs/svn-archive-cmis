@@ -8,8 +8,8 @@ import java.util.List;
 import javax.xml.bind.JAXBElement;
 import javax.xml.namespace.QName;
 
-import org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisTypeDefinitionType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisObjectType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisTypeDefinitionType;
 import org.w3._2005.atom.AtomDateConstruct;
 import org.w3._2005.atom.AtomPersonConstruct;
 import org.w3._2005.atom.AtomTextConstruct;
@@ -65,7 +65,7 @@ public class EntryTypeHelper {
 
 	private final org.w3._2005.atom.ObjectFactory atomFactory = new org.w3._2005.atom.ObjectFactory();
 	private final org.w3._2007.app.ObjectFactory appFactory = new org.w3._2007.app.ObjectFactory();
-	private final org.oasis_open.docs.ns.cmis.restatom._200901.ObjectFactory raFactory = new org.oasis_open.docs.ns.cmis.restatom._200901.ObjectFactory();
+	private final org.oasis_open.docs.ns.cmis.restatom._200908.ObjectFactory raFactory = new org.oasis_open.docs.ns.cmis.restatom._200908.ObjectFactory();
 
 	// arrays
 	private List<AtomPersonConstruct> _authors;

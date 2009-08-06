@@ -69,7 +69,7 @@ public class FeedTypeHelper {
 
 	private final org.w3._2005.atom.ObjectFactory atomFactory = new org.w3._2005.atom.ObjectFactory();
 	private final org.w3._2007.app.ObjectFactory appFactory = new org.w3._2007.app.ObjectFactory();
-	private final org.oasis_open.docs.ns.cmis.restatom._200901.ObjectFactory raFactory = new org.oasis_open.docs.ns.cmis.restatom._200901.ObjectFactory();
+	private final org.oasis_open.docs.ns.cmis.restatom._200908.ObjectFactory raFactory = new org.oasis_open.docs.ns.cmis.restatom._200908.ObjectFactory();
 
 	private List<AtomPersonConstruct> _authors;
 	private List<Category> _categories;

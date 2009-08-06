@@ -23,53 +23,53 @@ import javax.xml.namespace.QName;
 
 import junit.framework.TestCase;
 
-import org.oasis_open.docs.ns.cmis.core._200901.CmisAllowableActionsType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisChangeEventType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisChoiceString;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisObjectType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisPropertiesType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisProperty;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisPropertyBoolean;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisPropertyBooleanDefinitionType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisPropertyDateTime;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisPropertyDateTimeDefinitionType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisPropertyId;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisPropertyIdDefinitionType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisPropertyInteger;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisPropertyIntegerDefinitionType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisPropertyString;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisPropertyStringDefinitionType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisPropertyUri;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisPropertyUriDefinitionType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisQueryType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisRepositoryCapabilitiesType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisRepositoryInfoType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisTypeDefinitionType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisTypeDocumentDefinitionType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisTypeFolderDefinitionType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisTypePolicyDefinitionType;
-import org.oasis_open.docs.ns.cmis.core._200901.CmisTypeRelationshipDefinitionType;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumBaseObjectTypeIds;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumCapabilityACL;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumCapabilityChanges;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumCapabilityContentStreamUpdates;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumCapabilityJoin;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumCapabilityQuery;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumCapabilityRendition;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumCardinality;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumContentStreamAllowed;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumPropertiesBase;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumPropertiesDocument;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumPropertiesFolder;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumPropertiesPolicy;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumPropertiesRelationship;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumPropertyType;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumTypeOfChanges;
-import org.oasis_open.docs.ns.cmis.core._200901.EnumUpdatability;
-import org.oasis_open.docs.ns.cmis.restatom._200901.CmisUriTemplateType;
-import org.oasis_open.docs.ns.cmis.restatom._200901.EnumCollectionType;
-import org.oasis_open.docs.ns.cmis.restatom._200901.EnumLinkRelations;
-import org.oasis_open.docs.ns.cmis.restatom._200901.EnumUriTemplateType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisAllowableActionsType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisChangeEventType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisChoiceString;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisObjectType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertiesType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisProperty;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertyBoolean;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertyBooleanDefinitionType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertyDateTime;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertyDateTimeDefinitionType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertyId;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertyIdDefinitionType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertyInteger;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertyIntegerDefinitionType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertyString;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertyStringDefinitionType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertyUri;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertyUriDefinitionType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisQueryType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisRepositoryCapabilitiesType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisRepositoryInfoType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisTypeDefinitionType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisTypeDocumentDefinitionType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisTypeFolderDefinitionType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisTypePolicyDefinitionType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisTypeRelationshipDefinitionType;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumBaseObjectTypeIds;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumCapabilityACL;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumCapabilityChanges;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumCapabilityContentStreamUpdates;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumCapabilityJoin;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumCapabilityQuery;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumCapabilityRendition;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumCardinality;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumContentStreamAllowed;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumPropertiesBase;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumPropertiesDocument;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumPropertiesFolder;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumPropertiesPolicy;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumPropertiesRelationship;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumPropertyType;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumTypeOfChanges;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumUpdatability;
+import org.oasis_open.docs.ns.cmis.restatom._200908.CmisUriTemplateType;
+import org.oasis_open.docs.ns.cmis.restatom._200908.EnumCollectionType;
+import org.oasis_open.docs.ns.cmis.restatom._200908.EnumLinkRelations;
+import org.oasis_open.docs.ns.cmis.restatom._200908.EnumUriTemplateType;
 import org.w3._2005.atom.AtomDateConstruct;
 import org.w3._2005.atom.AtomPersonConstruct;
 import org.w3._2005.atom.AtomTextConstruct;
@@ -88,9 +88,9 @@ import org.w3._2007.app.AppWorkspaceType;
  */
 public class ExampleTest extends TestCase {
 
-	private static final String _CORE = "org.oasis_open.docs.ns.cmis.core._200901";
-	private static final String _MSG = "org.oasis_open.docs.ns.cmis.messaging._200901";
-	private static final String _RA = "org.oasis_open.docs.ns.cmis.restatom._200901";
+	private static final String _CORE = "org.oasis_open.docs.ns.cmis.core._200908";
+	private static final String _MSG = "org.oasis_open.docs.ns.cmis.messaging._200908";
+	private static final String _RA = "org.oasis_open.docs.ns.cmis.restatom._200908";
 	private static final String _ATOM = "org.w3._2005.atom";
 	private static final String _APP = "org.w3._2007.app";
 
@@ -395,9 +395,9 @@ public class ExampleTest extends TestCase {
 		return cqt;
 	}
 
-	private final org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory coreFactory = new org.oasis_open.docs.ns.cmis.core._200901.ObjectFactory();
+	private final org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory coreFactory = new org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory();
 
-	private final org.oasis_open.docs.ns.cmis.restatom._200901.ObjectFactory raFactory = new org.oasis_open.docs.ns.cmis.restatom._200901.ObjectFactory();
+	private final org.oasis_open.docs.ns.cmis.restatom._200908.ObjectFactory raFactory = new org.oasis_open.docs.ns.cmis.restatom._200908.ObjectFactory();
 
 	private final org.w3._2005.atom.ObjectFactory atomFactory = new org.w3._2005.atom.ObjectFactory();
 
@@ -1330,7 +1330,6 @@ public class ExampleTest extends TestCase {
 		crit.setRepositoryName("Repository1");
 		crit.setRootFolderId("rootfolder");
 		crit.setVendorName("CMIS Vendor 1");
-		crit.setRepositoryRelationship("self");
 
 		crit.setChangesIncomplete(Boolean.TRUE);
 
