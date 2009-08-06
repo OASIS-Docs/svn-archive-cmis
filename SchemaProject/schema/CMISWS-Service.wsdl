@@ -202,11 +202,11 @@
 		<part name="parameters" element="cmism:getAppliedPoliciesResponse" />
 	</message>
 
-	<message name="getRelationshipsRequest">
-		<part name="parameters" element="cmism:getRelationships" />
+	<message name="getObjectRelationshipsRequest">
+		<part name="parameters" element="cmism:getObjectRelationships" />
 	</message>
-	<message name="getRelationshipsResponse">
-		<part name="parameters" element="cmism:getRelationshipsResponse" />
+	<message name="getObjectRelationshipsResponse">
+		<part name="parameters" element="cmism:getObjectRelationshipsResponse" />
 	</message>
 
 	<message name="getRepositoriesRequest">
@@ -431,9 +431,9 @@
 	</portType>
 
 	<portType name="RelationshipServicePort">
-		<operation name="getRelationships">
-			<input message="cmisw:getRelationshipsRequest" />
-			<output message="cmisw:getRelationshipsResponse" />
+		<operation name="getObjectRelationships">
+			<input message="cmisw:getObjectRelationshipsRequest" />
+			<output message="cmisw:getObjectRelationshipsResponse" />
 			<fault message="cmisw:cmisException" name="cmisException" />
 		</operation>
 	</portType>
@@ -864,7 +864,7 @@
 	<binding name="RelationshipServicePortBinding" type="cmisw:RelationshipServicePort">
 		<soap:binding style="document"
 			transport="http://schemas.xmlsoap.org/soap/http" />
-		<operation name="getRelationships">
+		<operation name="getObjectRelationships">
 			<soap:operation soapAction="" />
 			<input>
 				<soap:body use="literal" />
