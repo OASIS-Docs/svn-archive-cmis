@@ -30,7 +30,6 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumIncludeRelationships;
  *         &lt;element name="includeRelationships" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}enumIncludeRelationships" minOccurs="0"/>
  *         &lt;element name="renditionFilter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="includePathSegments" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
- *         &lt;element name="orderBy" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
@@ -50,7 +49,6 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumIncludeRelationships;
     "includeRelationships",
     "renditionFilter",
     "includePathSegments",
-    "orderBy",
     "extension"
 })
 @XmlRootElement(name = "getDescendants")
@@ -72,7 +70,6 @@ public class GetDescendants {
     protected JAXBElement<String> renditionFilter;
     @XmlElementRef(name = "includePathSegments", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<Boolean> includePathSegments;
-    protected String orderBy;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<CmisExtensionType> extension;
 
@@ -266,30 +263,6 @@ public class GetDescendants {
      */
     public void setIncludePathSegments(JAXBElement<Boolean> value) {
         this.includePathSegments = ((JAXBElement<Boolean> ) value);
-    }
-
-    /**
-     * Gets the value of the orderBy property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
-     */
-    public String getOrderBy() {
-        return orderBy;
-    }
-
-    /**
-     * Sets the value of the orderBy property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
-     */
-    public void setOrderBy(String value) {
-        this.orderBy = value;
     }
 
     /**

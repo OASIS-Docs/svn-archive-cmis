@@ -23,7 +23,8 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumUnfileObject;
  *       &lt;sequence>
  *         &lt;element name="repositoryId" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="folderId" type="{http://www.w3.org/2001/XMLSchema}string"/>
- *         &lt;element name="unfileObject" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}enumUnfileObject"/>
+ *         &lt;element name="allVersions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
+ *         &lt;element name="unfileObject" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}enumUnfileObject" minOccurs="0"/>
  *         &lt;element name="continueOnFailure" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
@@ -38,6 +39,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumUnfileObject;
 @XmlType(name = "", propOrder = {
     "repositoryId",
     "folderId",
+    "allVersions",
     "unfileObject",
     "continueOnFailure",
     "extension"
@@ -49,8 +51,10 @@ public class DeleteTree {
     protected String repositoryId;
     @XmlElement(required = true)
     protected String folderId;
-    @XmlElement(required = true)
-    protected EnumUnfileObject unfileObject;
+    @XmlElementRef(name = "allVersions", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<Boolean> allVersions;
+    @XmlElementRef(name = "unfileObject", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<EnumUnfileObject> unfileObject;
     @XmlElementRef(name = "continueOnFailure", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<Boolean> continueOnFailure;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
@@ -105,14 +109,38 @@ public class DeleteTree {
     }
 
     /**
+     * Gets the value of the allVersions property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     
+     */
+    public JAXBElement<Boolean> getAllVersions() {
+        return allVersions;
+    }
+
+    /**
+     * Sets the value of the allVersions property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     
+     */
+    public void setAllVersions(JAXBElement<Boolean> value) {
+        this.allVersions = ((JAXBElement<Boolean> ) value);
+    }
+
+    /**
      * Gets the value of the unfileObject property.
      * 
      * @return
      *     possible object is
-     *     {@link EnumUnfileObject }
+     *     {@link JAXBElement }{@code <}{@link EnumUnfileObject }{@code >}
      *     
      */
-    public EnumUnfileObject getUnfileObject() {
+    public JAXBElement<EnumUnfileObject> getUnfileObject() {
         return unfileObject;
     }
 
@@ -121,11 +149,11 @@ public class DeleteTree {
      * 
      * @param value
      *     allowed object is
-     *     {@link EnumUnfileObject }
+     *     {@link JAXBElement }{@code <}{@link EnumUnfileObject }{@code >}
      *     
      */
-    public void setUnfileObject(EnumUnfileObject value) {
-        this.unfileObject = value;
+    public void setUnfileObject(JAXBElement<EnumUnfileObject> value) {
+        this.unfileObject = ((JAXBElement<EnumUnfileObject> ) value);
     }
 
     /**

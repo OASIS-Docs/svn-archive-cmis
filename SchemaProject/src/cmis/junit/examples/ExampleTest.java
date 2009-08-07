@@ -1307,7 +1307,7 @@ public class ExampleTest extends TestCase {
 
 		Link l = null;
 
-		l = getAtomLink(EnumLinkRelations.CMIS_TYPESDESCENDANTS.value(),
+		l = getAtomLink(EnumLinkRelations.CMIS_TYPEDESCENDANTS.value(),
 				URL_BASE + "/typesdescendants", MIMETYPE_ATOMFEED, null, null,
 				"Types Descendants feed");
 

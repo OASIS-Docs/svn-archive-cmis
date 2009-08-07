@@ -33,6 +33,7 @@ public interface ACLServicePort {
      * @param extension
      * @param acl
      * @param objectId
+     * @param exact
      * @param onlyBasicPermissions
      * @param repositoryId
      * @throws CmisException
@@ -46,11 +47,13 @@ public interface ACLServicePort {
         @WebParam(name = "objectId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String objectId,
         @WebParam(name = "onlyBasicPermissions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        boolean onlyBasicPermissions,
+        Boolean onlyBasicPermissions,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
         @WebParam(name = "acl", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
-        Holder<CmisAccessControlListType> acl)
+        Holder<CmisAccessControlListType> acl,
+        @WebParam(name = "exact", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
+        Holder<Boolean> exact)
         throws CmisException
     ;
 

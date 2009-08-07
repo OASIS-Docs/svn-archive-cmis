@@ -79,7 +79,6 @@ public interface DiscoveryServicePort {
     /**
      * 
      * @param extension
-     * @param includePolicyIds
      * @param hasMoreItems
      * @param changeToken
      * @param includeProperties
@@ -88,6 +87,7 @@ public interface DiscoveryServicePort {
      * @param repositoryId
      * @param filter
      * @param numItems
+     * @param includePolicies
      * @param includeACL
      * @throws CmisException
      */
@@ -103,8 +103,8 @@ public interface DiscoveryServicePort {
         BigInteger maxItems,
         @WebParam(name = "includeACL", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         Boolean includeACL,
-        @WebParam(name = "includePolicyIds", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        Boolean includePolicyIds,
+        @WebParam(name = "includePolicies", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        Boolean includePolicies,
         @WebParam(name = "includeProperties", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         Boolean includeProperties,
         @WebParam(name = "filter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")

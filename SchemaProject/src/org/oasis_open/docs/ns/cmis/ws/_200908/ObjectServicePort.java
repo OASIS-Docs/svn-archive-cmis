@@ -13,6 +13,7 @@ import javax.xml.ws.RequestWrapper;
 import javax.xml.ws.ResponseWrapper;
 import org.oasis_open.docs.ns.cmis.core._200908.CmisAccessControlListType;
 import org.oasis_open.docs.ns.cmis.core._200908.CmisAllowableActionsType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisObjectType;
 import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertiesType;
 import org.oasis_open.docs.ns.cmis.core._200908.CmisRenditionType;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumIncludeRelationships;
@@ -117,10 +118,8 @@ public interface ObjectServicePort {
      * 
      * @param extension
      * @param addACEs
-     * @param sourceObjectId
      * @param applyPolicies
      * @param objectId
-     * @param targetObjectId
      * @param properties
      * @param removeACEs
      * @param repositoryId
@@ -134,10 +133,6 @@ public interface ObjectServicePort {
         String repositoryId,
         @WebParam(name = "properties", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         CmisPropertiesType properties,
-        @WebParam(name = "sourceObjectId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        String sourceObjectId,
-        @WebParam(name = "targetObjectId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        String targetObjectId,
         @WebParam(name = "applyPolicies", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         List<String> applyPolicies,
         @WebParam(name = "addACEs", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
@@ -154,8 +149,11 @@ public interface ObjectServicePort {
     /**
      * 
      * @param extension
+     * @param addACEs
+     * @param applyPolicies
      * @param objectId
      * @param properties
+     * @param removeACEs
      * @param repositoryId
      * @param folderId
      * @throws CmisException
@@ -170,6 +168,12 @@ public interface ObjectServicePort {
         CmisPropertiesType properties,
         @WebParam(name = "folderId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String folderId,
+        @WebParam(name = "applyPolicies", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        List<String> applyPolicies,
+        @WebParam(name = "addACEs", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        CmisAccessControlListType addACEs,
+        @WebParam(name = "removeACEs", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        CmisAccessControlListType removeACEs,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
         @WebParam(name = "objectId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
@@ -197,6 +201,47 @@ public interface ObjectServicePort {
         Holder<CmisExtensionType> extension,
         @WebParam(name = "allowableActions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
         Holder<CmisAllowableActionsType> allowableActions)
+        throws CmisException
+    ;
+
+    /**
+     * 
+     * @param extension
+     * @param objectId
+     * @param object
+     * @param includeRelationships
+     * @param includeAllowableActions
+     * @param repositoryId
+     * @param renditionFilter
+     * @param filter
+     * @param includeACL
+     * @param includePolicies
+     * @throws CmisException
+     */
+    @WebMethod
+    @RequestWrapper(localName = "getObject", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.GetObject")
+    @ResponseWrapper(localName = "getObjectResponse", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.GetObjectResponse")
+    public void getObject(
+        @WebParam(name = "repositoryId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        String repositoryId,
+        @WebParam(name = "objectId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        String objectId,
+        @WebParam(name = "filter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        String filter,
+        @WebParam(name = "includeAllowableActions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        Boolean includeAllowableActions,
+        @WebParam(name = "includeRelationships", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        EnumIncludeRelationships includeRelationships,
+        @WebParam(name = "renditionFilter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        String renditionFilter,
+        @WebParam(name = "includePolicies", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        Boolean includePolicies,
+        @WebParam(name = "includeACL", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        Boolean includeACL,
+        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
+        Holder<CmisExtensionType> extension,
+        @WebParam(name = "object", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
+        Holder<CmisObjectType> object)
         throws CmisException
     ;
 
@@ -405,6 +450,7 @@ public interface ObjectServicePort {
      * @param extension
      * @param continueOnFailure
      * @param unfileObject
+     * @param allVersions
      * @param repositoryId
      * @param folderId
      * @return
@@ -420,6 +466,8 @@ public interface ObjectServicePort {
         String repositoryId,
         @WebParam(name = "folderId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String folderId,
+        @WebParam(name = "allVersions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        Boolean allVersions,
         @WebParam(name = "unfileObject", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         EnumUnfileObject unfileObject,
         @WebParam(name = "continueOnFailure", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")

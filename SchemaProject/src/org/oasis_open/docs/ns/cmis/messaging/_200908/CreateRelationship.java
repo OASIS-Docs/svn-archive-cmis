@@ -26,8 +26,6 @@ import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertiesType;
  *       &lt;sequence>
  *         &lt;element name="repositoryId" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="properties" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisPropertiesType"/>
- *         &lt;element name="sourceObjectId" type="{http://www.w3.org/2001/XMLSchema}string"/>
- *         &lt;element name="targetObjectId" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="applyPolicies" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/>
  *         &lt;element name="addACEs" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisAccessControlListType" minOccurs="0"/>
  *         &lt;element name="removeACEs" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisAccessControlListType" minOccurs="0"/>
@@ -44,8 +42,6 @@ import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertiesType;
 @XmlType(name = "", propOrder = {
     "repositoryId",
     "properties",
-    "sourceObjectId",
-    "targetObjectId",
     "applyPolicies",
     "addACEs",
     "removeACEs",
@@ -58,10 +54,6 @@ public class CreateRelationship {
     protected String repositoryId;
     @XmlElement(required = true)
     protected CmisPropertiesType properties;
-    @XmlElement(required = true)
-    protected String sourceObjectId;
-    @XmlElement(required = true)
-    protected String targetObjectId;
     @XmlElement(nillable = true)
     protected List<String> applyPolicies;
     @XmlElementRef(name = "addACEs", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
@@ -117,54 +109,6 @@ public class CreateRelationship {
      */
     public void setProperties(CmisPropertiesType value) {
         this.properties = value;
-    }
-
-    /**
-     * Gets the value of the sourceObjectId property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
-     */
-    public String getSourceObjectId() {
-        return sourceObjectId;
-    }
-
-    /**
-     * Sets the value of the sourceObjectId property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
-     */
-    public void setSourceObjectId(String value) {
-        this.sourceObjectId = value;
-    }
-
-    /**
-     * Gets the value of the targetObjectId property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
-     */
-    public String getTargetObjectId() {
-        return targetObjectId;
-    }
-
-    /**
-     * Sets the value of the targetObjectId property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
-     */
-    public void setTargetObjectId(String value) {
-        this.targetObjectId = value;
     }
 
     /**

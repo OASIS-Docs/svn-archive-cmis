@@ -34,7 +34,6 @@ public interface NavigationServicePort {
     /**
      * 
      * @param extension
-     * @param orderBy
      * @param includePathSegments
      * @param object
      * @param includeRelationships
@@ -67,8 +66,6 @@ public interface NavigationServicePort {
         String renditionFilter,
         @WebParam(name = "includePathSegments", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         Boolean includePathSegments,
-        @WebParam(name = "orderBy", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        String orderBy,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
         @WebParam(name = "object", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
@@ -160,6 +157,7 @@ public interface NavigationServicePort {
     /**
      * 
      * @param extension
+     * @param includePathSegments
      * @param object
      * @param includeRelationships
      * @param includeAllowableActions
@@ -188,6 +186,8 @@ public interface NavigationServicePort {
         EnumIncludeRelationships includeRelationships,
         @WebParam(name = "renditionFilter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String renditionFilter,
+        @WebParam(name = "includePathSegments", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        Boolean includePathSegments,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
         @WebParam(name = "object", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
@@ -201,7 +201,10 @@ public interface NavigationServicePort {
      * @param includePathSegments
      * @param objectId
      * @param parent
+     * @param includeRelationships
+     * @param includeAllowableActions
      * @param repositoryId
+     * @param renditionFilter
      * @param filter
      * @throws CmisException
      */
@@ -215,6 +218,12 @@ public interface NavigationServicePort {
         String objectId,
         @WebParam(name = "filter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String filter,
+        @WebParam(name = "includeAllowableActions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        Boolean includeAllowableActions,
+        @WebParam(name = "includeRelationships", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        EnumIncludeRelationships includeRelationships,
+        @WebParam(name = "renditionFilter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        String renditionFilter,
         @WebParam(name = "includePathSegments", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         Boolean includePathSegments,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)

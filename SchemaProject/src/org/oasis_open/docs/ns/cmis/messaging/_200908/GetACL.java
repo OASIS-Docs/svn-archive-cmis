@@ -22,7 +22,7 @@ import javax.xml.bind.annotation.XmlType;
  *       &lt;sequence>
  *         &lt;element name="repositoryId" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="objectId" type="{http://www.w3.org/2001/XMLSchema}string"/>
- *         &lt;element name="onlyBasicPermissions" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
+ *         &lt;element name="onlyBasicPermissions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
@@ -46,7 +46,8 @@ public class GetACL {
     protected String repositoryId;
     @XmlElement(required = true)
     protected String objectId;
-    protected boolean onlyBasicPermissions;
+    @XmlElementRef(name = "onlyBasicPermissions", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<Boolean> onlyBasicPermissions;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<CmisExtensionType> extension;
 
@@ -101,17 +102,25 @@ public class GetACL {
     /**
      * Gets the value of the onlyBasicPermissions property.
      * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     
      */
-    public boolean isOnlyBasicPermissions() {
+    public JAXBElement<Boolean> getOnlyBasicPermissions() {
         return onlyBasicPermissions;
     }
 
     /**
      * Sets the value of the onlyBasicPermissions property.
      * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     
      */
-    public void setOnlyBasicPermissions(boolean value) {
-        this.onlyBasicPermissions = value;
+    public void setOnlyBasicPermissions(JAXBElement<Boolean> value) {
+        this.onlyBasicPermissions = ((JAXBElement<Boolean> ) value);
     }
 
     /**

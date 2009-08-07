@@ -39,35 +39,11 @@ public class ObjectFactory {
     }
 
     /**
-     * Create an instance of {@link CmisACLCapabilityType }
+     * Create an instance of {@link CmisPropertyDefinitionType }
      * 
      */
-    public CmisACLCapabilityType createCmisACLCapabilityType() {
-        return new CmisACLCapabilityType();
-    }
-
-    /**
-     * Create an instance of {@link CmisPropertyStringDefinitionType }
-     * 
-     */
-    public CmisPropertyStringDefinitionType createCmisPropertyStringDefinitionType() {
-        return new CmisPropertyStringDefinitionType();
-    }
-
-    /**
-     * Create an instance of {@link CmisPropertyDecimal }
-     * 
-     */
-    public CmisPropertyDecimal createCmisPropertyDecimal() {
-        return new CmisPropertyDecimal();
-    }
-
-    /**
-     * Create an instance of {@link CmisPermissionDefinition }
-     * 
-     */
-    public CmisPermissionDefinition createCmisPermissionDefinition() {
-        return new CmisPermissionDefinition();
+    public CmisPropertyDefinitionType createCmisPropertyDefinitionType() {
+        return new CmisPropertyDefinitionType();
     }
 
     /**
@@ -79,46 +55,6 @@ public class ObjectFactory {
     }
 
     /**
-     * Create an instance of {@link CmisPropertiesType }
-     * 
-     */
-    public CmisPropertiesType createCmisPropertiesType() {
-        return new CmisPropertiesType();
-    }
-
-    /**
-     * Create an instance of {@link CmisPropertyDefinitionType }
-     * 
-     */
-    public CmisPropertyDefinitionType createCmisPropertyDefinitionType() {
-        return new CmisPropertyDefinitionType();
-    }
-
-    /**
-     * Create an instance of {@link CmisTypePolicyDefinitionType }
-     * 
-     */
-    public CmisTypePolicyDefinitionType createCmisTypePolicyDefinitionType() {
-        return new CmisTypePolicyDefinitionType();
-    }
-
-    /**
-     * Create an instance of {@link CmisPropertyUriDefinitionType }
-     * 
-     */
-    public CmisPropertyUriDefinitionType createCmisPropertyUriDefinitionType() {
-        return new CmisPropertyUriDefinitionType();
-    }
-
-    /**
-     * Create an instance of {@link CmisChoiceBoolean }
-     * 
-     */
-    public CmisChoiceBoolean createCmisChoiceBoolean() {
-        return new CmisChoiceBoolean();
-    }
-
-    /**
      * Create an instance of {@link CmisPropertyIdDefinitionType }
      * 
      */
@@ -127,11 +63,11 @@ public class ObjectFactory {
     }
 
     /**
-     * Create an instance of {@link CmisChoiceInteger }
+     * Create an instance of {@link CmisPropertyBooleanDefinitionType }
      * 
      */
-    public CmisChoiceInteger createCmisChoiceInteger() {
-        return new CmisChoiceInteger();
+    public CmisPropertyBooleanDefinitionType createCmisPropertyBooleanDefinitionType() {
+        return new CmisPropertyBooleanDefinitionType();
     }
 
     /**
@@ -143,131 +79,27 @@ public class ObjectFactory {
     }
 
     /**
-     * Create an instance of {@link CmisRenditionType }
+     * Create an instance of {@link CmisPropertyBoolean }
      * 
      */
-    public CmisRenditionType createCmisRenditionType() {
-        return new CmisRenditionType();
+    public CmisPropertyBoolean createCmisPropertyBoolean() {
+        return new CmisPropertyBoolean();
     }
 
     /**
-     * Create an instance of {@link CmisQueryType }
+     * Create an instance of {@link CmisPropertiesType }
      * 
      */
-    public CmisQueryType createCmisQueryType() {
-        return new CmisQueryType();
+    public CmisPropertiesType createCmisPropertiesType() {
+        return new CmisPropertiesType();
     }
 
     /**
-     * Create an instance of {@link CmisChangeEventType }
+     * Create an instance of {@link CmisChoiceBoolean }
      * 
      */
-    public CmisChangeEventType createCmisChangeEventType() {
-        return new CmisChangeEventType();
-    }
-
-    /**
-     * Create an instance of {@link CmisChoiceId }
-     * 
-     */
-    public CmisChoiceId createCmisChoiceId() {
-        return new CmisChoiceId();
-    }
-
-    /**
-     * Create an instance of {@link CmisChoiceDateTime }
-     * 
-     */
-    public CmisChoiceDateTime createCmisChoiceDateTime() {
-        return new CmisChoiceDateTime();
-    }
-
-    /**
-     * Create an instance of {@link CmisChoiceUri }
-     * 
-     */
-    public CmisChoiceUri createCmisChoiceUri() {
-        return new CmisChoiceUri();
-    }
-
-    /**
-     * Create an instance of {@link CmisAccessControlEntryType }
-     * 
-     */
-    public CmisAccessControlEntryType createCmisAccessControlEntryType() {
-        return new CmisAccessControlEntryType();
-    }
-
-    /**
-     * Create an instance of {@link CmisPropertyDateTime }
-     * 
-     */
-    public CmisPropertyDateTime createCmisPropertyDateTime() {
-        return new CmisPropertyDateTime();
-    }
-
-    /**
-     * Create an instance of {@link CmisRepositoryInfoType }
-     * 
-     */
-    public CmisRepositoryInfoType createCmisRepositoryInfoType() {
-        return new CmisRepositoryInfoType();
-    }
-
-    /**
-     * Create an instance of {@link CmisChoice }
-     * 
-     */
-    public CmisChoice createCmisChoice() {
-        return new CmisChoice();
-    }
-
-    /**
-     * Create an instance of {@link CmisChoiceString }
-     * 
-     */
-    public CmisChoiceString createCmisChoiceString() {
-        return new CmisChoiceString();
-    }
-
-    /**
-     * Create an instance of {@link CmisPropertyHtmlDefinitionType }
-     * 
-     */
-    public CmisPropertyHtmlDefinitionType createCmisPropertyHtmlDefinitionType() {
-        return new CmisPropertyHtmlDefinitionType();
-    }
-
-    /**
-     * Create an instance of {@link CmisPermissionMapping }
-     * 
-     */
-    public CmisPermissionMapping createCmisPermissionMapping() {
-        return new CmisPermissionMapping();
-    }
-
-    /**
-     * Create an instance of {@link CmisTypeDocumentDefinitionType }
-     * 
-     */
-    public CmisTypeDocumentDefinitionType createCmisTypeDocumentDefinitionType() {
-        return new CmisTypeDocumentDefinitionType();
-    }
-
-    /**
-     * Create an instance of {@link CmisPropertyInteger }
-     * 
-     */
-    public CmisPropertyInteger createCmisPropertyInteger() {
-        return new CmisPropertyInteger();
-    }
-
-    /**
-     * Create an instance of {@link CmisPropertyHtml }
-     * 
-     */
-    public CmisPropertyHtml createCmisPropertyHtml() {
-        return new CmisPropertyHtml();
+    public CmisChoiceBoolean createCmisChoiceBoolean() {
+        return new CmisChoiceBoolean();
     }
 
     /**
@@ -279,11 +111,19 @@ public class ObjectFactory {
     }
 
     /**
-     * Create an instance of {@link CmisAllowableActionsType }
+     * Create an instance of {@link CmisPropertyDecimal }
      * 
      */
-    public CmisAllowableActionsType createCmisAllowableActionsType() {
-        return new CmisAllowableActionsType();
+    public CmisPropertyDecimal createCmisPropertyDecimal() {
+        return new CmisPropertyDecimal();
+    }
+
+    /**
+     * Create an instance of {@link CmisPropertyUriDefinitionType }
+     * 
+     */
+    public CmisPropertyUriDefinitionType createCmisPropertyUriDefinitionType() {
+        return new CmisPropertyUriDefinitionType();
     }
 
     /**
@@ -295,11 +135,11 @@ public class ObjectFactory {
     }
 
     /**
-     * Create an instance of {@link CmisPropertyDateTimeDefinitionType }
+     * Create an instance of {@link CmisTypeDefinitionType }
      * 
      */
-    public CmisPropertyDateTimeDefinitionType createCmisPropertyDateTimeDefinitionType() {
-        return new CmisPropertyDateTimeDefinitionType();
+    public CmisTypeDefinitionType createCmisTypeDefinitionType() {
+        return new CmisTypeDefinitionType();
     }
 
     /**
@@ -319,27 +159,11 @@ public class ObjectFactory {
     }
 
     /**
-     * Create an instance of {@link CmisPropertyId }
+     * Create an instance of {@link CmisACLCapabilityType }
      * 
      */
-    public CmisPropertyId createCmisPropertyId() {
-        return new CmisPropertyId();
-    }
-
-    /**
-     * Create an instance of {@link CmisChoiceHtml }
-     * 
-     */
-    public CmisChoiceHtml createCmisChoiceHtml() {
-        return new CmisChoiceHtml();
-    }
-
-    /**
-     * Create an instance of {@link CmisAccessControlListType }
-     * 
-     */
-    public CmisAccessControlListType createCmisAccessControlListType() {
-        return new CmisAccessControlListType();
+    public CmisACLCapabilityType createCmisACLCapabilityType() {
+        return new CmisACLCapabilityType();
     }
 
     /**
@@ -351,43 +175,27 @@ public class ObjectFactory {
     }
 
     /**
-     * Create an instance of {@link CmisProperty }
+     * Create an instance of {@link CmisChoiceUri }
      * 
      */
-    public CmisProperty createCmisProperty() {
-        return new CmisProperty();
+    public CmisChoiceUri createCmisChoiceUri() {
+        return new CmisChoiceUri();
     }
 
     /**
-     * Create an instance of {@link CmisPropertyBoolean }
+     * Create an instance of {@link CmisChoiceInteger }
      * 
      */
-    public CmisPropertyBoolean createCmisPropertyBoolean() {
-        return new CmisPropertyBoolean();
+    public CmisChoiceInteger createCmisChoiceInteger() {
+        return new CmisChoiceInteger();
     }
 
     /**
-     * Create an instance of {@link CmisObjectType }
+     * Create an instance of {@link CmisChoiceDateTime }
      * 
      */
-    public CmisObjectType createCmisObjectType() {
-        return new CmisObjectType();
-    }
-
-    /**
-     * Create an instance of {@link CmisPropertyBooleanDefinitionType }
-     * 
-     */
-    public CmisPropertyBooleanDefinitionType createCmisPropertyBooleanDefinitionType() {
-        return new CmisPropertyBooleanDefinitionType();
-    }
-
-    /**
-     * Create an instance of {@link CmisTypeDefinitionType }
-     * 
-     */
-    public CmisTypeDefinitionType createCmisTypeDefinitionType() {
-        return new CmisTypeDefinitionType();
+    public CmisChoiceDateTime createCmisChoiceDateTime() {
+        return new CmisChoiceDateTime();
     }
 
     /**
@@ -399,11 +207,75 @@ public class ObjectFactory {
     }
 
     /**
-     * Create an instance of {@link CmisPropertyUri }
+     * Create an instance of {@link CmisObjectType }
      * 
      */
-    public CmisPropertyUri createCmisPropertyUri() {
-        return new CmisPropertyUri();
+    public CmisObjectType createCmisObjectType() {
+        return new CmisObjectType();
+    }
+
+    /**
+     * Create an instance of {@link CmisChoiceId }
+     * 
+     */
+    public CmisChoiceId createCmisChoiceId() {
+        return new CmisChoiceId();
+    }
+
+    /**
+     * Create an instance of {@link CmisProperty }
+     * 
+     */
+    public CmisProperty createCmisProperty() {
+        return new CmisProperty();
+    }
+
+    /**
+     * Create an instance of {@link CmisPropertyInteger }
+     * 
+     */
+    public CmisPropertyInteger createCmisPropertyInteger() {
+        return new CmisPropertyInteger();
+    }
+
+    /**
+     * Create an instance of {@link CmisRenditionType }
+     * 
+     */
+    public CmisRenditionType createCmisRenditionType() {
+        return new CmisRenditionType();
+    }
+
+    /**
+     * Create an instance of {@link CmisPropertyId }
+     * 
+     */
+    public CmisPropertyId createCmisPropertyId() {
+        return new CmisPropertyId();
+    }
+
+    /**
+     * Create an instance of {@link CmisRepositoryInfoType }
+     * 
+     */
+    public CmisRepositoryInfoType createCmisRepositoryInfoType() {
+        return new CmisRepositoryInfoType();
+    }
+
+    /**
+     * Create an instance of {@link CmisAllowableActionsType }
+     * 
+     */
+    public CmisAllowableActionsType createCmisAllowableActionsType() {
+        return new CmisAllowableActionsType();
+    }
+
+    /**
+     * Create an instance of {@link CmisPropertyDateTime }
+     * 
+     */
+    public CmisPropertyDateTime createCmisPropertyDateTime() {
+        return new CmisPropertyDateTime();
     }
 
     /**
@@ -412,6 +284,134 @@ public class ObjectFactory {
      */
     public CmisListOfIdsType createCmisListOfIdsType() {
         return new CmisListOfIdsType();
+    }
+
+    /**
+     * Create an instance of {@link CmisPropertyDateTimeDefinitionType }
+     * 
+     */
+    public CmisPropertyDateTimeDefinitionType createCmisPropertyDateTimeDefinitionType() {
+        return new CmisPropertyDateTimeDefinitionType();
+    }
+
+    /**
+     * Create an instance of {@link CmisPermissionDefinition }
+     * 
+     */
+    public CmisPermissionDefinition createCmisPermissionDefinition() {
+        return new CmisPermissionDefinition();
+    }
+
+    /**
+     * Create an instance of {@link CmisPropertyHtml }
+     * 
+     */
+    public CmisPropertyHtml createCmisPropertyHtml() {
+        return new CmisPropertyHtml();
+    }
+
+    /**
+     * Create an instance of {@link CmisChangeEventType }
+     * 
+     */
+    public CmisChangeEventType createCmisChangeEventType() {
+        return new CmisChangeEventType();
+    }
+
+    /**
+     * Create an instance of {@link CmisChoice }
+     * 
+     */
+    public CmisChoice createCmisChoice() {
+        return new CmisChoice();
+    }
+
+    /**
+     * Create an instance of {@link CmisChoiceString }
+     * 
+     */
+    public CmisChoiceString createCmisChoiceString() {
+        return new CmisChoiceString();
+    }
+
+    /**
+     * Create an instance of {@link CmisAccessControlListType }
+     * 
+     */
+    public CmisAccessControlListType createCmisAccessControlListType() {
+        return new CmisAccessControlListType();
+    }
+
+    /**
+     * Create an instance of {@link CmisPermissionMapping }
+     * 
+     */
+    public CmisPermissionMapping createCmisPermissionMapping() {
+        return new CmisPermissionMapping();
+    }
+
+    /**
+     * Create an instance of {@link CmisPropertyStringDefinitionType }
+     * 
+     */
+    public CmisPropertyStringDefinitionType createCmisPropertyStringDefinitionType() {
+        return new CmisPropertyStringDefinitionType();
+    }
+
+    /**
+     * Create an instance of {@link CmisChoiceHtml }
+     * 
+     */
+    public CmisChoiceHtml createCmisChoiceHtml() {
+        return new CmisChoiceHtml();
+    }
+
+    /**
+     * Create an instance of {@link CmisTypeDocumentDefinitionType }
+     * 
+     */
+    public CmisTypeDocumentDefinitionType createCmisTypeDocumentDefinitionType() {
+        return new CmisTypeDocumentDefinitionType();
+    }
+
+    /**
+     * Create an instance of {@link CmisPropertyUri }
+     * 
+     */
+    public CmisPropertyUri createCmisPropertyUri() {
+        return new CmisPropertyUri();
+    }
+
+    /**
+     * Create an instance of {@link CmisTypePolicyDefinitionType }
+     * 
+     */
+    public CmisTypePolicyDefinitionType createCmisTypePolicyDefinitionType() {
+        return new CmisTypePolicyDefinitionType();
+    }
+
+    /**
+     * Create an instance of {@link CmisAccessControlEntryType }
+     * 
+     */
+    public CmisAccessControlEntryType createCmisAccessControlEntryType() {
+        return new CmisAccessControlEntryType();
+    }
+
+    /**
+     * Create an instance of {@link CmisPropertyHtmlDefinitionType }
+     * 
+     */
+    public CmisPropertyHtmlDefinitionType createCmisPropertyHtmlDefinitionType() {
+        return new CmisPropertyHtmlDefinitionType();
+    }
+
+    /**
+     * Create an instance of {@link CmisQueryType }
+     * 
+     */
+    public CmisQueryType createCmisQueryType() {
+        return new CmisQueryType();
     }
 
     /**
