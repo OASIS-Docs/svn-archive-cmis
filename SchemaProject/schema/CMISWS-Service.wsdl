@@ -126,6 +126,12 @@
 	<message name="getAllowableActionsResponse">
 		<part name="parameters" element="cmism:getAllowableActionsResponse" />
 	</message>
+    <message name="getObjectRequest">
+        <part name="parameters" element="cmism:getObject" />
+    </message>
+    <message name="getObjectResponse">
+        <part name="parameters" element="cmism:getObjectResponse" />
+    </message>
 	<message name="getPropertiesRequest">
 		<part name="parameters" element="cmism:getProperties" />
 	</message>
@@ -361,6 +367,11 @@
 			<output message="cmisw:getAllowableActionsResponse" />
 			<fault message="cmisw:cmisException" name="cmisException" />
 		</operation>
+        <operation name="getObject">
+            <input message="cmisw:getObjectRequest" />
+            <output message="cmisw:getObjectResponse" />
+            <fault message="cmisw:cmisException" name="cmisException" />
+        </operation>
 		<operation name="getProperties">
 			<input message="cmisw:getPropertiesRequest" />
 			<output message="cmisw:getPropertiesResponse" />
@@ -700,6 +711,18 @@
 				<soap:fault name="cmisException" use="literal" />
 			</fault>
 		</operation>
+        <operation name="getObject">
+            <soap:operation soapAction="" />
+            <input>
+                <soap:body use="literal" />
+            </input>
+            <output>
+                <soap:body use="literal" />
+            </output>
+            <fault name="cmisException">
+                <soap:fault name="cmisException" use="literal" />
+            </fault>
+        </operation>
 		<operation name="getProperties">
 			<soap:operation soapAction="" />
 			<input>
