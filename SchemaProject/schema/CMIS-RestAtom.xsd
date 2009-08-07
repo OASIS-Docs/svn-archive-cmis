@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 	<!--
 		Common CMIS XSD
+		$Rev$
+		$Date$
+		$Author$
+		$HeadURL$
 	-->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-	elementFormDefault="qualified" targetNamespace="http://docs.oasis-open.org/ns/cmis/restatom/200908/"
+	elementFormDefault="qualified"
+	targetNamespace="http://docs.oasis-open.org/ns/cmis/restatom/200908/"
 	xmlns:atom="http://www.w3.org/2005/Atom" xmlns:xhtml="http://www.w3.org/1999/xhtml"
 	xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" xmlns:xjc="http://java.sun.com/xml/ns/jaxb/xjc"
 	jaxb:extensionBindingPrefixes="xjc" jaxb:version="2.1"
@@ -20,9 +25,17 @@
 		should be a member of enumRepositoryRelationship. However, it can be
 		extended, so not constrained.
 	-->
-	<xs:attribute name="repositoryRelationship" type="xs:string" />
 	<xs:attribute name="id" type="xs:string" />
-	<xs:attribute name="renditionType" type="xs:string" />
+	<xs:attribute name="renditionKind" type="xs:string">
+		<xs:annotation>
+			<xs:documentation>
+				This is the AtomPub extension attribute that will
+				be
+				used to specify the rendition kind of a link with relation
+				alternate if it is a CMIS Rendition.
+			</xs:documentation>
+		</xs:annotation>
+	</xs:attribute>
 
 	<xs:element name="repositoryInfo" type="cmis:cmisRepositoryInfoType">
 		<xs:annotation>
@@ -186,7 +199,8 @@
 			<xs:enumeration value="latest">
 				<xs:annotation>
 					<xs:documentation>
-						This is the same as major==false on getPropertiesOfLatestVersion
+						This is the same as major==false on
+						getPropertiesOfLatestVersion
 					</xs:documentation>
 				</xs:annotation>
 
@@ -194,7 +208,8 @@
 			<xs:enumeration value="latestmajor">
 				<xs:annotation>
 					<xs:documentation>
-						This is the same as major==true on getPropertiesOfLatestVersion
+						This is the same as major==true on
+						getPropertiesOfLatestVersion
 					</xs:documentation>
 				</xs:annotation>
 			</xs:enumeration>
@@ -221,11 +236,11 @@
 			<xs:enumeration value="first" />
 			<xs:enumeration value="last" />
 			<xs:enumeration value="next" />
-			<xs:enumeration value="prev" />
+			<xs:enumeration value="previous" />
 
 
 			<xs:enumeration
-				value="http://docs.oasis-open.org/ns/cmis/link/200901/allowableactions">
+				value="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions">
 				<xs:annotation>
 					<xs:appinfo>
 						<jaxb:typesafeEnumMember name="CMIS_ALLOWABLEACTIONS" />
@@ -234,7 +249,7 @@
 			</xs:enumeration>
 
 			<xs:enumeration
-				value="http://docs.oasis-open.org/ns/cmis/link/200901/relationships">
+				value="http://docs.oasis-open.org/ns/cmis/link/200908/relationships">
 				<xs:annotation>
 					<xs:appinfo>
 						<jaxb:typesafeEnumMember name="CMIS_RELATIONSHIPS" />
@@ -244,7 +259,7 @@
 
 
 			<xs:enumeration
-				value="http://docs.oasis-open.org/ns/cmis/link/200901/source">
+				value="http://docs.oasis-open.org/ns/cmis/link/200908/source">
 				<xs:annotation>
 					<xs:appinfo>
 						<jaxb:typesafeEnumMember name="CMIS_SOURCE" />
@@ -253,7 +268,7 @@
 			</xs:enumeration>
 
 			<xs:enumeration
-				value="http://docs.oasis-open.org/ns/cmis/link/200901/target">
+				value="http://docs.oasis-open.org/ns/cmis/link/200908/target">
 				<xs:annotation>
 					<xs:appinfo>
 						<jaxb:typesafeEnumMember name="CMIS_TARGET" />
@@ -262,7 +277,7 @@
 			</xs:enumeration>
 
 			<xs:enumeration
-				value="http://docs.oasis-open.org/ns/cmis/link/200901/policies">
+				value="http://docs.oasis-open.org/ns/cmis/link/200908/policies">
 				<xs:annotation>
 					<xs:appinfo>
 						<jaxb:typesafeEnumMember name="CMIS_POLICIES" />
@@ -270,7 +285,7 @@
 				</xs:annotation>
 			</xs:enumeration>
 
-			<xs:enumeration value="http://docs.oasis-open.org/ns/cmis/link/200901/acl">
+			<xs:enumeration value="http://docs.oasis-open.org/ns/cmis/link/200908/acl">
 				<xs:annotation>
 					<xs:appinfo>
 						<jaxb:typesafeEnumMember name="CMIS_ACL" />
@@ -281,7 +296,7 @@
 
 			<!--  changes -->
 			<xs:enumeration
-				value="http://docs.oasis-open.org/ns/cmis/link/200901/changes">
+				value="http://docs.oasis-open.org/ns/cmis/link/200908/changes">
 				<xs:annotation>
 					<xs:appinfo>
 						<jaxb:typesafeEnumMember name="CMIS_CHANGES" />
@@ -292,7 +307,7 @@
 
 			<!--  folder tree -->
 			<xs:enumeration
-				value="http://docs.oasis-open.org/ns/cmis/link/200901/foldertree">
+				value="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree">
 				<xs:annotation>
 					<xs:appinfo>
 						<jaxb:typesafeEnumMember name="CMIS_FOLDERTREE" />
@@ -304,16 +319,16 @@
 
 			<!--  types descendants -->
 			<xs:enumeration
-				value="http://docs.oasis-open.org/ns/cmis/link/200901/typesdescendants">
+				value="http://docs.oasis-open.org/ns/cmis/link/200908/typedescendants">
 				<xs:annotation>
 					<xs:appinfo>
-						<jaxb:typesafeEnumMember name="CMIS_TYPESDESCENDANTS" />
+						<jaxb:typesafeEnumMember name="CMIS_TYPEDESCENDANTS" />
 					</xs:appinfo>
 				</xs:annotation>
 			</xs:enumeration>
 
 			<xs:enumeration
-				value="http://docs.oasis-open.org/ns/cmis/link/200901/rootdescendants">
+				value="http://docs.oasis-open.org/ns/cmis/link/200908/rootdescendants">
 				<xs:annotation>
 					<xs:appinfo>
 						<jaxb:typesafeEnumMember name="CMIS_ROOTDESCENDANTS" />
