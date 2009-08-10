@@ -9,7 +9,6 @@ import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlAnyAttribute;
 import javax.xml.bind.annotation.XmlAnyElement;
-import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlType;
 import javax.xml.namespace.QName;
 import org.w3c.dom.Element;
@@ -31,7 +30,7 @@ import org.w3c.dom.Element;
  *         &lt;element name="changeEventInfo" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisChangeEventType" minOccurs="0"/>
  *         &lt;element name="acl" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisAccessControlListType" minOccurs="0"/>
  *         &lt;element name="exactACL" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
- *         &lt;element name="policyIds" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisListOfIdsType" maxOccurs="unbounded"/>
+ *         &lt;element name="policyIds" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisListOfIdsType" minOccurs="0"/>
  *         &lt;element name="rendition" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisRenditionType" maxOccurs="unbounded" minOccurs="0"/>
  *         &lt;any/>
  *       &lt;/sequence>
@@ -63,8 +62,7 @@ public class CmisObjectType {
     protected CmisChangeEventType changeEventInfo;
     protected CmisAccessControlListType acl;
     protected Boolean exactACL;
-    @XmlElement(required = true)
-    protected List<CmisListOfIdsType> policyIds;
+    protected CmisListOfIdsType policyIds;
     protected List<CmisRenditionType> rendition;
     @XmlAnyElement(lax = true)
     protected List<Object> any;
@@ -223,30 +221,25 @@ public class CmisObjectType {
     /**
      * Gets the value of the policyIds property.
      * 
-     * <p>
-     * This accessor method returns a reference to the live list,
-     * not a snapshot. Therefore any modification you make to the
-     * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the policyIds property.
-     * 
-     * <p>
-     * For example, to add a new item, do as follows:
-     * <pre>
-     *    getPolicyIds().add(newItem);
-     * </pre>
-     * 
-     * 
-     * <p>
-     * Objects of the following type(s) are allowed in the list
-     * {@link CmisListOfIdsType }
-     * 
-     * 
+     * @return
+     *     possible object is
+     *     {@link CmisListOfIdsType }
+     *     
      */
-    public List<CmisListOfIdsType> getPolicyIds() {
-        if (policyIds == null) {
-            policyIds = new ArrayList<CmisListOfIdsType>();
-        }
-        return this.policyIds;
+    public CmisListOfIdsType getPolicyIds() {
+        return policyIds;
+    }
+
+    /**
+     * Sets the value of the policyIds property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link CmisListOfIdsType }
+     *     
+     */
+    public void setPolicyIds(CmisListOfIdsType value) {
+        this.policyIds = value;
     }
 
     /**

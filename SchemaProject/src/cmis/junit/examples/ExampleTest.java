@@ -104,6 +104,16 @@ public class ExampleTest extends TestCase {
 	private static final String CS_MIMETYPE = "text/plain";
 
 	private static final String URL_BASE = "http://cmisexample.oasis-open.org/rep1/";
+	
+	private static boolean testFailed = false;
+
+	public static boolean isTestFailed() {
+		return testFailed;
+	}
+
+	public static void setTestFailed(boolean testFailed) {
+		ExampleTest.testFailed = testFailed;
+	}
 
 	public static final String MIMETYPE_QUERY = "application/cmisquery+xml";
 	public static final String MIMETYPE_ATOM = "application/atom+xml";
@@ -1709,9 +1719,15 @@ public class ExampleTest extends TestCase {
 
 	public <T> void writeOutput(String file, JAXBElement<T> element) {
 		FileOutputStream out = null;
-
+		boolean failed = ExampleTest.isTestFailed();
+		
+		// reset
+		ExampleTest.setTestFailed(false);
+		
+		String fname = "examples/" + file + ".xml";
+		
 		try {
-			out = new FileOutputStream("examples/" + file + ".xml", false);
+			out = new FileOutputStream(fname, false);
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 			return;
@@ -1724,7 +1740,21 @@ public class ExampleTest extends TestCase {
 			marshaller.marshal(element, out);
 		} catch (JAXBException e) {
 			e.printStackTrace();
+			assertTrue(false);
 		}
+		
+		try {
+			CMISValidator cv = new CMISValidator("schema");
+			cv.validate(fname);
+			
+			assertFalse(ExampleTest.isTestFailed());
+			
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		ExampleTest.setTestFailed(failed);
 	}
 
 }

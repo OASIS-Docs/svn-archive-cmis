@@ -206,7 +206,7 @@
 
 			<!-- Applied Policy IDs -->
 			<xs:element name="policyIds" type="cmis:cmisListOfIdsType"
-				minOccurs="1" maxOccurs="unbounded" />
+				minOccurs="0" maxOccurs="1" />
 
 			<!--  Rendition -->
 			<xs:element name="rendition" type="cmis:cmisRenditionType"

@@ -42,6 +42,8 @@ import org.w3c.dom.Element;
  *         &lt;element name="changesIncomplete" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="supportedBaseTypes" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}enumBaseObjectTypeIds" maxOccurs="unbounded" minOccurs="0"/>
  *         &lt;element name="changesOnType" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}enumBaseObjectTypeIds" maxOccurs="unbounded" minOccurs="0"/>
+ *         &lt;element name="principalAnonymous" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         &lt;element name="principalAnyone" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;any/>
  *       &lt;/sequence>
  *       &lt;attGroup ref="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisUndefinedAttribute"/>
@@ -69,6 +71,8 @@ import org.w3c.dom.Element;
     "changesIncomplete",
     "supportedBaseTypes",
     "changesOnType",
+    "principalAnonymous",
+    "principalAnyone",
     "any"
 })
 public class CmisRepositoryInfoType {
@@ -98,6 +102,8 @@ public class CmisRepositoryInfoType {
     protected Boolean changesIncomplete;
     protected List<EnumBaseObjectTypeIds> supportedBaseTypes;
     protected List<EnumBaseObjectTypeIds> changesOnType;
+    protected String principalAnonymous;
+    protected String principalAnyone;
     @XmlAnyElement(lax = true)
     protected List<Object> any;
     @XmlAnyAttribute
@@ -471,6 +477,54 @@ public class CmisRepositoryInfoType {
             changesOnType = new ArrayList<EnumBaseObjectTypeIds>();
         }
         return this.changesOnType;
+    }
+
+    /**
+     * Gets the value of the principalAnonymous property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getPrincipalAnonymous() {
+        return principalAnonymous;
+    }
+
+    /**
+     * Sets the value of the principalAnonymous property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setPrincipalAnonymous(String value) {
+        this.principalAnonymous = value;
+    }
+
+    /**
+     * Gets the value of the principalAnyone property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getPrincipalAnyone() {
+        return principalAnyone;
+    }
+
+    /**
+     * Sets the value of the principalAnyone property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setPrincipalAnyone(String value) {
+        this.principalAnyone = value;
     }
 
     /**
