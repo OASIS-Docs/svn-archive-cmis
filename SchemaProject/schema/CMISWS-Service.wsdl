@@ -132,12 +132,12 @@
 	<message name="getAllowableActionsResponse">
 		<part name="parameters" element="cmism:getAllowableActionsResponse" />
 	</message>
-    <message name="getObjectRequest">
-        <part name="parameters" element="cmism:getObject" />
-    </message>
-    <message name="getObjectResponse">
-        <part name="parameters" element="cmism:getObjectResponse" />
-    </message>
+	<message name="getObjectRequest">
+		<part name="parameters" element="cmism:getObject" />
+	</message>
+	<message name="getObjectResponse">
+		<part name="parameters" element="cmism:getObjectResponse" />
+	</message>
 	<message name="getPropertiesRequest">
 		<part name="parameters" element="cmism:getProperties" />
 	</message>
@@ -270,6 +270,12 @@
 	<message name="checkInResponse">
 		<part name="parameters" element="cmism:checkInResponse" />
 	</message>
+	<message name="getObjectOfLatestVersionRequest">
+		<part name="parameters" element="cmism:getObjectOfLatestVersion" />
+	</message>
+	<message name="getObjectOfLatestVersionResponse">
+		<part name="parameters" element="cmism:getObjectOfLatestVersionResponse" />
+	</message>	
 	<message name="getPropertiesOfLatestVersionRequest">
 		<part name="parameters" element="cmism:getPropertiesOfLatestVersion" />
 	</message>
@@ -373,11 +379,11 @@
 			<output message="cmisw:getAllowableActionsResponse" />
 			<fault message="cmisw:cmisException" name="cmisException" />
 		</operation>
-        <operation name="getObject">
-            <input message="cmisw:getObjectRequest" />
-            <output message="cmisw:getObjectResponse" />
-            <fault message="cmisw:cmisException" name="cmisException" />
-        </operation>
+		<operation name="getObject">
+			<input message="cmisw:getObjectRequest" />
+			<output message="cmisw:getObjectResponse" />
+			<fault message="cmisw:cmisException" name="cmisException" />
+		</operation>
 		<operation name="getProperties">
 			<input message="cmisw:getPropertiesRequest" />
 			<output message="cmisw:getPropertiesResponse" />
@@ -495,6 +501,11 @@
 		<operation name="checkIn">
 			<input message="cmisw:checkInRequest" />
 			<output message="cmisw:checkInResponse" />
+			<fault message="cmisw:cmisException" name="cmisException" />
+		</operation>
+		<operation name="getObjectOfLatestVersion">
+			<input message="cmisw:getObjectOfLatestVersionRequest" />
+			<output message="cmisw:getObjectOfLatestVersionResponse" />
 			<fault message="cmisw:cmisException" name="cmisException" />
 		</operation>
 		<operation name="getPropertiesOfLatestVersion">
@@ -717,18 +728,18 @@
 				<soap:fault name="cmisException" use="literal" />
 			</fault>
 		</operation>
-        <operation name="getObject">
-            <soap:operation soapAction="" />
-            <input>
-                <soap:body use="literal" />
-            </input>
-            <output>
-                <soap:body use="literal" />
-            </output>
-            <fault name="cmisException">
-                <soap:fault name="cmisException" use="literal" />
-            </fault>
-        </operation>
+		<operation name="getObject">
+			<soap:operation soapAction="" />
+			<input>
+				<soap:body use="literal" />
+			</input>
+			<output>
+				<soap:body use="literal" />
+			</output>
+			<fault name="cmisException">
+				<soap:fault name="cmisException" use="literal" />
+			</fault>
+		</operation>
 		<operation name="getProperties">
 			<soap:operation soapAction="" />
 			<input>
@@ -998,6 +1009,18 @@
 			</fault>
 		</operation>
 		<operation name="checkIn">
+			<soap:operation soapAction="" />
+			<input>
+				<soap:body use="literal" />
+			</input>
+			<output>
+				<soap:body use="literal" />
+			</output>
+			<fault name="cmisException">
+				<soap:fault name="cmisException" use="literal" />
+			</fault>
+		</operation>
+		<operation name="getObjectOfLatestVersion">
 			<soap:operation soapAction="" />
 			<input>
 				<soap:body use="literal" />
