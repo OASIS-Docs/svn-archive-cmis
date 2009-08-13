@@ -22,7 +22,7 @@ import javax.xml.bind.annotation.XmlType;
  *   &lt;complexContent>
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
- *         &lt;element name="object" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisObjectInFolderContainerType" maxOccurs="unbounded" minOccurs="0"/>
+ *         &lt;element name="object" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisObjectInFolderType" maxOccurs="unbounded" minOccurs="0"/>
  *         &lt;element name="hasMoreItems" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
  *         &lt;element name="numItems" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
@@ -44,7 +44,7 @@ import javax.xml.bind.annotation.XmlType;
 @XmlRootElement(name = "getChildrenResponse")
 public class GetChildrenResponse {
 
-    protected List<CmisObjectInFolderContainerType> object;
+    protected List<CmisObjectInFolderType> object;
     protected boolean hasMoreItems;
     protected BigInteger numItems;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
@@ -68,13 +68,13 @@ public class GetChildrenResponse {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link CmisObjectInFolderContainerType }
+     * {@link CmisObjectInFolderType }
      * 
      * 
      */
-    public List<CmisObjectInFolderContainerType> getObject() {
+    public List<CmisObjectInFolderType> getObject() {
         if (object == null) {
-            object = new ArrayList<CmisObjectInFolderContainerType>();
+            object = new ArrayList<CmisObjectInFolderType>();
         }
         return this.object;
     }

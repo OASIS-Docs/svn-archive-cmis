@@ -112,8 +112,8 @@
 
 	<xs:simpleType name="enumUriTemplateType">
 		<xs:restriction base="xs:string">
-			<xs:enumeration value="entrybyid" />
-			<xs:enumeration value="folderbypath" />
+			<xs:enumeration value="objectbyid" />
+			<xs:enumeration value="objectbypath" />
 			<xs:enumeration value="query" />
 		</xs:restriction>
 	</xs:simpleType>

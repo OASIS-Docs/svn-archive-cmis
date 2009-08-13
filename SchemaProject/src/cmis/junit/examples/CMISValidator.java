@@ -3,8 +3,6 @@ package cmis.junit.examples;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.List;
 
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
@@ -29,14 +27,27 @@ public class CMISValidator {
 			"CMIS-Core.xsd", "CMIS-Messaging.xsd", "ATOM.xsd", "APP.xsd",
 			"CMIS-RestAtom.xsd" };
 
+	/**
+	 * Main.
+	 */
+	public static void main(String[] args) {
+		// check args
+		if (args.length < 1) {
+			System.out.println(CMISValidator.class.getName()
+					+ " <schema directory> [file or directory to check]");
+			return;
+		}
+
+	}
+
 	private Schema fSchema;
+
 	private DocumentBuilder fDocBuilder;
 
 	/**
 	 * Constructor.
 	 */
-	public CMISValidator(String schemaDir)
-			throws Exception {
+	public CMISValidator(String schemaDir) throws Exception {
 		// load schema files
 		Source[] sources = new Source[SCHEMA_FILES.length];
 
@@ -86,12 +97,12 @@ public class CMISValidator {
 	}
 
 	/**
-	 * Validates a single file.
+	 * Validates a string.
 	 */
 	public void validate(String fname) {
-		
+
 		File file = new File(fname);
-		
+
 		System.out.println("----------------------------------------------");
 		System.out.println("File: " + file.getName());
 
@@ -103,16 +114,4 @@ public class CMISValidator {
 		}
 	}
 
-	/**
-	 * Main.
-	 */
-	public static void main(String[] args) {
-		// check args
-		if (args.length < 1) {
-			System.out.println(CMISValidator.class.getName()
-					+ " <schema directory> [file or directory to check]");
-			return;
-		}
-
-	}
 }

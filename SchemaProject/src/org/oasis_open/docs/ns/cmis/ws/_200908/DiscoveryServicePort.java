@@ -23,8 +23,8 @@ import org.oasis_open.docs.ns.cmis.messaging._200908.CmisExtensionType;
  */
 @WebService(name = "DiscoveryServicePort", targetNamespace = "http://docs.oasis-open.org/ns/cmis/ws/200908/")
 @XmlSeeAlso({
-    org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory.class,
-    org.oasis_open.docs.ns.cmis.messaging._200908.ObjectFactory.class
+    org.oasis_open.docs.ns.cmis.messaging._200908.ObjectFactory.class,
+    org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory.class
 })
 public interface DiscoveryServicePort {
 
@@ -55,16 +55,16 @@ public interface DiscoveryServicePort {
         String statement,
         @WebParam(name = "searchAllVersions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         Boolean searchAllVersions,
-        @WebParam(name = "maxItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        BigInteger maxItems,
-        @WebParam(name = "skipCount", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        BigInteger skipCount,
         @WebParam(name = "includeAllowableActions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         Boolean includeAllowableActions,
         @WebParam(name = "includeRelationships", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         EnumIncludeRelationships includeRelationships,
         @WebParam(name = "renditionFilter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String renditionFilter,
+        @WebParam(name = "maxItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        BigInteger maxItems,
+        @WebParam(name = "skipCount", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        BigInteger skipCount,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
         @WebParam(name = "object", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
@@ -79,6 +79,7 @@ public interface DiscoveryServicePort {
     /**
      * 
      * @param extension
+     * @param includePolicyIds
      * @param hasMoreItems
      * @param changeToken
      * @param includeProperties
@@ -87,7 +88,6 @@ public interface DiscoveryServicePort {
      * @param repositoryId
      * @param filter
      * @param numItems
-     * @param includePolicies
      * @param includeACL
      * @throws CmisException
      */
@@ -99,16 +99,16 @@ public interface DiscoveryServicePort {
         String repositoryId,
         @WebParam(name = "changeToken", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
         Holder<String> changeToken,
-        @WebParam(name = "maxItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        BigInteger maxItems,
-        @WebParam(name = "includeACL", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        Boolean includeACL,
-        @WebParam(name = "includePolicies", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        Boolean includePolicies,
         @WebParam(name = "includeProperties", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         Boolean includeProperties,
         @WebParam(name = "filter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String filter,
+        @WebParam(name = "includePolicyIds", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        Boolean includePolicyIds,
+        @WebParam(name = "includeACL", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        Boolean includeACL,
+        @WebParam(name = "maxItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        BigInteger maxItems,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
         @WebParam(name = "changedObject", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)

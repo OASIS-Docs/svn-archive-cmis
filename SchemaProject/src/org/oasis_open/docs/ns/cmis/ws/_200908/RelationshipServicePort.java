@@ -11,7 +11,6 @@ import javax.xml.ws.Holder;
 import javax.xml.ws.RequestWrapper;
 import javax.xml.ws.ResponseWrapper;
 import org.oasis_open.docs.ns.cmis.core._200908.CmisObjectType;
-import org.oasis_open.docs.ns.cmis.core._200908.EnumIncludeRelationships;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumRelationshipDirection;
 import org.oasis_open.docs.ns.cmis.messaging._200908.CmisExtensionType;
 
@@ -24,8 +23,8 @@ import org.oasis_open.docs.ns.cmis.messaging._200908.CmisExtensionType;
  */
 @WebService(name = "RelationshipServicePort", targetNamespace = "http://docs.oasis-open.org/ns/cmis/ws/200908/")
 @XmlSeeAlso({
-    org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory.class,
-    org.oasis_open.docs.ns.cmis.messaging._200908.ObjectFactory.class
+    org.oasis_open.docs.ns.cmis.messaging._200908.ObjectFactory.class,
+    org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory.class
 })
 public interface RelationshipServicePort {
 
@@ -34,7 +33,6 @@ public interface RelationshipServicePort {
      * 
      * @param direction
      * @param object
-     * @param includeRelationships
      * @param repositoryId
      * @param skipCount
      * @param includeSubRelationshipTypes
@@ -66,8 +64,6 @@ public interface RelationshipServicePort {
         String filter,
         @WebParam(name = "includeAllowableActions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         Boolean includeAllowableActions,
-        @WebParam(name = "includeRelationships", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        EnumIncludeRelationships includeRelationships,
         @WebParam(name = "maxItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         BigInteger maxItems,
         @WebParam(name = "skipCount", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")

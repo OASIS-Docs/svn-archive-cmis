@@ -23,11 +23,11 @@ import javax.xml.bind.annotation.XmlType;
  *       &lt;sequence>
  *         &lt;element name="repositoryId" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="changeToken" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
- *         &lt;element name="maxItems" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
- *         &lt;element name="includeACL" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
- *         &lt;element name="includePolicies" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="includeProperties" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="filter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         &lt;element name="includePolicyIds" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
+ *         &lt;element name="includeACL" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
+ *         &lt;element name="maxItems" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
@@ -41,11 +41,11 @@ import javax.xml.bind.annotation.XmlType;
 @XmlType(name = "", propOrder = {
     "repositoryId",
     "changeToken",
-    "maxItems",
-    "includeACL",
-    "includePolicies",
     "includeProperties",
     "filter",
+    "includePolicyIds",
+    "includeACL",
+    "maxItems",
     "extension"
 })
 @XmlRootElement(name = "getContentChanges")
@@ -54,15 +54,15 @@ public class GetContentChanges {
     @XmlElement(required = true)
     protected String repositoryId;
     protected String changeToken;
-    @XmlElementRef(name = "maxItems", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
-    protected JAXBElement<BigInteger> maxItems;
-    @XmlElementRef(name = "includeACL", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
-    protected JAXBElement<Boolean> includeACL;
-    @XmlElementRef(name = "includePolicies", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
-    protected JAXBElement<Boolean> includePolicies;
     @XmlElementRef(name = "includeProperties", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<Boolean> includeProperties;
     protected String filter;
+    @XmlElementRef(name = "includePolicyIds", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<Boolean> includePolicyIds;
+    @XmlElementRef(name = "includeACL", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<Boolean> includeACL;
+    @XmlElementRef(name = "maxItems", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<BigInteger> maxItems;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<CmisExtensionType> extension;
 
@@ -115,78 +115,6 @@ public class GetContentChanges {
     }
 
     /**
-     * Gets the value of the maxItems property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link JAXBElement }{@code <}{@link BigInteger }{@code >}
-     *     
-     */
-    public JAXBElement<BigInteger> getMaxItems() {
-        return maxItems;
-    }
-
-    /**
-     * Sets the value of the maxItems property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link JAXBElement }{@code <}{@link BigInteger }{@code >}
-     *     
-     */
-    public void setMaxItems(JAXBElement<BigInteger> value) {
-        this.maxItems = ((JAXBElement<BigInteger> ) value);
-    }
-
-    /**
-     * Gets the value of the includeACL property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
-     *     
-     */
-    public JAXBElement<Boolean> getIncludeACL() {
-        return includeACL;
-    }
-
-    /**
-     * Sets the value of the includeACL property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
-     *     
-     */
-    public void setIncludeACL(JAXBElement<Boolean> value) {
-        this.includeACL = ((JAXBElement<Boolean> ) value);
-    }
-
-    /**
-     * Gets the value of the includePolicies property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
-     *     
-     */
-    public JAXBElement<Boolean> getIncludePolicies() {
-        return includePolicies;
-    }
-
-    /**
-     * Sets the value of the includePolicies property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
-     *     
-     */
-    public void setIncludePolicies(JAXBElement<Boolean> value) {
-        this.includePolicies = ((JAXBElement<Boolean> ) value);
-    }
-
-    /**
      * Gets the value of the includeProperties property.
      * 
      * @return
@@ -232,6 +160,78 @@ public class GetContentChanges {
      */
     public void setFilter(String value) {
         this.filter = value;
+    }
+
+    /**
+     * Gets the value of the includePolicyIds property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     
+     */
+    public JAXBElement<Boolean> getIncludePolicyIds() {
+        return includePolicyIds;
+    }
+
+    /**
+     * Sets the value of the includePolicyIds property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     
+     */
+    public void setIncludePolicyIds(JAXBElement<Boolean> value) {
+        this.includePolicyIds = ((JAXBElement<Boolean> ) value);
+    }
+
+    /**
+     * Gets the value of the includeACL property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     
+     */
+    public JAXBElement<Boolean> getIncludeACL() {
+        return includeACL;
+    }
+
+    /**
+     * Sets the value of the includeACL property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     
+     */
+    public void setIncludeACL(JAXBElement<Boolean> value) {
+        this.includeACL = ((JAXBElement<Boolean> ) value);
+    }
+
+    /**
+     * Gets the value of the maxItems property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link BigInteger }{@code >}
+     *     
+     */
+    public JAXBElement<BigInteger> getMaxItems() {
+        return maxItems;
+    }
+
+    /**
+     * Sets the value of the maxItems property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link BigInteger }{@code >}
+     *     
+     */
+    public void setMaxItems(JAXBElement<BigInteger> value) {
+        this.maxItems = ((JAXBElement<BigInteger> ) value);
     }
 
     /**

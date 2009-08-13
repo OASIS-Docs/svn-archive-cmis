@@ -9,7 +9,6 @@ import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElementRef;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
-import org.oasis_open.docs.ns.cmis.core._200908.CmisObjectType;
 
 
 /**
@@ -22,7 +21,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.CmisObjectType;
  *   &lt;complexContent>
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
- *         &lt;element name="object" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisObjectType" maxOccurs="unbounded" minOccurs="0"/>
+ *         &lt;element name="object" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisObjectInFolderContainerType" maxOccurs="unbounded" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
@@ -40,7 +39,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.CmisObjectType;
 @XmlRootElement(name = "getFolderTreeResponse")
 public class GetFolderTreeResponse {
 
-    protected List<CmisObjectType> object;
+    protected List<CmisObjectInFolderContainerType> object;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<CmisExtensionType> extension;
 
@@ -62,13 +61,13 @@ public class GetFolderTreeResponse {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link CmisObjectType }
+     * {@link CmisObjectInFolderContainerType }
      * 
      * 
      */
-    public List<CmisObjectType> getObject() {
+    public List<CmisObjectInFolderContainerType> getObject() {
         if (object == null) {
-            object = new ArrayList<CmisObjectType>();
+            object = new ArrayList<CmisObjectInFolderContainerType>();
         }
         return this.object;
     }

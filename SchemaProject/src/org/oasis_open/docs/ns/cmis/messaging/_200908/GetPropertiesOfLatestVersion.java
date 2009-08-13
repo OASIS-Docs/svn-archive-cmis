@@ -21,7 +21,7 @@ import javax.xml.bind.annotation.XmlType;
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
  *         &lt;element name="repositoryId" type="{http://www.w3.org/2001/XMLSchema}string"/>
- *         &lt;element name="versionSeriesId" type="{http://www.w3.org/2001/XMLSchema}string"/>
+ *         &lt;element name="objectId" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="major" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
  *         &lt;element name="filter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="includeAllowableActions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
@@ -37,7 +37,7 @@ import javax.xml.bind.annotation.XmlType;
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
     "repositoryId",
-    "versionSeriesId",
+    "objectId",
     "major",
     "filter",
     "includeAllowableActions",
@@ -49,7 +49,7 @@ public class GetPropertiesOfLatestVersion {
     @XmlElement(required = true)
     protected String repositoryId;
     @XmlElement(required = true)
-    protected String versionSeriesId;
+    protected String objectId;
     protected boolean major;
     @XmlElementRef(name = "filter", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<String> filter;
@@ -83,27 +83,27 @@ public class GetPropertiesOfLatestVersion {
     }
 
     /**
-     * Gets the value of the versionSeriesId property.
+     * Gets the value of the objectId property.
      * 
      * @return
      *     possible object is
      *     {@link String }
      *     
      */
-    public String getVersionSeriesId() {
-        return versionSeriesId;
+    public String getObjectId() {
+        return objectId;
     }
 
     /**
-     * Sets the value of the versionSeriesId property.
+     * Sets the value of the objectId property.
      * 
      * @param value
      *     allowed object is
      *     {@link String }
      *     
      */
-    public void setVersionSeriesId(String value) {
-        this.versionSeriesId = value;
+    public void setObjectId(String value) {
+        this.objectId = value;
     }
 
     /**

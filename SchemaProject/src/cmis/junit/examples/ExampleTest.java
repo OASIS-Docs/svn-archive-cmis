@@ -5,10 +5,18 @@ package cmis.junit.examples;
 
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.io.StringWriter;
+import java.io.UnsupportedEncodingException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.GregorianCalendar;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 import java.util.UUID;
 
 import javax.xml.bind.JAXBContext;
@@ -23,6 +31,9 @@ import javax.xml.namespace.QName;
 
 import junit.framework.TestCase;
 
+import org.oasis_open.docs.ns.cmis.core._200908.CmisAccessControlEntryType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisAccessControlListType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisAccessControlPrincipalType;
 import org.oasis_open.docs.ns.cmis.core._200908.CmisAllowableActionsType;
 import org.oasis_open.docs.ns.cmis.core._200908.CmisChangeEventType;
 import org.oasis_open.docs.ns.cmis.core._200908.CmisChoiceString;
@@ -50,6 +61,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.CmisTypeFolderDefinitionType;
 import org.oasis_open.docs.ns.cmis.core._200908.CmisTypePolicyDefinitionType;
 import org.oasis_open.docs.ns.cmis.core._200908.CmisTypeRelationshipDefinitionType;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumBaseObjectTypeIds;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumBasicPermissions;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumCapabilityACL;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumCapabilityChanges;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumCapabilityContentStreamUpdates;
@@ -87,36 +99,36 @@ import org.w3._2007.app.AppWorkspaceType;
  * 
  */
 public class ExampleTest extends TestCase {
+	// TODO validate cmis:path is present
+
+	private static enum cmisFeedTypes {
+		FOLDERCHILDREN, FOLDERDESCENDANTS, FOLDERTREE, QUERY, CHECKEDOUT, UNFILED, TYPECHILDREN, TYPEDESCENDANTS, POLICIES, ALLVERSIONS, CHANGELOG, OBJECTPARENTS
+	}
 
 	private static final String _CORE = "org.oasis_open.docs.ns.cmis.core._200908";
 	private static final String _MSG = "org.oasis_open.docs.ns.cmis.messaging._200908";
 	private static final String _RA = "org.oasis_open.docs.ns.cmis.restatom._200908";
 	private static final String _ATOM = "org.w3._2005.atom";
+
 	private static final String _APP = "org.w3._2007.app";
 
 	private static BigDecimal _CMIS_VERSION = BigDecimal.valueOf(0.62);
-
 	private static final String AUTHOR_NAME = "Al Brown";
 	private static final String AUTHOR_EMAIL = "albertcbrown@us.ibm.com";
-	private static final String AUTHOR_URI = "http://www.ibm.com/";
 
+	private static final String AUTHOR_URI = "http://www.ibm.com/";
 	private static final String CS_LENGTH = "4123";
+
 	private static final String CS_MIMETYPE = "text/plain";
 
 	private static final String URL_BASE = "http://cmisexample.oasis-open.org/rep1/";
-	
+
 	private static boolean testFailed = false;
 
-	public static boolean isTestFailed() {
-		return testFailed;
-	}
-
-	public static void setTestFailed(boolean testFailed) {
-		ExampleTest.testFailed = testFailed;
-	}
-
 	public static final String MIMETYPE_QUERY = "application/cmisquery+xml";
+
 	public static final String MIMETYPE_ATOM = "application/atom+xml";
+
 	public static final String MIMETYPE_ATOMENTRY = "application/atom+xml;type=entry";
 	public static final String MIMETYPE_ALLOWABLEACTIONS = "application/cmis+xml;type=allowableActions";
 	public static final String MIMETYPE_ATOMFEED = "application/atom+xml;type=feed";
@@ -125,9 +137,33 @@ public class ExampleTest extends TestCase {
 	public static final String MIMETYPE_TEXT = "text/plain";
 	public static final String MIMETYPE_HTML = "text/html";
 	public static final String MIMETYPE_CMISTREE = "application/cmistree+xml";
+	public static final String MIMETYPE_CMISATOM = "application/cmisatom+xml";
 	public static final String MIMETYPE_CMISACL = "application/cmisacl+xml";
+	public static final String MIMETYPE_CMISQUERY = "application/cmisquery+xml";
 	private static String _PRODUCT_NAME = "CMIS Prototype for VendorX";
 	private static String _PRODUCT_VERSION = _CMIS_VERSION.toString();
+
+	private static String convertElementToString(JAXBElement request) {
+		String buf = null;
+		StringWriter writer = null;
+
+		if (marshaller == null) {
+			getMarshaller();
+		}
+
+		try {
+			if (request != null) {
+				writer = new StringWriter();
+				marshaller.marshal(request, writer);
+				buf = writer.toString();
+			}
+		} catch (JAXBException e) {
+			e.printStackTrace();
+			assertTrue(false);
+		}
+
+		return buf;
+	}
 
 	public static CmisAllowableActionsType getAllowableActions(
 			EnumBaseObjectTypeIds ot) {
@@ -257,34 +293,6 @@ public class ExampleTest extends TestCase {
 		return atc;
 	}
 
-	private AppCollectionType getCollectionType(EnumCollectionType cType,
-			String title, String href) {
-		AppCollectionType act = new AppCollectionType();
-
-		act.getAny().add(raFactory.createCollectionType(cType.value()));
-
-		// act.setCollectionType(cType);
-		act.setHref(href);
-		act.setTitle(getAtomText(title, "text"));
-
-		switch (cType) {
-		case CHECKEDOUT:
-			act.getAccept().add(MIMETYPE_ATOMENTRY);
-			break;
-		case QUERY:
-			act.getAccept().add(MIMETYPE_QUERY);
-			break;
-		case ROOT:
-			break;
-		case TYPES:
-			break;
-		case UNFILED:
-			act.getAccept().add(MIMETYPE_ATOMENTRY);
-		}
-
-		return act;
-	}
-
 	private static void getMarshaller() {
 		try {
 			jaxbContext = JAXBContext.newInstance(JAXB_PACKAGE_LIST);
@@ -307,7 +315,6 @@ public class ExampleTest extends TestCase {
 			}
 
 		} catch (JAXBException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 
@@ -358,11 +365,10 @@ public class ExampleTest extends TestCase {
 		return p;
 	}
 
-	private static CmisPropertyString getPropertyString(String pName,
-			String v) {
+	private static CmisPropertyString getPropertyString(String pName, String v) {
 		return getPropertyString(pName, pName, v);
 	}
-			
+
 	private static CmisPropertyString getPropertyString(String pName,
 			String pdId, String v) {
 		CmisPropertyString p = new CmisPropertyString();
@@ -405,6 +411,146 @@ public class ExampleTest extends TestCase {
 		return cqt;
 	}
 
+	public static boolean isTestFailed() {
+		return testFailed;
+	}
+
+	public static void setTestFailed(boolean testFailed) {
+		ExampleTest.testFailed = testFailed;
+	}
+
+	private static void writePOSTRequest(String file, String uri,
+			Map<String, String> headers, String request) {
+		StringBuffer sb = new StringBuffer();
+
+		/*
+		 * POST /edit/ HTTP/1.1
+		 * Host: example.org
+		 * User-Agent: Thingio/1.0
+		 * Authorization: Basic ZGFmZnk6c2VjZXJldA==
+		 * Content-Type: application/atom+xml;type=entry
+		 * Content-Length: nnn
+		 * Slug: First Post
+		 * 
+		 * <?xml version="1.0"?>
+		 * <entry xmlns="http://www.w3.org/2005/Atom">
+		 * <title>Atom-Powered Robots Run Amok</title>
+		 * <id>urn:uuid:1225c695-cfb8-4ebb-aaaa-80da344efa6a</id>
+		 * <updated>2003-12-13T18:30:02Z</updated>
+		 * <author><name>John Doe</name></author>
+		 * <content>Some text.</content>
+		 * </entry>
+		 */
+
+		sb.append("POST " + uri + " HTTP/1.1");
+		sb.append("\n");
+		sb.append("Host: example.org\n");
+
+		if (headers != null) {
+			Iterator<String> it = headers.keySet().iterator();
+			while (it.hasNext()) {
+				String key = it.next();
+				sb.append(key + ": " + headers.get(key) + "\n");
+			}
+		}
+
+		sb.append("\n\n" + request);
+		sb.append("\n");
+
+		String fname = "examples/" + file + ".xml";
+
+		FileOutputStream fos = null;
+		OutputStreamWriter out = null;
+
+		try {
+			fos = new FileOutputStream(fname, false);
+			out = new OutputStreamWriter(fos, "UTF-8");
+			out.write(sb.toString());
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		} catch (UnsupportedEncodingException e) {
+			e.printStackTrace();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+
+		try {
+			out.close();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+
+		return;
+	}
+
+	private static void writePOSTResponse(String file, String uri,
+			Map<String, String> headers, String status, String bodyMediaType,
+			String body) {
+		StringBuffer sb = new StringBuffer();
+
+		/*
+		 * HTTP/1.1 201 Created
+		 * Date: Fri, 7 Oct 2005 17:17:11 GMT
+		 * Content-Length: nnn
+		 * Content-Type: application/atom+xml;type=entry;charset="utf-8"
+		 * Location: http://example.org/edit/first-post.atom
+		 * ETag: "c180de84f991g8"
+		 */
+
+		Date d = new Date();
+		SimpleDateFormat df = new SimpleDateFormat("EEE, d MMM yyyy HH:mm:ss Z");
+
+		sb.append("HTTP/1.1 " + status);
+		sb.append("\n");
+		sb.append("Date: " + df.format(d) + "\n");
+
+		if (body != null) {
+			sb.append("Content-Length: " + body.length());
+		}
+
+		if (bodyMediaType != null) {
+			sb.append("Content-Type: " + bodyMediaType);
+		}
+
+		if (headers != null) {
+			Iterator<String> it = headers.keySet().iterator();
+			while (it.hasNext()) {
+				String key = it.next();
+				sb.append(key + ": " + headers.get(key) + "\n");
+			}
+		}
+
+		if (body != null) {
+			sb.append("\n\n" + body);
+			sb.append("\n");
+		}
+
+		String fname = "examples/" + file + ".xml";
+
+		FileOutputStream fos = null;
+		OutputStreamWriter out = null;
+
+		try {
+			fos = new FileOutputStream(fname, false);
+			out = new OutputStreamWriter(fos, "UTF-8");
+			out.write(sb.toString());
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		} catch (UnsupportedEncodingException e) {
+			e.printStackTrace();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+
+		try {
+			out.close();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+
+		return;
+	}
+
 	private final org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory coreFactory = new org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory();
 
 	private final org.oasis_open.docs.ns.cmis.restatom._200908.ObjectFactory raFactory = new org.oasis_open.docs.ns.cmis.restatom._200908.ObjectFactory();
@@ -420,18 +566,61 @@ public class ExampleTest extends TestCase {
 
 	private static JAXBContext jaxbContext;
 
+	private CmisAccessControlListType getACL() {
+		CmisAccessControlListType acl = new CmisAccessControlListType();
+		CmisAccessControlEntryType ace;
+		CmisAccessControlPrincipalType acp;
+
+		ace = new CmisAccessControlEntryType();
+		acp = new CmisAccessControlPrincipalType();
+		acp.setPrincipalId(AUTHOR_NAME);
+
+		ace.setDirect(true);
+		ace.setPrincipal(acp);
+		ace.getPermission().add(EnumBasicPermissions.CMIS_READ.value());
+		ace.getPermission().add(EnumBasicPermissions.CMIS_WRITE.value());
+		ace.getPermission().add(EnumBasicPermissions.CMIS_ALL.value());
+		ace.getPermission().add("publish");
+
+		acl.getPermission().add(ace);
+		return acl;
+	}
+
 	public EntryType getAtomEntryType(String objectId,
 			EnumBaseObjectTypeIds bot, String typeid, boolean checkedout,
-			boolean allowableActions, boolean changeEntry, String name) {
+			boolean allowableActions, EnumTypeOfChanges changeEntry,
+			String name, String pathSegment, String pFilter, boolean minimum) {
 		EntryType e = new EntryType();
+		HashMap<String, Boolean> mFilter = new HashMap<String, Boolean>();
+		boolean useFilter = false;
+
+		if (pFilter != null) {
+			useFilter = true;
+
+			String[] temp = null;
+			temp = pFilter.split(" ");
+
+			for (int i = 0; i < temp.length; i++) {
+				mFilter.put(temp[i], Boolean.TRUE);
+			}
+		}
+
+		CmisObjectType cot = new CmisObjectType();
+		CmisPropertiesType cpt = new CmisPropertiesType();
 
 		// <atom:author xml:base="http://tempuri.org" xml:lang="">
 		// <atom:name>Al Brown</atom:name>
 		// </atom:author>
 
-		e.getItems().add(
-				atomFactory.createAuthor(getAtomPerson(AUTHOR_NAME,
-						AUTHOR_EMAIL, AUTHOR_URI)));
+		if (minimum) {
+			e.getItems().add(
+					atomFactory.createAuthor(getAtomPerson(AUTHOR_NAME, null,
+							null)));
+		} else {
+			e.getItems().add(
+					atomFactory.createAuthor(getAtomPerson(AUTHOR_NAME,
+							AUTHOR_EMAIL, AUTHOR_URI)));
+		}
 
 		// <!-- atom:content -->
 		// <atom:content src="http://www.cmis.org/rep1/media/document-entry">
@@ -447,49 +636,6 @@ public class ExampleTest extends TestCase {
 		id.setContent("urn:uuid:" + objectId);
 		e.getItems().add(id);
 
-		// <!-- atom links -->
-		// <atom:link rel='self' href="http://www.cmis.org/rep1/document-entry"
-		// />
-		e.getItems()
-				.add(
-						getAtomLink("self", URL_BASE + objectId, null, null,
-								null, null));
-
-		// <atom:link rel="edit" href="http://www.cmis.org/rep1/document-entry"
-		// />
-		e.getItems()
-				.add(
-						getAtomLink("edit", URL_BASE + objectId, null, null,
-								null, null));
-
-		// <atom:link rel="cmis-allowableactions"
-		// href="http://www.cmis.org/rep1/document-entry/actions" />
-		e.getItems().add(
-				getAtomLink(EnumLinkRelations.CMIS_ALLOWABLEACTIONS.value(),
-						URL_BASE + objectId + "/allowableactions",
-						MIMETYPE_ALLOWABLEACTIONS, null, null, null));
-
-		e.getItems().add(
-				getAtomLink(EnumLinkRelations.DESCRIBEDBY.value(), URL_BASE
-						+ objectId + "/type", MIMETYPE_ATOMENTRY, null, null,
-						null));
-
-		e.getItems().add(
-				getAtomLink(EnumLinkRelations.SERVICE.value(), URL_BASE
-						+ "/service", MIMETYPE_APPSERVICE, null, null, null));
-
-		// <!-- createdDate -->
-		// <atom:published>2001-12-31T12:00:00</atom:published>
-		e.getItems().add(
-				atomFactory.createPublished(getAtomDateConstruct(new Date())));
-
-		// <atom:summary>
-		// <!-- auto-generated HTML table of properties -->
-		// </atom:summary>
-		e.getItems().add(
-				atomFactory.createSummary(getAtomText("HTML summary of Entry  "
-						+ objectId, "html")));
-
 		// <atom:title>Document Entry example</atom:title>
 		e.getItems().add(atomFactory.createTitle(getAtomText(name, "text")));
 
@@ -497,22 +643,6 @@ public class ExampleTest extends TestCase {
 		// <atom:updated>2001-12-31T12:00:00</atom:updated>
 		e.getItems().add(
 				atomFactory.createUpdated(getAtomDateConstruct(new Date())));
-
-		CmisObjectType cot = new CmisObjectType();
-		CmisPropertiesType cpt = new CmisPropertiesType();
-
-		// Bools
-		cpt.getProperty().add(
-				getPropertyBoolean(EnumPropertiesDocument.CMIS_IS_IMMUTABLE
-						.value(), false));
-
-		// Dates
-		cpt.getProperty().add(
-				getPropertyDate(EnumPropertiesBase.CMIS_CREATION_DATE.value(),
-						new Date()));
-		cpt.getProperty().add(
-				getPropertyDate(EnumPropertiesBase.CMIS_LAST_MODIFICATION_DATE
-						.value(), new Date()));
 
 		// Ids
 		cpt.getProperty().add(
@@ -522,18 +652,85 @@ public class ExampleTest extends TestCase {
 				getPropertyId(EnumPropertiesBase.CMIS_OBJECT_TYPE_ID.value(),
 						typeid));
 		cpt.getProperty().add(
-				getPropertyId(EnumPropertiesBase.CMIS_BASE_TYPE_ID.value(), bot
-						.value()));
+				getPropertyString(EnumPropertiesBase.CMIS_NAME.value(), name));
 
-		// Integers
+		if (!minimum) {
+			// <!-- atom links -->
+			// <atom:link rel='self'
+			// href="http://www.cmis.org/rep1/document-entry"
+			// />
+			e.getItems().add(
+					getAtomLink(EnumLinkRelations.SELF.value(), URL_BASE
+							+ objectId, null, null, null, null));
 
-		// Strings
-		cpt.getProperty().add(
-				getPropertyString(EnumPropertiesBase.CMIS_LAST_MODIFIED_BY
-						.value(), AUTHOR_NAME));
-		cpt.getProperty().add(
-				getPropertyString(EnumPropertiesBase.CMIS_CREATED_BY.value(),
-						AUTHOR_NAME));
+			// <atom:link rel="edit"
+			// href="http://www.cmis.org/rep1/document-entry"
+			// />
+			e.getItems().add(
+					getAtomLink(EnumLinkRelations.EDIT.value(), URL_BASE
+							+ objectId, null, null, null, null));
+
+			// <atom:link rel="cmis-allowableactions"
+			// href="http://www.cmis.org/rep1/document-entry/actions" />
+			e.getItems().add(
+					getAtomLink(
+							EnumLinkRelations.CMIS_ALLOWABLEACTIONS.value(),
+							URL_BASE + objectId + "/allowableactions",
+							MIMETYPE_ALLOWABLEACTIONS, null, null, null));
+
+			e.getItems().add(
+					getAtomLink(EnumLinkRelations.DESCRIBEDBY.value(), URL_BASE
+							+ objectId + "/type", MIMETYPE_ATOMENTRY, null,
+							null, null));
+
+			e.getItems()
+					.add(
+							getAtomLink(EnumLinkRelations.SERVICE.value(),
+									URL_BASE + "/service", MIMETYPE_APPSERVICE,
+									null, null, null));
+
+			// <!-- createdDate -->
+			// <atom:published>2001-12-31T12:00:00</atom:published>
+			e.getItems().add(
+					atomFactory
+							.createPublished(getAtomDateConstruct(new Date())));
+
+			// <atom:summary>
+			// <!-- auto-generated HTML table of properties -->
+			// </atom:summary>
+			e.getItems().add(
+					atomFactory.createSummary(getAtomText(
+							"HTML summary of Entry  " + objectId, "html")));
+
+			// Bools
+			cpt.getProperty().add(
+					getPropertyBoolean(EnumPropertiesDocument.CMIS_IS_IMMUTABLE
+							.value(), false));
+
+			// Dates
+			cpt.getProperty().add(
+					getPropertyDate(EnumPropertiesBase.CMIS_CREATION_DATE
+							.value(), new Date()));
+			cpt.getProperty().add(
+					getPropertyDate(
+							EnumPropertiesBase.CMIS_LAST_MODIFICATION_DATE
+									.value(), new Date()));
+
+			cpt.getProperty().add(
+					getPropertyId(EnumPropertiesBase.CMIS_BASE_TYPE_ID.value(),
+							bot.value()));
+
+			// Integers
+
+			// Strings
+			cpt.getProperty().add(
+					getPropertyString(EnumPropertiesBase.CMIS_LAST_MODIFIED_BY
+							.value(), AUTHOR_NAME));
+			cpt.getProperty().add(
+					getPropertyString(EnumPropertiesBase.CMIS_CREATED_BY
+							.value(), AUTHOR_NAME));
+
+		}
 
 		// Uri
 
@@ -544,227 +741,245 @@ public class ExampleTest extends TestCase {
 
 		e.getAnyOther().add(raFactory.createObject(cot));
 
-		switch (bot) {
-		case CMIS_DOCUMENT:
-			cpt.getProperty().add(
-					getPropertyBoolean(
-							EnumPropertiesDocument.CMIS_IS_LATEST_VERSION
-									.value(), true));
-			cpt
-					.getProperty()
-					.add(
-							getPropertyBoolean(
-									EnumPropertiesDocument.CMIS_IS_VERSION_SERIES_CHECKED_OUT
-											.value(), checkedout));
-			cpt.getProperty().add(
-					getPropertyBoolean(
-							EnumPropertiesDocument.CMIS_IS_MAJOR_VERSION
-									.value(), false));
-			cpt.getProperty().add(
-					getPropertyBoolean(
-							EnumPropertiesDocument.CMIS_IS_LATEST_MAJOR_VERSION
-									.value(), false));
-
-			cpt.getProperty()
-					.add(
-							getPropertyString(
-									EnumPropertiesDocument.CMIS_CHECKIN_COMMENT
-											.value(), "Checkin comment"));
-			cpt.getProperty().add(
-					getPropertyString(EnumPropertiesDocument.CMIS_VERSION_LABEL
-							.value(), "0.1"));
-			cpt
-					.getProperty()
-					.add(
-							getPropertyString(
-									EnumPropertiesDocument.CMIS_CONTENT_STREAM_MIME_TYPE
-											.value(), "text/plain"));
-			cpt
-					.getProperty()
-					.add(
-							getPropertyString(
-									EnumPropertiesDocument.CMIS_CONTENT_STREAM_FILE_NAME
-											.value(), "text.txt"));
-			cpt.getProperty().add(
-					getPropertyInt(
-							EnumPropertiesDocument.CMIS_CONTENT_STREAM_LENGTH
-									.value(), 4234));
-
-			// provide an MVP for a doc - keywords
-			CmisPropertyString cps = new CmisPropertyString();
-			cps.setPropertyDefinitionId("keywords");
-			cps.setLocalName("keywords");
-			cps.setDisplayName("Keywords for Document");
-			cps.getValue().add("document");
-			cps.getValue().add("example");
-			cps.getValue().add("sample");
-			cps.getValue().add("cmis");
-			cpt.getProperty().add(cps);
-
-			// <atom:link rel="edit-media"
-			// href="http://www.cmis.org/rep1/media/document-entry" />
-			e.getItems().add(
-					getAtomLink("edit-media", URL_BASE + objectId
-							+ "/edit-media", null, null, null, null));
-
-			// <atom:link rel="alternate"
-			// href="http://www.cmis.org/rep1/media/document-entry" />
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.ALTERNATE.value(), URL_BASE
-							+ objectId + "/alternate", null, null, null, null));
-
-			// <!-- CMIS Links -->
-			// <atom:link rel="cmis-parents"
-			// href="http://www.cmis.org/rep1/document-entry/parents" />
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.UP.value(), URL_BASE
-							+ objectId + "/parents", MIMETYPE_ATOMFEED, null,
-							null, null));
-
-			// <atom:link rel="cmis-allversions"
-			// href="http://www.cmis.org/rep1/document-entry/allversions" />
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.VERSION_HISTORY.value(),
-							URL_BASE + objectId + "/allversions",
-							MIMETYPE_ATOMFEED, null, null, null));
-
-			// <atom:link rel="cmis-latestversion"
-			// href="http://www.cmis.org/rep1/document-entry/latestversion" />
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CURRENT_VERSION.value(),
-							URL_BASE + objectId + "/latest",
-							MIMETYPE_ATOMENTRY, null, null, null));
-
-			// <atom:link rel="cmis-relationships"
-			// href="http://www.cmis.org/rep1/document-entry/relationships" />
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_RELATIONSHIPS.value(),
-							URL_BASE + objectId + "/relationships",
-							MIMETYPE_ATOMFEED, null, null, null));
-
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_POLICIES.value(),
-							URL_BASE + objectId + "/policies",
-							MIMETYPE_ATOMFEED, null, null, null));
-
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_ACL.value(), URL_BASE
-							+ objectId + "/acl", MIMETYPE_CMISACL, null, null,
-							null));
-
-			if (checkedout) {
+		if (!minimum) {
+			switch (bot) {
+			case CMIS_DOCUMENT:
+				cpt.getProperty().add(
+						getPropertyBoolean(
+								EnumPropertiesDocument.CMIS_IS_LATEST_VERSION
+										.value(), true));
 				cpt
 						.getProperty()
 						.add(
-								getPropertyId(
-										EnumPropertiesDocument.CMIS_VERSION_SERIES_CHECKED_OUT_ID
-												.value(), "vs-" + objectId));
+								getPropertyBoolean(
+										EnumPropertiesDocument.CMIS_IS_VERSION_SERIES_CHECKED_OUT
+												.value(), checkedout));
+				cpt.getProperty().add(
+						getPropertyBoolean(
+								EnumPropertiesDocument.CMIS_IS_MAJOR_VERSION
+										.value(), false));
+				cpt
+						.getProperty()
+						.add(
+								getPropertyBoolean(
+										EnumPropertiesDocument.CMIS_IS_LATEST_MAJOR_VERSION
+												.value(), false));
+
+				cpt.getProperty().add(
+						getPropertyString(
+								EnumPropertiesDocument.CMIS_CHECKIN_COMMENT
+										.value(), "Checkin comment"));
+				cpt.getProperty().add(
+						getPropertyString(
+								EnumPropertiesDocument.CMIS_VERSION_LABEL
+										.value(), "0.1"));
 				cpt
 						.getProperty()
 						.add(
 								getPropertyString(
-										EnumPropertiesDocument.CMIS_VERSION_SERIES_CHECKED_OUT_BY
-												.value(), AUTHOR_NAME));
+										EnumPropertiesDocument.CMIS_CONTENT_STREAM_MIME_TYPE
+												.value(), "text/plain"));
+				cpt
+						.getProperty()
+						.add(
+								getPropertyString(
+										EnumPropertiesDocument.CMIS_CONTENT_STREAM_FILE_NAME
+												.value(), "text.txt"));
+				cpt
+						.getProperty()
+						.add(
+								getPropertyInt(
+										EnumPropertiesDocument.CMIS_CONTENT_STREAM_LENGTH
+												.value(), 4234));
+
+				// provide an MVP for a doc - keywords
+				CmisPropertyString cps = new CmisPropertyString();
+				cps.setPropertyDefinitionId("keywords");
+				cps.setLocalName("keywords");
+				cps.setDisplayName("Keywords for Document");
+				cps.getValue().add("document");
+				cps.getValue().add("example");
+				cps.getValue().add("sample");
+				cps.getValue().add("cmis");
+				cpt.getProperty().add(cps);
+
+				// <atom:link rel="edit-media"
+				// href="http://www.cmis.org/rep1/media/document-entry" />
 				e.getItems().add(
-						getAtomLink(EnumLinkRelations.WORKING_COPY.value(),
-								URL_BASE + objectId + "/pwc",
+						getAtomLink("edit-media", URL_BASE + objectId
+								+ "/edit-media", null, null, null, null));
+
+				// <atom:link rel="alternate"
+				// href="http://www.cmis.org/rep1/media/document-entry" />
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.ALTERNATE.value(),
+								URL_BASE + objectId + "/alternate", null, null,
+								null, null));
+
+				// <!-- CMIS Links -->
+				// <atom:link rel="cmis-parents"
+				// href="http://www.cmis.org/rep1/document-entry/parents" />
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.UP.value(), URL_BASE
+								+ objectId + "/parents", MIMETYPE_ATOMFEED,
+								null, null, null));
+
+				// <atom:link rel="cmis-allversions"
+				// href="http://www.cmis.org/rep1/document-entry/allversions" />
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.VERSION_HISTORY.value(),
+								URL_BASE + objectId + "/allversions",
 								MIMETYPE_ATOMFEED, null, null, null));
 
+				// <atom:link rel="cmis-latestversion"
+				// href="http://www.cmis.org/rep1/document-entry/latestversion"
+				// />
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.CURRENT_VERSION.value(),
+								URL_BASE + objectId + "/latest",
+								MIMETYPE_ATOMENTRY, null, null, null));
+
+				// <atom:link rel="cmis-relationships"
+				// href="http://www.cmis.org/rep1/document-entry/relationships"
+				// />
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.CMIS_RELATIONSHIPS
+								.value(), URL_BASE + objectId
+								+ "/relationships", MIMETYPE_ATOMFEED, null,
+								null, null));
+
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.CMIS_POLICIES.value(),
+								URL_BASE + objectId + "/policies",
+								MIMETYPE_ATOMFEED, null, null, null));
+
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.CMIS_ACL.value(),
+								URL_BASE + objectId + "/acl", MIMETYPE_CMISACL,
+								null, null, null));
+
+				if (checkedout) {
+					cpt
+							.getProperty()
+							.add(
+									getPropertyId(
+											EnumPropertiesDocument.CMIS_VERSION_SERIES_CHECKED_OUT_ID
+													.value(), "vs-" + objectId));
+					cpt
+							.getProperty()
+							.add(
+									getPropertyString(
+											EnumPropertiesDocument.CMIS_VERSION_SERIES_CHECKED_OUT_BY
+													.value(), AUTHOR_NAME));
+					e.getItems().add(
+							getAtomLink(EnumLinkRelations.WORKING_COPY.value(),
+									URL_BASE + objectId + "/pwc",
+									MIMETYPE_ATOMFEED, null, null, null));
+
+				}
+
+				break;
+			case CMIS_FOLDER:
+				// <atom:link rel="cmis-parent"
+				// href="http://www.cmis.org/rep1/folder-entry/parent" />
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.UP.value(), URL_BASE
+								+ objectId + "/up", MIMETYPE_ATOMENTRY, null,
+								null, null));
+
+				// <cmis:propertyId
+				// cmis:name="parentId"><cmis:value>parentFolderId1<
+				// /cmis:value></cmis:propertyId>
+				cpt.getProperty().add(
+						getPropertyId(EnumPropertiesFolder.CMIS_PARENT_ID
+								.value(), objectId + "up"));
+
+				// down
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.DOWN.value(), URL_BASE
+								+ objectId + "/children", MIMETYPE_ATOMFEED,
+								null, null, null));
+
+				// down tree
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.DOWN.value(), URL_BASE
+								+ objectId + "/tree", MIMETYPE_CMISTREE, null,
+								null, null));
+
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.CMIS_FOLDERTREE.value(),
+								URL_BASE + objectId + "/foldertree",
+								MIMETYPE_ATOMFEED, null, null, null));
+
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.CMIS_RELATIONSHIPS
+								.value(), URL_BASE + objectId
+								+ "/relationships", MIMETYPE_ATOMFEED, null,
+								null, null));
+
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.CMIS_POLICIES.value(),
+								URL_BASE + objectId + "/policies",
+								MIMETYPE_ATOMFEED, null, null, null));
+
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.CMIS_ACL.value(),
+								URL_BASE + objectId + "/acl", MIMETYPE_CMISACL,
+								null, null, null));
+				break;
+			case CMIS_POLICY:
+				// <!-- CMIS Links -->
+				// <atom:link rel="cmis-parents"
+				// href="http://www.cmis.org/rep1/document-entry/parents" />
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.UP.value(), URL_BASE
+								+ objectId + "/parents", MIMETYPE_ATOMFEED,
+								null, null, null));
+
+				// <atom:link rel="cmis-relationships"
+				// href="http://www.cmis.org/rep1/document-entry/relationships"
+				// />
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.CMIS_RELATIONSHIPS
+								.value(), URL_BASE + objectId
+								+ "/relationships", MIMETYPE_ATOMFEED, null,
+								null, null));
+
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.CMIS_ACL.value(),
+								URL_BASE + objectId + "/acl", MIMETYPE_CMISACL,
+								null, null, null));
+				break;
+			case CMIS_RELATIONSHIP:
+				// <atom:link rel="cmis-source"
+				// href="http://www.cmis.org/rep1/policy-entry/source" />
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.CMIS_SOURCE.value(),
+								URL_BASE + objectId + "/source",
+								MIMETYPE_ATOMENTRY, null, null, null));
+
+				// <atom:link rel="cmis-target"
+				// href="http://www.cmis.org/rep1/policy-entry/target" />
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.CMIS_TARGET.value(),
+								URL_BASE + objectId + "/target",
+								MIMETYPE_ATOMENTRY, null, null, null));
+
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.CMIS_POLICIES.value(),
+								URL_BASE + objectId + "/policies",
+								MIMETYPE_ATOMFEED, null, null, null));
+
+				e.getItems().add(
+						getAtomLink(EnumLinkRelations.CMIS_ACL.value(),
+								URL_BASE + objectId + "/acl", MIMETYPE_CMISACL,
+								null, null, null));
+				break;
 			}
-
-			break;
-		case CMIS_FOLDER:
-			// <atom:link rel="cmis-parent"
-			// href="http://www.cmis.org/rep1/folder-entry/parent" />
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.UP.value(), URL_BASE
-							+ objectId + "/up", MIMETYPE_ATOMENTRY, null, null,
-							null));
-
-			// <cmis:propertyId
-			// cmis:name="parentId"><cmis:value>parentFolderId1<
-			// /cmis:value></cmis:propertyId>
-			cpt.getProperty().add(
-					getPropertyId(EnumPropertiesFolder.CMIS_PARENT_ID.value(),
-							objectId + "up"));
-
-			// down
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.DOWN.value(), URL_BASE
-							+ objectId + "/children/flat", MIMETYPE_ATOMFEED,
-							null, null, null));
-
-			// down tree
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.DOWN.value(), URL_BASE
-							+ objectId + "/children/tree", MIMETYPE_CMISTREE,
-							null, null, null));
-
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_RELATIONSHIPS.value(),
-							URL_BASE + objectId + "/relationships",
-							MIMETYPE_ATOMFEED, null, null, null));
-
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_POLICIES.value(),
-							URL_BASE + objectId + "/policies",
-							MIMETYPE_ATOMFEED, null, null, null));
-
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_ACL.value(), URL_BASE
-							+ objectId + "/acl", MIMETYPE_CMISACL, null, null,
-							null));
-			break;
-		case CMIS_POLICY:
-			// <!-- CMIS Links -->
-			// <atom:link rel="cmis-parents"
-			// href="http://www.cmis.org/rep1/document-entry/parents" />
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.UP.value(), URL_BASE
-							+ objectId + "/parents", MIMETYPE_ATOMFEED, null,
-							null, null));
-
-			// <atom:link rel="cmis-relationships"
-			// href="http://www.cmis.org/rep1/document-entry/relationships" />
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_RELATIONSHIPS.value(),
-							URL_BASE + objectId + "/relationships",
-							MIMETYPE_ATOMFEED, null, null, null));
-
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_ACL.value(), URL_BASE
-							+ objectId + "/acl", MIMETYPE_CMISACL, null, null,
-							null));
-			break;
-		case CMIS_RELATIONSHIP:
-			// <atom:link rel="cmis-source"
-			// href="http://www.cmis.org/rep1/policy-entry/source" />
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_SOURCE.value(), URL_BASE
-							+ objectId + "/source", MIMETYPE_ATOMENTRY, null,
-							null, null));
-
-			// <atom:link rel="cmis-target"
-			// href="http://www.cmis.org/rep1/policy-entry/target" />
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_TARGET.value(), URL_BASE
-							+ objectId + "/target", MIMETYPE_ATOMENTRY, null,
-							null, null));
-
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_POLICIES.value(),
-							URL_BASE + objectId + "/policies",
-							MIMETYPE_ATOMFEED, null, null, null));
-
-			e.getItems().add(
-					getAtomLink(EnumLinkRelations.CMIS_ACL.value(), URL_BASE
-							+ objectId + "/acl", MIMETYPE_CMISACL, null, null,
-							null));
-			break;
 		}
 
 		// Unified search
-		if (changeEntry) {
+		if (changeEntry != null) {
 			CmisChangeEventType ccet = new CmisChangeEventType();
 
 			ccet.setChangeType(EnumTypeOfChanges.UPDATED);
@@ -782,11 +997,15 @@ public class ExampleTest extends TestCase {
 			cot.setChangeEventInfo(ccet);
 		}
 
+		if (pathSegment != null)
+			e.getAnyOther().add(raFactory.createPathSegment(pathSegment));
+
 		return e;
 
 	}
 
-	private FeedType getAtomFeedType(String id, String title, boolean paging) {
+	private FeedType getAtomFeedType(cmisFeedTypes ft, String id, String title,
+			boolean paging, String parentId) {
 		FeedType f = new FeedType();
 		f.getItems().add(atomFactory.createTitle(getAtomText(title, "text")));
 		f.getItems().add(
@@ -802,54 +1021,191 @@ public class ExampleTest extends TestCase {
 		aId.setContent("urn:uuid:" + UUID.randomUUID().toString());
 		f.getItems().add(aId);
 
-		// setup app:collection
+		// Links on everything
+		// add self link
+		f.getItems().add(
+				getAtomLink(EnumLinkRelations.SELF.value(), URL_BASE + id
+						+ "/3", MIMETYPE_ATOMFEED, null, null, null));
+
+		f.getItems().add(
+				getAtomLink(EnumLinkRelations.SERVICE.value(), URL_BASE
+						+ "/service", MIMETYPE_APPSERVICE, null, null, null));
+
 		AppCollectionType apc = new AppCollectionType();
+		// setup app:collection
 		apc.setHref(URL_BASE + id + "/3");
 		apc.setTitle(getAtomText(title, "text"));
 
-		apc.getAccept().add(MIMETYPE_ATOMENTRY);
-		apc.getAccept().add(MIMETYPE_ATOM);
-		apc.getAccept().add("*/*");
+		// TODO Change UP to atom entry rather than feed
+		switch (ft) {
+		case CHECKEDOUT:
+			apc.getAccept().add(MIMETYPE_CMISATOM);
+			f.getAnyOther().add(appFactory.createCollection(apc));
+			break;
 
-		// add back to feed
-		f.getAnyOther().add(appFactory.createCollection(apc));
+		case UNFILED:
+			apc.getAccept().add(MIMETYPE_CMISATOM);
+			f.getAnyOther().add(appFactory.createCollection(apc));
+			break;
 
-		// add self link
-		f.getItems().add(
-				getAtomLink("self", URL_BASE + id + "/3", MIMETYPE_ATOMFEED,
-						null, null, null));
+		case CHANGELOG:
+			break;
 
-		// add source
-		f.getItems().add(
-				getAtomLink("via", URL_BASE + id, MIMETYPE_ATOMENTRY, null,
-						null, null));
+		case QUERY:
+			apc.getAccept().add(MIMETYPE_CMISQUERY);
+			f.getAnyOther().add(appFactory.createCollection(apc));
+			break;
+
+		case ALLVERSIONS:
+			f.getItems().add(
+					getAtomLink(EnumLinkRelations.VIA.value(), URL_BASE + id,
+							MIMETYPE_ATOMENTRY, null, null, null));
+			break;
+		case OBJECTPARENTS:
+			f.getItems().add(
+					getAtomLink(EnumLinkRelations.VIA.value(), URL_BASE + id,
+							MIMETYPE_ATOMENTRY, null, null, null));
+			break;
+
+		case FOLDERCHILDREN:
+			apc.getAccept().add(MIMETYPE_ATOM);
+			apc.getAccept().add(MIMETYPE_CMISATOM);
+			apc.getAccept().add("*/*");
+			f.getAnyOther().add(appFactory.createCollection(apc));
+
+			f.getItems().add(
+					getAtomLink(EnumLinkRelations.VIA.value(), URL_BASE + id,
+							MIMETYPE_ATOMENTRY, null, null, null));
+
+			f.getItems().add(
+					getAtomLink(EnumLinkRelations.CMIS_FOLDERTREE.value(),
+							URL_BASE + id + "/foldertree", MIMETYPE_ATOMFEED,
+							null, null, null));
+
+			f.getItems().add(
+					getAtomLink(EnumLinkRelations.DOWN.value(), URL_BASE + id
+							+ "/tree", MIMETYPE_CMISTREE, null, null, null));
+
+			if (parentId != null)
+				f.getItems().add(
+						getAtomLink(EnumLinkRelations.UP.value(), URL_BASE
+								+ parentId, MIMETYPE_ATOMENTRY, null, null,
+								null));
+			break;
+		case FOLDERDESCENDANTS:
+			f.getItems().add(
+					getAtomLink(EnumLinkRelations.VIA.value(), URL_BASE + id,
+							MIMETYPE_ATOMENTRY, null, null, null));
+
+			f.getItems().add(
+					getAtomLink(EnumLinkRelations.CMIS_FOLDERTREE.value(),
+							URL_BASE + id + "/foldertree", MIMETYPE_ATOMFEED,
+							null, null, null));
+
+			f.getItems()
+					.add(
+							getAtomLink(EnumLinkRelations.DOWN.value(),
+									URL_BASE + id + "/children",
+									MIMETYPE_ATOMFEED, null, null, null));
+
+			if (parentId != null)
+				f.getItems().add(
+						getAtomLink(EnumLinkRelations.UP.value(), URL_BASE
+								+ parentId, MIMETYPE_ATOMENTRY, null, null,
+								null));
+			break;
+
+		case FOLDERTREE:
+			f.getItems().add(
+					getAtomLink(EnumLinkRelations.VIA.value(), URL_BASE + id,
+							MIMETYPE_ATOMENTRY, null, null, null));
+
+			f.getItems().add(
+					getAtomLink(EnumLinkRelations.DOWN.value(), URL_BASE + id
+							+ "/tree", MIMETYPE_CMISTREE, null, null, null));
+
+			f.getItems()
+					.add(
+							getAtomLink(EnumLinkRelations.DOWN.value(),
+									URL_BASE + id + "/children",
+									MIMETYPE_ATOMFEED, null, null, null));
+
+			if (parentId != null)
+				f.getItems().add(
+						getAtomLink(EnumLinkRelations.UP.value(), URL_BASE
+								+ parentId, MIMETYPE_ATOMENTRY, null, null,
+								null));
+			break;
+
+		case POLICIES:
+			apc.getAccept().add(MIMETYPE_CMISATOM);
+			f.getAnyOther().add(appFactory.createCollection(apc));
+
+			f.getItems().add(
+					getAtomLink(EnumLinkRelations.VIA.value(), URL_BASE + id,
+							MIMETYPE_ATOMENTRY, null, null, null));
+			break;
+
+		case TYPECHILDREN:
+			f.getAnyOther().add(appFactory.createCollection(apc));
+
+			f.getItems().add(
+					getAtomLink(EnumLinkRelations.VIA.value(), URL_BASE + id,
+							MIMETYPE_ATOMENTRY, null, null, null));
+			f.getItems().add(
+					getAtomLink(EnumLinkRelations.DOWN.value(), URL_BASE + id
+							+ "/tree", MIMETYPE_CMISTREE, null, null, null));
+
+			if (parentId != null)
+				f.getItems().add(
+						getAtomLink(EnumLinkRelations.UP.value(), URL_BASE
+								+ parentId, MIMETYPE_ATOMENTRY, null, null,
+								null));
+			break;
+		case TYPEDESCENDANTS:
+			f.getItems().add(
+					getAtomLink(EnumLinkRelations.VIA.value(), URL_BASE + id,
+							MIMETYPE_ATOMENTRY, null, null, null));
+			f.getItems()
+					.add(
+							getAtomLink(EnumLinkRelations.DOWN.value(),
+									URL_BASE + id + "/children",
+									MIMETYPE_ATOMFEED, null, null, null));
+
+			if (parentId != null)
+				f.getItems().add(
+						getAtomLink(EnumLinkRelations.UP.value(), URL_BASE
+								+ parentId, MIMETYPE_ATOMENTRY, null, null,
+								null));
+			break;
+
+		}
 
 		if (paging) {
 			// <!-- RFC 5005 Feed Paging -->
 			// <atom:link rel="first"
 			// href="http://www.cmis.org/rep1/folder1/children" />
 			f.getItems().add(
-					getAtomLink("first", URL_BASE + id + "/first",
-							MIMETYPE_ATOMFEED, null, null, null));
+					getAtomLink(EnumLinkRelations.FIRST.value(), URL_BASE + id
+							+ "/first", MIMETYPE_ATOMFEED, null, null, null));
 
 			// <atom:link rel="next"
 			// href="http://www.cmis.org/rep1/folder1/children/4" />
 			f.getItems().add(
-					getAtomLink("next", URL_BASE + id + "/4",
-							MIMETYPE_ATOMFEED, null, null, null));
+					getAtomLink(EnumLinkRelations.NEXT.value(), URL_BASE + id
+							+ "/4", MIMETYPE_ATOMFEED, null, null, null));
 
 			// <atom:link rel="previous"
 			// href="http://www.cmis.org/rep1/folder1/children/2" />
 			f.getItems().add(
-					getAtomLink("previous", URL_BASE + id + "/2",
-							MIMETYPE_ATOMFEED, null, null, null));
+					getAtomLink(EnumLinkRelations.PREVIOUS.value(), URL_BASE
+							+ id + "/2", MIMETYPE_ATOMFEED, null, null, null));
 
 			// <atom:link rel="last"
 			// href="http://www.cmis.org/rep1/folder1/children/last" />
 			f.getItems().add(
-					getAtomLink("last", URL_BASE + id + "/last",
-							MIMETYPE_ATOMFEED, null, null, null));
-
+					getAtomLink(EnumLinkRelations.LAST.value(), URL_BASE + id
+							+ "/last", MIMETYPE_ATOMFEED, null, null, null));
 		}
 
 		return f;
@@ -1213,6 +1569,34 @@ public class ExampleTest extends TestCase {
 
 	}
 
+	private AppCollectionType getCollectionType(EnumCollectionType cType,
+			String title, String href) {
+		AppCollectionType act = new AppCollectionType();
+
+		act.getAny().add(raFactory.createCollectionType(cType.value()));
+
+		// act.setCollectionType(cType);
+		act.setHref(href);
+		act.setTitle(getAtomText(title, "text"));
+
+		switch (cType) {
+		case CHECKEDOUT:
+			act.getAccept().add(MIMETYPE_ATOMENTRY);
+			break;
+		case QUERY:
+			act.getAccept().add(MIMETYPE_QUERY);
+			break;
+		case ROOT:
+			break;
+		case TYPES:
+			break;
+		case UNFILED:
+			act.getAccept().add(MIMETYPE_ATOMENTRY);
+		}
+
+		return act;
+	}
+
 	public CmisPropertyDateTimeDefinitionType getDatePropertyDefinition(
 			String name, EnumUpdatability eu) {
 		CmisPropertyDateTimeDefinitionType p = new CmisPropertyDateTimeDefinitionType();
@@ -1381,16 +1765,20 @@ public class ExampleTest extends TestCase {
 		// add in uri templates
 		CmisUriTemplateType cut = new CmisUriTemplateType();
 		cut.setMediatype(MIMETYPE_ATOMENTRY);
-		cut.setType(EnumUriTemplateType.ENTRYBYID.value());
-		cut.setTemplate(URL_BASE + "entrybyid/{id}");
+		cut.setType(EnumUriTemplateType.OBJECTBYID.value());
+		cut
+				.setTemplate(URL_BASE
+						+ "objectbyid/{id}?filter={filter}&includeAllowableActions={includeAllowableActions}&includePolicyIds={includePolicyIds}&includeRelationships={includeRelationships}&includeACL={includeACL}");
 		JAXBElement<CmisUriTemplateType> elUri = raFactory
 				.createUritemplate(cut);
 		awt.getAny().add(elUri);
 
 		cut = new CmisUriTemplateType();
 		cut.setMediatype(MIMETYPE_ATOMENTRY);
-		cut.setType(EnumUriTemplateType.FOLDERBYPATH.value());
-		cut.setTemplate(URL_BASE + "folderbypath/{path}");
+		cut.setType(EnumUriTemplateType.OBJECTBYPATH.value());
+		cut
+				.setTemplate(URL_BASE
+						+ "objectbypath?p={path}&filter={filter}&includeAllowableActions={includeAllowableActions}&includePolicyIds={includePolicyIds}&includeRelationships={includeRelationships}&includeACL={includeACL}");
 		elUri = raFactory.createUritemplate(cut);
 		awt.getAny().add(elUri);
 
@@ -1399,7 +1787,7 @@ public class ExampleTest extends TestCase {
 		cut.setType(EnumUriTemplateType.QUERY.value());
 		cut
 				.setTemplate(URL_BASE
-						+ "query?q={path}&searchAllVersions={searchAllVersions}&maxItems={maxItems}&skipCount={skipCount}");
+						+ "query?q={path}&searchAllVersions={searchAllVersions}&maxItems={maxItems}&skipCount={skipCount}&includeAllowableActions={includeAllowableActions}=&includeRelationships={includeRelationships}");
 		elUri = raFactory.createUritemplate(cut);
 		awt.getAny().add(elUri);
 
@@ -1484,7 +1872,7 @@ public class ExampleTest extends TestCase {
 	public void test10DocumentEntry() {
 		EntryType e = getAtomEntryType(UUID.randomUUID().toString(),
 				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "invoice", false, true,
-				false, "CMIS Example Document");
+				null, "CMIS Example Document", null, null, false);
 
 		// write it
 		JAXBElement<EntryType> element = atomFactory.createEntry(e);
@@ -1499,7 +1887,7 @@ public class ExampleTest extends TestCase {
 
 		EntryType e = getAtomEntryType(u.toString(),
 				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "invoice", true, true,
-				false, "CMIS Example Document for PWC");
+				null, "CMIS Example Document for PWC", null, null, false);
 
 		// write it
 		JAXBElement<EntryType> element = atomFactory.createEntry(e);
@@ -1511,7 +1899,7 @@ public class ExampleTest extends TestCase {
 
 		EntryType e = getAtomEntryType(u.toString(),
 				EnumBaseObjectTypeIds.CMIS_FOLDER, "customer", true, true,
-				false, "CMIS Example Folder as Customer type");
+				null, "CMIS Example Folder as Customer type", null, null, false);
 
 		// write it
 		JAXBElement<EntryType> element = atomFactory.createEntry(e);
@@ -1522,8 +1910,8 @@ public class ExampleTest extends TestCase {
 		UUID u = UUID.randomUUID();
 
 		EntryType e = getAtomEntryType(u.toString(),
-				EnumBaseObjectTypeIds.CMIS_POLICY, "policy", true, true, false,
-				"CMIS Example Policy");
+				EnumBaseObjectTypeIds.CMIS_POLICY, "policy", true, true, null,
+				"CMIS Example Policy", null, null, false);
 
 		// write it
 		JAXBElement<EntryType> element = atomFactory.createEntry(e);
@@ -1535,8 +1923,9 @@ public class ExampleTest extends TestCase {
 
 		EntryType e = getAtomEntryType(u.toString(),
 				EnumBaseObjectTypeIds.CMIS_RELATIONSHIP, "compounddocument",
-				true, true, false,
-				"CMIS Example Relationship as Compound Document type");
+				true, true, null,
+				"CMIS Example Relationship as Compound Document type", null,
+				null, false);
 
 		// write it
 		JAXBElement<EntryType> element = atomFactory.createEntry(e);
@@ -1544,27 +1933,32 @@ public class ExampleTest extends TestCase {
 	}
 
 	public void test15FolderChildren() {
-		FeedType f = getAtomFeedType("folder1feed", "Feed for folder1", true);
+		FeedType f = getAtomFeedType(cmisFeedTypes.FOLDERCHILDREN,
+				"folder1feed", "Feed for folder1", true, UUID.randomUUID()
+						.toString());
 
-		// add a couple of folders
 		f.getEntry().add(
 				getAtomEntryType(UUID.randomUUID().toString(),
 						EnumBaseObjectTypeIds.CMIS_FOLDER, "customer", true,
-						true, false, "CMIS Example Folder as Customer type"));
-		f.getEntry().add(
-				getAtomEntryType(UUID.randomUUID().toString(),
-						EnumBaseObjectTypeIds.CMIS_FOLDER, "customer", true,
-						true, false, "CMIS Example Folder as Customer type"));
-		f.getEntry().add(
-				getAtomEntryType(UUID.randomUUID().toString(),
-						EnumBaseObjectTypeIds.CMIS_FOLDER, "invoice", true,
-						true, false, "CMIS Example Folder as Invoice type"));
+						true, null, "CMIS Example Folder of type Customer",
+						"customer1", null, false));
 
-		// add in a doc
 		f.getEntry().add(
 				getAtomEntryType(UUID.randomUUID().toString(),
 						EnumBaseObjectTypeIds.CMIS_DOCUMENT, "invoice", false,
-						true, false, "CMIS Example Folder as Invoice type"));
+						true, null, "CMIS Example Doc as Invoice type",
+						"08-01-2009 Invoice.pdf", null, false));
+
+		f.getEntry().add(
+				getAtomEntryType(UUID.randomUUID().toString(),
+						EnumBaseObjectTypeIds.CMIS_DOCUMENT, "invoice", false,
+						true, null, "CMIS Example Doc as Invoice type",
+						"08-01-2009 Large Invoice.pdf", null, false));
+
+		// save the size
+		f.getAnyOther().add(
+				raFactory.createNumItems(BigInteger
+						.valueOf(f.getEntry().size())));
 
 		// write it
 		JAXBElement<FeedType> element = atomFactory.createFeed(f);
@@ -1572,8 +1966,11 @@ public class ExampleTest extends TestCase {
 	}
 
 	public void test15FolderDescendants() {
-		FeedType f = getAtomFeedType(UUID.randomUUID().toString(),
-				"Feed for folder1", false);
+		UUID pUUID = UUID.randomUUID();
+
+		FeedType f = getAtomFeedType(cmisFeedTypes.FOLDERDESCENDANTS, pUUID
+				.toString(), "Feed for folder1", false, UUID.randomUUID()
+				.toString());
 
 		// add a couple of folders
 		EntryType e = null;
@@ -1581,21 +1978,23 @@ public class ExampleTest extends TestCase {
 		// folder1
 		String fUUID = UUID.randomUUID().toString();
 		e = getAtomEntryType(fUUID, EnumBaseObjectTypeIds.CMIS_FOLDER,
-				"customer", true, true, false,
-				"CMIS Example Folder as Customer type");
+				"customer", true, true, null,
+				"CMIS Example Folder as Customer type", "customer", null, false);
 
 		// folder1 has a couple of docs
-		FeedType f1 = getAtomFeedType(fUUID,
-				"CMIS Example Folder as Customer type", false);
+		FeedType f1 = getAtomFeedType(cmisFeedTypes.FOLDERDESCENDANTS, fUUID,
+				"CMIS Example Folder as Customer type", false, pUUID.toString());
 
 		f1.getEntry().add(
 				getAtomEntryType(UUID.randomUUID().toString(),
 						EnumBaseObjectTypeIds.CMIS_DOCUMENT, "invoice", false,
-						true, false, "CMIS Example Doc as Invoice type"));
+						true, null, "CMIS Example Doc as Invoice type",
+						"invoice1.pdf", null, false));
 		f1.getEntry().add(
 				getAtomEntryType(UUID.randomUUID().toString(),
 						EnumBaseObjectTypeIds.CMIS_DOCUMENT, "invoice", false,
-						true, false, "CMIS Example Doc as Invoice type"));
+						true, null, "CMIS Example Doc as Invoice type",
+						"invoice2.pdf", null, false));
 		// save
 		JAXBElement<FeedType> kids = raFactory.createChildren(f1);
 		e.getAnyOther().add(kids);
@@ -1604,17 +2003,56 @@ public class ExampleTest extends TestCase {
 		f.getEntry().add(
 				getAtomEntryType(UUID.randomUUID().toString(),
 						EnumBaseObjectTypeIds.CMIS_FOLDER, "customer", true,
-						true, false, "CMIS Example Folder as Customer type"));
+						true, null, "CMIS Example Folder as Customer type",
+						"customer2", null, false));
 
 		// add in a doc
 		f.getEntry().add(
 				getAtomEntryType(UUID.randomUUID().toString(),
 						EnumBaseObjectTypeIds.CMIS_DOCUMENT, "invoice", false,
-						true, false, "CMIS Example Doc as Invoice type"));
+						true, null, "CMIS Example Doc as Invoice type",
+						"invoice3.pdf", null, false));
 
 		// write it
 		JAXBElement<FeedType> element = atomFactory.createFeed(f);
 		writeOutput("FolderDescendants", element);
+	}
+
+	public void test15TypeChildren() {
+		FeedType f = getAtomFeedType(cmisFeedTypes.TYPECHILDREN, "type1feed",
+				"Type Children", true, UUID.randomUUID().toString());
+		EntryType e = null;
+
+		e = getCmisTypeDefinitionType("document-invoice",
+				EnumBaseObjectTypeIds.CMIS_DOCUMENT, false);
+		f.getEntry().add(e);
+
+		e = getCmisTypeDefinitionType("folder-invoice",
+				EnumBaseObjectTypeIds.CMIS_FOLDER, false);
+		f.getEntry().add(e);
+
+		e = getCmisTypeDefinitionType("customer-relationship",
+				EnumBaseObjectTypeIds.CMIS_RELATIONSHIP, false);
+		f.getEntry().add(e);
+
+		e = getCmisTypeDefinitionType("security-policy",
+				EnumBaseObjectTypeIds.CMIS_POLICY, false);
+		f.getEntry().add(e);
+
+		f.getAnyOther().add(raFactory.createNumItems(BigInteger.valueOf(4)));
+
+		// write it
+		JAXBElement<FeedType> element = atomFactory.createFeed(f);
+		writeOutput("FolderChildren", element);
+	}
+
+	public void test20Acl() {
+		CmisAccessControlListType acl = getACL();
+
+		// write it
+		JAXBElement<CmisAccessControlListType> element = coreFactory
+				.createAcl(acl);
+		writeOutput("ACL", element);
 	}
 
 	public void test20Query() {
@@ -1635,27 +2073,36 @@ public class ExampleTest extends TestCase {
 	}
 
 	public void test30ChangeLog() {
-		FeedType f = getAtomFeedType("folder1feed", "changelog feed", true);
+		FeedType f = getAtomFeedType(cmisFeedTypes.CHANGELOG, "folder1feed",
+				"changelog feed", true, UUID.randomUUID().toString());
 
 		// add a couple of folders
 		f.getEntry().add(
 				getAtomEntryType(UUID.randomUUID().toString(),
 						EnumBaseObjectTypeIds.CMIS_FOLDER, "customer", true,
-						true, true, "CMIS Example Folder as Customer type"));
+						true, EnumTypeOfChanges.CREATED,
+						"CMIS Example Folder as Customer type", "customer1",
+						null, false));
 		f.getEntry().add(
 				getAtomEntryType(UUID.randomUUID().toString(),
 						EnumBaseObjectTypeIds.CMIS_FOLDER, "customer", true,
-						true, true, "CMIS Example Folder as Customer type"));
+						true, EnumTypeOfChanges.DELETED,
+						"CMIS Example Folder as Customer type", "customer2",
+						null, false));
 		f.getEntry().add(
 				getAtomEntryType(UUID.randomUUID().toString(),
-						EnumBaseObjectTypeIds.CMIS_FOLDER, "invoice", true,
-						true, true, "CMIS Example Folder as Invoice type"));
+						EnumBaseObjectTypeIds.CMIS_FOLDER, "customerpolicy",
+						true, true, EnumTypeOfChanges.UPDATED,
+						"CMIS Example Folder as Customer Policy type",
+						"policy", null, false));
 
 		// add in a doc
 		f.getEntry().add(
 				getAtomEntryType(UUID.randomUUID().toString(),
-						EnumBaseObjectTypeIds.CMIS_DOCUMENT, "invoice", false,
-						true, true, "CMIS Example Folder as Invoice type"));
+						EnumBaseObjectTypeIds.CMIS_DOCUMENT, "policy", false,
+						true, EnumTypeOfChanges.SECURITY,
+						"CMIS Example Document as Policy type", "policy.pdf",
+						null, false));
 
 		// write it
 		JAXBElement<FeedType> element = atomFactory.createFeed(f);
@@ -1664,8 +2111,9 @@ public class ExampleTest extends TestCase {
 
 	public void test30DocumentEntryWithChanges() {
 		EntryType e = getAtomEntryType(UUID.randomUUID().toString(),
-				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "loan", false, true, true,
-				"CMIS Example Document - Loan");
+				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "loan", false, true,
+				EnumTypeOfChanges.CREATED, "CMIS Example Document - Loan",
+				null, null, false);
 
 		// write it
 		JAXBElement<EntryType> element = atomFactory.createEntry(e);
@@ -1717,15 +2165,106 @@ public class ExampleTest extends TestCase {
 		writeOutput("TypeRelationshipWith", element);
 	}
 
+	public void test50EX_ATOMHEIRARCHY() {
+		UUID pUUID = UUID.randomUUID();
+
+		// add a couple of folders
+		EntryType e = null;
+
+		// folder1
+		String fUUID = UUID.randomUUID().toString();
+		e = getAtomEntryType(fUUID, EnumBaseObjectTypeIds.CMIS_FOLDER,
+				"customer", true, true, null,
+				"CMIS Example Folder as Customer type", "customer", null, true);
+
+		// folder1 has a couple of docs
+		FeedType f1 = getAtomFeedType(cmisFeedTypes.FOLDERDESCENDANTS, fUUID,
+				"CMIS Example Folder as Customer type", false, pUUID.toString());
+
+		EntryType e2 = getAtomEntryType(fUUID,
+				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "customer", true, true,
+				null, "CMIS Example Child of Folder", "document", null, true);
+		f1.getEntry().add(e2);
+
+		// save
+		JAXBElement<FeedType> kids = raFactory.createChildren(f1);
+		e.getAnyOther().add(kids);
+
+		// write it
+		JAXBElement<EntryType> element = atomFactory.createEntry(e);
+		writeOutput("atompub/atomheirarchy", element);
+	}
+
+	public void test50EX_CMISAtom() {
+		EntryType e = getAtomEntryType(UUID.randomUUID().toString(),
+				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "invoice", false, false,
+				null, "CMIS Example Document", null, null, true);
+
+		EntryTypeHelper eh = new EntryTypeHelper(e);
+
+		Content c = new Content();
+		c.getContent().add("some text");
+		c.getType().add("text");
+
+		eh.setContent(c);
+
+		eh.removeProperty(EnumPropertiesBase.CMIS_OBJECT_ID.value());
+
+		// write it
+		JAXBElement<EntryType> element = atomFactory.createEntry(e);
+		writeOutput("atompub/CMISAtomForPost", element);
+	}
+
+	public void test50EX_QUERYPOST() {
+		CmisQueryType q = getQueryType("SELECT * FROM Document", 50, 0, true,
+				true);
+
+		JAXBElement<CmisQueryType> element = coreFactory.createQuery(q);
+		String req = convertElementToString(element);
+
+		writePOSTRequest("atompub/rq_querypost", "/Query", null, req);
+	}
+
+	public void test50EX_URITEMPLATE() {
+		CmisUriTemplateType cut = new CmisUriTemplateType();
+		cut.setMediatype(MIMETYPE_ATOMENTRY);
+		cut.setType(EnumUriTemplateType.OBJECTBYID.value());
+		cut
+				.setTemplate(URL_BASE
+						+ "objectbyid/{id}?filter={filter}&includeAllowableActions={includeAllowableActions}&includePolicyIds={includePolicyIds}&includeRelationships={includeRelationships}&includeACL={includeACL}");
+		JAXBElement<CmisUriTemplateType> elUri = raFactory
+				.createUritemplate(cut);
+		writeOutput("atompub/uritemplate", elUri);
+		writeOutput("atompub/uriobjectbyid", elUri);
+
+		cut = new CmisUriTemplateType();
+		cut.setMediatype(MIMETYPE_ATOMENTRY);
+		cut.setType(EnumUriTemplateType.OBJECTBYPATH.value());
+		cut
+				.setTemplate(URL_BASE
+						+ "objectbypath?p={path}&filter={filter}&includeAllowableActions={includeAllowableActions}&includePolicyIds={includePolicyIds}&includeRelationships={includeRelationships}&includeACL={includeACL}");
+		elUri = raFactory.createUritemplate(cut);
+		writeOutput("atompub/uriobjectbypath", elUri);
+
+		cut = new CmisUriTemplateType();
+		cut.setMediatype(MIMETYPE_ATOMENTRY);
+		cut.setType(EnumUriTemplateType.QUERY.value());
+		cut
+				.setTemplate(URL_BASE
+						+ "query?q={path}&searchAllVersions={searchAllVersions}&maxItems={maxItems}&skipCount={skipCount}&includeAllowableActions={includeAllowableActions}=&includeRelationships={includeRelationships}");
+		elUri = raFactory.createUritemplate(cut);
+		writeOutput("atompub/uriquery", elUri);
+	}
+
 	public <T> void writeOutput(String file, JAXBElement<T> element) {
 		FileOutputStream out = null;
 		boolean failed = ExampleTest.isTestFailed();
-		
+
 		// reset
 		ExampleTest.setTestFailed(false);
-		
+
 		String fname = "examples/" + file + ".xml";
-		
+
 		try {
 			out = new FileOutputStream(fname, false);
 		} catch (FileNotFoundException e) {
@@ -1742,19 +2281,49 @@ public class ExampleTest extends TestCase {
 			e.printStackTrace();
 			assertTrue(false);
 		}
-		
+
 		try {
 			CMISValidator cv = new CMISValidator("schema");
 			cv.validate(fname);
-			
+
 			assertFalse(ExampleTest.isTestFailed());
-			
+
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		
+
 		ExampleTest.setTestFailed(failed);
 	}
+
+	/*
+	 * POST /edit/ HTTP/1.1
+	 * Host: example.org
+	 * User-Agent: Thingio/1.0
+	 * Authorization: Basic ZGFmZnk6c2VjZXJldA==
+	 * Content-Type: application/atom+xml;type=entry
+	 * Content-Length: nnn
+	 * Slug: First Post
+	 * 
+	 * <?xml version="1.0"?>
+	 * <entry xmlns="http://www.w3.org/2005/Atom">
+	 * <title>Atom-Powered Robots Run Amok</title>
+	 * <id>urn:uuid:1225c695-cfb8-4ebb-aaaa-80da344efa6a</id>
+	 * <updated>2003-12-13T18:30:02Z</updated>
+	 * <author><name>John Doe</name></author>
+	 * <content>Some text.</content>
+	 * </entry>
+	 * 
+	 * The server signals a successful creation with a status code of 201.
+	 * The response includes a Location header indicating the Member Entry
+	 * URI of the Atom Entry, and a representation of that Entry in the body
+	 * of the response.
+	 * 
+	 * HTTP/1.1 201 Created
+	 * Date: Fri, 7 Oct 2005 17:17:11 GMT
+	 * Content-Length: nnn
+	 * Content-Type: application/atom+xml;type=entry;charset="utf-8"
+	 * Location: http://example.org/edit/first-post.atom
+	 * ETag: "c180de84f991g8"
+	 */
 
 }

@@ -32,8 +32,8 @@ import org.oasis_open.docs.ns.cmis.messaging._200908.CmisObjectInFolderType;
  */
 @WebService(name = "ObjectServicePort", targetNamespace = "http://docs.oasis-open.org/ns/cmis/ws/200908/")
 @XmlSeeAlso({
-    org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory.class,
-    org.oasis_open.docs.ns.cmis.messaging._200908.ObjectFactory.class
+    org.oasis_open.docs.ns.cmis.messaging._200908.ObjectFactory.class,
+    org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory.class
 })
 public interface ObjectServicePort {
 
@@ -43,12 +43,12 @@ public interface ObjectServicePort {
      * @param extension
      * @param addACEs
      * @param versioningState
-     * @param applyPolicies
      * @param objectId
      * @param properties
      * @param removeACEs
      * @param contentStream
      * @param repositoryId
+     * @param policies
      * @param folderId
      * @throws CmisException
      */
@@ -66,8 +66,8 @@ public interface ObjectServicePort {
         CmisContentStreamType contentStream,
         @WebParam(name = "versioningState", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         EnumVersioningState versioningState,
-        @WebParam(name = "applyPolicies", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        List<String> applyPolicies,
+        @WebParam(name = "policies", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        List<String> policies,
         @WebParam(name = "addACEs", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         CmisAccessControlListType addACEs,
         @WebParam(name = "removeACEs", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
@@ -83,11 +83,11 @@ public interface ObjectServicePort {
      * 
      * @param extension
      * @param addACEs
-     * @param applyPolicies
      * @param objectId
      * @param properties
      * @param removeACEs
      * @param repositoryId
+     * @param policies
      * @param folderId
      * @throws CmisException
      */
@@ -101,8 +101,8 @@ public interface ObjectServicePort {
         CmisPropertiesType properties,
         @WebParam(name = "folderId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String folderId,
-        @WebParam(name = "applyPolicies", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        List<String> applyPolicies,
+        @WebParam(name = "policies", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        List<String> policies,
         @WebParam(name = "addACEs", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         CmisAccessControlListType addACEs,
         @WebParam(name = "removeACEs", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
@@ -118,11 +118,11 @@ public interface ObjectServicePort {
      * 
      * @param extension
      * @param addACEs
-     * @param applyPolicies
      * @param objectId
      * @param properties
      * @param removeACEs
      * @param repositoryId
+     * @param policies
      * @throws CmisException
      */
     @WebMethod
@@ -133,8 +133,8 @@ public interface ObjectServicePort {
         String repositoryId,
         @WebParam(name = "properties", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         CmisPropertiesType properties,
-        @WebParam(name = "applyPolicies", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        List<String> applyPolicies,
+        @WebParam(name = "policies", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        List<String> policies,
         @WebParam(name = "addACEs", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         CmisAccessControlListType addACEs,
         @WebParam(name = "removeACEs", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
@@ -150,11 +150,11 @@ public interface ObjectServicePort {
      * 
      * @param extension
      * @param addACEs
-     * @param applyPolicies
      * @param objectId
      * @param properties
      * @param removeACEs
      * @param repositoryId
+     * @param policies
      * @param folderId
      * @throws CmisException
      */
@@ -168,8 +168,8 @@ public interface ObjectServicePort {
         CmisPropertiesType properties,
         @WebParam(name = "folderId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String folderId,
-        @WebParam(name = "applyPolicies", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        List<String> applyPolicies,
+        @WebParam(name = "policies", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        List<String> policies,
         @WebParam(name = "addACEs", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         CmisAccessControlListType addACEs,
         @WebParam(name = "removeACEs", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
@@ -207,6 +207,7 @@ public interface ObjectServicePort {
     /**
      * 
      * @param extension
+     * @param includePolicyIds
      * @param objectId
      * @param object
      * @param includeRelationships
@@ -215,7 +216,6 @@ public interface ObjectServicePort {
      * @param renditionFilter
      * @param filter
      * @param includeACL
-     * @param includePolicies
      * @throws CmisException
      */
     @WebMethod
@@ -234,8 +234,8 @@ public interface ObjectServicePort {
         EnumIncludeRelationships includeRelationships,
         @WebParam(name = "renditionFilter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String renditionFilter,
-        @WebParam(name = "includePolicies", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        Boolean includePolicies,
+        @WebParam(name = "includePolicyIds", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        Boolean includePolicyIds,
         @WebParam(name = "includeACL", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         Boolean includeACL,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)

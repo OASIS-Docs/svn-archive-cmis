@@ -24,7 +24,6 @@ import javax.xml.bind.annotation.XmlType;
  *     &lt;enumeration value="runtime"/>
  *     &lt;enumeration value="storage"/>
  *     &lt;enumeration value="streamNotSupported"/>
- *     &lt;enumeration value="type"/>
  *     &lt;enumeration value="updateConflict"/>
  *     &lt;enumeration value="versioning"/>
  *   &lt;/restriction>
@@ -56,8 +55,6 @@ public enum EnumServiceException {
     STORAGE("storage"),
     @XmlEnumValue("streamNotSupported")
     STREAM_NOT_SUPPORTED("streamNotSupported"),
-    @XmlEnumValue("type")
-    TYPE("type"),
     @XmlEnumValue("updateConflict")
     UPDATE_CONFLICT("updateConflict"),
     @XmlEnumValue("versioning")

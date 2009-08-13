@@ -9,6 +9,7 @@ import javax.xml.bind.JAXBElement;
 import javax.xml.namespace.QName;
 
 import org.oasis_open.docs.ns.cmis.core._200908.CmisObjectType;
+import org.oasis_open.docs.ns.cmis.core._200908.CmisProperty;
 import org.oasis_open.docs.ns.cmis.core._200908.CmisTypeDefinitionType;
 import org.w3._2005.atom.AtomDateConstruct;
 import org.w3._2005.atom.AtomPersonConstruct;
@@ -52,16 +53,17 @@ public class EntryTypeHelper {
 
 	// CMIS-RestAtom
 	private final static QName _Type_QNAME = new QName(
-			"http://docs.oasis-open.org/ns/cmis/restatom/200901", "type");
+			"http://docs.oasis-open.org/ns/cmis/restatom/200908/", "type");
 	private final static QName _Children_QNAME = new QName(
-			"http://docs.oasis-open.org/ns/cmis/restatom/200901", "children");
+			"http://docs.oasis-open.org/ns/cmis/restatom/200908/", "children");
 	private final static QName _RepositoryInfo_QNAME = new QName(
-			"http://docs.oasis-open.org/ns/cmis/restatom/200901",
-	"repositoryInfo");
+			"http://docs.oasis-open.org/ns/cmis/restatom/200908/",
+			"repositoryInfo");
 	private final static QName _Object_QNAME = new QName(
-			"http://docs.oasis-open.org/ns/cmis/restatom/200901", "object");
+			"http://docs.oasis-open.org/ns/cmis/restatom/200908/", "object");
 	private final static QName _Uritemplate_QNAME = new QName(
-			"http://docs.oasis-open.org/ns/cmis/restatom/200901", "uritemplate");
+			"http://docs.oasis-open.org/ns/cmis/restatom/200908/",
+			"uritemplate");
 
 	private final org.w3._2005.atom.ObjectFactory atomFactory = new org.w3._2005.atom.ObjectFactory();
 	private final org.w3._2007.app.ObjectFactory appFactory = new org.w3._2007.app.ObjectFactory();
@@ -108,7 +110,7 @@ public class EntryTypeHelper {
 	private HashMap<AtomTextConstruct, JAXBElement<AtomTextConstruct>> origRights = null;
 	private HashMap<Object, Object> origAnyOther = null;
 
-	//orig scalars
+	// orig scalars
 	private Object origPublished = null;
 	private Object origSummary = null;
 	private Object origTitle = null;
@@ -319,7 +321,6 @@ public class EntryTypeHelper {
 		_links.clear();
 		origLinks.clear();
 
-
 		if (dirtyRights) {
 			dirtyRights = false;
 
@@ -366,7 +367,7 @@ public class EntryTypeHelper {
 		}
 		// clear the maps
 		_anyOther.clear();
-		origAnyOther.clear();		
+		origAnyOther.clear();
 
 		// redo the internals
 		init(e);
@@ -450,10 +451,10 @@ public class EntryTypeHelper {
 	private void init(EntryType e) {
 
 		_authors.clear();
-		_categories.clear(); 
-		_contributor.clear(); 
-		_links.clear(); 
-		_rights.clear(); 
+		_categories.clear();
+		_contributor.clear();
+		_links.clear();
+		_rights.clear();
 		_anyOther.clear();
 
 		Iterator<Object> it = e.getItems().iterator();
@@ -500,7 +501,7 @@ public class EntryTypeHelper {
 					origPublished = j;
 				} else if (j.getName().equals(_Updated_QNAME)) {
 					_updated = (AtomDateConstruct) j.getValue();
-					origUpdated= j;
+					origUpdated = j;
 				} else if (j.getName().equals(_Rights_QNAME)) {
 					origRights.put((AtomTextConstruct) j.getValue(),
 							(JAXBElement<AtomTextConstruct>) j);
@@ -529,12 +530,13 @@ public class EntryTypeHelper {
 					_object = (CmisObjectType) j.getValue();
 				} else {
 					System.out.println("Not found JAXBElement of "
-							+ j.getValue().getClass().getName());
+							+ j.getValue().getClass().getName() + " for "
+							+ j.getName().toString());
 					_anyOther.add(o);
 				}
 			} else {
 				System.out
-				.println("Not found object " + o.getClass().getName());
+						.println("Not found object " + o.getClass().getName());
 				_anyOther.add(o);
 			}
 		}
@@ -548,6 +550,22 @@ public class EntryTypeHelper {
 		dirtyRights = false;
 		dirtyAnyOther = false;
 		dirtyAnyLocal = false;
+	}
+
+	public void removeProperty(String propertyDefinitionId) {
+		if (propertyDefinitionId == null)
+			return;
+
+		Iterator<CmisProperty> it = _object.getProperties().getProperty()
+				.iterator();
+		while (it.hasNext()) {
+			CmisProperty p = it.next();
+
+			if (p.getPropertyDefinitionId().equals(propertyDefinitionId)) {
+				this.getObject().getProperties().getProperty().remove(p);
+				break;
+			}
+		}
 	}
 
 	/**
@@ -572,7 +590,6 @@ public class EntryTypeHelper {
 		_entry.getItems().add(_content);
 
 	}
-
 
 	/**
 	 * @param id
@@ -656,5 +673,4 @@ public class EntryTypeHelper {
 		origUpdated = atomFactory.createUpdated(updated);
 		_entry.getItems().add(origUpdated);
 	}
-
 }
