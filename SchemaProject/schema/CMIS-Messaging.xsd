@@ -121,7 +121,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 			</xs:sequence>
@@ -139,7 +139,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -161,7 +161,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -171,7 +171,8 @@
 	<xs:element name="getRepositoryInfoResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="repositoryInfo" type="cmis:cmisRepositoryInfoType" />
+				<xs:element name="repositoryInfo" type="cmis:cmisRepositoryInfoType" 
+					minOccurs="1" maxOccurs="1"/>
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">
 					<xs:annotation>
@@ -179,7 +180,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -209,7 +210,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -233,7 +234,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -261,7 +262,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -281,7 +282,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -304,7 +305,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -324,7 +325,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -361,7 +362,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -373,8 +374,6 @@
 			<xs:sequence>
 				<xs:element name="object" type="cmism:cmisObjectInFolderContainerType"
 					minOccurs="0" maxOccurs="unbounded" />
-				<xs:element name="numItems" type="xs:integer" minOccurs="0"
-					maxOccurs="1" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">
@@ -383,7 +382,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -420,7 +419,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -430,7 +429,7 @@
 	<xs:element name="getFolderTreeResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmis:cmisObjectType"
+				<xs:element name="object" type="cmism:cmisObjectInFolderContainerType"
 					minOccurs="0" maxOccurs="unbounded" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"
@@ -440,7 +439,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -460,7 +459,7 @@
 					maxOccurs="1" nillable="true" />
 				<xs:element name="orderBy" type="xs:string" minOccurs="0" />
 
-					<xs:element name="includeAllowableActions" type="xs:boolean"
+				<xs:element name="includeAllowableActions" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includeRelationships" type="cmis:enumIncludeRelationships"
 					minOccurs="0" maxOccurs="1" nillable="true" />
@@ -480,7 +479,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -490,7 +489,7 @@
 	<xs:element name="getChildrenResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmism:cmisObjectInFolderContainerType"
+				<xs:element name="object" type="cmism:cmisObjectInFolderType"
 					minOccurs="0" maxOccurs="unbounded" />
 				<xs:element name="hasMoreItems" type="xs:boolean"
 					minOccurs="1" maxOccurs="1" />
@@ -504,7 +503,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -530,7 +529,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -542,6 +541,7 @@
 			<xs:sequence>
 				<xs:element name="object" type="cmism:cmisObjectInFolderType"
 					minOccurs="0" maxOccurs="1" />
+					
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">
 					<xs:annotation>
@@ -549,10 +549,9 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
-
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -584,7 +583,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 			</xs:sequence>
@@ -595,6 +594,7 @@
 			<xs:sequence>
 				<xs:element name="parent" type="cmism:cmisObjectInFolderType"
 					minOccurs="0" maxOccurs="unbounded" />
+					
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">
 					<xs:annotation>
@@ -602,7 +602,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 			</xs:sequence>
@@ -631,7 +631,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -651,7 +651,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -690,7 +690,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -714,7 +714,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -733,12 +733,12 @@
 				<xs:element name="properties" type="cmis:cmisPropertiesType"
 					minOccurs="1" maxOccurs="1" />
 				<xs:element name="folderId" type="xs:string" minOccurs="0"
-					maxOccurs="1" />
+					maxOccurs="1" nillable="true" />
 				<xs:element name="contentStream" type="cmism:cmisContentStreamType"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="versioningState" type="cmis:enumVersioningState"
 					minOccurs="0" maxOccurs="1" nillable="true" />
-				<xs:element name="applyPolicies" type="xs:string"
+				<xs:element name="policies" type="xs:string"
 					minOccurs="0" maxOccurs="unbounded" nillable="true" />
 				<xs:element name="addACEs" type="cmis:cmisAccessControlListType"
 					minOccurs="0" maxOccurs="1" nillable="true" />
@@ -752,7 +752,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -772,7 +772,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -785,10 +785,10 @@
 			<xs:sequence>
 				<xs:element name="repositoryId" type="xs:string"
 					minOccurs="1" maxOccurs="1" />
-				<xs:element name="objectId" type="xs:string" minOccurs="0"
+				<xs:element name="objectId" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
 				<xs:element name="folderId" type="xs:string" minOccurs="0"
-					maxOccurs="1" />
+					maxOccurs="1" nillable="true" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">
@@ -797,7 +797,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -817,7 +817,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -833,10 +833,9 @@
 					minOccurs="1" maxOccurs="1" />
 				<xs:element name="properties" type="cmis:cmisPropertiesType"
 					minOccurs="1" maxOccurs="1" />
-				<!-- must match the type attribute value of the properties object -->
 				<xs:element name="folderId" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
-				<xs:element name="applyPolicies" type="xs:string"
+				<xs:element name="policies" type="xs:string"
 					minOccurs="0" maxOccurs="unbounded" nillable="true" />
 				<xs:element name="addACEs" type="cmis:cmisAccessControlListType"
 					minOccurs="0" maxOccurs="1" nillable="true" />
@@ -850,7 +849,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -862,6 +861,7 @@
 			<xs:sequence>
 				<xs:element name="objectId" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
+
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">
 					<xs:annotation>
@@ -869,7 +869,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -885,9 +885,8 @@
 					minOccurs="1" maxOccurs="1" />
 				<xs:element name="properties" type="cmis:cmisPropertiesType"
 					minOccurs="1" maxOccurs="1" />
-				<!-- must match the type attribute value of the properties object -->
 
-				<xs:element name="applyPolicies" type="xs:string"
+				<xs:element name="policies" type="xs:string"
 					minOccurs="0" maxOccurs="unbounded" nillable="true" />
 				<xs:element name="addACEs" type="cmis:cmisAccessControlListType"
 					minOccurs="0" maxOccurs="1" nillable="true" />
@@ -901,7 +900,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -921,7 +920,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 			</xs:sequence>
@@ -938,7 +937,7 @@
 					minOccurs="1" maxOccurs="1" />
 				<xs:element name="folderId" type="xs:string" minOccurs="0"
 					maxOccurs="1" nillable="true" />
-				<xs:element name="applyPolicies" type="xs:string"
+				<xs:element name="policies" type="xs:string"
 					minOccurs="0" maxOccurs="unbounded" nillable="true" />
 				<xs:element name="addACEs" type="cmis:cmisAccessControlListType"
 					minOccurs="0" maxOccurs="1" nillable="true" />
@@ -952,7 +951,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 
@@ -972,7 +971,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 			</xs:sequence>
@@ -998,7 +997,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 			</xs:sequence>
@@ -1020,7 +1019,7 @@
 							This is an extension element to hold any
 							repository or
 							vendor-specific extensions
-					</xs:documentation>
+						</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 			</xs:sequence>
@@ -1098,7 +1097,7 @@
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="renditionFilter" type="xs:string"
 					minOccurs="0" maxOccurs="1" nillable="true" />
-				<xs:element name="includePolicies" type="xs:boolean"
+				<xs:element name="includePolicyIds" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includeACL" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
@@ -1663,9 +1662,9 @@
 				<xs:element name="renditionFilter" type="xs:string"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="maxItems" type="xs:integer" minOccurs="0"
-					maxOccurs="1" />
+					maxOccurs="1" nillable="true" />
 				<xs:element name="skipCount" type="xs:integer" minOccurs="0"
-					maxOccurs="1" />
+					maxOccurs="1" nillable="true" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">
@@ -1715,7 +1714,7 @@
 				<xs:element name="includeProperties" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="filter" type="xs:string" minOccurs="0" />
-				<xs:element name="includePolicies" type="xs:boolean"
+				<xs:element name="includePolicyIds" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includeACL" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
@@ -1874,7 +1873,7 @@
 				<xs:element name="checkinComment" type="xs:string"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 
-				<xs:element name="applyPolicies" type="xs:string"
+				<xs:element name="policies" type="xs:string"
 					minOccurs="0" maxOccurs="unbounded" nillable="true" />
 				<xs:element name="addACEs" type="cmis:cmisAccessControlListType"
 					minOccurs="0" maxOccurs="1" nillable="true" />
@@ -1984,7 +1983,7 @@
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="renditionFilter" type="xs:string"
 					minOccurs="0" maxOccurs="1" nillable="true" />
-				<xs:element name="includePolicies" type="xs:boolean"
+				<xs:element name="includePolicyIds" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includeACL" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
