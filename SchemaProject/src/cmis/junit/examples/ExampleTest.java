@@ -1657,7 +1657,7 @@ public class ExampleTest extends TestCase {
 		p.setInherited(true);
 		p.setOpenChoice(false);
 		p.setOrderable(true);
-		p.setPropertyType(EnumPropertyType.DATETIME);
+		p.setPropertyType(EnumPropertyType.INTEGER);
 		p.setQueryable(true);
 		p.setRequired(false);
 		p.setUpdatability(eu);
