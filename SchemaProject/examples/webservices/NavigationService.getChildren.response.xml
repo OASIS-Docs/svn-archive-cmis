@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+  <S:Body>
+    <ns2:getChildrenResponse
+      xmlns:ns1="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+      <ns2:object>
+        <ns2:object>
+          <ns1:properties>
+            <ns1:propertyId localName="example-prop:objectId" propertyDefinitionId="cmis:objectId">
+              <ns1:value>doc-id-1111</ns1:value>
+            </ns1:propertyId>
+            <ns1:propertyId localName="example-prop:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+              <ns1:value>example:DocumentType2</ns1:value>
+            </ns1:propertyId>
+            <ns1:propertyId localName="example-prop:baseId" propertyDefinitionId="cmis:baseId">
+              <ns1:value>cmis:document</ns1:value>
+            </ns1:propertyId>
+            <ns1:propertyString localName="example-prop:name" propertyDefinitionId="cmis:name">
+              <ns1:value>CMIS Example Document</ns1:value>
+            </ns1:propertyString>
+            <ns1:propertyBoolean localName="example-prop:isImmutable" propertyDefinitionId="cmis:isImmutable">
+              <ns1:value>false</ns1:value>
+            </ns1:propertyBoolean>
+            <ns1:propertyString localName="example-prop:createdBy" propertyDefinitionId="cmis:createdBy">
+              <ns1:value>Florian Müller</ns1:value>
+            </ns1:propertyString>
+            <ns1:propertyDateTime localName="example-prop:creationDate" propertyDefinitionId="cmis:creationDate">
+              <ns1:value>2009-08-17T16:24:01+01:00</ns1:value>
+            </ns1:propertyDateTime>
+            <ns1:propertyString localName="example-prop:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+              <ns1:value>Florian Müller</ns1:value>
+            </ns1:propertyString>
+            <ns1:propertyDateTime
+              localName="example-prop:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+              <ns1:value>2009-08-17T16:24:01+01:00</ns1:value>
+            </ns1:propertyDateTime>
+            <ns1:propertyBoolean
+              localName="example-prop:isLatestVersion" propertyDefinitionId="cmis:isLatestVersion">
+              <ns1:value>true</ns1:value>
+            </ns1:propertyBoolean>
+            <ns1:propertyBoolean
+              localName="example-prop:isVersionSeriesCheckedOut" propertyDefinitionId="cmis:isVersionSeriesCheckedOut">
+              <ns1:value>false</ns1:value>
+            </ns1:propertyBoolean>
+            <ns1:propertyBoolean localName="example-prop:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
+              <ns1:value>false</ns1:value>
+            </ns1:propertyBoolean>
+            <ns1:propertyBoolean
+              localName="example-prop:isLatestMajorVersion" propertyDefinitionId="cmis:isLatestMajorVersion">
+              <ns1:value>false</ns1:value>
+            </ns1:propertyBoolean>
+            <ns1:propertyString localName="example-prop:checkinComment" propertyDefinitionId="cmis:checkinComment">
+              <ns1:value>Checkin comment</ns1:value>
+            </ns1:propertyString>
+            <ns1:propertyString localName="example-prop:versionLabel" propertyDefinitionId="cmis:versionLabel">
+              <ns1:value>1.2</ns1:value>
+            </ns1:propertyString>
+            <ns1:propertyString
+              localName="example-prop:contentStreamMimeType" propertyDefinitionId="cmis:contentStreamMimeType">
+              <ns1:value>text/plain</ns1:value>
+            </ns1:propertyString>
+            <ns1:propertyString
+              localName="example-prop:contentStreamFileName" propertyDefinitionId="cmis:contentStreamFileName">
+              <ns1:value>example.txt</ns1:value>
+            </ns1:propertyString>
+            <ns1:propertyInteger
+              localName="example-prop:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
+              <ns1:value>2074</ns1:value>
+            </ns1:propertyInteger>
+            <ns1:propertyString displayName="An example property"
+              localName="prop1" propertyDefinitionId="example:Property1">
+              <ns1:value>I'm a string value</ns1:value>
+            </ns1:propertyString>
+            <ns1:propertyInteger displayName="Another example property"
+              localName="prop2" propertyDefinitionId="example:Property2">
+              <ns1:value>42</ns1:value>
+            </ns1:propertyInteger>
+          </ns1:properties>
+          <ns1:allowableActions>
+            <ns1:canDeleteObject>true</ns1:canDeleteObject>
+            <ns1:canUpdateProperties>true</ns1:canUpdateProperties>
+            <ns1:canGetProperties>true</ns1:canGetProperties>
+            <ns1:canGetRelationships>true</ns1:canGetRelationships>
+            <ns1:canGetObjectParents>true</ns1:canGetObjectParents>
+            <ns1:canMoveObject>true</ns1:canMoveObject>
+            <ns1:canDeleteContentStream>true</ns1:canDeleteContentStream>
+            <ns1:canCheckOut>true</ns1:canCheckOut>
+            <ns1:canCancelCheckOut>true</ns1:canCancelCheckOut>
+            <ns1:canCheckIn>true</ns1:canCheckIn>
+            <ns1:canSetContentStream>true</ns1:canSetContentStream>
+            <ns1:canGetAllVersions>true</ns1:canGetAllVersions>
+            <ns1:canAddObjectToFolder>true</ns1:canAddObjectToFolder>
+            <ns1:canRemoveObjectFromFolder>true</ns1:canRemoveObjectFromFolder>
+            <ns1:canGetContentStream>true</ns1:canGetContentStream>
+            <ns1:canApplyPolicy>true</ns1:canApplyPolicy>
+            <ns1:canGetAppliedPolicies>true</ns1:canGetAppliedPolicies>
+            <ns1:canRemovePolicy>true</ns1:canRemovePolicy>
+            <ns1:canGetRenditions>true</ns1:canGetRenditions>
+            <ns1:canGetACL>true</ns1:canGetACL>
+            <ns1:canApplyACL>true</ns1:canApplyACL>
+          </ns1:allowableActions>
+        </ns2:object>
+      </ns2:object>
+      <ns2:object>
+        <ns2:object>
+          <ns1:properties>
+            <ns1:propertyId localName="example-prop:objectId" propertyDefinitionId="cmis:objectId">
+              <ns1:value>doc-id-2222</ns1:value>
+            </ns1:propertyId>
+            <ns1:propertyId localName="example-prop:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+              <ns1:value>example:DocumentType2</ns1:value>
+            </ns1:propertyId>
+            <ns1:propertyId localName="example-prop:baseId" propertyDefinitionId="cmis:baseId">
+              <ns1:value>cmis:document</ns1:value>
+            </ns1:propertyId>
+            <ns1:propertyString localName="example-prop:name" propertyDefinitionId="cmis:name">
+              <ns1:value>CMIS Logo</ns1:value>
+            </ns1:propertyString>
+            <ns1:propertyBoolean localName="example-prop:isImmutable" propertyDefinitionId="cmis:isImmutable">
+              <ns1:value>false</ns1:value>
+            </ns1:propertyBoolean>
+            <ns1:propertyString localName="example-prop:createdBy" propertyDefinitionId="cmis:createdBy">
+              <ns1:value>Florian Müller</ns1:value>
+            </ns1:propertyString>
+            <ns1:propertyDateTime localName="example-prop:creationDate" propertyDefinitionId="cmis:creationDate">
+              <ns1:value>2009-08-17T16:47:31+01:00</ns1:value>
+            </ns1:propertyDateTime>
+            <ns1:propertyString localName="example-prop:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+              <ns1:value>Florian Müller</ns1:value>
+            </ns1:propertyString>
+            <ns1:propertyDateTime
+              localName="example-prop:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+              <ns1:value>2009-08-17T16:47:31+01:00</ns1:value>
+            </ns1:propertyDateTime>
+            <ns1:propertyBoolean
+              localName="example-prop:isLatestVersion" propertyDefinitionId="cmis:isLatestVersion">
+              <ns1:value>true</ns1:value>
+            </ns1:propertyBoolean>
+            <ns1:propertyBoolean
+              localName="example-prop:isVersionSeriesCheckedOut" propertyDefinitionId="cmis:isVersionSeriesCheckedOut">
+              <ns1:value>false</ns1:value>
+            </ns1:propertyBoolean>
+            <ns1:propertyBoolean localName="example-prop:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
+              <ns1:value>true</ns1:value>
+            </ns1:propertyBoolean>
+            <ns1:propertyBoolean
+              localName="example-prop:isLatestMajorVersion" propertyDefinitionId="cmis:isLatestMajorVersion">
+              <ns1:value>true</ns1:value>
+            </ns1:propertyBoolean>
+            <ns1:propertyString localName="example-prop:checkinComment" propertyDefinitionId="cmis:checkinComment">
+              <ns1:value>bigger logo</ns1:value>
+            </ns1:propertyString>
+            <ns1:propertyString localName="example-prop:versionLabel" propertyDefinitionId="cmis:versionLabel">
+              <ns1:value>2.0</ns1:value>
+            </ns1:propertyString>
+            <ns1:propertyString
+              localName="example-prop:contentStreamMimeType" propertyDefinitionId="cmis:contentStreamMimeType">
+              <ns1:value>image/png</ns1:value>
+            </ns1:propertyString>
+            <ns1:propertyString
+              localName="example-prop:contentStreamFileName" propertyDefinitionId="cmis:contentStreamFileName">
+              <ns1:value>logo.png</ns1:value>
+            </ns1:propertyString>
+            <ns1:propertyInteger
+              localName="example-prop:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
+              <ns1:value>324664</ns1:value>
+            </ns1:propertyInteger>
+            <ns1:propertyString displayName="An example property"
+              localName="prop1" propertyDefinitionId="example:Property1">
+              <ns1:value>A string property value</ns1:value>
+            </ns1:propertyString>
+            <ns1:propertyInteger displayName="Another example property"
+              localName="prop2" propertyDefinitionId="example:Property2">
+              <ns1:value>2</ns1:value>
+            </ns1:propertyInteger>
+          </ns1:properties>
+          <ns1:allowableActions>
+            <ns1:canDeleteObject>true</ns1:canDeleteObject>
+            <ns1:canUpdateProperties>true</ns1:canUpdateProperties>
+            <ns1:canGetProperties>true</ns1:canGetProperties>
+            <ns1:canGetRelationships>true</ns1:canGetRelationships>
+            <ns1:canGetObjectParents>true</ns1:canGetObjectParents>
+            <ns1:canMoveObject>true</ns1:canMoveObject>
+            <ns1:canDeleteContentStream>true</ns1:canDeleteContentStream>
+            <ns1:canCheckOut>true</ns1:canCheckOut>
+            <ns1:canCancelCheckOut>true</ns1:canCancelCheckOut>
+            <ns1:canCheckIn>true</ns1:canCheckIn>
+            <ns1:canSetContentStream>true</ns1:canSetContentStream>
+            <ns1:canGetAllVersions>true</ns1:canGetAllVersions>
+            <ns1:canAddObjectToFolder>true</ns1:canAddObjectToFolder>
+            <ns1:canRemoveObjectFromFolder>true</ns1:canRemoveObjectFromFolder>
+            <ns1:canGetContentStream>true</ns1:canGetContentStream>
+            <ns1:canApplyPolicy>true</ns1:canApplyPolicy>
+            <ns1:canGetAppliedPolicies>true</ns1:canGetAppliedPolicies>
+            <ns1:canRemovePolicy>true</ns1:canRemovePolicy>
+            <ns1:canGetRenditions>true</ns1:canGetRenditions>
+            <ns1:canGetACL>true</ns1:canGetACL>
+            <ns1:canApplyACL>true</ns1:canApplyACL>
+          </ns1:allowableActions>
+        </ns2:object>
+      </ns2:object>
+      <ns2:hasMoreItems>false</ns2:hasMoreItems>
+    </ns2:getChildrenResponse>
+  </S:Body>
+</S:Envelope>
