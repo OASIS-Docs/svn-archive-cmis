@@ -55,14 +55,16 @@ public class GetObjectParents {
     protected String repositoryId;
     @XmlElement(required = true)
     protected String objectId;
-    protected String filter;
+    @XmlElementRef(name = "filter", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<String> filter;
     @XmlElementRef(name = "includeAllowableActions", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<Boolean> includeAllowableActions;
     @XmlElementRef(name = "includeRelationships", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<EnumIncludeRelationships> includeRelationships;
     @XmlElementRef(name = "renditionFilter", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<String> renditionFilter;
-    protected Boolean includePathSegments;
+    @XmlElementRef(name = "includePathSegments", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<Boolean> includePathSegments;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<CmisExtensionType> extension;
 
@@ -119,10 +121,10 @@ public class GetObjectParents {
      * 
      * @return
      *     possible object is
-     *     {@link String }
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
      *     
      */
-    public String getFilter() {
+    public JAXBElement<String> getFilter() {
         return filter;
     }
 
@@ -131,11 +133,11 @@ public class GetObjectParents {
      * 
      * @param value
      *     allowed object is
-     *     {@link String }
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
      *     
      */
-    public void setFilter(String value) {
-        this.filter = value;
+    public void setFilter(JAXBElement<String> value) {
+        this.filter = ((JAXBElement<String> ) value);
     }
 
     /**
@@ -215,10 +217,10 @@ public class GetObjectParents {
      * 
      * @return
      *     possible object is
-     *     {@link Boolean }
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
      *     
      */
-    public Boolean isIncludePathSegments() {
+    public JAXBElement<Boolean> getIncludePathSegments() {
         return includePathSegments;
     }
 
@@ -227,11 +229,11 @@ public class GetObjectParents {
      * 
      * @param value
      *     allowed object is
-     *     {@link Boolean }
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
      *     
      */
-    public void setIncludePathSegments(Boolean value) {
-        this.includePathSegments = value;
+    public void setIncludePathSegments(JAXBElement<Boolean> value) {
+        this.includePathSegments = ((JAXBElement<Boolean> ) value);
     }
 
     /**

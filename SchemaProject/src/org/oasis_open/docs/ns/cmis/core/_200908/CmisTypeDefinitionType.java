@@ -30,7 +30,7 @@ import org.w3c.dom.Element;
  *       &lt;sequence>
  *         &lt;element name="id" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="localName" type="{http://www.w3.org/2001/XMLSchema}string"/>
- *         &lt;element name="localNamespace" type="{http://www.w3.org/2001/XMLSchema}anyURI" minOccurs="0"/>
+ *         &lt;element name="localNamespace" type="{http://www.w3.org/2001/XMLSchema}anyURI"/>
  *         &lt;element name="displayName" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="queryName" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="description" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
@@ -95,6 +95,7 @@ public class CmisTypeDefinitionType {
     protected String id;
     @XmlElement(required = true)
     protected String localName;
+    @XmlElement(required = true, nillable = true)
     @XmlSchemaType(name = "anyURI")
     protected String localNamespace;
     protected String displayName;
@@ -112,13 +113,13 @@ public class CmisTypeDefinitionType {
     protected boolean controllablePolicy;
     protected boolean controllableACL;
     @XmlElements({
-        @XmlElement(name = "propertyUriDefinition", type = CmisPropertyUriDefinitionType.class),
-        @XmlElement(name = "propertyDateTimeDefinition", type = CmisPropertyDateTimeDefinitionType.class),
-        @XmlElement(name = "propertyIntegerDefinition", type = CmisPropertyIntegerDefinitionType.class),
-        @XmlElement(name = "propertyStringDefinition", type = CmisPropertyStringDefinitionType.class),
-        @XmlElement(name = "propertyHtmlDefinition", type = CmisPropertyHtmlDefinitionType.class),
-        @XmlElement(name = "propertyIdDefinition", type = CmisPropertyIdDefinitionType.class),
         @XmlElement(name = "propertyDecimalDefinition", type = CmisPropertyDecimalDefinitionType.class),
+        @XmlElement(name = "propertyIntegerDefinition", type = CmisPropertyIntegerDefinitionType.class),
+        @XmlElement(name = "propertyIdDefinition", type = CmisPropertyIdDefinitionType.class),
+        @XmlElement(name = "propertyUriDefinition", type = CmisPropertyUriDefinitionType.class),
+        @XmlElement(name = "propertyStringDefinition", type = CmisPropertyStringDefinitionType.class),
+        @XmlElement(name = "propertyDateTimeDefinition", type = CmisPropertyDateTimeDefinitionType.class),
+        @XmlElement(name = "propertyHtmlDefinition", type = CmisPropertyHtmlDefinitionType.class),
         @XmlElement(name = "propertyBooleanDefinition", type = CmisPropertyBooleanDefinitionType.class)
     })
     protected List<CmisPropertyDefinitionType> propertyDefinition;
@@ -449,13 +450,13 @@ public class CmisTypeDefinitionType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link CmisPropertyUriDefinitionType }
-     * {@link CmisPropertyDateTimeDefinitionType }
-     * {@link CmisPropertyIntegerDefinitionType }
-     * {@link CmisPropertyStringDefinitionType }
-     * {@link CmisPropertyHtmlDefinitionType }
-     * {@link CmisPropertyIdDefinitionType }
      * {@link CmisPropertyDecimalDefinitionType }
+     * {@link CmisPropertyIntegerDefinitionType }
+     * {@link CmisPropertyIdDefinitionType }
+     * {@link CmisPropertyUriDefinitionType }
+     * {@link CmisPropertyStringDefinitionType }
+     * {@link CmisPropertyDateTimeDefinitionType }
+     * {@link CmisPropertyHtmlDefinitionType }
      * {@link CmisPropertyBooleanDefinitionType }
      * 
      * 
@@ -485,8 +486,8 @@ public class CmisTypeDefinitionType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link Object }
      * {@link Element }
+     * {@link Object }
      * 
      * 
      */

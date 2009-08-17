@@ -22,10 +22,10 @@ import javax.xml.bind.annotation.XmlType;
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
  *         &lt;element name="repositoryId" type="{http://www.w3.org/2001/XMLSchema}string"/>
- *         &lt;element name="changeToken" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         &lt;element name="changeLogToken" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="includeProperties" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="filter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
- *         &lt;element name="includePolicyIds" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
+ *         &lt;element name="includePolicyIDs" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="includeACL" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="maxItems" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
@@ -40,10 +40,10 @@ import javax.xml.bind.annotation.XmlType;
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
     "repositoryId",
-    "changeToken",
+    "changeLogToken",
     "includeProperties",
     "filter",
-    "includePolicyIds",
+    "includePolicyIDs",
     "includeACL",
     "maxItems",
     "extension"
@@ -53,12 +53,14 @@ public class GetContentChanges {
 
     @XmlElement(required = true)
     protected String repositoryId;
-    protected String changeToken;
+    @XmlElementRef(name = "changeLogToken", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<String> changeLogToken;
     @XmlElementRef(name = "includeProperties", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<Boolean> includeProperties;
-    protected String filter;
-    @XmlElementRef(name = "includePolicyIds", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
-    protected JAXBElement<Boolean> includePolicyIds;
+    @XmlElementRef(name = "filter", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<String> filter;
+    @XmlElementRef(name = "includePolicyIDs", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<Boolean> includePolicyIDs;
     @XmlElementRef(name = "includeACL", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<Boolean> includeACL;
     @XmlElementRef(name = "maxItems", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
@@ -91,27 +93,27 @@ public class GetContentChanges {
     }
 
     /**
-     * Gets the value of the changeToken property.
+     * Gets the value of the changeLogToken property.
      * 
      * @return
      *     possible object is
-     *     {@link String }
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
      *     
      */
-    public String getChangeToken() {
-        return changeToken;
+    public JAXBElement<String> getChangeLogToken() {
+        return changeLogToken;
     }
 
     /**
-     * Sets the value of the changeToken property.
+     * Sets the value of the changeLogToken property.
      * 
      * @param value
      *     allowed object is
-     *     {@link String }
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
      *     
      */
-    public void setChangeToken(String value) {
-        this.changeToken = value;
+    public void setChangeLogToken(JAXBElement<String> value) {
+        this.changeLogToken = ((JAXBElement<String> ) value);
     }
 
     /**
@@ -143,10 +145,10 @@ public class GetContentChanges {
      * 
      * @return
      *     possible object is
-     *     {@link String }
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
      *     
      */
-    public String getFilter() {
+    public JAXBElement<String> getFilter() {
         return filter;
     }
 
@@ -155,35 +157,35 @@ public class GetContentChanges {
      * 
      * @param value
      *     allowed object is
-     *     {@link String }
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
      *     
      */
-    public void setFilter(String value) {
-        this.filter = value;
+    public void setFilter(JAXBElement<String> value) {
+        this.filter = ((JAXBElement<String> ) value);
     }
 
     /**
-     * Gets the value of the includePolicyIds property.
+     * Gets the value of the includePolicyIDs property.
      * 
      * @return
      *     possible object is
      *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
      *     
      */
-    public JAXBElement<Boolean> getIncludePolicyIds() {
-        return includePolicyIds;
+    public JAXBElement<Boolean> getIncludePolicyIDs() {
+        return includePolicyIDs;
     }
 
     /**
-     * Sets the value of the includePolicyIds property.
+     * Sets the value of the includePolicyIDs property.
      * 
      * @param value
      *     allowed object is
      *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
      *     
      */
-    public void setIncludePolicyIds(JAXBElement<Boolean> value) {
-        this.includePolicyIds = ((JAXBElement<Boolean> ) value);
+    public void setIncludePolicyIDs(JAXBElement<Boolean> value) {
+        this.includePolicyIDs = ((JAXBElement<Boolean> ) value);
     }
 
     /**

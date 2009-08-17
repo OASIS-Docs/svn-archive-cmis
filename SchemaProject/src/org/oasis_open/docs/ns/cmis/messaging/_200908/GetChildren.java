@@ -64,7 +64,8 @@ public class GetChildren {
     protected String folderId;
     @XmlElementRef(name = "filter", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<String> filter;
-    protected String orderBy;
+    @XmlElementRef(name = "orderBy", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<String> orderBy;
     @XmlElementRef(name = "includeAllowableActions", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<Boolean> includeAllowableActions;
     @XmlElementRef(name = "includeRelationships", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
@@ -157,10 +158,10 @@ public class GetChildren {
      * 
      * @return
      *     possible object is
-     *     {@link String }
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
      *     
      */
-    public String getOrderBy() {
+    public JAXBElement<String> getOrderBy() {
         return orderBy;
     }
 
@@ -169,11 +170,11 @@ public class GetChildren {
      * 
      * @param value
      *     allowed object is
-     *     {@link String }
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
      *     
      */
-    public void setOrderBy(String value) {
-        this.orderBy = value;
+    public void setOrderBy(JAXBElement<String> value) {
+        this.orderBy = ((JAXBElement<String> ) value);
     }
 
     /**

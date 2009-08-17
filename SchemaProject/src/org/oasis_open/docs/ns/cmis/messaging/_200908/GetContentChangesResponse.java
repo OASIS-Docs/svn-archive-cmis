@@ -24,8 +24,8 @@ import org.oasis_open.docs.ns.cmis.core._200908.CmisObjectType;
  *   &lt;complexContent>
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
- *         &lt;element name="changedObject" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisObjectType" maxOccurs="unbounded" minOccurs="0"/>
- *         &lt;element name="changeToken" type="{http://www.w3.org/2001/XMLSchema}string"/>
+ *         &lt;element name="changeEvents" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisObjectType" maxOccurs="unbounded" minOccurs="0"/>
+ *         &lt;element name="changeLogToken" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="hasMoreItems" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
  *         &lt;element name="numItems" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
@@ -39,8 +39,8 @@ import org.oasis_open.docs.ns.cmis.core._200908.CmisObjectType;
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
-    "changedObject",
-    "changeToken",
+    "changeEvents",
+    "changeLogToken",
     "hasMoreItems",
     "numItems",
     "extension"
@@ -48,28 +48,27 @@ import org.oasis_open.docs.ns.cmis.core._200908.CmisObjectType;
 @XmlRootElement(name = "getContentChangesResponse")
 public class GetContentChangesResponse {
 
-    @XmlElement(nillable = true)
-    protected List<CmisObjectType> changedObject;
+    protected List<CmisObjectType> changeEvents;
     @XmlElement(required = true)
-    protected String changeToken;
+    protected String changeLogToken;
     protected boolean hasMoreItems;
     protected BigInteger numItems;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<CmisExtensionType> extension;
 
     /**
-     * Gets the value of the changedObject property.
+     * Gets the value of the changeEvents property.
      * 
      * <p>
      * This accessor method returns a reference to the live list,
      * not a snapshot. Therefore any modification you make to the
      * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the changedObject property.
+     * This is why there is not a <CODE>set</CODE> method for the changeEvents property.
      * 
      * <p>
      * For example, to add a new item, do as follows:
      * <pre>
-     *    getChangedObject().add(newItem);
+     *    getChangeEvents().add(newItem);
      * </pre>
      * 
      * 
@@ -79,35 +78,35 @@ public class GetContentChangesResponse {
      * 
      * 
      */
-    public List<CmisObjectType> getChangedObject() {
-        if (changedObject == null) {
-            changedObject = new ArrayList<CmisObjectType>();
+    public List<CmisObjectType> getChangeEvents() {
+        if (changeEvents == null) {
+            changeEvents = new ArrayList<CmisObjectType>();
         }
-        return this.changedObject;
+        return this.changeEvents;
     }
 
     /**
-     * Gets the value of the changeToken property.
+     * Gets the value of the changeLogToken property.
      * 
      * @return
      *     possible object is
      *     {@link String }
      *     
      */
-    public String getChangeToken() {
-        return changeToken;
+    public String getChangeLogToken() {
+        return changeLogToken;
     }
 
     /**
-     * Sets the value of the changeToken property.
+     * Sets the value of the changeLogToken property.
      * 
      * @param value
      *     allowed object is
      *     {@link String }
      *     
      */
-    public void setChangeToken(String value) {
-        this.changeToken = value;
+    public void setChangeLogToken(String value) {
+        this.changeLogToken = value;
     }
 
     /**

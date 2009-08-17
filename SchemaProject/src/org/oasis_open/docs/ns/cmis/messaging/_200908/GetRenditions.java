@@ -51,7 +51,8 @@ public class GetRenditions {
     protected String repositoryId;
     @XmlElement(required = true)
     protected String objectId;
-    protected String renditionFilter;
+    @XmlElementRef(name = "renditionFilter", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<String> renditionFilter;
     @XmlElementRef(name = "maxItems", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<BigInteger> maxItems;
     @XmlElementRef(name = "skipCount", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
@@ -112,10 +113,10 @@ public class GetRenditions {
      * 
      * @return
      *     possible object is
-     *     {@link String }
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
      *     
      */
-    public String getRenditionFilter() {
+    public JAXBElement<String> getRenditionFilter() {
         return renditionFilter;
     }
 
@@ -124,11 +125,11 @@ public class GetRenditions {
      * 
      * @param value
      *     allowed object is
-     *     {@link String }
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
      *     
      */
-    public void setRenditionFilter(String value) {
-        this.renditionFilter = value;
+    public void setRenditionFilter(JAXBElement<String> value) {
+        this.renditionFilter = ((JAXBElement<String> ) value);
     }
 
     /**

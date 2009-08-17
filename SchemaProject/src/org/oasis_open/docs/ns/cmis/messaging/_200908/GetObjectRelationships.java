@@ -24,9 +24,9 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumRelationshipDirection;
  *       &lt;sequence>
  *         &lt;element name="repositoryId" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="objectId" type="{http://www.w3.org/2001/XMLSchema}string"/>
- *         &lt;element name="direction" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}enumRelationshipDirection" minOccurs="0"/>
+ *         &lt;element name="includeSubRelationshipTypes" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
+ *         &lt;element name="relationshipDirection" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}enumRelationshipDirection" minOccurs="0"/>
  *         &lt;element name="typeId" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
- *         &lt;element name="includeSubRelationshipTypes" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="filter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="includeAllowableActions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="maxItems" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
@@ -44,9 +44,9 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumRelationshipDirection;
 @XmlType(name = "", propOrder = {
     "repositoryId",
     "objectId",
-    "direction",
-    "typeId",
     "includeSubRelationshipTypes",
+    "relationshipDirection",
+    "typeId",
     "filter",
     "includeAllowableActions",
     "maxItems",
@@ -60,12 +60,11 @@ public class GetObjectRelationships {
     protected String repositoryId;
     @XmlElement(required = true)
     protected String objectId;
-    @XmlElementRef(name = "direction", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
-    protected JAXBElement<EnumRelationshipDirection> direction;
+    protected boolean includeSubRelationshipTypes;
+    @XmlElementRef(name = "relationshipDirection", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<EnumRelationshipDirection> relationshipDirection;
     @XmlElementRef(name = "typeId", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<String> typeId;
-    @XmlElementRef(name = "includeSubRelationshipTypes", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
-    protected JAXBElement<Boolean> includeSubRelationshipTypes;
     @XmlElementRef(name = "filter", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<String> filter;
     @XmlElementRef(name = "includeAllowableActions", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
@@ -126,27 +125,43 @@ public class GetObjectRelationships {
     }
 
     /**
-     * Gets the value of the direction property.
+     * Gets the value of the includeSubRelationshipTypes property.
+     * 
+     */
+    public boolean isIncludeSubRelationshipTypes() {
+        return includeSubRelationshipTypes;
+    }
+
+    /**
+     * Sets the value of the includeSubRelationshipTypes property.
+     * 
+     */
+    public void setIncludeSubRelationshipTypes(boolean value) {
+        this.includeSubRelationshipTypes = value;
+    }
+
+    /**
+     * Gets the value of the relationshipDirection property.
      * 
      * @return
      *     possible object is
      *     {@link JAXBElement }{@code <}{@link EnumRelationshipDirection }{@code >}
      *     
      */
-    public JAXBElement<EnumRelationshipDirection> getDirection() {
-        return direction;
+    public JAXBElement<EnumRelationshipDirection> getRelationshipDirection() {
+        return relationshipDirection;
     }
 
     /**
-     * Sets the value of the direction property.
+     * Sets the value of the relationshipDirection property.
      * 
      * @param value
      *     allowed object is
      *     {@link JAXBElement }{@code <}{@link EnumRelationshipDirection }{@code >}
      *     
      */
-    public void setDirection(JAXBElement<EnumRelationshipDirection> value) {
-        this.direction = ((JAXBElement<EnumRelationshipDirection> ) value);
+    public void setRelationshipDirection(JAXBElement<EnumRelationshipDirection> value) {
+        this.relationshipDirection = ((JAXBElement<EnumRelationshipDirection> ) value);
     }
 
     /**
@@ -171,30 +186,6 @@ public class GetObjectRelationships {
      */
     public void setTypeId(JAXBElement<String> value) {
         this.typeId = ((JAXBElement<String> ) value);
-    }
-
-    /**
-     * Gets the value of the includeSubRelationshipTypes property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
-     *     
-     */
-    public JAXBElement<Boolean> getIncludeSubRelationshipTypes() {
-        return includeSubRelationshipTypes;
-    }
-
-    /**
-     * Sets the value of the includeSubRelationshipTypes property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
-     *     
-     */
-    public void setIncludeSubRelationshipTypes(JAXBElement<Boolean> value) {
-        this.includeSubRelationshipTypes = ((JAXBElement<Boolean> ) value);
     }
 
     /**

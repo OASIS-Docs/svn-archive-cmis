@@ -26,7 +26,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumIncludeRelationships;
  *   &lt;complexContent>
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
- *         &lt;element name="repositoryId" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         &lt;element name="repositoryId" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="statement" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="searchAllVersions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="includeAllowableActions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
@@ -59,10 +59,12 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumIncludeRelationships;
 @XmlRootElement(name = "query")
 public class Query {
 
+    @XmlElement(required = true)
     protected String repositoryId;
     @XmlElement(required = true)
     protected String statement;
-    protected Boolean searchAllVersions;
+    @XmlElementRef(name = "searchAllVersions", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<Boolean> searchAllVersions;
     @XmlElementRef(name = "includeAllowableActions", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<Boolean> includeAllowableActions;
     @XmlElementRef(name = "includeRelationships", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
@@ -131,10 +133,10 @@ public class Query {
      * 
      * @return
      *     possible object is
-     *     {@link Boolean }
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
      *     
      */
-    public Boolean isSearchAllVersions() {
+    public JAXBElement<Boolean> getSearchAllVersions() {
         return searchAllVersions;
     }
 
@@ -143,11 +145,11 @@ public class Query {
      * 
      * @param value
      *     allowed object is
-     *     {@link Boolean }
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
      *     
      */
-    public void setSearchAllVersions(Boolean value) {
-        this.searchAllVersions = value;
+    public void setSearchAllVersions(JAXBElement<Boolean> value) {
+        this.searchAllVersions = ((JAXBElement<Boolean> ) value);
     }
 
     /**

@@ -13,7 +13,6 @@ import javax.xml.bind.annotation.XmlAnyAttribute;
 import javax.xml.bind.annotation.XmlAnyElement;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlMimeType;
-import javax.xml.bind.annotation.XmlSchemaType;
 import javax.xml.bind.annotation.XmlType;
 import javax.xml.namespace.QName;
 import org.w3c.dom.Element;
@@ -32,7 +31,6 @@ import org.w3c.dom.Element;
  *         &lt;element name="length" type="{http://www.w3.org/2001/XMLSchema}integer"/>
  *         &lt;element name="mimeType" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="filename" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
- *         &lt;element name="uri" type="{http://www.w3.org/2001/XMLSchema}anyURI" minOccurs="0"/>
  *         &lt;element name="stream" type="{http://www.w3.org/2001/XMLSchema}base64Binary"/>
  *         &lt;any/>
  *       &lt;/sequence>
@@ -49,7 +47,6 @@ import org.w3c.dom.Element;
     "length",
     "mimeType",
     "filename",
-    "uri",
     "stream",
     "any"
 })
@@ -59,8 +56,6 @@ public class CmisContentStreamType {
     protected BigInteger length;
     protected String mimeType;
     protected String filename;
-    @XmlSchemaType(name = "anyURI")
-    protected String uri;
     @XmlElement(required = true)
     @XmlMimeType("application/octet-stream")
     protected DataHandler stream;
@@ -142,30 +137,6 @@ public class CmisContentStreamType {
     }
 
     /**
-     * Gets the value of the uri property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
-     */
-    public String getUri() {
-        return uri;
-    }
-
-    /**
-     * Sets the value of the uri property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
-     */
-    public void setUri(String value) {
-        this.uri = value;
-    }
-
-    /**
      * Gets the value of the stream property.
      * 
      * @return
@@ -207,8 +178,8 @@ public class CmisContentStreamType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link Object }
      * {@link Element }
+     * {@link Object }
      * 
      * 
      */

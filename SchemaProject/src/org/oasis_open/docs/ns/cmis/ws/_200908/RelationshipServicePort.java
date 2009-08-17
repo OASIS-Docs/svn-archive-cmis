@@ -23,19 +23,19 @@ import org.oasis_open.docs.ns.cmis.messaging._200908.CmisExtensionType;
  */
 @WebService(name = "RelationshipServicePort", targetNamespace = "http://docs.oasis-open.org/ns/cmis/ws/200908/")
 @XmlSeeAlso({
-    org.oasis_open.docs.ns.cmis.messaging._200908.ObjectFactory.class,
-    org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory.class
+    org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory.class,
+    org.oasis_open.docs.ns.cmis.messaging._200908.ObjectFactory.class
 })
 public interface RelationshipServicePort {
 
 
     /**
      * 
-     * @param direction
      * @param object
      * @param repositoryId
      * @param skipCount
      * @param includeSubRelationshipTypes
+     * @param relationshipDirection
      * @param numItems
      * @param extension
      * @param hasMoreItems
@@ -54,12 +54,12 @@ public interface RelationshipServicePort {
         String repositoryId,
         @WebParam(name = "objectId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String objectId,
-        @WebParam(name = "direction", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        EnumRelationshipDirection direction,
+        @WebParam(name = "includeSubRelationshipTypes", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        boolean includeSubRelationshipTypes,
+        @WebParam(name = "relationshipDirection", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        EnumRelationshipDirection relationshipDirection,
         @WebParam(name = "typeId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String typeId,
-        @WebParam(name = "includeSubRelationshipTypes", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        Boolean includeSubRelationshipTypes,
         @WebParam(name = "filter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String filter,
         @WebParam(name = "includeAllowableActions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")

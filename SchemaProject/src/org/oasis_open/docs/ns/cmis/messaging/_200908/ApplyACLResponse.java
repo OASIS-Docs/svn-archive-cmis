@@ -24,7 +24,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.CmisAccessControlListType;
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
  *         &lt;element name="ACL" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisAccessControlListType" maxOccurs="unbounded"/>
- *         &lt;element name="exact" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
+ *         &lt;element name="exact" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
@@ -45,7 +45,8 @@ public class ApplyACLResponse {
 
     @XmlElement(name = "ACL", required = true)
     protected List<CmisAccessControlListType> acl;
-    protected boolean exact;
+    @XmlElementRef(name = "exact", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<Boolean> exact;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<CmisExtensionType> extension;
 
@@ -81,17 +82,25 @@ public class ApplyACLResponse {
     /**
      * Gets the value of the exact property.
      * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     
      */
-    public boolean isExact() {
+    public JAXBElement<Boolean> getExact() {
         return exact;
     }
 
     /**
      * Sets the value of the exact property.
      * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     
      */
-    public void setExact(boolean value) {
-        this.exact = value;
+    public void setExact(JAXBElement<Boolean> value) {
+        this.exact = ((JAXBElement<Boolean> ) value);
     }
 
     /**

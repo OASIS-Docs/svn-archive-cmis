@@ -101,7 +101,6 @@
 			<xs:element name="length" type="xs:integer" />
 			<xs:element name="mimeType" type="xs:string" minOccurs="0" />
 			<xs:element name="filename" type="xs:string" minOccurs="0" />
-			<xs:element name="uri" type="xs:anyURI" minOccurs="0" />
 			<xs:element name="stream" type="xs:base64Binary"
 				xmime:expectedContentTypes="application/octet-stream" xmlns:xmime="http://www.w3.org/2005/05/xmlmime" />
 			<xs:any namespace="##other" processContents="lax" minOccurs="0"

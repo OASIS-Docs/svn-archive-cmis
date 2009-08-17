@@ -52,7 +52,8 @@ public class SetContentStream {
     protected String documentId;
     @XmlElementRef(name = "overwriteFlag", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<Boolean> overwriteFlag;
-    protected String changeToken;
+    @XmlElementRef(name = "changeToken", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<String> changeToken;
     @XmlElement(required = true)
     protected CmisContentStreamType contentStream;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
@@ -135,10 +136,10 @@ public class SetContentStream {
      * 
      * @return
      *     possible object is
-     *     {@link String }
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
      *     
      */
-    public String getChangeToken() {
+    public JAXBElement<String> getChangeToken() {
         return changeToken;
     }
 
@@ -147,11 +148,11 @@ public class SetContentStream {
      * 
      * @param value
      *     allowed object is
-     *     {@link String }
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
      *     
      */
-    public void setChangeToken(String value) {
-        this.changeToken = value;
+    public void setChangeToken(JAXBElement<String> value) {
+        this.changeToken = ((JAXBElement<String> ) value);
     }
 
     /**

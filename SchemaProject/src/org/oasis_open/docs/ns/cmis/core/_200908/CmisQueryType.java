@@ -31,11 +31,11 @@ import org.w3c.dom.Element;
  *         &lt;element name="repositoryId" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="statement" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="searchAllVersions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
- *         &lt;element name="maxItems" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
- *         &lt;element name="skipCount" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
  *         &lt;element name="includeAllowableActions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="includeRelationships" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}enumIncludeRelationships" minOccurs="0"/>
- *         &lt;element name="includeRenditions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
+ *         &lt;element name="rednitionFilter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         &lt;element name="maxItems" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
+ *         &lt;element name="skipCount" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
  *         &lt;any/>
  *       &lt;/sequence>
  *       &lt;attGroup ref="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisUndefinedAttribute"/>
@@ -51,11 +51,11 @@ import org.w3c.dom.Element;
     "repositoryId",
     "statement",
     "searchAllVersions",
-    "maxItems",
-    "skipCount",
     "includeAllowableActions",
     "includeRelationships",
-    "includeRenditions",
+    "rednitionFilter",
+    "maxItems",
+    "skipCount",
     "any"
 })
 public class CmisQueryType {
@@ -64,14 +64,14 @@ public class CmisQueryType {
     @XmlElement(required = true)
     protected String statement;
     protected Boolean searchAllVersions;
-    protected BigInteger maxItems;
-    protected BigInteger skipCount;
     @XmlElementRef(name = "includeAllowableActions", namespace = "http://docs.oasis-open.org/ns/cmis/core/200908/", type = JAXBElement.class)
     protected JAXBElement<Boolean> includeAllowableActions;
     @XmlElementRef(name = "includeRelationships", namespace = "http://docs.oasis-open.org/ns/cmis/core/200908/", type = JAXBElement.class)
     protected JAXBElement<EnumIncludeRelationships> includeRelationships;
-    @XmlElementRef(name = "includeRenditions", namespace = "http://docs.oasis-open.org/ns/cmis/core/200908/", type = JAXBElement.class)
-    protected JAXBElement<Boolean> includeRenditions;
+    @XmlElementRef(name = "rednitionFilter", namespace = "http://docs.oasis-open.org/ns/cmis/core/200908/", type = JAXBElement.class)
+    protected JAXBElement<String> rednitionFilter;
+    protected BigInteger maxItems;
+    protected BigInteger skipCount;
     @XmlAnyElement(lax = true)
     protected List<Object> any;
     @XmlAnyAttribute
@@ -150,54 +150,6 @@ public class CmisQueryType {
     }
 
     /**
-     * Gets the value of the maxItems property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link BigInteger }
-     *     
-     */
-    public BigInteger getMaxItems() {
-        return maxItems;
-    }
-
-    /**
-     * Sets the value of the maxItems property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link BigInteger }
-     *     
-     */
-    public void setMaxItems(BigInteger value) {
-        this.maxItems = value;
-    }
-
-    /**
-     * Gets the value of the skipCount property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link BigInteger }
-     *     
-     */
-    public BigInteger getSkipCount() {
-        return skipCount;
-    }
-
-    /**
-     * Sets the value of the skipCount property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link BigInteger }
-     *     
-     */
-    public void setSkipCount(BigInteger value) {
-        this.skipCount = value;
-    }
-
-    /**
      * Gets the value of the includeAllowableActions property.
      * 
      * @return
@@ -246,27 +198,75 @@ public class CmisQueryType {
     }
 
     /**
-     * Gets the value of the includeRenditions property.
+     * Gets the value of the rednitionFilter property.
      * 
      * @return
      *     possible object is
-     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
      *     
      */
-    public JAXBElement<Boolean> getIncludeRenditions() {
-        return includeRenditions;
+    public JAXBElement<String> getRednitionFilter() {
+        return rednitionFilter;
     }
 
     /**
-     * Sets the value of the includeRenditions property.
+     * Sets the value of the rednitionFilter property.
      * 
      * @param value
      *     allowed object is
-     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
      *     
      */
-    public void setIncludeRenditions(JAXBElement<Boolean> value) {
-        this.includeRenditions = ((JAXBElement<Boolean> ) value);
+    public void setRednitionFilter(JAXBElement<String> value) {
+        this.rednitionFilter = ((JAXBElement<String> ) value);
+    }
+
+    /**
+     * Gets the value of the maxItems property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link BigInteger }
+     *     
+     */
+    public BigInteger getMaxItems() {
+        return maxItems;
+    }
+
+    /**
+     * Sets the value of the maxItems property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link BigInteger }
+     *     
+     */
+    public void setMaxItems(BigInteger value) {
+        this.maxItems = value;
+    }
+
+    /**
+     * Gets the value of the skipCount property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link BigInteger }
+     *     
+     */
+    public BigInteger getSkipCount() {
+        return skipCount;
+    }
+
+    /**
+     * Sets the value of the skipCount property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link BigInteger }
+     *     
+     */
+    public void setSkipCount(BigInteger value) {
+        this.skipCount = value;
     }
 
     /**
@@ -287,8 +287,8 @@ public class CmisQueryType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link Object }
      * {@link Element }
+     * {@link Object }
      * 
      * 
      */
