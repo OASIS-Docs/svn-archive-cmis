@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+  <S:Body>
+    <ns2:queryResponse
+      xmlns:ns1="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+      <ns2:object>
+        <ns1:properties>
+          <ns1:propertyString propertyDefinitionId="cmis:name" queryName="NAME">
+            <ns1:value>CMISComments.doc</ns1:value>
+          </ns1:propertyString>
+          <ns1:propertyId propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
+            <ns1:value>file-id-100</ns1:value>
+          </ns1:propertyId>
+          <ns1:propertyId propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
+            <ns1:value>cmis:document</ns1:value>
+          </ns1:propertyId>
+        </ns1:properties>
+      </ns2:object>
+      <ns2:object>
+        <ns1:properties>
+          <ns1:propertyString propertyDefinitionId="cmis:name" queryName="NAME">
+            <ns1:value>CMISExamples.zip</ns1:value>
+          </ns1:propertyString>
+          <ns1:propertyId propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
+            <ns1:value>file-id-200</ns1:value>
+          </ns1:propertyId>
+          <ns1:propertyId propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
+            <ns1:value>cmis:document</ns1:value>
+          </ns1:propertyId>
+        </ns1:properties>
+      </ns2:object>
+      <ns2:object>
+        <ns1:properties>
+          <ns1:propertyString propertyDefinitionId="cmis:name" queryName="NAME">
+            <ns1:value>todo.txt</ns1:value>
+          </ns1:propertyString>
+          <ns1:propertyId propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
+            <ns1:value>file-id-310</ns1:value>
+          </ns1:propertyId>
+          <ns1:propertyId propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
+            <ns1:value>cmis:document</ns1:value>
+          </ns1:propertyId>
+        </ns1:properties>
+      </ns2:object>
+      <ns2:object>
+        <ns1:properties>
+          <ns1:propertyString propertyDefinitionId="cmis:name" queryName="NAME">
+            <ns1:value>draft.doc</ns1:value>
+          </ns1:propertyString>
+          <ns1:propertyId propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
+            <ns1:value>file-id-321</ns1:value>
+          </ns1:propertyId>
+          <ns1:propertyId propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
+            <ns1:value>cmis:document</ns1:value>
+          </ns1:propertyId>
+        </ns1:properties>
+      </ns2:object>
+      <ns2:object>
+        <ns1:properties>
+          <ns1:propertyString propertyDefinitionId="cmis:name" queryName="NAME">
+            <ns1:value>schedule.xls</ns1:value>
+          </ns1:propertyString>
+          <ns1:propertyId propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
+            <ns1:value>file-id-330</ns1:value>
+          </ns1:propertyId>
+          <ns1:propertyId propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
+            <ns1:value>cmis:document</ns1:value>
+          </ns1:propertyId>
+        </ns1:properties>
+      </ns2:object>
+      <ns2:hasMoreItems>false</ns2:hasMoreItems>
+      <ns2:numItems>5</ns2:numItems>
+    </ns2:queryResponse>
+  </S:Body>
+</S:Envelope>

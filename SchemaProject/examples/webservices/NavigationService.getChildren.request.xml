@@ -4,7 +4,7 @@
     <ns2:getChildren
       xmlns:ns1="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
       <ns2:repositoryId>repid1</ns2:repositoryId>
-      <ns2:folderId>folder1234</ns2:folderId>
+      <ns2:folderId>folder-id-1111</ns2:folderId>
       <ns2:includeAllowableActions>true</ns2:includeAllowableActions>
     </ns2:getChildren>
   </S:Body>

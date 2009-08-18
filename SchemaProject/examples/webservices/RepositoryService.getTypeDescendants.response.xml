@@ -21,11 +21,11 @@
           <ns1:controllablePolicy>false</ns1:controllablePolicy>
           <ns1:controllableACL>true</ns1:controllableACL>
           <ns1:propertyIdDefinition>
-            <ns1:id>cmis:baseId</ns1:id>
-            <ns1:localName>BaseId</ns1:localName>
-            <ns1:displayName>Base Id</ns1:displayName>
-            <ns1:queryName>BASE_ID</ns1:queryName>
-            <ns1:description>Base Id</ns1:description>
+            <ns1:id>cmis:baseTypeId</ns1:id>
+            <ns1:localName>BaseTypeId</ns1:localName>
+            <ns1:displayName>Base Type Id</ns1:displayName>
+            <ns1:queryName>BASE_ITYPE_ID</ns1:queryName>
+            <ns1:description>Base Type Id</ns1:description>
             <ns1:propertyType>id</ns1:propertyType>
             <ns1:cardinality>single</ns1:cardinality>
             <ns1:updatability>readonly</ns1:updatability>
@@ -56,7 +56,7 @@
             <ns1:description>Type Id</ns1:description>
             <ns1:propertyType>id</ns1:propertyType>
             <ns1:cardinality>single</ns1:cardinality>
-            <ns1:updatability>readonly</ns1:updatability>
+            <ns1:updatability>oncreate</ns1:updatability>
             <ns1:inherited>true</ns1:inherited>
             <ns1:required>true</ns1:required>
             <ns1:queryable>true</ns1:queryable>
@@ -143,7 +143,7 @@
             <ns1:updatability>readonly</ns1:updatability>
             <ns1:inherited>true</ns1:inherited>
             <ns1:required>false</ns1:required>
-            <ns1:queryable>true</ns1:queryable>
+            <ns1:queryable>false</ns1:queryable>
             <ns1:orderable>false</ns1:orderable>
           </ns1:propertyStringDefinition>
           <ns1:propertyBooleanDefinition>
@@ -188,6 +188,20 @@
             <ns1:queryable>false</ns1:queryable>
             <ns1:orderable>false</ns1:orderable>
           </ns1:propertyBooleanDefinition>
+          <ns1:propertyBooleanDefinition>
+            <ns1:id>cmis:isLatestMajorVersion</ns1:id>
+            <ns1:localName>IsLatestMajorVersion</ns1:localName>
+            <ns1:displayName>Is Latest Major Version</ns1:displayName>
+            <ns1:queryName>IS_LATEST_MAJOR_VERSION</ns1:queryName>
+            <ns1:description>Is Latest Major Version</ns1:description>
+            <ns1:propertyType>boolean</ns1:propertyType>
+            <ns1:cardinality>single</ns1:cardinality>
+            <ns1:updatability>readonly</ns1:updatability>
+            <ns1:inherited>false</ns1:inherited>
+            <ns1:required>false</ns1:required>
+            <ns1:queryable>false</ns1:queryable>
+            <ns1:orderable>false</ns1:orderable>
+          </ns1:propertyBooleanDefinition>
           <ns1:propertyStringDefinition>
             <ns1:id>cmis:versionLabel</ns1:id>
             <ns1:localName>VersionLabel</ns1:localName>
@@ -220,7 +234,7 @@
             <ns1:id>cmis:isVersionSeriesCheckedOut</ns1:id>
             <ns1:localName>IsVersionSeriesCheckedOut</ns1:localName>
             <ns1:displayName>Is Verison Series Checked Out</ns1:displayName>
-            <ns1:queryName>IS_VERSION_SERIES_CHECKED_OUT</ns1:queryName>
+            <ns1:queryName>CHECKED_OUT</ns1:queryName>
             <ns1:description>Is Verison Series Checked Out</ns1:description>
             <ns1:propertyType>boolean</ns1:propertyType>
             <ns1:cardinality>single</ns1:cardinality>
@@ -230,11 +244,25 @@
             <ns1:queryable>false</ns1:queryable>
             <ns1:orderable>false</ns1:orderable>
           </ns1:propertyBooleanDefinition>
+          <ns1:propertyStringDefinition>
+            <ns1:id>cmis:versionSeriesCheckedOutBy</ns1:id>
+            <ns1:localName>VersionSeriesCheckedOutBy</ns1:localName>
+            <ns1:displayName>Version Series Checked Out By</ns1:displayName>
+            <ns1:queryName>CHECKED_OUT_BY</ns1:queryName>
+            <ns1:description>Version Series Checked Out By</ns1:description>
+            <ns1:propertyType>string</ns1:propertyType>
+            <ns1:cardinality>single</ns1:cardinality>
+            <ns1:updatability>readonly</ns1:updatability>
+            <ns1:inherited>false</ns1:inherited>
+            <ns1:required>false</ns1:required>
+            <ns1:queryable>true</ns1:queryable>
+            <ns1:orderable>false</ns1:orderable>
+          </ns1:propertyStringDefinition>
           <ns1:propertyIdDefinition>
             <ns1:id>cmis:versionSeriesCheckedOutId</ns1:id>
             <ns1:localName>VersionSeriesCheckedOutId</ns1:localName>
             <ns1:displayName>Version Series Checked Out Id</ns1:displayName>
-            <ns1:queryName>VERSION_SERIES_CHECKED_OUT_ID</ns1:queryName>
+            <ns1:queryName>CHECKED_OUT_ID</ns1:queryName>
             <ns1:description>Version Series Checked Out Id</ns1:description>
             <ns1:propertyType>id</ns1:propertyType>
             <ns1:cardinality>single</ns1:cardinality>
@@ -351,11 +379,11 @@
             <ns1:controllablePolicy>false</ns1:controllablePolicy>
             <ns1:controllableACL>true</ns1:controllableACL>
             <ns1:propertyIdDefinition>
-              <ns1:id>cmis:baseId</ns1:id>
-              <ns1:localName>BaseId</ns1:localName>
-              <ns1:displayName>Base Id</ns1:displayName>
-              <ns1:queryName>BASE_ID</ns1:queryName>
-              <ns1:description>Base Id</ns1:description>
+              <ns1:id>cmis:baseTypeId</ns1:id>
+              <ns1:localName>BaseTypeId</ns1:localName>
+              <ns1:displayName>Base Type Id</ns1:displayName>
+              <ns1:queryName>BASE_ITYPE_ID</ns1:queryName>
+              <ns1:description>Base Type Id</ns1:description>
               <ns1:propertyType>id</ns1:propertyType>
               <ns1:cardinality>single</ns1:cardinality>
               <ns1:updatability>readonly</ns1:updatability>
@@ -372,7 +400,7 @@
               <ns1:description>Object Id</ns1:description>
               <ns1:propertyType>id</ns1:propertyType>
               <ns1:cardinality>single</ns1:cardinality>
-              <ns1:updatability>readonly</ns1:updatability>
+              <ns1:updatability>oncreate</ns1:updatability>
               <ns1:inherited>true</ns1:inherited>
               <ns1:required>true</ns1:required>
               <ns1:queryable>true</ns1:queryable>
@@ -473,7 +501,7 @@
               <ns1:updatability>readonly</ns1:updatability>
               <ns1:inherited>true</ns1:inherited>
               <ns1:required>false</ns1:required>
-              <ns1:queryable>true</ns1:queryable>
+              <ns1:queryable>false</ns1:queryable>
               <ns1:orderable>false</ns1:orderable>
             </ns1:propertyStringDefinition>
             <ns1:propertyBooleanDefinition>
@@ -518,6 +546,20 @@
               <ns1:queryable>false</ns1:queryable>
               <ns1:orderable>false</ns1:orderable>
             </ns1:propertyBooleanDefinition>
+            <ns1:propertyBooleanDefinition>
+              <ns1:id>cmis:isLatestMajorVersion</ns1:id>
+              <ns1:localName>IsLatestMajorVersion</ns1:localName>
+              <ns1:displayName>Is Latest Major Version</ns1:displayName>
+              <ns1:queryName>IS_LATEST_MAJOR_VERSION</ns1:queryName>
+              <ns1:description>Is Latest Major Version</ns1:description>
+              <ns1:propertyType>boolean</ns1:propertyType>
+              <ns1:cardinality>single</ns1:cardinality>
+              <ns1:updatability>readonly</ns1:updatability>
+              <ns1:inherited>false</ns1:inherited>
+              <ns1:required>false</ns1:required>
+              <ns1:queryable>false</ns1:queryable>
+              <ns1:orderable>false</ns1:orderable>
+            </ns1:propertyBooleanDefinition>
             <ns1:propertyStringDefinition>
               <ns1:id>cmis:versionLabel</ns1:id>
               <ns1:localName>VersionLabel</ns1:localName>
@@ -550,7 +592,7 @@
               <ns1:id>cmis:isVersionSeriesCheckedOut</ns1:id>
               <ns1:localName>IsVersionSeriesCheckedOut</ns1:localName>
               <ns1:displayName>Is Verison Series Checked Out</ns1:displayName>
-              <ns1:queryName>IS_VERSION_SERIES_CHECKED_OUT</ns1:queryName>
+              <ns1:queryName>CHECKED_OUT</ns1:queryName>
               <ns1:description>Is Verison Series Checked Out</ns1:description>
               <ns1:propertyType>boolean</ns1:propertyType>
               <ns1:cardinality>single</ns1:cardinality>
@@ -560,11 +602,25 @@
               <ns1:queryable>false</ns1:queryable>
               <ns1:orderable>false</ns1:orderable>
             </ns1:propertyBooleanDefinition>
+            <ns1:propertyStringDefinition>
+              <ns1:id>cmis:versionSeriesCheckedOutBy</ns1:id>
+              <ns1:localName>VersionSeriesCheckedOutBy</ns1:localName>
+              <ns1:displayName>Version Series Checked Out By</ns1:displayName>
+              <ns1:queryName>CHECKED_OUT_BY</ns1:queryName>
+              <ns1:description>Version Series Checked Out By</ns1:description>
+              <ns1:propertyType>string</ns1:propertyType>
+              <ns1:cardinality>single</ns1:cardinality>
+              <ns1:updatability>readonly</ns1:updatability>
+              <ns1:inherited>false</ns1:inherited>
+              <ns1:required>false</ns1:required>
+              <ns1:queryable>true</ns1:queryable>
+              <ns1:orderable>false</ns1:orderable>
+            </ns1:propertyStringDefinition>
             <ns1:propertyIdDefinition>
               <ns1:id>cmis:versionSeriesCheckedOutId</ns1:id>
               <ns1:localName>VersionSeriesCheckedOutId</ns1:localName>
               <ns1:displayName>Version Series Checked Out Id</ns1:displayName>
-              <ns1:queryName>VERSION_SERIES_CHECKED_OUT_ID</ns1:queryName>
+              <ns1:queryName>CHECKED_OUT_ID</ns1:queryName>
               <ns1:description>Version Series Checked Out Id</ns1:description>
               <ns1:propertyType>id</ns1:propertyType>
               <ns1:cardinality>single</ns1:cardinality>

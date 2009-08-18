@@ -12,7 +12,7 @@
             <ns1:propertyId localName="example-prop:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
               <ns1:value>example:DocumentType2</ns1:value>
             </ns1:propertyId>
-            <ns1:propertyId localName="example-prop:baseId" propertyDefinitionId="cmis:baseId">
+            <ns1:propertyId localName="example-prop:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
               <ns1:value>cmis:document</ns1:value>
             </ns1:propertyId>
             <ns1:propertyString localName="example-prop:name" propertyDefinitionId="cmis:name">
@@ -80,7 +80,7 @@
             <ns1:canDeleteObject>true</ns1:canDeleteObject>
             <ns1:canUpdateProperties>true</ns1:canUpdateProperties>
             <ns1:canGetProperties>true</ns1:canGetProperties>
-            <ns1:canGetRelationships>true</ns1:canGetRelationships>
+            <ns1:canGetObjectRelationships>true</ns1:canGetObjectRelationships>
             <ns1:canGetObjectParents>true</ns1:canGetObjectParents>
             <ns1:canMoveObject>true</ns1:canMoveObject>
             <ns1:canDeleteContentStream>true</ns1:canDeleteContentStream>
@@ -110,7 +110,7 @@
             <ns1:propertyId localName="example-prop:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
               <ns1:value>example:DocumentType2</ns1:value>
             </ns1:propertyId>
-            <ns1:propertyId localName="example-prop:baseId" propertyDefinitionId="cmis:baseId">
+            <ns1:propertyId localName="example-prop:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
               <ns1:value>cmis:document</ns1:value>
             </ns1:propertyId>
             <ns1:propertyString localName="example-prop:name" propertyDefinitionId="cmis:name">
@@ -178,7 +178,7 @@
             <ns1:canDeleteObject>true</ns1:canDeleteObject>
             <ns1:canUpdateProperties>true</ns1:canUpdateProperties>
             <ns1:canGetProperties>true</ns1:canGetProperties>
-            <ns1:canGetRelationships>true</ns1:canGetRelationships>
+            <ns1:canGetObjectRelationships>true</ns1:canGetObjectRelationships>
             <ns1:canGetObjectParents>true</ns1:canGetObjectParents>
             <ns1:canMoveObject>true</ns1:canMoveObject>
             <ns1:canDeleteContentStream>true</ns1:canDeleteContentStream>
@@ -200,6 +200,7 @@
         </ns2:object>
       </ns2:object>
       <ns2:hasMoreItems>false</ns2:hasMoreItems>
+      <ns2:numItems>2</ns2:numItems>
     </ns2:getChildrenResponse>
   </S:Body>
 </S:Envelope>

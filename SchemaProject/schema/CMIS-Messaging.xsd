@@ -55,7 +55,8 @@
 	<!-- types for WS -->
 	<xs:complexType name="cmisTypeContainer">
 		<xs:sequence>
-			<xs:element name="type" type="cmis:cmisTypeDefinitionType" />
+			<xs:element name="type" type="cmis:cmisTypeDefinitionType" 
+				minOccurs="1" maxOccurs="1" />
 			<xs:element name="children" type="cmism:cmisTypeContainer"
 				minOccurs="0" maxOccurs="unbounded" />
 			<xs:any namespace="##other" processContents="lax" minOccurs="0"
@@ -66,7 +67,7 @@
 	<xs:complexType name="cmisObjectInFolderContainerType">
 		<xs:sequence>
 			<xs:element name="objectInFolder" type="cmism:cmisObjectInFolderType"
-				minOccurs="0" maxOccurs="unbounded" />
+				minOccurs="1" maxOccurs="1" />
 			<xs:element name="children" type="cmism:cmisObjectInFolderContainerType"
 				minOccurs="0" maxOccurs="unbounded" />
 			<xs:any namespace="##other" processContents="lax" minOccurs="0"
@@ -76,7 +77,8 @@
 
 	<xs:complexType name="cmisObjectInFolderType">
 		<xs:sequence>
-			<xs:element name="object" type="cmis:cmisObjectType" />
+			<xs:element name="object" type="cmis:cmisObjectType" 
+				minOccurs="1" maxOccurs="1"/>
 			<xs:element name="pathSegment" type="xs:string" minOccurs="0"
 				maxOccurs="1" />
 			<xs:any namespace="##other" processContents="lax" minOccurs="0"
@@ -540,7 +542,7 @@
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element name="object" type="cmism:cmisObjectInFolderType"
-					minOccurs="0" maxOccurs="1" />
+					minOccurs="1" maxOccurs="1" />
 					
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">
