@@ -5,8 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlAttribute;
-import javax.xml.bind.annotation.XmlSchemaType;
 import javax.xml.bind.annotation.XmlType;
 
 
@@ -23,7 +21,6 @@ import javax.xml.bind.annotation.XmlType;
  *         &lt;element name="value" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/>
  *         &lt;element name="choice" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisChoiceId" maxOccurs="unbounded" minOccurs="0"/>
  *       &lt;/sequence>
- *       &lt;attribute ref="{http://docs.oasis-open.org/ns/cmis/core/200908/}href"/>
  *     &lt;/extension>
  *   &lt;/complexContent>
  * &lt;/complexType>
@@ -42,9 +39,6 @@ public class CmisChoiceId
 
     protected List<String> value;
     protected List<CmisChoiceId> choice;
-    @XmlAttribute(namespace = "http://docs.oasis-open.org/ns/cmis/core/200908/")
-    @XmlSchemaType(name = "anyURI")
-    protected String href;
 
     /**
      * Gets the value of the value property.
@@ -102,30 +96,6 @@ public class CmisChoiceId
             choice = new ArrayList<CmisChoiceId>();
         }
         return this.choice;
-    }
-
-    /**
-     * Gets the value of the href property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
-     */
-    public String getHref() {
-        return href;
-    }
-
-    /**
-     * Sets the value of the href property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
-     */
-    public void setHref(String value) {
-        this.href = value;
     }
 
 }

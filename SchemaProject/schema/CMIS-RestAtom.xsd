@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 	<!--
-		$Revision$
-		$Date$
-		$Author$
-		$HeadURL$
+		$Revision$ $Date$
+		$Author$ $HeadURL:
+		http://tools.oasis-open.org/version-control/svn/cmis/trunk/SchemaProject/schema/CMIS-RestAtom.xsd
+		$
 	-->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
 	elementFormDefault="qualified"
@@ -32,6 +32,16 @@
 				be
 				used to specify the rendition kind of a link with relation
 				alternate if it is a CMIS Rendition.
+			</xs:documentation>
+		</xs:annotation>
+	</xs:attribute>
+	<xs:attribute name="href" type="xs:anyURI">
+		<xs:annotation>
+			<xs:documentation>
+				This is the AtomPub extension attribute that will
+				be
+				used to the URI to the atom entry for the id in the cmis
+				propertyId element
 			</xs:documentation>
 		</xs:annotation>
 	</xs:attribute>

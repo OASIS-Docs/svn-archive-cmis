@@ -3,13 +3,13 @@
     <atom:author>
         <atom:name>Al Brown</atom:name>
     </atom:author>
-    <atom:id>urn:uuid:14ff90cd-ac15-40fd-abe6-2e1592fadbb3</atom:id>
+    <atom:id>urn:uuid:b494136a-b126-4209-adac-f3366d62ac35</atom:id>
     <atom:title type="text">CMIS Example Document</atom:title>
-    <atom:updated>2009-08-17T11:19:48.843-07:00</atom:updated>
+    <atom:updated>2009-08-18T16:00:42.250-07:00</atom:updated>
     <atom:content type="text">some text</atom:content>
     <cmisra:object>
         <cmis:properties>
-            <cmis:propertyId localName="rep-cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+            <cmis:propertyId localName="rep-cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId" cmisra:href="http://cmisexample.oasis-open.org/rep1/invoice">
                 <cmis:value>invoice</cmis:value>
             </cmis:propertyId>
             <cmis:propertyString localName="rep-cmis:name" propertyDefinitionId="cmis:name">

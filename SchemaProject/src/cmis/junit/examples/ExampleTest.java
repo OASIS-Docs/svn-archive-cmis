@@ -76,6 +76,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumPropertiesFolder;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumPropertiesPolicy;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumPropertiesRelationship;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumPropertyType;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumRenditionKind;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumTypeOfChanges;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumUpdatability;
 import org.oasis_open.docs.ns.cmis.restatom._200908.CmisUriTemplateType;
@@ -103,6 +104,20 @@ public class ExampleTest extends TestCase {
 
 	private static enum cmisFeedTypes {
 		FOLDERCHILDREN, FOLDERDESCENDANTS, FOLDERTREE, QUERY, CHECKEDOUT, UNFILED, TYPECHILDREN, TYPEDESCENDANTS, POLICIES, ALLVERSIONS, CHANGELOG, OBJECTPARENTS
+	}
+
+	private static enum httpStatus {
+		S201("201 Created");
+
+		private final String code;
+
+		httpStatus(String code) {
+			this.code = code;
+		}
+
+		public String code() {
+			return code;
+		}
 	}
 
 	private static final String _CORE = "org.oasis_open.docs.ns.cmis.core._200908";
@@ -142,6 +157,14 @@ public class ExampleTest extends TestCase {
 	public static final String MIMETYPE_CMISQUERY = "application/cmisquery+xml";
 	private static String _PRODUCT_NAME = "CMIS Prototype for VendorX";
 	private static String _PRODUCT_VERSION = _CMIS_VERSION.toString();
+
+	private final static QName _href_QNAME = new QName(
+			"http://docs.oasis-open.org/ns/cmis/restatom/200908/", "href");
+	private final static QName _id_QNAME = new QName(
+			"http://docs.oasis-open.org/ns/cmis/restatom/200908/", "id");
+	private final static QName _renditionKind_QNAME = new QName(
+			"http://docs.oasis-open.org/ns/cmis/restatom/200908/",
+			"renditionKind");
 
 	private static String convertElementToString(JAXBElement request) {
 		String buf = null;
@@ -205,12 +228,7 @@ public class ExampleTest extends TestCase {
 
 		// add in CMIS specific info (if applicable)
 		if (id != null)
-			l
-					.getOtherAttributes()
-					.put(
-							new QName(
-									"http://docs.oasis-open.org/ns/cmis/restatom/200901",
-									"id"), id);
+			l.getOtherAttributes().put(_id_QNAME, id);
 		return l;
 	}
 
@@ -308,6 +326,8 @@ public class ExampleTest extends TestCase {
 		p.setPropertyDefinitionId(pName);
 		p.getValue().add(v);
 
+		p.getOtherAttributes().put(_href_QNAME, URL_BASE + v);
+
 		return p;
 	}
 
@@ -374,8 +394,15 @@ public class ExampleTest extends TestCase {
 		ExampleTest.testFailed = testFailed;
 	}
 
+	/**
+	 * @param file
+	 * @param uri
+	 * @param headers
+	 * @param bodyMediaType
+	 * @param body
+	 */
 	private static void writePOSTRequest(String file, String uri,
-			Map<String, String> headers, String request) {
+			Map<String, String> headers, String bodyMediaType, String body) {
 		StringBuffer sb = new StringBuffer();
 
 		/*
@@ -401,6 +428,16 @@ public class ExampleTest extends TestCase {
 		sb.append("\n");
 		sb.append("Host: example.org\n");
 
+		if (body != null) {
+			sb.append("Content-Length: " + body.length());
+			sb.append("\n");
+		}
+
+		if (bodyMediaType != null) {
+			sb.append("Content-Type: " + bodyMediaType);
+			sb.append("\n");
+		}
+
 		if (headers != null) {
 			Iterator<String> it = headers.keySet().iterator();
 			while (it.hasNext()) {
@@ -409,7 +446,7 @@ public class ExampleTest extends TestCase {
 			}
 		}
 
-		sb.append("\n\n" + request);
+		sb.append("\n\n" + body);
 		sb.append("\n");
 
 		String fname = "examples/" + file + ".xml";
@@ -438,9 +475,16 @@ public class ExampleTest extends TestCase {
 		return;
 	}
 
-	private static void writePOSTResponse(String file, String uri,
-			Map<String, String> headers, String status, String bodyMediaType,
-			String body) {
+	/**
+	 * @param file
+	 * @param headers
+	 * @param status
+	 * @param bodyMediaType
+	 * @param body
+	 */
+	private static void writePOSTResponse(String file,
+			Map<String, String> headers, httpStatus status,
+			String bodyMediaType, String body) {
 		StringBuffer sb = new StringBuffer();
 
 		/*
@@ -455,16 +499,18 @@ public class ExampleTest extends TestCase {
 		Date d = new Date();
 		SimpleDateFormat df = new SimpleDateFormat("EEE, d MMM yyyy HH:mm:ss Z");
 
-		sb.append("HTTP/1.1 " + status);
+		sb.append("HTTP/1.1 " + status.code());
 		sb.append("\n");
 		sb.append("Date: " + df.format(d) + "\n");
 
 		if (body != null) {
 			sb.append("Content-Length: " + body.length());
+			sb.append("\n");
 		}
 
 		if (bodyMediaType != null) {
 			sb.append("Content-Type: " + bodyMediaType);
+			sb.append("\n");
 		}
 
 		if (headers != null) {
@@ -772,27 +818,29 @@ public class ExampleTest extends TestCase {
 		return aa;
 	}
 
+	/**
+	 * @param objectId
+	 * @param bot
+	 * @param typeid
+	 * @param checkedout
+	 * @param allowableActions
+	 * @param changeEntry
+	 * @param name
+	 * @param pathSegment
+	 * @param pFilter
+	 * @param minimum
+	 * @return
+	 */
 	public EntryType newAtomEntryType(String objectId,
 			EnumBaseObjectTypeIds bot, String typeid, boolean checkedout,
 			boolean allowableActions, EnumTypeOfChanges changeEntry,
 			String name, String pathSegment, String pFilter, boolean minimum) {
 		EntryType e = new EntryType();
-		HashMap<String, Boolean> mFilter = new HashMap<String, Boolean>();
-		boolean useFilter = false;
-
-		if (pFilter != null) {
-			useFilter = true;
-
-			String[] temp = null;
-			temp = pFilter.split(" ");
-
-			for (int i = 0; i < temp.length; i++) {
-				mFilter.put(temp[i], Boolean.TRUE);
-			}
-		}
 
 		CmisObjectType cot = new CmisObjectType();
 		CmisPropertiesType cpt = new CmisPropertiesType();
+
+		PropertyFilter f = new PropertyFilter(pFilter);
 
 		// <atom:author xml:base="http://tempuri.org" xml:lang="">
 		// <atom:name>Al Brown</atom:name>
@@ -831,14 +879,13 @@ public class ExampleTest extends TestCase {
 				atomFactory.createUpdated(getAtomDateConstruct(new Date())));
 
 		// Ids
-		cpt.getProperty().add(
-				getPropertyId(EnumPropertiesBase.CMIS_OBJECT_ID.value(),
-						objectId));
-		cpt.getProperty().add(
-				getPropertyId(EnumPropertiesBase.CMIS_OBJECT_TYPE_ID.value(),
-						typeid));
-		cpt.getProperty().add(
-				getPropertyString(EnumPropertiesBase.CMIS_NAME.value(), name));
+
+		f.addProperty(cpt, getPropertyId(EnumPropertiesBase.CMIS_OBJECT_ID
+				.value(), objectId));
+		f.addProperty(cpt, getPropertyId(EnumPropertiesBase.CMIS_OBJECT_TYPE_ID
+				.value(), typeid));
+		f.addProperty(cpt, getPropertyString(EnumPropertiesBase.CMIS_NAME
+				.value(), name));
 
 		if (!minimum) {
 			// <!-- atom links -->
@@ -889,32 +936,27 @@ public class ExampleTest extends TestCase {
 							"HTML summary of Entry  " + objectId, "html")));
 
 			// Bools
-			cpt.getProperty().add(
-					getPropertyBoolean(EnumPropertiesDocument.CMIS_IS_IMMUTABLE
-							.value(), false));
+			f.addProperty(cpt, getPropertyBoolean(
+					EnumPropertiesDocument.CMIS_IS_IMMUTABLE.value(), false));
 
 			// Dates
-			cpt.getProperty().add(
-					getPropertyDate(EnumPropertiesBase.CMIS_CREATION_DATE
-							.value(), new Date()));
-			cpt.getProperty().add(
-					getPropertyDate(
-							EnumPropertiesBase.CMIS_LAST_MODIFICATION_DATE
-									.value(), new Date()));
+			f.addProperty(cpt, getPropertyDate(
+					EnumPropertiesBase.CMIS_CREATION_DATE.value(), new Date()));
+			f.addProperty(cpt, getPropertyDate(
+					EnumPropertiesBase.CMIS_LAST_MODIFICATION_DATE.value(),
+					new Date()));
 
-			cpt.getProperty().add(
-					getPropertyId(EnumPropertiesBase.CMIS_BASE_TYPE_ID.value(),
-							bot.value()));
+			f.addProperty(cpt, getPropertyId(
+					EnumPropertiesBase.CMIS_BASE_TYPE_ID.value(), bot.value()));
 
 			// Integers
 
 			// Strings
-			cpt.getProperty().add(
-					getPropertyString(EnumPropertiesBase.CMIS_LAST_MODIFIED_BY
-							.value(), AUTHOR_NAME));
-			cpt.getProperty().add(
-					getPropertyString(EnumPropertiesBase.CMIS_CREATED_BY
-							.value(), AUTHOR_NAME));
+			f.addProperty(cpt, getPropertyString(
+					EnumPropertiesBase.CMIS_LAST_MODIFIED_BY.value(),
+					AUTHOR_NAME));
+			f.addProperty(cpt, getPropertyString(
+					EnumPropertiesBase.CMIS_CREATED_BY.value(), AUTHOR_NAME));
 
 		}
 
@@ -930,53 +972,37 @@ public class ExampleTest extends TestCase {
 		if (!minimum) {
 			switch (bot) {
 			case CMIS_DOCUMENT:
-				cpt.getProperty().add(
-						getPropertyBoolean(
-								EnumPropertiesDocument.CMIS_IS_LATEST_VERSION
-										.value(), true));
-				cpt
-						.getProperty()
-						.add(
+				f.addProperty(cpt, getPropertyBoolean(
+						EnumPropertiesDocument.CMIS_IS_LATEST_VERSION.value(),
+						true));
+				f
+						.addProperty(
+								cpt,
 								getPropertyBoolean(
 										EnumPropertiesDocument.CMIS_IS_VERSION_SERIES_CHECKED_OUT
 												.value(), checkedout));
-				cpt.getProperty().add(
-						getPropertyBoolean(
-								EnumPropertiesDocument.CMIS_IS_MAJOR_VERSION
-										.value(), false));
-				cpt
-						.getProperty()
-						.add(
-								getPropertyBoolean(
-										EnumPropertiesDocument.CMIS_IS_LATEST_MAJOR_VERSION
-												.value(), false));
+				f.addProperty(cpt, getPropertyBoolean(
+						EnumPropertiesDocument.CMIS_IS_MAJOR_VERSION.value(),
+						false));
+				f.addProperty(cpt, getPropertyBoolean(
+						EnumPropertiesDocument.CMIS_IS_LATEST_MAJOR_VERSION
+								.value(), false));
 
-				cpt.getProperty().add(
-						getPropertyString(
-								EnumPropertiesDocument.CMIS_CHECKIN_COMMENT
-										.value(), "Checkin comment"));
-				cpt.getProperty().add(
-						getPropertyString(
-								EnumPropertiesDocument.CMIS_VERSION_LABEL
-										.value(), "0.1"));
-				cpt
-						.getProperty()
-						.add(
-								getPropertyString(
-										EnumPropertiesDocument.CMIS_CONTENT_STREAM_MIME_TYPE
-												.value(), "text/plain"));
-				cpt
-						.getProperty()
-						.add(
-								getPropertyString(
-										EnumPropertiesDocument.CMIS_CONTENT_STREAM_FILE_NAME
-												.value(), "text.txt"));
-				cpt
-						.getProperty()
-						.add(
-								getPropertyInt(
-										EnumPropertiesDocument.CMIS_CONTENT_STREAM_LENGTH
-												.value(), 4234));
+				f.addProperty(cpt, getPropertyString(
+						EnumPropertiesDocument.CMIS_CHECKIN_COMMENT.value(),
+						"Checkin comment"));
+				f.addProperty(cpt, getPropertyString(
+						EnumPropertiesDocument.CMIS_VERSION_LABEL.value(),
+						"0.1"));
+				f.addProperty(cpt, getPropertyString(
+						EnumPropertiesDocument.CMIS_CONTENT_STREAM_MIME_TYPE
+								.value(), "text/plain"));
+				f.addProperty(cpt, getPropertyString(
+						EnumPropertiesDocument.CMIS_CONTENT_STREAM_FILE_NAME
+								.value(), "text.txt"));
+				f.addProperty(cpt, getPropertyInt(
+						EnumPropertiesDocument.CMIS_CONTENT_STREAM_LENGTH
+								.value(), 4234));
 
 				// provide an MVP for a doc - keywords
 				CmisPropertyString cps = new CmisPropertyString();
@@ -987,7 +1013,7 @@ public class ExampleTest extends TestCase {
 				cps.getValue().add("example");
 				cps.getValue().add("sample");
 				cps.getValue().add("cmis");
-				cpt.getProperty().add(cps);
+				f.addProperty(cpt, cps);
 
 				// <atom:link rel="edit-media"
 				// href="http://www.cmis.org/rep1/media/document-entry" />
@@ -1045,15 +1071,15 @@ public class ExampleTest extends TestCase {
 								null, null, null));
 
 				if (checkedout) {
-					cpt
-							.getProperty()
-							.add(
+					f
+							.addProperty(
+									cpt,
 									getPropertyId(
 											EnumPropertiesDocument.CMIS_VERSION_SERIES_CHECKED_OUT_ID
-													.value(), "vs-" + objectId));
-					cpt
-							.getProperty()
-							.add(
+													.value(), objectId));
+					f
+							.addProperty(
+									cpt,
 									getPropertyString(
 											EnumPropertiesDocument.CMIS_VERSION_SERIES_CHECKED_OUT_BY
 													.value(), AUTHOR_NAME));
@@ -1076,9 +1102,9 @@ public class ExampleTest extends TestCase {
 				// <cmis:propertyId
 				// cmis:name="parentId"><cmis:value>parentFolderId1<
 				// /cmis:value></cmis:propertyId>
-				cpt.getProperty().add(
-						getPropertyId(EnumPropertiesFolder.CMIS_PARENT_ID
-								.value(), objectId + "up"));
+				f.addProperty(cpt, getPropertyId(
+						EnumPropertiesFolder.CMIS_PARENT_ID.value(), objectId
+								+ "up"));
 
 				// down
 				e.getItems().add(
@@ -1190,6 +1216,14 @@ public class ExampleTest extends TestCase {
 
 	}
 
+	/**
+	 * @param ft
+	 * @param id
+	 * @param title
+	 * @param paging
+	 * @param parentId
+	 * @return
+	 */
 	private FeedType newAtomFeedType(cmisFeedTypes ft, String id, String title,
 			boolean paging, String parentId) {
 		FeedType f = new FeedType();
@@ -1523,6 +1557,12 @@ public class ExampleTest extends TestCase {
 		return ast;
 	}
 
+	/**
+	 * @param name
+	 * @param bot
+	 * @param incPDs
+	 * @return
+	 */
 	private EntryType newTypeDefinitionType(String name,
 			EnumBaseObjectTypeIds bot, boolean incPDs) {
 		EntryType e = new EntryType();
@@ -2196,6 +2236,30 @@ public class ExampleTest extends TestCase {
 		writeOutput("atompub/atomheirarchy", element);
 	}
 
+	public void test50EX_Attributes() {
+		CmisObjectType cot = new CmisObjectType();
+		CmisPropertiesType cpt = new CmisPropertiesType();
+
+		cpt.getProperty().add(
+				getPropertyId(EnumPropertiesBase.CMIS_OBJECT_ID.value(), UUID
+						.randomUUID().toString()));
+
+		// write it
+		JAXBElement<CmisObjectType> element = raFactory.createObject(cot);
+		writeOutput("atompub/attribute_href", element);
+
+		String u = UUID.randomUUID().toString();
+		Link l = getAtomLink(EnumLinkRelations.ALTERNATE.value(), URL_BASE
+				+ "/rendition/" + u + "/1", MIMETYPE_HTML, null, null, null);
+		l.getOtherAttributes().put(_renditionKind_QNAME,
+				EnumRenditionKind.CMIS_THUMBNAIL.value());
+		writeOutput("atompub/attribute_renditionKind", l);
+
+		l = getAtomLink(EnumLinkRelations.DOWN.value(), URL_BASE + "/children/"
+				+ u + "/1", MIMETYPE_ATOMFEED, null, u, null);
+		writeOutput("atompub/attribute_id", l);
+	}
+
 	public void test50EX_CMISAtom() {
 		EntryType e = newAtomEntryType(UUID.randomUUID().toString(),
 				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "invoice", false, false,
@@ -2216,14 +2280,106 @@ public class ExampleTest extends TestCase {
 		writeOutput("atompub/CMISAtomForPost", element);
 	}
 
-	public void test50EX_QUERYPOST() {
-		CmisQueryType q = getQueryType("SELECT * FROM Document", 50, 0, true,
-				true);
+	public void test50EX_SVC_CHECKEDOUTPOST() {
+		HashMap<String, String> headers = null;
+		EntryType e = newAtomEntryType(UUID.randomUUID().toString(),
+				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "customer", false, true,
+				null, "CMIS Example Document to checkout", null,
+				"cmis:objectId", true);
+
+		JAXBElement<EntryType> element = atomFactory.createEntry(e);
+		String req = convertElementToString(element);
+
+		writePOSTRequest("atompub/rq_checkedoutpost", "/CheckedOut", null,
+				MIMETYPE_ATOMENTRY, req);
+
+		// do the response
+		String uuid = UUID.randomUUID().toString();
+		EntryType e1 = newAtomEntryType(uuid,
+				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "customer", true, false,
+				null, "CMIS Example Child of Folder", null, null, false);
+
+		// save
+		JAXBElement<EntryType> resultSet = atomFactory.createEntry(e1);
+		String resp = convertElementToString(resultSet);
+
+		headers = new HashMap<String, String>();
+		String u = URL_BASE + uuid;
+		headers.put("Location", u);
+		headers.put("Content-Location", u);
+
+		writePOSTResponse("atompub/rp_checkedoutpost", headers,
+				httpStatus.S201, MIMETYPE_ATOMENTRY, resp);
+	}
+
+	public void test50EX_SVC_QUERYPOST() {
+		HashMap<String, String> headers = null;
+		CmisQueryType q = getQueryType("SELECT objectId FROM Document", 50, 0,
+				true, true);
 
 		JAXBElement<CmisQueryType> element = coreFactory.createQuery(q);
 		String req = convertElementToString(element);
 
-		writePOSTRequest("atompub/rq_querypost", "/Query", null, req);
+		writePOSTRequest("atompub/rq_querypost", "/Query", null,
+				MIMETYPE_CMISQUERY, req);
+
+		// do the response
+
+		// result has 1 doc
+		FeedType f1 = newAtomFeedType(cmisFeedTypes.FOLDERDESCENDANTS, UUID
+				.randomUUID().toString(),
+				"CMIS Example Folder as Customer type", false, UUID
+						.randomUUID().toString());
+
+		EntryType e = newAtomEntryType(UUID.randomUUID().toString(),
+				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "customer", true, false,
+				null, "CMIS Example Child of Folder", null, "cmis:objectId",
+				true);
+		f1.getEntry().add(e);
+
+		// save
+		JAXBElement<FeedType> resultSet = raFactory.createChildren(f1);
+		String resp = convertElementToString(resultSet);
+
+		headers = new HashMap<String, String>();
+		String u = URL_BASE + "queryresult/" + UUID.randomUUID().toString();
+		headers.put("Location", u);
+		headers.put("Content-Location", u);
+
+		writePOSTResponse("atompub/rp_querypost", headers, httpStatus.S201,
+				MIMETYPE_ATOMFEED, resp);
+	}
+
+	public void test50EX_SVC_UNFILEDPOST() {
+		HashMap<String, String> headers = null;
+		EntryType e = newAtomEntryType(UUID.randomUUID().toString(),
+				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "customer", false, false,
+				null, "CMIS Example Document to unfiled", null,
+				"cmis:objectId", true);
+
+		JAXBElement<EntryType> element = atomFactory.createEntry(e);
+		String req = convertElementToString(element);
+
+		writePOSTRequest("atompub/rq_unfiledpost", "/Unfiled", null,
+				MIMETYPE_ATOMENTRY, req);
+
+		// do the response
+		String uuid = UUID.randomUUID().toString();
+		EntryType e1 = newAtomEntryType(uuid,
+				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "customer", false, false,
+				null, "CMIS Example Document to unfiled", null, null, false);
+
+		// save
+		JAXBElement<EntryType> resultSet = atomFactory.createEntry(e1);
+		String resp = convertElementToString(resultSet);
+
+		headers = new HashMap<String, String>();
+		String u = URL_BASE + "queryresult/" + uuid;
+		headers.put("Location", u);
+		headers.put("Content-Location", u);
+
+		writePOSTResponse("atompub/rp_unfiledpost", headers, httpStatus.S201,
+				MIMETYPE_ATOMENTRY, resp);
 	}
 
 	public void test50EX_URITEMPLATE() {
@@ -2257,7 +2413,7 @@ public class ExampleTest extends TestCase {
 		writeOutput("atompub/uriquery", elUri);
 	}
 
-	public <T> void writeOutput(String file, JAXBElement<T> element) {
+	public <T> void writeOutput(String file, Object o) {
 		FileOutputStream out = null;
 		boolean failed = ExampleTest.isTestFailed();
 
@@ -2277,7 +2433,7 @@ public class ExampleTest extends TestCase {
 			getMarshaller();
 		}
 		try {
-			marshaller.marshal(element, out);
+			marshaller.marshal(o, out);
 		} catch (JAXBException e) {
 			e.printStackTrace();
 			assertTrue(false);

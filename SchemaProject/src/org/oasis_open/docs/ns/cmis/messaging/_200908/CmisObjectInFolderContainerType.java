@@ -6,6 +6,7 @@ import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlAnyElement;
+import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlType;
 import org.w3c.dom.Element;
 
@@ -20,7 +21,7 @@ import org.w3c.dom.Element;
  *   &lt;complexContent>
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
- *         &lt;element name="objectInFolder" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisObjectInFolderType" maxOccurs="unbounded" minOccurs="0"/>
+ *         &lt;element name="objectInFolder" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisObjectInFolderType"/>
  *         &lt;element name="children" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisObjectInFolderContainerType" maxOccurs="unbounded" minOccurs="0"/>
  *         &lt;any/>
  *       &lt;/sequence>
@@ -39,7 +40,8 @@ import org.w3c.dom.Element;
 })
 public class CmisObjectInFolderContainerType {
 
-    protected List<CmisObjectInFolderType> objectInFolder;
+    @XmlElement(required = true)
+    protected CmisObjectInFolderType objectInFolder;
     protected List<CmisObjectInFolderContainerType> children;
     @XmlAnyElement(lax = true)
     protected List<Object> any;
@@ -47,30 +49,25 @@ public class CmisObjectInFolderContainerType {
     /**
      * Gets the value of the objectInFolder property.
      * 
-     * <p>
-     * This accessor method returns a reference to the live list,
-     * not a snapshot. Therefore any modification you make to the
-     * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the objectInFolder property.
-     * 
-     * <p>
-     * For example, to add a new item, do as follows:
-     * <pre>
-     *    getObjectInFolder().add(newItem);
-     * </pre>
-     * 
-     * 
-     * <p>
-     * Objects of the following type(s) are allowed in the list
-     * {@link CmisObjectInFolderType }
-     * 
-     * 
+     * @return
+     *     possible object is
+     *     {@link CmisObjectInFolderType }
+     *     
      */
-    public List<CmisObjectInFolderType> getObjectInFolder() {
-        if (objectInFolder == null) {
-            objectInFolder = new ArrayList<CmisObjectInFolderType>();
-        }
-        return this.objectInFolder;
+    public CmisObjectInFolderType getObjectInFolder() {
+        return objectInFolder;
+    }
+
+    /**
+     * Sets the value of the objectInFolder property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link CmisObjectInFolderType }
+     *     
+     */
+    public void setObjectInFolder(CmisObjectInFolderType value) {
+        this.objectInFolder = value;
     }
 
     /**
