@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
-  <S:Body>
-    <ns2:getTypeDescendants
-      xmlns:ns1="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
-      <ns2:repositoryId>repid1</ns2:repositoryId>
-      <ns2:typeId>example:parentType</ns2:typeId>
-      <ns2:depth>2</ns2:depth>
-      <ns2:includePropertyDefinitions>true</ns2:includePropertyDefinitions>
-    </ns2:getTypeDescendants>
-  </S:Body>
+    <S:Body>
+        <ns2:getTypeDescendants
+            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:repositoryId>repid1</ns2:repositoryId>
+            <ns2:typeId>example:parentType</ns2:typeId>
+            <ns2:depth>2</ns2:depth>
+            <ns2:includePropertyDefinitions>true</ns2:includePropertyDefinitions>
+        </ns2:getTypeDescendants>
+    </S:Body>
 </S:Envelope>

@@ -1,520 +1,522 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
-  <S:Body>
-    <ns2:getTypeChildrenResponse
-      xmlns:ns1="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
-      <ns2:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns1:cmisTypeDocumentDefinitionType">
-        <ns1:id>cmis:document</ns1:id>
-        <ns1:localName>Document</ns1:localName>
-        <ns1:localNamespace>http://example.org/cmis/</ns1:localNamespace>
-        <ns1:displayName>Document Base Type</ns1:displayName>
-        <ns1:queryName>cmis:document</ns1:queryName>
-        <ns1:description>Document Base Type</ns1:description>
-        <ns1:baseId>cmis:document</ns1:baseId>
-        <ns1:creatable>true</ns1:creatable>
-        <ns1:fileable>true</ns1:fileable>
-        <ns1:queryable>true</ns1:queryable>
-        <ns1:fulltextIndexed>true</ns1:fulltextIndexed>
-        <ns1:includedInSupertypeQuery>true</ns1:includedInSupertypeQuery>
-        <ns1:controllablePolicy>true</ns1:controllablePolicy>
-        <ns1:controllableACL>true</ns1:controllableACL>
-        <ns1:propertyStringDefinition>
-          <ns1:id>cmis:name</ns1:id>
-          <ns1:localName>Name</ns1:localName>
-          <ns1:displayName>Name</ns1:displayName>
-          <ns1:queryName>NAME</ns1:queryName>
-          <ns1:description>Name</ns1:description>
-          <ns1:propertyType>string</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readwrite</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>true</ns1:orderable>
-        </ns1:propertyStringDefinition>
-        <ns1:propertyIdDefinition>
-          <ns1:id>cmis:objectId</ns1:id>
-          <ns1:localName>ObjectId</ns1:localName>
-          <ns1:displayName>Object Id</ns1:displayName>
-          <ns1:queryName>OBJECT_ID</ns1:queryName>
-          <ns1:description>Object Id</ns1:description>
-          <ns1:propertyType>id</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>true</ns1:orderable>
-        </ns1:propertyIdDefinition>
-        <ns1:propertyIdDefinition>
-          <ns1:id>cmis:baseTypeId</ns1:id>
-          <ns1:localName>Base Type Id</ns1:localName>
-          <ns1:displayName>Base Type Id</ns1:displayName>
-          <ns1:queryName>BASE_TYPE_ID</ns1:queryName>
-          <ns1:description>Base Type Id</ns1:description>
-          <ns1:propertyType>id</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>true</ns1:orderable>
-        </ns1:propertyIdDefinition>
-        <ns1:propertyIdDefinition>
-          <ns1:id>cmis:objectTypeId</ns1:id>
-          <ns1:localName>ObjectTypeId</ns1:localName>
-          <ns1:displayName>Type Id</ns1:displayName>
-          <ns1:queryName>OBJECT_TYPE_ID</ns1:queryName>
-          <ns1:description>Type Id</ns1:description>
-          <ns1:propertyType>id</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>oncreate</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyIdDefinition>
-        <ns1:propertyStringDefinition>
-          <ns1:id>cmis:createdBy</ns1:id>
-          <ns1:localName>CreatedBy</ns1:localName>
-          <ns1:displayName>Created By</ns1:displayName>
-          <ns1:queryName>CREATED_BY</ns1:queryName>
-          <ns1:description>Created By</ns1:description>
-          <ns1:propertyType>string</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>true</ns1:orderable>
-        </ns1:propertyStringDefinition>
-        <ns1:propertyDateTimeDefinition>
-          <ns1:id>cmis:creationDate</ns1:id>
-          <ns1:localName>CreationDate</ns1:localName>
-          <ns1:displayName>Creation Date</ns1:displayName>
-          <ns1:queryName>CREATION_DATE</ns1:queryName>
-          <ns1:description>Creation Date</ns1:description>
-          <ns1:propertyType>datetime</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>true</ns1:orderable>
-        </ns1:propertyDateTimeDefinition>
-        <ns1:propertyStringDefinition>
-          <ns1:id>cmis:lastModifiedBy</ns1:id>
-          <ns1:localName>LastModifiedBy</ns1:localName>
-          <ns1:displayName>Last Modified By</ns1:displayName>
-          <ns1:queryName>LAST_MODIFIED_BY</ns1:queryName>
-          <ns1:description>Last Modified By</ns1:description>
-          <ns1:propertyType>string</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>true</ns1:orderable>
-        </ns1:propertyStringDefinition>
-        <ns1:propertyDateTimeDefinition>
-          <ns1:id>cmis:lastModificationDate</ns1:id>
-          <ns1:localName>LastModificationDate</ns1:localName>
-          <ns1:displayName>Last Modification Date</ns1:displayName>
-          <ns1:queryName>LAST_MODIFICATION_DATE</ns1:queryName>
-          <ns1:description>Last Modification Date</ns1:description>
-          <ns1:propertyType>datetime</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>true</ns1:orderable>
-        </ns1:propertyDateTimeDefinition>
-        <ns1:propertyStringDefinition>
-          <ns1:id>cmis:changeToken</ns1:id>
-          <ns1:localName>ChangeToken</ns1:localName>
-          <ns1:displayName>Change Token</ns1:displayName>
-          <ns1:queryName>CHANGETOKEN</ns1:queryName>
-          <ns1:description>Change Token</ns1:description>
-          <ns1:propertyType>string</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>false</ns1:required>
-          <ns1:queryable>false</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyStringDefinition>
-        <ns1:propertyBooleanDefinition>
-          <ns1:id>cmis:isImmutable</ns1:id>
-          <ns1:localName>IsImmutable</ns1:localName>
-          <ns1:displayName>Is Immutable</ns1:displayName>
-          <ns1:queryName>IS_IMMUTABLE</ns1:queryName>
-          <ns1:description>Is Immutable</ns1:description>
-          <ns1:propertyType>boolean</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>false</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyBooleanDefinition>
-        <ns1:propertyBooleanDefinition>
-          <ns1:id>cmis:isLatestVersion</ns1:id>
-          <ns1:localName>IsLatestVersion</ns1:localName>
-          <ns1:displayName>Is Latest Version</ns1:displayName>
-          <ns1:queryName>IS_LATEST_VERSION</ns1:queryName>
-          <ns1:description>Is Latest Version</ns1:description>
-          <ns1:propertyType>boolean</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>false</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyBooleanDefinition>
-        <ns1:propertyBooleanDefinition>
-          <ns1:id>cmis:isMajorVersion</ns1:id>
-          <ns1:localName>IsMajorVersion</ns1:localName>
-          <ns1:displayName>Is Major Version</ns1:displayName>
-          <ns1:queryName>IS_MAJOR_VERSION</ns1:queryName>
-          <ns1:description>Is Major Version</ns1:description>
-          <ns1:propertyType>boolean</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>false</ns1:required>
-          <ns1:queryable>false</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyBooleanDefinition>
-        <ns1:propertyBooleanDefinition>
-          <ns1:id>cmis:isLatestMajorVersion</ns1:id>
-          <ns1:localName>IsLatestMajorVersion</ns1:localName>
-          <ns1:displayName>Is Latest Major Version</ns1:displayName>
-          <ns1:queryName>IS_LATEST_MAJOR_VERSION</ns1:queryName>
-          <ns1:description>Is Latest Major Version</ns1:description>
-          <ns1:propertyType>boolean</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>false</ns1:required>
-          <ns1:queryable>false</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyBooleanDefinition>
-        <ns1:propertyStringDefinition>
-          <ns1:id>cmis:versionLabel</ns1:id>
-          <ns1:localName>VersionLabel</ns1:localName>
-          <ns1:displayName>Version Label</ns1:displayName>
-          <ns1:queryName>VERSION_LABEL</ns1:queryName>
-          <ns1:description>Version Label</ns1:description>
-          <ns1:propertyType>string</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyStringDefinition>
-        <ns1:propertyIdDefinition>
-          <ns1:id>cmis:versionSeriesId</ns1:id>
-          <ns1:localName>VersionSeriesId</ns1:localName>
-          <ns1:displayName>Version Series Id</ns1:displayName>
-          <ns1:queryName>VERSION_SERIES_ID</ns1:queryName>
-          <ns1:description>Version Series Id</ns1:description>
-          <ns1:propertyType>id</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyIdDefinition>
-        <ns1:propertyBooleanDefinition>
-          <ns1:id>cmis:isVersionSeriesCheckedOut</ns1:id>
-          <ns1:localName>IsVersionSeriesCheckedOut</ns1:localName>
-          <ns1:displayName>Is Verison Series Checked Out</ns1:displayName>
-          <ns1:queryName>IS_CHECKED_OUT</ns1:queryName>
-          <ns1:description>Is Verison Series Checked Out</ns1:description>
-          <ns1:propertyType>boolean</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>false</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyBooleanDefinition>
-        <ns1:propertyStringDefinition>
-          <ns1:id>cmis:versionSeriesCheckedOutBy</ns1:id>
-          <ns1:localName>VersionSeriesCheckedOutBy</ns1:localName>
-          <ns1:displayName>Version Series Checked Out By</ns1:displayName>
-          <ns1:queryName>CHECKED_OUT_BY</ns1:queryName>
-          <ns1:description>Version Series Checked Out By</ns1:description>
-          <ns1:propertyType>string</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>false</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyStringDefinition>
-        <ns1:propertyIdDefinition>
-          <ns1:id>cmis:versionSeriesCheckedOutId</ns1:id>
-          <ns1:localName>VersionSeriesCheckedOutId</ns1:localName>
-          <ns1:displayName>Version Series Checked Out Id</ns1:displayName>
-          <ns1:queryName>CHECKED_OUT_ID</ns1:queryName>
-          <ns1:description>Version Series Checked Out Id</ns1:description>
-          <ns1:propertyType>id</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>false</ns1:required>
-          <ns1:queryable>false</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyIdDefinition>
-        <ns1:propertyStringDefinition>
-          <ns1:id>cmis:checkinComment</ns1:id>
-          <ns1:localName>CheckinComment</ns1:localName>
-          <ns1:displayName>Checkin Comment</ns1:displayName>
-          <ns1:queryName>CHECKIN_COMMENT</ns1:queryName>
-          <ns1:description>Checkin Comment</ns1:description>
-          <ns1:propertyType>string</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>false</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyStringDefinition>
-        <ns1:propertyIntegerDefinition>
-          <ns1:id>cmis:contentStreamLength</ns1:id>
-          <ns1:localName>ContentStreamLength</ns1:localName>
-          <ns1:displayName>Content Stream Length</ns1:displayName>
-          <ns1:queryName>CONTENT_STREAM_LENGTH</ns1:queryName>
-          <ns1:description>Content Stream Length</ns1:description>
-          <ns1:propertyType>integer</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>false</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyIntegerDefinition>
-        <ns1:propertyStringDefinition>
-          <ns1:id>cmis:contentStreamMimeType</ns1:id>
-          <ns1:localName>ContentStreamMimeType</ns1:localName>
-          <ns1:displayName>MIME Type</ns1:displayName>
-          <ns1:queryName>CONTENT_STREAM_MIME_TYPE</ns1:queryName>
-          <ns1:description>MIME Type</ns1:description>
-          <ns1:propertyType>string</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>false</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyStringDefinition>
-        <ns1:propertyStringDefinition>
-          <ns1:id>cmis:contentStreamFileName</ns1:id>
-          <ns1:localName>ContentStreamFileName</ns1:localName>
-          <ns1:displayName>Filename</ns1:displayName>
-          <ns1:queryName>CONTENT_STREAM_FILE_NAME</ns1:queryName>
-          <ns1:description>Filename</ns1:description>
-          <ns1:propertyType>string</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>false</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyStringDefinition>
-        <ns1:propertyIdDefinition>
-          <ns1:id>cmis:contentStreamId</ns1:id>
-          <ns1:localName>ContentStreamId</ns1:localName>
-          <ns1:displayName>Content Stream Id</ns1:displayName>
-          <ns1:queryName>CONTENT_STREAM_ID</ns1:queryName>
-          <ns1:description>Content Stream Id</ns1:description>
-          <ns1:propertyType>id</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>false</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyIdDefinition>
-        <ns1:versionable>true</ns1:versionable>
-        <ns1:contentStreamAllowed>required</ns1:contentStreamAllowed>
-      </ns2:type>
-      <ns2:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns1:cmisTypeFolderDefinitionType">
-        <ns1:id>cmis:folder</ns1:id>
-        <ns1:localName>Folder</ns1:localName>
-        <ns1:localNamespace>http://example.org/cmis/</ns1:localNamespace>
-        <ns1:displayName>Folder Base Type</ns1:displayName>
-        <ns1:queryName>cmis:folder</ns1:queryName>
-        <ns1:description>Folder Base Type</ns1:description>
-        <ns1:baseId>cmis:folder</ns1:baseId>
-        <ns1:creatable>true</ns1:creatable>
-        <ns1:fileable>true</ns1:fileable>
-        <ns1:queryable>true</ns1:queryable>
-        <ns1:fulltextIndexed>true</ns1:fulltextIndexed>
-        <ns1:includedInSupertypeQuery>true</ns1:includedInSupertypeQuery>
-        <ns1:controllablePolicy>true</ns1:controllablePolicy>
-        <ns1:controllableACL>true</ns1:controllableACL>
-        <ns1:propertyStringDefinition>
-          <ns1:id>cmis:name</ns1:id>
-          <ns1:localName>Name</ns1:localName>
-          <ns1:displayName>Name</ns1:displayName>
-          <ns1:queryName>NAME</ns1:queryName>
-          <ns1:description>Name</ns1:description>
-          <ns1:propertyType>string</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readwrite</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>true</ns1:orderable>
-        </ns1:propertyStringDefinition>
-        <ns1:propertyIdDefinition>
-          <ns1:id>cmis:objectId</ns1:id>
-          <ns1:localName>ObjectId</ns1:localName>
-          <ns1:displayName>Object Id</ns1:displayName>
-          <ns1:queryName>OBJECT_ID</ns1:queryName>
-          <ns1:description>Object Id</ns1:description>
-          <ns1:propertyType>id</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>true</ns1:orderable>
-        </ns1:propertyIdDefinition>
-        <ns1:propertyIdDefinition>
-          <ns1:id>cmis:baseTypeId</ns1:id>
-          <ns1:localName>Base Type Id</ns1:localName>
-          <ns1:displayName>Base Type Id</ns1:displayName>
-          <ns1:queryName>BASE_TYPE_ID</ns1:queryName>
-          <ns1:description>Base Type Id</ns1:description>
-          <ns1:propertyType>id</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>true</ns1:orderable>
-        </ns1:propertyIdDefinition>
-        <ns1:propertyIdDefinition>
-          <ns1:id>cmis:objectTypeId</ns1:id>
-          <ns1:localName>ObjectTypeId</ns1:localName>
-          <ns1:displayName>Type Id</ns1:displayName>
-          <ns1:queryName>OBJECT_TYPE_ID</ns1:queryName>
-          <ns1:description>Type Id</ns1:description>
-          <ns1:propertyType>id</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>oncreate</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyIdDefinition>
-        <ns1:propertyStringDefinition>
-          <ns1:id>cmis:createdBy</ns1:id>
-          <ns1:localName>CreatedBy</ns1:localName>
-          <ns1:displayName>Created By</ns1:displayName>
-          <ns1:queryName>CREATED_BY</ns1:queryName>
-          <ns1:description>Created By</ns1:description>
-          <ns1:propertyType>string</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>true</ns1:orderable>
-        </ns1:propertyStringDefinition>
-        <ns1:propertyDateTimeDefinition>
-          <ns1:id>cmis:creationDate</ns1:id>
-          <ns1:localName>CreationDate</ns1:localName>
-          <ns1:displayName>Creation Date</ns1:displayName>
-          <ns1:queryName>CREATION_DATE</ns1:queryName>
-          <ns1:description>Creation Date</ns1:description>
-          <ns1:propertyType>datetime</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>true</ns1:orderable>
-        </ns1:propertyDateTimeDefinition>
-        <ns1:propertyStringDefinition>
-          <ns1:id>cmis:lastModifiedBy</ns1:id>
-          <ns1:localName>LastModifiedBy</ns1:localName>
-          <ns1:displayName>Last Modified By</ns1:displayName>
-          <ns1:queryName>LAST_MODIFIED_BY</ns1:queryName>
-          <ns1:description>Last Modified By</ns1:description>
-          <ns1:propertyType>string</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>true</ns1:orderable>
-        </ns1:propertyStringDefinition>
-        <ns1:propertyDateTimeDefinition>
-          <ns1:id>cmis:lastModificationDate</ns1:id>
-          <ns1:localName>LastModificationDate</ns1:localName>
-          <ns1:displayName>Last Modification Date</ns1:displayName>
-          <ns1:queryName>LAST_MODIFICATION_DATE</ns1:queryName>
-          <ns1:description>Last Modification Date</ns1:description>
-          <ns1:propertyType>datetime</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>true</ns1:orderable>
-        </ns1:propertyDateTimeDefinition>
-        <ns1:propertyStringDefinition>
-          <ns1:id>cmis:changeToken</ns1:id>
-          <ns1:localName>ChangeToken</ns1:localName>
-          <ns1:displayName>Change Token</ns1:displayName>
-          <ns1:queryName>CHANGETOKEN</ns1:queryName>
-          <ns1:description>Change Token</ns1:description>
-          <ns1:propertyType>string</ns1:propertyType>
-          <ns1:cardinality>single</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>false</ns1:required>
-          <ns1:queryable>false</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyStringDefinition>
-        <ns1:propertyIdDefinition>
-          <ns1:id>cmis:parentId</ns1:id>
-          <ns1:localName>ParentId</ns1:localName>
-          <ns1:displayName>Parent Id</ns1:displayName>
-          <ns1:queryName>PARENT_ID</ns1:queryName>
-          <ns1:description>Parent Id</ns1:description>
-          <ns1:propertyType>id</ns1:propertyType>
-          <ns1:cardinality>multi</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>false</ns1:required>
-          <ns1:queryable>false</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyIdDefinition>
-        <ns1:propertyIdDefinition>
-          <ns1:id>cmis:allowChildObjectTypesIds</ns1:id>
-          <ns1:localName>AllowChildObjectTypesIds</ns1:localName>
-          <ns1:displayName>Allow Child Object Types Ids</ns1:displayName>
-          <ns1:queryName>ALLOW_CHILD_OBJECT_TYPES_IDS</ns1:queryName>
-          <ns1:description>Allow Child Object Types Ids</ns1:description>
-          <ns1:propertyType>id</ns1:propertyType>
-          <ns1:cardinality>multi</ns1:cardinality>
-          <ns1:updatability>readonly</ns1:updatability>
-          <ns1:inherited>false</ns1:inherited>
-          <ns1:required>true</ns1:required>
-          <ns1:queryable>true</ns1:queryable>
-          <ns1:orderable>false</ns1:orderable>
-        </ns1:propertyIdDefinition>
-      </ns2:type>
-      <ns2:hasMoreItems>true</ns2:hasMoreItems>
-      <ns2:numItems>4</ns2:numItems>
-    </ns2:getTypeChildrenResponse>
-  </S:Body>
+    <S:Body>
+        <ns2:getTypeChildrenResponse
+            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:type
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmisTypeDocumentDefinitionType">
+                <id>cmis:document</id>
+                <localName>Document</localName>
+                <localNamespace>http://example.org/cmis/</localNamespace>
+                <displayName>Document Base Type</displayName>
+                <queryName>cmis:document</queryName>
+                <description>Document Base Type</description>
+                <baseId>cmis:document</baseId>
+                <creatable>true</creatable>
+                <fileable>true</fileable>
+                <queryable>true</queryable>
+                <fulltextIndexed>true</fulltextIndexed>
+                <includedInSupertypeQuery>true</includedInSupertypeQuery>
+                <controllablePolicy>true</controllablePolicy>
+                <controllableACL>true</controllableACL>
+                <propertyStringDefinition>
+                    <id>cmis:name</id>
+                    <localName>Name</localName>
+                    <displayName>Name</displayName>
+                    <queryName>NAME</queryName>
+                    <description>Name</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readwrite</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                </propertyStringDefinition>
+                <propertyIdDefinition>
+                    <id>cmis:objectId</id>
+                    <localName>ObjectId</localName>
+                    <displayName>Object Id</displayName>
+                    <queryName>OBJECT_ID</queryName>
+                    <description>Object Id</description>
+                    <propertyType>id</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                </propertyIdDefinition>
+                <propertyIdDefinition>
+                    <id>cmis:baseTypeId</id>
+                    <localName>Base Type Id</localName>
+                    <displayName>Base Type Id</displayName>
+                    <queryName>BASE_TYPE_ID</queryName>
+                    <description>Base Type Id</description>
+                    <propertyType>id</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                </propertyIdDefinition>
+                <propertyIdDefinition>
+                    <id>cmis:objectTypeId</id>
+                    <localName>ObjectTypeId</localName>
+                    <displayName>Type Id</displayName>
+                    <queryName>OBJECT_TYPE_ID</queryName>
+                    <description>Type Id</description>
+                    <propertyType>id</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>oncreate</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>false</orderable>
+                </propertyIdDefinition>
+                <propertyStringDefinition>
+                    <id>cmis:createdBy</id>
+                    <localName>CreatedBy</localName>
+                    <displayName>Created By</displayName>
+                    <queryName>CREATED_BY</queryName>
+                    <description>Created By</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                </propertyStringDefinition>
+                <propertyDateTimeDefinition>
+                    <id>cmis:creationDate</id>
+                    <localName>CreationDate</localName>
+                    <displayName>Creation Date</displayName>
+                    <queryName>CREATION_DATE</queryName>
+                    <description>Creation Date</description>
+                    <propertyType>datetime</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                </propertyDateTimeDefinition>
+                <propertyStringDefinition>
+                    <id>cmis:lastModifiedBy</id>
+                    <localName>LastModifiedBy</localName>
+                    <displayName>Last Modified By</displayName>
+                    <queryName>LAST_MODIFIED_BY</queryName>
+                    <description>Last Modified By</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                </propertyStringDefinition>
+                <propertyDateTimeDefinition>
+                    <id>cmis:lastModificationDate</id>
+                    <localName>LastModificationDate</localName>
+                    <displayName>Last Modification Date</displayName>
+                    <queryName>LAST_MODIFICATION_DATE</queryName>
+                    <description>Last Modification Date</description>
+                    <propertyType>datetime</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                </propertyDateTimeDefinition>
+                <propertyStringDefinition>
+                    <id>cmis:changeToken</id>
+                    <localName>ChangeToken</localName>
+                    <displayName>Change Token</displayName>
+                    <queryName>CHANGETOKEN</queryName>
+                    <description>Change Token</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>false</queryable>
+                    <orderable>false</orderable>
+                </propertyStringDefinition>
+                <propertyBooleanDefinition>
+                    <id>cmis:isImmutable</id>
+                    <localName>IsImmutable</localName>
+                    <displayName>Is Immutable</displayName>
+                    <queryName>IS_IMMUTABLE</queryName>
+                    <description>Is Immutable</description>
+                    <propertyType>boolean</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>false</orderable>
+                </propertyBooleanDefinition>
+                <propertyBooleanDefinition>
+                    <id>cmis:isLatestVersion</id>
+                    <localName>IsLatestVersion</localName>
+                    <displayName>Is Latest Version</displayName>
+                    <queryName>IS_LATEST_VERSION</queryName>
+                    <description>Is Latest Version</description>
+                    <propertyType>boolean</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>false</orderable>
+                </propertyBooleanDefinition>
+                <propertyBooleanDefinition>
+                    <id>cmis:isMajorVersion</id>
+                    <localName>IsMajorVersion</localName>
+                    <displayName>Is Major Version</displayName>
+                    <queryName>IS_MAJOR_VERSION</queryName>
+                    <description>Is Major Version</description>
+                    <propertyType>boolean</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>false</queryable>
+                    <orderable>false</orderable>
+                </propertyBooleanDefinition>
+                <propertyBooleanDefinition>
+                    <id>cmis:isLatestMajorVersion</id>
+                    <localName>IsLatestMajorVersion</localName>
+                    <displayName>Is Latest Major Version</displayName>
+                    <queryName>IS_LATEST_MAJOR_VERSION</queryName>
+                    <description>Is Latest Major Version</description>
+                    <propertyType>boolean</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>false</queryable>
+                    <orderable>false</orderable>
+                </propertyBooleanDefinition>
+                <propertyStringDefinition>
+                    <id>cmis:versionLabel</id>
+                    <localName>VersionLabel</localName>
+                    <displayName>Version Label</displayName>
+                    <queryName>VERSION_LABEL</queryName>
+                    <description>Version Label</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>false</orderable>
+                </propertyStringDefinition>
+                <propertyIdDefinition>
+                    <id>cmis:versionSeriesId</id>
+                    <localName>VersionSeriesId</localName>
+                    <displayName>Version Series Id</displayName>
+                    <queryName>VERSION_SERIES_ID</queryName>
+                    <description>Version Series Id</description>
+                    <propertyType>id</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>false</orderable>
+                </propertyIdDefinition>
+                <propertyBooleanDefinition>
+                    <id>cmis:isVersionSeriesCheckedOut</id>
+                    <localName>IsVersionSeriesCheckedOut</localName>
+                    <displayName>Is Verison Series Checked Out</displayName>
+                    <queryName>IS_CHECKED_OUT</queryName>
+                    <description>Is Verison Series Checked Out</description>
+                    <propertyType>boolean</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>false</queryable>
+                    <orderable>false</orderable>
+                </propertyBooleanDefinition>
+                <propertyStringDefinition>
+                    <id>cmis:versionSeriesCheckedOutBy</id>
+                    <localName>VersionSeriesCheckedOutBy</localName>
+                    <displayName>Version Series Checked Out By</displayName>
+                    <queryName>CHECKED_OUT_BY</queryName>
+                    <description>Version Series Checked Out By</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>false</orderable>
+                </propertyStringDefinition>
+                <propertyIdDefinition>
+                    <id>cmis:versionSeriesCheckedOutId</id>
+                    <localName>VersionSeriesCheckedOutId</localName>
+                    <displayName>Version Series Checked Out Id</displayName>
+                    <queryName>CHECKED_OUT_ID</queryName>
+                    <description>Version Series Checked Out Id</description>
+                    <propertyType>id</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>false</queryable>
+                    <orderable>false</orderable>
+                </propertyIdDefinition>
+                <propertyStringDefinition>
+                    <id>cmis:checkinComment</id>
+                    <localName>CheckinComment</localName>
+                    <displayName>Checkin Comment</displayName>
+                    <queryName>CHECKIN_COMMENT</queryName>
+                    <description>Checkin Comment</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>false</orderable>
+                </propertyStringDefinition>
+                <propertyIntegerDefinition>
+                    <id>cmis:contentStreamLength</id>
+                    <localName>ContentStreamLength</localName>
+                    <displayName>Content Stream Length</displayName>
+                    <queryName>CONTENT_STREAM_LENGTH</queryName>
+                    <description>Content Stream Length</description>
+                    <propertyType>integer</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>false</orderable>
+                </propertyIntegerDefinition>
+                <propertyStringDefinition>
+                    <id>cmis:contentStreamMimeType</id>
+                    <localName>ContentStreamMimeType</localName>
+                    <displayName>MIME Type</displayName>
+                    <queryName>CONTENT_STREAM_MIME_TYPE</queryName>
+                    <description>MIME Type</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>false</orderable>
+                </propertyStringDefinition>
+                <propertyStringDefinition>
+                    <id>cmis:contentStreamFileName</id>
+                    <localName>ContentStreamFileName</localName>
+                    <displayName>Filename</displayName>
+                    <queryName>CONTENT_STREAM_FILE_NAME</queryName>
+                    <description>Filename</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>false</orderable>
+                </propertyStringDefinition>
+                <propertyIdDefinition>
+                    <id>cmis:contentStreamId</id>
+                    <localName>ContentStreamId</localName>
+                    <displayName>Content Stream Id</displayName>
+                    <queryName>CONTENT_STREAM_ID</queryName>
+                    <description>Content Stream Id</description>
+                    <propertyType>id</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>false</orderable>
+                </propertyIdDefinition>
+                <versionable>true</versionable>
+                <contentStreamAllowed>required</contentStreamAllowed>
+            </ns2:type>
+            <ns2:type
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmisTypeFolderDefinitionType">
+                <id>cmis:folder</id>
+                <localName>Folder</localName>
+                <localNamespace>http://example.org/cmis/</localNamespace>
+                <displayName>Folder Base Type</displayName>
+                <queryName>cmis:folder</queryName>
+                <description>Folder Base Type</description>
+                <baseId>cmis:folder</baseId>
+                <creatable>true</creatable>
+                <fileable>true</fileable>
+                <queryable>true</queryable>
+                <fulltextIndexed>true</fulltextIndexed>
+                <includedInSupertypeQuery>true</includedInSupertypeQuery>
+                <controllablePolicy>true</controllablePolicy>
+                <controllableACL>true</controllableACL>
+                <propertyStringDefinition>
+                    <id>cmis:name</id>
+                    <localName>Name</localName>
+                    <displayName>Name</displayName>
+                    <queryName>NAME</queryName>
+                    <description>Name</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readwrite</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                </propertyStringDefinition>
+                <propertyIdDefinition>
+                    <id>cmis:objectId</id>
+                    <localName>ObjectId</localName>
+                    <displayName>Object Id</displayName>
+                    <queryName>OBJECT_ID</queryName>
+                    <description>Object Id</description>
+                    <propertyType>id</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                </propertyIdDefinition>
+                <propertyIdDefinition>
+                    <id>cmis:baseTypeId</id>
+                    <localName>Base Type Id</localName>
+                    <displayName>Base Type Id</displayName>
+                    <queryName>BASE_TYPE_ID</queryName>
+                    <description>Base Type Id</description>
+                    <propertyType>id</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                </propertyIdDefinition>
+                <propertyIdDefinition>
+                    <id>cmis:objectTypeId</id>
+                    <localName>ObjectTypeId</localName>
+                    <displayName>Type Id</displayName>
+                    <queryName>OBJECT_TYPE_ID</queryName>
+                    <description>Type Id</description>
+                    <propertyType>id</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>oncreate</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>false</orderable>
+                </propertyIdDefinition>
+                <propertyStringDefinition>
+                    <id>cmis:createdBy</id>
+                    <localName>CreatedBy</localName>
+                    <displayName>Created By</displayName>
+                    <queryName>CREATED_BY</queryName>
+                    <description>Created By</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                </propertyStringDefinition>
+                <propertyDateTimeDefinition>
+                    <id>cmis:creationDate</id>
+                    <localName>CreationDate</localName>
+                    <displayName>Creation Date</displayName>
+                    <queryName>CREATION_DATE</queryName>
+                    <description>Creation Date</description>
+                    <propertyType>datetime</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                </propertyDateTimeDefinition>
+                <propertyStringDefinition>
+                    <id>cmis:lastModifiedBy</id>
+                    <localName>LastModifiedBy</localName>
+                    <displayName>Last Modified By</displayName>
+                    <queryName>LAST_MODIFIED_BY</queryName>
+                    <description>Last Modified By</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                </propertyStringDefinition>
+                <propertyDateTimeDefinition>
+                    <id>cmis:lastModificationDate</id>
+                    <localName>LastModificationDate</localName>
+                    <displayName>Last Modification Date</displayName>
+                    <queryName>LAST_MODIFICATION_DATE</queryName>
+                    <description>Last Modification Date</description>
+                    <propertyType>datetime</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                </propertyDateTimeDefinition>
+                <propertyStringDefinition>
+                    <id>cmis:changeToken</id>
+                    <localName>ChangeToken</localName>
+                    <displayName>Change Token</displayName>
+                    <queryName>CHANGETOKEN</queryName>
+                    <description>Change Token</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>false</queryable>
+                    <orderable>false</orderable>
+                </propertyStringDefinition>
+                <propertyIdDefinition>
+                    <id>cmis:parentId</id>
+                    <localName>ParentId</localName>
+                    <displayName>Parent Id</displayName>
+                    <queryName>PARENT_ID</queryName>
+                    <description>Parent Id</description>
+                    <propertyType>id</propertyType>
+                    <cardinality>multi</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>false</queryable>
+                    <orderable>false</orderable>
+                </propertyIdDefinition>
+                <propertyIdDefinition>
+                    <id>cmis:allowChildObjectTypesIds</id>
+                    <localName>AllowChildObjectTypesIds</localName>
+                    <displayName>Allow Child Object Types Ids</displayName>
+                    <queryName>ALLOW_CHILD_OBJECT_TYPES_IDS</queryName>
+                    <description>Allow Child Object Types Ids</description>
+                    <propertyType>id</propertyType>
+                    <cardinality>multi</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>false</orderable>
+                </propertyIdDefinition>
+            </ns2:type>
+            <ns2:hasMoreItems>true</ns2:hasMoreItems>
+            <ns2:numItems>4</ns2:numItems>
+        </ns2:getTypeChildrenResponse>
+    </S:Body>
 </S:Envelope>

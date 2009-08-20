@@ -1945,7 +1945,7 @@
 					minOccurs="1" maxOccurs="1" />
 				<xs:element name="objectId" type="xs:string"
 					minOccurs="1" maxOccurs="1" />
-				<xs:element name="major" type="xs:boolean" minOccurs="1"
+				<xs:element name="major" type="xs:boolean" minOccurs="0"
 					maxOccurs="1" />
 				<xs:element name="filter" type="xs:string" minOccurs="0"
 					maxOccurs="1" nillable="true" />
@@ -2120,7 +2120,7 @@
 				<xs:element name="objectId" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
 				<xs:element name="includeSubRelationshipTypes" type="xs:boolean"
-					minOccurs="1" maxOccurs="1" />
+					minOccurs="0" maxOccurs="1" />
 				<xs:element name="relationshipDirection" type="cmis:enumRelationshipDirection"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="typeId" type="xs:string" minOccurs="0"

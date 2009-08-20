@@ -1,38 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
-  <S:Body>
-    <ns2:getRepositoryInfoResponse
-      xmlns:ns1="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
-      <ns2:repositoryInfo>
-        <ns1:repositoryId>repid1</ns1:repositoryId>
-        <ns1:repositoryName>Repository1</ns1:repositoryName>
-        <ns1:repositoryDescription>CMIS Repository Description</ns1:repositoryDescription>
-        <ns1:vendorName>CMIS Vendor 1</ns1:vendorName>
-        <ns1:productName>CMIS Prototype for VendorX</ns1:productName>
-        <ns1:productVersion>1.23.4</ns1:productVersion>
-        <ns1:rootFolderId>rootfolder</ns1:rootFolderId>
-        <ns1:latestChangeLogToken>token-1234567890</ns1:latestChangeLogToken>
-        <ns1:capabilities>
-          <ns1:capabilityACL>manage</ns1:capabilityACL>
-          <ns1:capabilityAllVersionsSearchable>true</ns1:capabilityAllVersionsSearchable>
-          <ns1:capabilityChanges>all</ns1:capabilityChanges>
-          <ns1:capabilityContentStreamUpdatability>anytime</ns1:capabilityContentStreamUpdatability>
-          <ns1:capabilityGetDescendants>true</ns1:capabilityGetDescendants>
-          <ns1:capabilityGetFolderTree>false</ns1:capabilityGetFolderTree>
-          <ns1:capabilityMultifiling>true</ns1:capabilityMultifiling>
-          <ns1:capabilityPWCSearchable>true</ns1:capabilityPWCSearchable>
-          <ns1:capabilityPWCUpdatable>true</ns1:capabilityPWCUpdatable>
-          <ns1:capabilityQuery>bothcombined</ns1:capabilityQuery>
-          <ns1:capabilityRenditions>read</ns1:capabilityRenditions>
-          <ns1:capabilityUnfiling>true</ns1:capabilityUnfiling>
-          <ns1:capabilityVersionSpecificFiling>true</ns1:capabilityVersionSpecificFiling>
-          <ns1:capabilityJoin>innerandouter</ns1:capabilityJoin>
-        </ns1:capabilities>
-        <ns1:cmisVersionSupported>0.63</ns1:cmisVersionSupported>
-        <ns1:changesIncomplete>true</ns1:changesIncomplete>
-        <ns1:changesOnType>cmis:document</ns1:changesOnType>
-        <ns1:changesOnType>cmis:folder</ns1:changesOnType>
-      </ns2:repositoryInfo>
-    </ns2:getRepositoryInfoResponse>
-  </S:Body>
+    <S:Body>
+        <ns2:getRepositoryInfoResponse
+            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:repositoryInfo>
+                <repositoryId>repid1</repositoryId>
+                <repositoryName>Repository1</repositoryName>
+                <repositoryDescription>CMIS Repository Description</repositoryDescription>
+                <vendorName>CMIS Vendor 1</vendorName>
+                <productName>CMIS Prototype for VendorX</productName>
+                <productVersion>1.23.4</productVersion>
+                <rootFolderId>rootfolder</rootFolderId>
+                <latestChangeLogToken>token-1234567890</latestChangeLogToken>
+                <capabilities>
+                    <capabilityACL>manage</capabilityACL>
+                    <capabilityAllVersionsSearchable>true</capabilityAllVersionsSearchable>
+                    <capabilityChanges>all</capabilityChanges>
+                    <capabilityContentStreamUpdatability>anytime</capabilityContentStreamUpdatability>
+                    <capabilityGetDescendants>true</capabilityGetDescendants>
+                    <capabilityGetFolderTree>false</capabilityGetFolderTree>
+                    <capabilityMultifiling>true</capabilityMultifiling>
+                    <capabilityPWCSearchable>true</capabilityPWCSearchable>
+                    <capabilityPWCUpdatable>true</capabilityPWCUpdatable>
+                    <capabilityQuery>bothcombined</capabilityQuery>
+                    <capabilityRenditions>read</capabilityRenditions>
+                    <capabilityUnfiling>true</capabilityUnfiling>
+                    <capabilityVersionSpecificFiling>true</capabilityVersionSpecificFiling>
+                    <capabilityJoin>innerandouter</capabilityJoin>
+                </capabilities>
+                <cmisVersionSupported>0.63</cmisVersionSupported>
+                <changesIncomplete>true</changesIncomplete>
+                <changesOnType>cmis:document</changesOnType>
+                <changesOnType>cmis:folder</changesOnType>
+            </ns2:repositoryInfo>
+        </ns2:getRepositoryInfoResponse>
+    </S:Body>
 </S:Envelope>

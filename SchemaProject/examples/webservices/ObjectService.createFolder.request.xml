@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
-  <S:Body>
-    <ns2:createFolder
-      xmlns:ns1="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
-      <ns2:repositoryId>repid1</ns2:repositoryId>
-      <ns2:properties>
-        <ns1:propertyId propertyDefinitionId="cmis:objectTypeId">
-          <ns1:value>cmis:folder</ns1:value>
-        </ns1:propertyId>
-        <ns1:propertyString propertyDefinitionId="cmis:name">
-          <ns1:value>My new folder</ns1:value>
-        </ns1:propertyString>
-      </ns2:properties>
-      <ns2:folderId>root-folder-id</ns2:folderId>
-    </ns2:createFolder>
-  </S:Body>
+    <S:Body>
+        <ns2:createFolder
+            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:repositoryId>repid1</ns2:repositoryId>
+            <ns2:properties>
+                <propertyId propertyDefinitionId="cmis:objectTypeId">
+                    <value>cmis:folder</value>
+                </propertyId>
+                <propertyString propertyDefinitionId="cmis:name">
+                    <value>My new folder</value>
+                </propertyString>
+            </ns2:properties>
+            <ns2:folderId>root-folder-id</ns2:folderId>
+        </ns2:createFolder>
+    </S:Body>
 </S:Envelope>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
-  <S:Body>
-    <ns2:deleteObject
-      xmlns:ns1="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
-      <ns2:repositoryId>repid1</ns2:repositoryId>
-      <ns2:objectId>obj-id-1234</ns2:objectId>
-      <ns2:allVersions>true</ns2:allVersions>
-    </ns2:deleteObject>
-  </S:Body>
+    <S:Body>
+        <ns2:deleteObject
+            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:repositoryId>repid1</ns2:repositoryId>
+            <ns2:objectId>obj-id-1234</ns2:objectId>
+            <ns2:allVersions>true</ns2:allVersions>
+        </ns2:deleteObject>
+    </S:Body>
 </S:Envelope>

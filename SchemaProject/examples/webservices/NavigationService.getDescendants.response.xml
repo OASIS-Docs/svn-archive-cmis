@@ -1,128 +1,148 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
-  <S:Body>
-    <ns2:getDescendantsResponse
-      xmlns:ns1="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
-      <ns2:object>
-        <ns2:objectInFolder>
-          <ns2:object>
-            <ns1:properties>
-              <ns1:propertyString propertyDefinitionId="cmis:name" queryName="NAME">
-                <ns1:value>CMISComments.doc</ns1:value>
-              </ns1:propertyString>
-              <ns1:propertyId propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
-                <ns1:value>file-id-100</ns1:value>
-              </ns1:propertyId>
-              <ns1:propertyId propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
-                <ns1:value>cmis:document</ns1:value>
-              </ns1:propertyId>
-            </ns1:properties>
-          </ns2:object>
-        </ns2:objectInFolder>
-      </ns2:object>
-      <ns2:object>
-        <ns2:objectInFolder>
-          <ns2:object>
-            <ns1:properties>
-              <ns1:propertyString propertyDefinitionId="cmis:name" queryName="NAME">
-                <ns1:value>CMISExamples.zip</ns1:value>
-              </ns1:propertyString>
-              <ns1:propertyId propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
-                <ns1:value>file-id-200</ns1:value>
-              </ns1:propertyId>
-              <ns1:propertyId propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
-                <ns1:value>cmis:document</ns1:value>
-              </ns1:propertyId>
-            </ns1:properties>
-          </ns2:object>
-        </ns2:objectInFolder>
-      </ns2:object>
-      <ns2:object>
-        <ns2:objectInFolder>
-          <ns2:object>
-            <ns1:properties>
-              <ns1:propertyString propertyDefinitionId="cmis:name" queryName="NAME">
-                <ns1:value>Planning</ns1:value>
-              </ns1:propertyString>
-              <ns1:propertyId propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
-                <ns1:value>folder-id-300</ns1:value>
-              </ns1:propertyId>
-              <ns1:propertyId propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
-                <ns1:value>cmis:folder</ns1:value>
-              </ns1:propertyId>
-            </ns1:properties>
-          </ns2:object>
-        </ns2:objectInFolder>
-        <ns2:children>
-          <ns2:objectInFolder>
+    <S:Body>
+        <ns2:getDescendantsResponse
+            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
             <ns2:object>
-              <ns1:properties>
-                <ns1:propertyString propertyDefinitionId="cmis:name" queryName="NAME">
-                  <ns1:value>todo.txt</ns1:value>
-                </ns1:propertyString>
-                <ns1:propertyId propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
-                  <ns1:value>file-id-310</ns1:value>
-                </ns1:propertyId>
-                <ns1:propertyId propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
-                  <ns1:value>cmis:document</ns1:value>
-                </ns1:propertyId>
-              </ns1:properties>
+                <ns2:objectInFolder>
+                    <ns2:object>
+                        <properties>
+                            <propertyString
+                                propertyDefinitionId="cmis:name" queryName="NAME">
+                                <value>CMISComments.doc</value>
+                            </propertyString>
+                            <propertyId
+                                propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
+                                <value>file-id-100</value>
+                            </propertyId>
+                            <propertyId
+                                propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
+                                <value>cmis:document</value>
+                            </propertyId>
+                        </properties>
+                    </ns2:object>
+                </ns2:objectInFolder>
             </ns2:object>
-          </ns2:objectInFolder>
-        </ns2:children>
-        <ns2:children>
-          <ns2:objectInFolder>
             <ns2:object>
-              <ns1:properties>
-                <ns1:propertyString propertyDefinitionId="cmis:name" queryName="NAME">
-                  <ns1:value>misc</ns1:value>
-                </ns1:propertyString>
-                <ns1:propertyId propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
-                  <ns1:value>folder-id-320</ns1:value>
-                </ns1:propertyId>
-                <ns1:propertyId propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
-                  <ns1:value>cmis:folder</ns1:value>
-                </ns1:propertyId>
-              </ns1:properties>
+                <ns2:objectInFolder>
+                    <ns2:object>
+                        <properties>
+                            <propertyString
+                                propertyDefinitionId="cmis:name" queryName="NAME">
+                                <value>CMISExamples.zip</value>
+                            </propertyString>
+                            <propertyId
+                                propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
+                                <value>file-id-200</value>
+                            </propertyId>
+                            <propertyId
+                                propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
+                                <value>cmis:document</value>
+                            </propertyId>
+                        </properties>
+                    </ns2:object>
+                </ns2:objectInFolder>
             </ns2:object>
-          </ns2:objectInFolder>
-          <ns2:children>
-            <ns2:objectInFolder>
-              <ns2:object>
-                <ns1:properties>
-                  <ns1:propertyString propertyDefinitionId="cmis:name" queryName="NAME">
-                    <ns1:value>todo.txt</ns1:value>
-                  </ns1:propertyString>
-                  <ns1:propertyId propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
-                    <ns1:value>file-id-310</ns1:value>
-                  </ns1:propertyId>
-                  <ns1:propertyId
-                    propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
-                    <ns1:value>cmis:document</ns1:value>
-                  </ns1:propertyId>
-                </ns1:properties>
-              </ns2:object>
-            </ns2:objectInFolder>
-          </ns2:children>
-        </ns2:children>
-        <ns2:children>
-          <ns2:objectInFolder>
             <ns2:object>
-              <ns1:properties>
-                <ns1:propertyString propertyDefinitionId="cmis:name" queryName="NAME">
-                  <ns1:value>schedule.xls</ns1:value>
-                </ns1:propertyString>
-                <ns1:propertyId propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
-                  <ns1:value>file-id-330</ns1:value>
-                </ns1:propertyId>
-                <ns1:propertyId propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
-                  <ns1:value>cmis:document</ns1:value>
-                </ns1:propertyId>
-              </ns1:properties>
+                <ns2:objectInFolder>
+                    <ns2:object>
+                        <properties>
+                            <propertyString
+                                propertyDefinitionId="cmis:name" queryName="NAME">
+                                <value>Planning</value>
+                            </propertyString>
+                            <propertyId
+                                propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
+                                <value>folder-id-300</value>
+                            </propertyId>
+                            <propertyId
+                                propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
+                                <value>cmis:folder</value>
+                            </propertyId>
+                        </properties>
+                    </ns2:object>
+                </ns2:objectInFolder>
+                <ns2:children>
+                    <ns2:objectInFolder>
+                        <ns2:object>
+                            <properties>
+                                <propertyString
+                                    propertyDefinitionId="cmis:name" queryName="NAME">
+                                    <value>todo.txt</value>
+                                </propertyString>
+                                <propertyId
+                                    propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
+                                    <value>file-id-310</value>
+                                </propertyId>
+                                <propertyId
+                                    propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
+                                    <value>cmis:document</value>
+                                </propertyId>
+                            </properties>
+                        </ns2:object>
+                    </ns2:objectInFolder>
+                </ns2:children>
+                <ns2:children>
+                    <ns2:objectInFolder>
+                        <ns2:object>
+                            <properties>
+                                <propertyString
+                                    propertyDefinitionId="cmis:name" queryName="NAME">
+                                    <value>misc</value>
+                                </propertyString>
+                                <propertyId
+                                    propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
+                                    <value>folder-id-320</value>
+                                </propertyId>
+                                <propertyId
+                                    propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
+                                    <value>cmis:folder</value>
+                                </propertyId>
+                            </properties>
+                        </ns2:object>
+                    </ns2:objectInFolder>
+                    <ns2:children>
+                        <ns2:objectInFolder>
+                            <ns2:object>
+                                <properties>
+                                    <propertyString
+                                    propertyDefinitionId="cmis:name" queryName="NAME">
+                                    <value>todo.txt</value>
+                                    </propertyString>
+                                    <propertyId
+                                    propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
+                                    <value>file-id-310</value>
+                                    </propertyId>
+                                    <propertyId
+                                    propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
+                                    <value>cmis:document</value>
+                                    </propertyId>
+                                </properties>
+                            </ns2:object>
+                        </ns2:objectInFolder>
+                    </ns2:children>
+                </ns2:children>
+                <ns2:children>
+                    <ns2:objectInFolder>
+                        <ns2:object>
+                            <properties>
+                                <propertyString
+                                    propertyDefinitionId="cmis:name" queryName="NAME">
+                                    <value>schedule.xls</value>
+                                </propertyString>
+                                <propertyId
+                                    propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
+                                    <value>file-id-330</value>
+                                </propertyId>
+                                <propertyId
+                                    propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
+                                    <value>cmis:document</value>
+                                </propertyId>
+                            </properties>
+                        </ns2:object>
+                    </ns2:objectInFolder>
+                </ns2:children>
             </ns2:object>
-          </ns2:objectInFolder>
-        </ns2:children>
-      </ns2:object>
-    </ns2:getDescendantsResponse>
-  </S:Body>
+        </ns2:getDescendantsResponse>
+    </S:Body>
 </S:Envelope>
