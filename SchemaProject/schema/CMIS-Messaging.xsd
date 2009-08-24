@@ -575,7 +575,7 @@
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="renditionFilter" type="xs:string"
 					minOccurs="0" maxOccurs="1" nillable="true" />
-				<xs:element name="includePathSegments" type="xs:boolean"
+				<xs:element name="includeObjectPaths" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"
@@ -1143,7 +1143,7 @@
 			<xs:sequence>
 				<xs:element name="repositoryId" type="xs:string"
 					minOccurs="1" maxOccurs="1" />
-				<xs:element name="folderPath" type="xs:string" minOccurs="1"
+				<xs:element name="path" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
 
 				<xs:element name="filter" type="xs:string" 
@@ -2072,8 +2072,6 @@
 				<xs:element name="filter" type="xs:string" minOccurs="0"
 					maxOccurs="1" nillable="true" />
 				<xs:element name="includeAllowableActions" type="xs:boolean"
-					minOccurs="0" maxOccurs="1" nillable="true" />
-				<xs:element name="includeACL" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"
