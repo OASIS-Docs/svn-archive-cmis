@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+    <S:Body>
+        <getPropertiesResponse
+            xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
+            <properties>
+                <ns2:propertyId localName="example-prop:objectId" propertyDefinitionId="cmis:objectId">
+                    <ns2:value>doc-id-1111</ns2:value>
+                </ns2:propertyId>
+                <ns2:propertyId localName="example-prop:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                    <ns2:value>example:DocumentType2</ns2:value>
+                </ns2:propertyId>
+                <ns2:propertyId localName="example-prop:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                    <ns2:value>cmis:document</ns2:value>
+                </ns2:propertyId>
+                <ns2:propertyString localName="example-prop:name" propertyDefinitionId="cmis:name">
+                    <ns2:value>CMIS Example Document</ns2:value>
+                </ns2:propertyString>
+                <ns2:propertyBoolean
+                    localName="example-prop:isImmutable" propertyDefinitionId="cmis:isImmutable">
+                    <ns2:value>false</ns2:value>
+                </ns2:propertyBoolean>
+                <ns2:propertyString localName="example-prop:createdBy" propertyDefinitionId="cmis:createdBy">
+                    <ns2:value>Florian Müller</ns2:value>
+                </ns2:propertyString>
+                <ns2:propertyDateTime
+                    localName="example-prop:creationDate" propertyDefinitionId="cmis:creationDate">
+                    <ns2:value>2009-08-17T16:24:01+01:00</ns2:value>
+                </ns2:propertyDateTime>
+                <ns2:propertyString
+                    localName="example-prop:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                    <ns2:value>Florian Müller</ns2:value>
+                </ns2:propertyString>
+                <ns2:propertyDateTime
+                    localName="example-prop:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                    <ns2:value>2009-08-17T16:24:01+01:00</ns2:value>
+                </ns2:propertyDateTime>
+                <ns2:propertyBoolean
+                    localName="example-prop:isLatestVersion" propertyDefinitionId="cmis:isLatestVersion">
+                    <ns2:value>true</ns2:value>
+                </ns2:propertyBoolean>
+                <ns2:propertyBoolean
+                    localName="example-prop:isVersionSeriesCheckedOut" propertyDefinitionId="cmis:isVersionSeriesCheckedOut">
+                    <ns2:value>false</ns2:value>
+                </ns2:propertyBoolean>
+                <ns2:propertyBoolean
+                    localName="example-prop:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
+                    <ns2:value>false</ns2:value>
+                </ns2:propertyBoolean>
+                <ns2:propertyBoolean
+                    localName="example-prop:isLatestMajorVersion" propertyDefinitionId="cmis:isLatestMajorVersion">
+                    <ns2:value>false</ns2:value>
+                </ns2:propertyBoolean>
+                <ns2:propertyString
+                    localName="example-prop:checkinComment" propertyDefinitionId="cmis:checkinComment">
+                    <ns2:value>Checkin comment</ns2:value>
+                </ns2:propertyString>
+                <ns2:propertyString
+                    localName="example-prop:versionLabel" propertyDefinitionId="cmis:versionLabel">
+                    <ns2:value>1.2</ns2:value>
+                </ns2:propertyString>
+                <ns2:propertyString
+                    localName="example-prop:contentStreamMimeType" propertyDefinitionId="cmis:contentStreamMimeType">
+                    <ns2:value>text/plain</ns2:value>
+                </ns2:propertyString>
+                <ns2:propertyString
+                    localName="example-prop:contentStreamFileName" propertyDefinitionId="cmis:contentStreamFileName">
+                    <ns2:value>example.txt</ns2:value>
+                </ns2:propertyString>
+                <ns2:propertyInteger
+                    localName="example-prop:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
+                    <ns2:value>2074</ns2:value>
+                </ns2:propertyInteger>
+                <ns2:propertyString displayName="An example property"
+                    localName="prop1" propertyDefinitionId="example:Property1">
+                    <ns2:value>I'm a string value</ns2:value>
+                </ns2:propertyString>
+                <ns2:propertyInteger
+                    displayName="Another example property"
+                    localName="prop2" propertyDefinitionId="example:Property2">
+                    <ns2:value>42</ns2:value>
+                </ns2:propertyInteger>
+            </properties>
+        </getPropertiesResponse>
+    </S:Body>
+</S:Envelope>

@@ -1263,8 +1263,6 @@
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="properties" type="cmis:cmisPropertiesType"
 					minOccurs="1" maxOccurs="1" />
-				<xs:element name="partialUpdate" type="xs:boolean"
-					minOccurs="0" maxOccurs="1" />
 					
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">

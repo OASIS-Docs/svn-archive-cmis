@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
     <S:Body>
-        <ns2:getRepositoriesResponse
-            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
-            <ns2:repository>
-                <ns2:id>repid1</ns2:id>
-                <ns2:name>Repository1</ns2:name>
-            </ns2:repository>
-        </ns2:getRepositoriesResponse>
+        <getRepositoriesResponse
+            xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
+            <repository>
+                <id>repid1</id>
+                <name>Repository1</name>
+            </repository>
+        </getRepositoriesResponse>
     </S:Body>
 </S:Envelope>
