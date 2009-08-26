@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+    <S:Body>
+        <ns2:createDocument
+            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:repositoryId>repid1</ns2:repositoryId>
+            <ns2:properties>
+                <propertyId propertyDefinitionId="cmis:objectTypeId">
+                    <value>cmis:document</value>
+                </propertyId>
+                <propertyString propertyDefinitionId="cmis:name">
+                    <value>My new document</value>
+                </propertyString>
+            </ns2:properties>
+            <ns2:folderId>root-folder-id</ns2:folderId>
+            <ns2:contentStream>
+                <ns2:length>16</ns2:length>
+                <ns2:mimeType>text/plain</ns2:mimeType>
+                <ns2:filename>example.txt</ns2:filename>
+                <ns2:stream>
+                    <xop:Include
+                        href="cid:69701a5f-ebd8-418c-b5da-43fc3bf38c6d@example.jaxws.sun.com" xmlns:xop="http://www.w3.org/2004/08/xop/include"/>
+                </ns2:stream>
+            </ns2:contentStream>
+            <ns2:versioningState>major</ns2:versioningState>
+        </ns2:createDocument>
+    </S:Body>
+</S:Envelope>

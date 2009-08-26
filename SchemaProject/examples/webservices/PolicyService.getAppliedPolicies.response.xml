@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+    <S:Body>
+        <ns2:getAppliedPoliciesResponse
+            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:object>
+                <properties>
+                    <propertyString propertyDefinitionId="cmis:name" queryName="NAME">
+                        <value>Group Policy</value>
+                    </propertyString>
+                    <propertyId propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
+                        <value>policy-1234</value>
+                    </propertyId>
+                    <propertyId propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
+                        <value>example:groupPolicyType</value>
+                    </propertyId>
+                </properties>
+            </ns2:object>
+            <ns2:object>
+                <properties>
+                    <propertyString propertyDefinitionId="cmis:name" queryName="NAME">
+                        <value>Storage Policy</value>
+                    </propertyString>
+                    <propertyId propertyDefinitionId="cmis:objectId" queryName="OBJECT_ID">
+                        <value>policy-5678</value>
+                    </propertyId>
+                    <propertyId propertyDefinitionId="cmis:objectTypeId" queryName="OBJECT_TYPE_ID">
+                        <value>example:storagePolicyType</value>
+                    </propertyId>
+                </properties>
+            </ns2:object>
+        </ns2:getAppliedPoliciesResponse>
+    </S:Body>
+</S:Envelope>

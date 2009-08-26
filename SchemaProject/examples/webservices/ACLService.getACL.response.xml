@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+    <S:Body>
+        <ns2:getACLResponse
+            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:acl>
+                <permission>
+                    <principal>
+                        <principalId>admin</principalId>
+                    </principal>
+                    <permission>cmis:all</permission>
+                    <direct>true</direct>
+                </permission>
+                <permission>
+                    <principal>
+                        <principalId>guest</principalId>
+                    </principal>
+                    <permission>cmis:read</permission>
+                    <direct>true</direct>
+                </permission>
+                <permission>
+                    <principal>
+                        <principalId>fmueller</principalId>
+                    </principal>
+                    <permission>cmis:read</permission>
+                    <permission>cmis:write</permission>
+                    <direct>true</direct>
+                </permission>
+            </ns2:acl>
+            <ns2:exact>false</ns2:exact>
+        </ns2:getACLResponse>
+    </S:Body>
+</S:Envelope>

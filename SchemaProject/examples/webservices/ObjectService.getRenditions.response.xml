@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+    <S:Body>
+        <ns2:getRenditionsResponse
+            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:rendition>
+                <streamId>stream-id-1</streamId>
+                <mimetype>application/pdf</mimetype>
+                <length>987223</length>
+                <title>PDF/A Rendition</title>
+                <kind>example:archive</kind>
+            </ns2:rendition>
+            <ns2:rendition>
+                <streamId>stream-id-2</streamId>
+                <mimetype>image/png</mimetype>
+                <length>6472</length>
+                <title>Thumbnail</title>
+                <kind>cmis:thumbnail</kind>
+                <height>32</height>
+                <width>32</width>
+            </ns2:rendition>
+        </ns2:getRenditionsResponse>
+    </S:Body>
+</S:Envelope>
