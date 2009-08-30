@@ -108,6 +108,12 @@
 	<message name="createDocumentResponse">
 		<part name="parameters" element="cmism:createDocumentResponse" />
 	</message>
+	<message name="createDocumentFromSourceRequest">
+		<part name="parameters" element="cmism:createDocumentFromSource" />
+	</message>
+	<message name="createDocumentFromSourceResponse">
+		<part name="parameters" element="cmism:createDocumentFromSourceResponse" />
+	</message>
 	<message name="createFolderRequest">
 		<part name="parameters" element="cmism:createFolder" />
 	</message>
@@ -357,6 +363,11 @@
 		<operation name="createDocument">
 			<input message="cmisw:createDocumentRequest" />
 			<output message="cmisw:createDocumentResponse" />
+			<fault message="cmisw:cmisException" name="cmisException" />
+		</operation>
+		<operation name="createDocumentFromSource">
+			<input message="cmisw:createDocumentFromSourceRequest" />
+			<output message="cmisw:createDocumentFromSourceResponse" />
 			<fault message="cmisw:cmisException" name="cmisException" />
 		</operation>
 		<operation name="createFolder">
@@ -669,6 +680,18 @@
 		<soap:binding style="document"
 			transport="http://schemas.xmlsoap.org/soap/http" />
 		<operation name="createDocument">
+			<soap:operation soapAction="" />
+			<input>
+				<soap:body use="literal" />
+			</input>
+			<output>
+				<soap:body use="literal" />
+			</output>
+			<fault name="cmisException">
+				<soap:fault name="cmisException" use="literal" />
+			</fault>
+		</operation>
+		<operation name="createDocumentFromSource">
 			<soap:operation soapAction="" />
 			<input>
 				<soap:body use="literal" />
