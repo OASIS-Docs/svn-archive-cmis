@@ -28,7 +28,7 @@ import org.w3c.dom.Element;
  *   &lt;complexContent>
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
- *         &lt;element name="length" type="{http://www.w3.org/2001/XMLSchema}integer"/>
+ *         &lt;element name="length" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
  *         &lt;element name="mimeType" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="filename" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="stream" type="{http://www.w3.org/2001/XMLSchema}base64Binary"/>
@@ -52,7 +52,6 @@ import org.w3c.dom.Element;
 })
 public class CmisContentStreamType {
 
-    @XmlElement(required = true)
     protected BigInteger length;
     protected String mimeType;
     protected String filename;
@@ -178,8 +177,8 @@ public class CmisContentStreamType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link Element }
      * {@link Object }
+     * {@link Element }
      * 
      * 
      */

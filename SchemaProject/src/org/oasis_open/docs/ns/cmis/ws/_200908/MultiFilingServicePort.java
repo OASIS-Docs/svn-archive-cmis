@@ -45,7 +45,7 @@ public interface MultiFilingServicePort {
         @WebParam(name = "folderId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String folderId,
         @WebParam(name = "allVersions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        String allVersions,
+        Boolean allVersions,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension)
         throws CmisException

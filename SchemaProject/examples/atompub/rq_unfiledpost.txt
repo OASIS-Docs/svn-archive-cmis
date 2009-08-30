@@ -1,6 +1,6 @@
 POST /Unfiled HTTP/1.1
 Host: example.org
-Content-Length: 1133
+Content-Length: 1043
 Content-Type: application/atom+xml;type=entry
 
 
@@ -9,14 +9,14 @@ Content-Type: application/atom+xml;type=entry
     <atom:author>
         <atom:name>Al Brown</atom:name>
     </atom:author>
-    <atom:content src="http://cmisexample.oasis-open.org/rep1/0ab67954-044e-4f4c-ae0d-98a3dd72d57e"/>
-    <atom:id>urn:uuid:0ab67954-044e-4f4c-ae0d-98a3dd72d57e</atom:id>
+    <atom:content src="http://cmisexample.oasis-open.org/rep1/bd2d19e6-53c9-45bf-bd4e-56cd7ca67c46"/>
+    <atom:id>urn:uuid:bd2d19e6-53c9-45bf-bd4e-56cd7ca67c46</atom:id>
     <atom:title type="text">CMIS Example Document to unfiled</atom:title>
-    <atom:updated>2009-08-30T13:05:55.109-07:00</atom:updated>
+    <atom:updated>2009-08-30T14:58:45.078-07:00</atom:updated>
     <cmisra:object>
         <cmis:properties>
-            <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId" cmisra:href="http://cmisexample.oasis-open.org/rep1/0ab67954-044e-4f4c-ae0d-98a3dd72d57e">
-                <cmis:value>0ab67954-044e-4f4c-ae0d-98a3dd72d57e</cmis:value>
+            <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId">
+                <cmis:value>bd2d19e6-53c9-45bf-bd4e-56cd7ca67c46</cmis:value>
             </cmis:propertyId>
         </cmis:properties>
     </cmisra:object>

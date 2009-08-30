@@ -3,39 +3,16 @@
     <atom:author>
         <atom:name>Al Brown</atom:name>
     </atom:author>
-    <atom:content src="http://cmisexample.oasis-open.org/rep1/3eab1d9c-f463-4a24-ae9b-ea51f36f5027"/>
-    <atom:id>urn:uuid:3eab1d9c-f463-4a24-ae9b-ea51f36f5027</atom:id>
+    <atom:content src="http://cmisexample.oasis-open.org/rep1/ebe7f5e6-4cb0-48bd-bb37-b62599609c67"/>
+    <atom:id>urn:uuid:ebe7f5e6-4cb0-48bd-bb37-b62599609c67</atom:id>
     <atom:title type="text">CMIS Example Folder as Customer type</atom:title>
-    <atom:updated>2009-08-30T13:05:52.984-07:00</atom:updated>
+    <atom:updated>2009-08-30T14:58:43.343-07:00</atom:updated>
     <cmisra:object>
         <cmis:properties>
-            <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId" cmisra:href="http://cmisexample.oasis-open.org/rep1/3eab1d9c-f463-4a24-ae9b-ea51f36f5027">
-                <cmis:value>3eab1d9c-f463-4a24-ae9b-ea51f36f5027</cmis:value>
+            <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId">
+                <cmis:value>ebe7f5e6-4cb0-48bd-bb37-b62599609c67</cmis:value>
             </cmis:propertyId>
-            <cmis:propertyId localName="rep-cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId" cmisra:href="http://cmisexample.oasis-open.org/rep1/customer">
-                <cmis:value>customer</cmis:value>
-            </cmis:propertyId>
-            <cmis:propertyString localName="rep-cmis:name" propertyDefinitionId="cmis:name">
-                <cmis:value>CMIS Example Folder as Customer type</cmis:value>
-            </cmis:propertyString>
         </cmis:properties>
-        <cmis:allowableActions>
-            <cmis:canDeleteObject>true</cmis:canDeleteObject>
-            <cmis:canUpdateProperties>true</cmis:canUpdateProperties>
-            <cmis:canGetProperties>true</cmis:canGetProperties>
-            <cmis:canGetObjectRelationships>true</cmis:canGetObjectRelationships>
-            <cmis:canGetFolderParent>true</cmis:canGetFolderParent>
-            <cmis:canGetDescendants>true</cmis:canGetDescendants>
-            <cmis:canMoveObject>true</cmis:canMoveObject>
-            <cmis:canAddObjectToFolder>true</cmis:canAddObjectToFolder>
-            <cmis:canRemoveObjectFromFolder>true</cmis:canRemoveObjectFromFolder>
-            <cmis:canApplyPolicy>true</cmis:canApplyPolicy>
-            <cmis:canGetAppliedPolicies>true</cmis:canGetAppliedPolicies>
-            <cmis:canRemovePolicy>true</cmis:canRemovePolicy>
-            <cmis:canGetChildren>true</cmis:canGetChildren>
-            <cmis:canCreateFolder>true</cmis:canCreateFolder>
-            <cmis:canDeleteTree>true</cmis:canDeleteTree>
-        </cmis:allowableActions>
     </cmisra:object>
     <cmisra:pathSegment>customer</cmisra:pathSegment>
     <cmisra:children>
@@ -45,55 +22,28 @@
             <atom:uri>http://www.ibm.com/</atom:uri>
             <atom:email>albertcbrown@us.ibm.com</atom:email>
         </atom:author>
-        <atom:updated>2009-08-30T13:05:52.984-07:00</atom:updated>
-        <atom:id>urn:uuid:4dffc3fd-42b8-477b-b071-138b600d30be</atom:id>
-        <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1/3eab1d9c-f463-4a24-ae9b-ea51f36f5027/3"/>
+        <atom:updated>2009-08-30T14:58:43.343-07:00</atom:updated>
+        <atom:id>urn:uuid:4401f7dc-7296-400f-8a96-6d20633f855b</atom:id>
+        <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1/ebe7f5e6-4cb0-48bd-bb37-b62599609c67/3"/>
         <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1//service"/>
-        <atom:link type="application/atom+xml;type=entry" rel="via" href="http://cmisexample.oasis-open.org/rep1/3eab1d9c-f463-4a24-ae9b-ea51f36f5027"/>
-        <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://cmisexample.oasis-open.org/rep1/3eab1d9c-f463-4a24-ae9b-ea51f36f5027/foldertree"/>
-        <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/3eab1d9c-f463-4a24-ae9b-ea51f36f5027/children"/>
-        <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/9cef19ad-98f7-44ff-b13e-d5973ba93a80"/>
+        <atom:link type="application/atom+xml;type=entry" rel="via" href="http://cmisexample.oasis-open.org/rep1/ebe7f5e6-4cb0-48bd-bb37-b62599609c67"/>
+        <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://cmisexample.oasis-open.org/rep1/ebe7f5e6-4cb0-48bd-bb37-b62599609c67/foldertree"/>
+        <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/ebe7f5e6-4cb0-48bd-bb37-b62599609c67/children"/>
+        <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/5f039beb-921c-4794-8fec-e910a9e6cc0c"/>
         <atom:entry>
             <atom:author>
                 <atom:name>Al Brown</atom:name>
             </atom:author>
-            <atom:content src="http://cmisexample.oasis-open.org/rep1/3eab1d9c-f463-4a24-ae9b-ea51f36f5027"/>
-            <atom:id>urn:uuid:3eab1d9c-f463-4a24-ae9b-ea51f36f5027</atom:id>
+            <atom:content src="http://cmisexample.oasis-open.org/rep1/ebe7f5e6-4cb0-48bd-bb37-b62599609c67"/>
+            <atom:id>urn:uuid:ebe7f5e6-4cb0-48bd-bb37-b62599609c67</atom:id>
             <atom:title type="text">CMIS Example Child of Folder</atom:title>
-            <atom:updated>2009-08-30T13:05:52.984-07:00</atom:updated>
+            <atom:updated>2009-08-30T14:58:43.343-07:00</atom:updated>
             <cmisra:object>
                 <cmis:properties>
-                    <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId" cmisra:href="http://cmisexample.oasis-open.org/rep1/3eab1d9c-f463-4a24-ae9b-ea51f36f5027">
-                        <cmis:value>3eab1d9c-f463-4a24-ae9b-ea51f36f5027</cmis:value>
+                    <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId">
+                        <cmis:value>ebe7f5e6-4cb0-48bd-bb37-b62599609c67</cmis:value>
                     </cmis:propertyId>
-                    <cmis:propertyId localName="rep-cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId" cmisra:href="http://cmisexample.oasis-open.org/rep1/customer">
-                        <cmis:value>customer</cmis:value>
-                    </cmis:propertyId>
-                    <cmis:propertyString localName="rep-cmis:name" propertyDefinitionId="cmis:name">
-                        <cmis:value>CMIS Example Child of Folder</cmis:value>
-                    </cmis:propertyString>
                 </cmis:properties>
-                <cmis:allowableActions>
-                    <cmis:canDeleteObject>true</cmis:canDeleteObject>
-                    <cmis:canUpdateProperties>true</cmis:canUpdateProperties>
-                    <cmis:canGetProperties>true</cmis:canGetProperties>
-                    <cmis:canGetObjectRelationships>true</cmis:canGetObjectRelationships>
-                    <cmis:canGetObjectParents>true</cmis:canGetObjectParents>
-                    <cmis:canMoveObject>true</cmis:canMoveObject>
-                    <cmis:canDeleteContentStream>true</cmis:canDeleteContentStream>
-                    <cmis:canCheckOut>true</cmis:canCheckOut>
-                    <cmis:canCancelCheckOut>true</cmis:canCancelCheckOut>
-                    <cmis:canCheckIn>true</cmis:canCheckIn>
-                    <cmis:canSetContentStream>true</cmis:canSetContentStream>
-                    <cmis:canGetAllVersions>true</cmis:canGetAllVersions>
-                    <cmis:canAddObjectToFolder>true</cmis:canAddObjectToFolder>
-                    <cmis:canRemoveObjectFromFolder>true</cmis:canRemoveObjectFromFolder>
-                    <cmis:canGetContentStream>true</cmis:canGetContentStream>
-                    <cmis:canApplyPolicy>true</cmis:canApplyPolicy>
-                    <cmis:canGetAppliedPolicies>true</cmis:canGetAppliedPolicies>
-                    <cmis:canRemovePolicy>true</cmis:canRemovePolicy>
-                    <cmis:canCreateDocument>true</cmis:canCreateDocument>
-                </cmis:allowableActions>
             </cmisra:object>
             <cmisra:pathSegment>document</cmisra:pathSegment>
         </atom:entry>

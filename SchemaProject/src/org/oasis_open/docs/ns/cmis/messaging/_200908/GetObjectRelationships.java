@@ -24,7 +24,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumRelationshipDirection;
  *       &lt;sequence>
  *         &lt;element name="repositoryId" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="objectId" type="{http://www.w3.org/2001/XMLSchema}string"/>
- *         &lt;element name="includeSubRelationshipTypes" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
+ *         &lt;element name="includeSubRelationshipTypes" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="relationshipDirection" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}enumRelationshipDirection" minOccurs="0"/>
  *         &lt;element name="typeId" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="filter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
@@ -60,7 +60,7 @@ public class GetObjectRelationships {
     protected String repositoryId;
     @XmlElement(required = true)
     protected String objectId;
-    protected boolean includeSubRelationshipTypes;
+    protected Boolean includeSubRelationshipTypes;
     @XmlElementRef(name = "relationshipDirection", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<EnumRelationshipDirection> relationshipDirection;
     @XmlElementRef(name = "typeId", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
@@ -127,16 +127,24 @@ public class GetObjectRelationships {
     /**
      * Gets the value of the includeSubRelationshipTypes property.
      * 
+     * @return
+     *     possible object is
+     *     {@link Boolean }
+     *     
      */
-    public boolean isIncludeSubRelationshipTypes() {
+    public Boolean isIncludeSubRelationshipTypes() {
         return includeSubRelationshipTypes;
     }
 
     /**
      * Sets the value of the includeSubRelationshipTypes property.
      * 
+     * @param value
+     *     allowed object is
+     *     {@link Boolean }
+     *     
      */
-    public void setIncludeSubRelationshipTypes(boolean value) {
+    public void setIncludeSubRelationshipTypes(Boolean value) {
         this.includeSubRelationshipTypes = value;
     }
 

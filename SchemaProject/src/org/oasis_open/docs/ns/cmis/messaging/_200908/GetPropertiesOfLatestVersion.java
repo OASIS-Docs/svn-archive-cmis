@@ -22,7 +22,7 @@ import javax.xml.bind.annotation.XmlType;
  *       &lt;sequence>
  *         &lt;element name="repositoryId" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="objectId" type="{http://www.w3.org/2001/XMLSchema}string"/>
- *         &lt;element name="major" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
+ *         &lt;element name="major" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="filter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="includeAllowableActions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
@@ -50,7 +50,7 @@ public class GetPropertiesOfLatestVersion {
     protected String repositoryId;
     @XmlElement(required = true)
     protected String objectId;
-    protected boolean major;
+    protected Boolean major;
     @XmlElementRef(name = "filter", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<String> filter;
     @XmlElementRef(name = "includeAllowableActions", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
@@ -109,16 +109,24 @@ public class GetPropertiesOfLatestVersion {
     /**
      * Gets the value of the major property.
      * 
+     * @return
+     *     possible object is
+     *     {@link Boolean }
+     *     
      */
-    public boolean isMajor() {
+    public Boolean isMajor() {
         return major;
     }
 
     /**
      * Sets the value of the major property.
      * 
+     * @param value
+     *     allowed object is
+     *     {@link Boolean }
+     *     
      */
-    public void setMajor(boolean value) {
+    public void setMajor(Boolean value) {
         this.major = value;
     }
 

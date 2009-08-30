@@ -1,6 +1,6 @@
-POST /policies/7001ad23-43ce-4125-8115-1236afc12e01 HTTP/1.1
+POST /policies/abd3222d-77b7-40a3-97f6-b2846600f525 HTTP/1.1
 Host: example.org
-Content-Length: 1942
+Content-Length: 1039
 Content-Type: application/atom+xml;type=entry
 
 
@@ -9,29 +9,16 @@ Content-Type: application/atom+xml;type=entry
     <atom:author>
         <atom:name>Al Brown</atom:name>
     </atom:author>
-    <atom:content src="http://cmisexample.oasis-open.org/rep1/7001ad23-43ce-4125-8115-1236afc12e01"/>
-    <atom:id>urn:uuid:7001ad23-43ce-4125-8115-1236afc12e01</atom:id>
+    <atom:content src="http://cmisexample.oasis-open.org/rep1/abd3222d-77b7-40a3-97f6-b2846600f525"/>
+    <atom:id>urn:uuid:abd3222d-77b7-40a3-97f6-b2846600f525</atom:id>
     <atom:title type="text">Security Policy for Invoices</atom:title>
-    <atom:updated>2009-08-30T13:05:53.906-07:00</atom:updated>
+    <atom:updated>2009-08-30T14:58:44.046-07:00</atom:updated>
     <cmisra:object>
         <cmis:properties>
-            <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId" cmisra:href="http://cmisexample.oasis-open.org/rep1/7001ad23-43ce-4125-8115-1236afc12e01">
-                <cmis:value>7001ad23-43ce-4125-8115-1236afc12e01</cmis:value>
+            <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId">
+                <cmis:value>abd3222d-77b7-40a3-97f6-b2846600f525</cmis:value>
             </cmis:propertyId>
         </cmis:properties>
-        <cmis:allowableActions>
-            <cmis:canDeleteObject>true</cmis:canDeleteObject>
-            <cmis:canUpdateProperties>true</cmis:canUpdateProperties>
-            <cmis:canGetProperties>true</cmis:canGetProperties>
-            <cmis:canGetObjectRelationships>true</cmis:canGetObjectRelationships>
-            <cmis:canMoveObject>true</cmis:canMoveObject>
-            <cmis:canAddObjectToFolder>true</cmis:canAddObjectToFolder>
-            <cmis:canRemoveObjectFromFolder>true</cmis:canRemoveObjectFromFolder>
-            <cmis:canApplyPolicy>true</cmis:canApplyPolicy>
-            <cmis:canGetAppliedPolicies>true</cmis:canGetAppliedPolicies>
-            <cmis:canRemovePolicy>true</cmis:canRemovePolicy>
-            <cmis:canCreatePolicy>true</cmis:canCreatePolicy>
-        </cmis:allowableActions>
     </cmisra:object>
 </atom:entry>
 

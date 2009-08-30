@@ -178,7 +178,7 @@ public interface VersioningServicePort {
         @WebParam(name = "objectId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String objectId,
         @WebParam(name = "major", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        boolean major,
+        Boolean major,
         @WebParam(name = "filter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String filter,
         @WebParam(name = "includeAllowableActions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
@@ -200,7 +200,6 @@ public interface VersioningServicePort {
      * @param includeAllowableActions
      * @param repositoryId
      * @param filter
-     * @param includeACL
      * @throws CmisException
      */
     @WebMethod
@@ -215,8 +214,6 @@ public interface VersioningServicePort {
         String filter,
         @WebParam(name = "includeAllowableActions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         Boolean includeAllowableActions,
-        @WebParam(name = "includeACL", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        Boolean includeACL,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
         @WebParam(name = "object", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)

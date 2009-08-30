@@ -1,8 +1,6 @@
 
 package org.oasis_open.docs.ns.cmis.messaging._200908;
 
-import java.util.ArrayList;
-import java.util.List;
 import javax.xml.bind.JAXBElement;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
@@ -23,7 +21,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.CmisAccessControlListType;
  *   &lt;complexContent>
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
- *         &lt;element name="ACL" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisAccessControlListType" maxOccurs="unbounded"/>
+ *         &lt;element name="ACL" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisAccessControlListType"/>
  *         &lt;element name="exact" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
@@ -44,7 +42,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.CmisAccessControlListType;
 public class ApplyACLResponse {
 
     @XmlElement(name = "ACL", required = true)
-    protected List<CmisAccessControlListType> acl;
+    protected CmisAccessControlListType acl;
     @XmlElementRef(name = "exact", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<Boolean> exact;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
@@ -53,30 +51,25 @@ public class ApplyACLResponse {
     /**
      * Gets the value of the acl property.
      * 
-     * <p>
-     * This accessor method returns a reference to the live list,
-     * not a snapshot. Therefore any modification you make to the
-     * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the acl property.
-     * 
-     * <p>
-     * For example, to add a new item, do as follows:
-     * <pre>
-     *    getACL().add(newItem);
-     * </pre>
-     * 
-     * 
-     * <p>
-     * Objects of the following type(s) are allowed in the list
-     * {@link CmisAccessControlListType }
-     * 
-     * 
+     * @return
+     *     possible object is
+     *     {@link CmisAccessControlListType }
+     *     
      */
-    public List<CmisAccessControlListType> getACL() {
-        if (acl == null) {
-            acl = new ArrayList<CmisAccessControlListType>();
-        }
-        return this.acl;
+    public CmisAccessControlListType getACL() {
+        return acl;
+    }
+
+    /**
+     * Sets the value of the acl property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link CmisAccessControlListType }
+     *     
+     */
+    public void setACL(CmisAccessControlListType value) {
+        this.acl = value;
     }
 
     /**

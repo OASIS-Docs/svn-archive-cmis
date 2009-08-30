@@ -22,7 +22,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumIncludeRelationships;
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
  *         &lt;element name="repositoryId" type="{http://www.w3.org/2001/XMLSchema}string"/>
- *         &lt;element name="folderPath" type="{http://www.w3.org/2001/XMLSchema}string"/>
+ *         &lt;element name="path" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="filter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="includeAllowableActions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="includeRelationships" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}enumIncludeRelationships" minOccurs="0"/>
@@ -41,7 +41,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumIncludeRelationships;
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
     "repositoryId",
-    "folderPath",
+    "path",
     "filter",
     "includeAllowableActions",
     "includeRelationships",
@@ -56,7 +56,7 @@ public class GetObjectByPath {
     @XmlElement(required = true)
     protected String repositoryId;
     @XmlElement(required = true)
-    protected String folderPath;
+    protected String path;
     @XmlElementRef(name = "filter", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<String> filter;
     @XmlElementRef(name = "includeAllowableActions", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
@@ -97,27 +97,27 @@ public class GetObjectByPath {
     }
 
     /**
-     * Gets the value of the folderPath property.
+     * Gets the value of the path property.
      * 
      * @return
      *     possible object is
      *     {@link String }
      *     
      */
-    public String getFolderPath() {
-        return folderPath;
+    public String getPath() {
+        return path;
     }
 
     /**
-     * Sets the value of the folderPath property.
+     * Sets the value of the path property.
      * 
      * @param value
      *     allowed object is
      *     {@link String }
      *     
      */
-    public void setFolderPath(String value) {
-        this.folderPath = value;
+    public void setPath(String value) {
+        this.path = value;
     }
 
     /**

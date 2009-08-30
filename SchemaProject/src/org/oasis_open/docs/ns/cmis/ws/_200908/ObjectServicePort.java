@@ -5,7 +5,6 @@ import java.math.BigInteger;
 import java.util.List;
 import javax.jws.WebMethod;
 import javax.jws.WebParam;
-import javax.jws.WebResult;
 import javax.jws.WebService;
 import javax.xml.bind.annotation.XmlSeeAlso;
 import javax.xml.ws.Holder;
@@ -21,7 +20,6 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumUnfileObject;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumVersioningState;
 import org.oasis_open.docs.ns.cmis.messaging._200908.CmisContentStreamType;
 import org.oasis_open.docs.ns.cmis.messaging._200908.CmisExtensionType;
-import org.oasis_open.docs.ns.cmis.messaging._200908.CmisObjectInFolderType;
 
 
 /**
@@ -313,7 +311,7 @@ public interface ObjectServicePort {
      * 
      * @param extension
      * @param includePolicyIDs
-     * @param folderPath
+     * @param path
      * @param object
      * @param includeRelationships
      * @param includeAllowableActions
@@ -329,8 +327,8 @@ public interface ObjectServicePort {
     public void getObjectByPath(
         @WebParam(name = "repositoryId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String repositoryId,
-        @WebParam(name = "folderPath", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        String folderPath,
+        @WebParam(name = "path", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        String path,
         @WebParam(name = "filter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String filter,
         @WebParam(name = "includeAllowableActions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
@@ -346,7 +344,7 @@ public interface ObjectServicePort {
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
         @WebParam(name = "object", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
-        Holder<CmisObjectInFolderType> object)
+        Holder<CmisObjectType> object)
         throws CmisException
     ;
 
@@ -355,6 +353,8 @@ public interface ObjectServicePort {
      * @param extension
      * @param streamId
      * @param objectId
+     * @param length
+     * @param offset
      * @param contentStream
      * @param repositoryId
      * @throws CmisException
@@ -369,6 +369,10 @@ public interface ObjectServicePort {
         String objectId,
         @WebParam(name = "streamId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String streamId,
+        @WebParam(name = "offset", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        BigInteger offset,
+        @WebParam(name = "length", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        BigInteger length,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
         @WebParam(name = "contentStream", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
@@ -455,19 +459,17 @@ public interface ObjectServicePort {
      * 
      * @param extension
      * @param continueOnFailure
+     * @param failedToDelete
      * @param unfileObject
      * @param allVersions
      * @param repositoryId
      * @param folderId
-     * @return
-     *     returns org.oasis_open.docs.ns.cmis.messaging._200908.DeleteTreeResponse.FailedToDelete
      * @throws CmisException
      */
     @WebMethod
-    @WebResult(name = "failedToDelete", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
     @RequestWrapper(localName = "deleteTree", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.DeleteTree")
     @ResponseWrapper(localName = "deleteTreeResponse", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.DeleteTreeResponse")
-    public org.oasis_open.docs.ns.cmis.messaging._200908.DeleteTreeResponse.FailedToDelete deleteTree(
+    public void deleteTree(
         @WebParam(name = "repositoryId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String repositoryId,
         @WebParam(name = "folderId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
@@ -478,8 +480,10 @@ public interface ObjectServicePort {
         EnumUnfileObject unfileObject,
         @WebParam(name = "continueOnFailure", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         Boolean continueOnFailure,
-        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        CmisExtensionType extension)
+        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
+        Holder<CmisExtensionType> extension,
+        @WebParam(name = "failedToDelete", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
+        Holder<org.oasis_open.docs.ns.cmis.messaging._200908.DeleteTreeResponse.FailedToDelete> failedToDelete)
         throws CmisException
     ;
 

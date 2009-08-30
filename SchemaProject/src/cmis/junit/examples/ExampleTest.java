@@ -70,6 +70,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumCapabilityQuery;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumCapabilityRendition;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumCardinality;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumContentStreamAllowed;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumIncludeRelationships;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumPropertiesBase;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumPropertiesDocument;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumPropertiesFolder;
@@ -326,8 +327,6 @@ public class ExampleTest extends TestCase {
 		p.setPropertyDefinitionId(pName);
 		p.getValue().add(v);
 
-		p.getOtherAttributes().put(_href_QNAME, URL_BASE + v);
-
 		return p;
 	}
 
@@ -383,6 +382,11 @@ public class ExampleTest extends TestCase {
 		cqt.setSearchAllVersions(retAllVersions);
 		cqt.setSkipCount(BigInteger.valueOf(skipCount));
 
+		cqt.setIncludeAllowableActions(false);
+		cqt.setIncludeRelationships(EnumIncludeRelationships.NONE);
+		cqt.setIncludeRenditions(false);
+		cqt.setRenditionFilter("*");
+
 		return cqt;
 	}
 
@@ -434,8 +438,10 @@ public class ExampleTest extends TestCase {
 		}
 
 		if (bodyMediaType != null) {
-			sb.append("Content-Type: " + bodyMediaType);
-			sb.append("\n");
+			if (body != null) {
+				sb.append("Content-Type: " + bodyMediaType);
+				sb.append("\n");
+			}
 		}
 
 		if (headers != null) {
@@ -446,7 +452,9 @@ public class ExampleTest extends TestCase {
 			}
 		}
 
-		sb.append("\n\n" + body);
+		if (body != null)
+			sb.append("\n\n" + body);
+
 		sb.append("\n");
 
 		String fname = "examples/" + file + ".txt";
@@ -2225,16 +2233,18 @@ public class ExampleTest extends TestCase {
 		// folder1
 		String fUUID = UUID.randomUUID().toString();
 		e = newAtomEntryType(fUUID, EnumBaseObjectTypeIds.CMIS_FOLDER,
-				"customer", true, true, null,
-				"CMIS Example Folder as Customer type", "customer", null, true);
+				"customer", false, false, null,
+				"CMIS Example Folder as Customer type", "customer",
+				"cmis:objectId", true);
 
 		// folder1 has a couple of docs
 		FeedType f1 = newAtomFeedType(cmisFeedTypes.FOLDERDESCENDANTS, fUUID,
 				"CMIS Example Folder as Customer type", false, pUUID.toString());
 
 		EntryType e2 = newAtomEntryType(fUUID,
-				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "customer", true, true,
-				null, "CMIS Example Child of Folder", "document", null, true);
+				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "customer", false, false,
+				null, "CMIS Example Child of Folder", "document",
+				"cmis:objectId", true);
 		f1.getEntry().add(e2);
 
 		// save
@@ -2249,14 +2259,6 @@ public class ExampleTest extends TestCase {
 	public void test50EX_Attributes() {
 		CmisObjectType cot = new CmisObjectType();
 		CmisPropertiesType cpt = new CmisPropertiesType();
-
-		cpt.getProperty().add(
-				getPropertyId(EnumPropertiesBase.CMIS_OBJECT_ID.value(), UUID
-						.randomUUID().toString()));
-
-		// write it
-		JAXBElement<CmisObjectType> element = raFactory.createObject(cot);
-		writeOutput("atompub/attribute_href", element);
 
 		String u = UUID.randomUUID().toString();
 		Link l = getAtomLink(EnumLinkRelations.ALTERNATE.value(), URL_BASE
@@ -2290,6 +2292,50 @@ public class ExampleTest extends TestCase {
 		writeOutput("atompub/CMISAtomForPost", element);
 	}
 
+	public void test50EX_CMISTREE() {
+		UUID pUUID = UUID.randomUUID();
+
+		FeedType f = newAtomFeedType(cmisFeedTypes.FOLDERDESCENDANTS, pUUID
+				.toString(), "Feed for folder1", false, UUID.randomUUID()
+				.toString());
+
+		// add a couple of folders
+		EntryType e = null;
+
+		// folder1
+		String fUUID = UUID.randomUUID().toString();
+		e = newAtomEntryType(fUUID, EnumBaseObjectTypeIds.CMIS_FOLDER,
+				"customer", false, false, null,
+				"CMIS Example Folder as Customer type", "customer",
+				"cmis:objectId", false);
+
+		// folder1 has a couple of docs
+		FeedType f1 = newAtomFeedType(cmisFeedTypes.FOLDERDESCENDANTS, fUUID,
+				"CMIS Example Folder as Customer type", false, pUUID.toString());
+
+		f1.getEntry().add(
+				newAtomEntryType(UUID.randomUUID().toString(),
+						EnumBaseObjectTypeIds.CMIS_DOCUMENT, "invoice", false,
+						false, null, "CMIS Example Doc as Invoice type",
+						"invoice1.pdf", "cmis:objectId", false));
+
+		// save
+		JAXBElement<FeedType> kids = raFactory.createChildren(f1);
+		e.getAnyOther().add(kids);
+		f.getEntry().add(e);
+
+		// add in a doc
+		f.getEntry().add(
+				newAtomEntryType(UUID.randomUUID().toString(),
+						EnumBaseObjectTypeIds.CMIS_DOCUMENT, "invoice", false,
+						false, null, "CMIS Example Doc as Invoice type",
+						"invoice3.pdf", "cmis:objectId", false));
+
+		// write it
+		JAXBElement<FeedType> element = atomFactory.createFeed(f);
+		writeOutput("atompub/cmistree", element);
+	}
+
 	public void test50EX_COL_CHILDRENPOST() {
 		HashMap<String, String> headers = null;
 
@@ -2300,7 +2346,7 @@ public class ExampleTest extends TestCase {
 		HashMap<String, String> h = new HashMap<String, String>();
 
 		EntryType e = newAtomEntryType(d, EnumBaseObjectTypeIds.CMIS_DOCUMENT,
-				"invoice", false, true, null, "Document - To Be Moved", null,
+				"invoice", false, false, null, "Document - To Be Moved", null,
 				"cmis:objectId cmis:objectTypeId", true);
 
 		EntryTypeHelper eh = new EntryTypeHelper(e);
@@ -2318,7 +2364,7 @@ public class ExampleTest extends TestCase {
 
 		// do the response
 		EntryType e1 = newAtomEntryType(r, EnumBaseObjectTypeIds.CMIS_DOCUMENT,
-				"invoice", true, false, null, "Document - To Be Moved", null,
+				"invoice", false, false, null, "Document - To Be Moved", null,
 				null, false);
 
 		// save
@@ -2344,7 +2390,7 @@ public class ExampleTest extends TestCase {
 		HashMap<String, String> h = new HashMap<String, String>();
 
 		EntryType e = newAtomEntryType(d, EnumBaseObjectTypeIds.CMIS_DOCUMENT,
-				"invoice", false, true, null, "New Invoice", null,
+				"invoice", false, false, null, "New Invoice", null,
 				"cmis:objectId cmis:objectTypeId", true);
 
 		EntryTypeHelper eh = new EntryTypeHelper(e);
@@ -2363,7 +2409,7 @@ public class ExampleTest extends TestCase {
 
 		// do the response
 		EntryType e1 = newAtomEntryType(r, EnumBaseObjectTypeIds.CMIS_DOCUMENT,
-				"invoice", true, false, null, "New Invoice", null, null, false);
+				"invoice", false, false, null, "New Invoice", null, null, false);
 
 		// save
 		JAXBElement<EntryType> resultSet = atomFactory.createEntry(e1);
@@ -2383,7 +2429,7 @@ public class ExampleTest extends TestCase {
 		String s = UUID.randomUUID().toString();
 		String t = UUID.randomUUID().toString();
 		EntryType e = newAtomEntryType(s, EnumBaseObjectTypeIds.CMIS_POLICY,
-				"generalSecurityPolicy", false, true, null,
+				"generalSecurityPolicy", false, false, null,
 				"Security Policy for Invoices", null, "cmis:objectId", true);
 
 		EntryTypeHelper eh = new EntryTypeHelper(e);
@@ -2398,7 +2444,7 @@ public class ExampleTest extends TestCase {
 		// do the response
 		String r = UUID.randomUUID().toString();
 		EntryType e1 = newAtomEntryType(r, EnumBaseObjectTypeIds.CMIS_POLICY,
-				"generalSecurityPolicy", true, false, null,
+				"generalSecurityPolicy", false, false, null,
 				"Security Policy for Invoices", null, null, false);
 
 		// save
@@ -2420,8 +2466,8 @@ public class ExampleTest extends TestCase {
 		String t = UUID.randomUUID().toString();
 		EntryType e = newAtomEntryType(UUID.randomUUID().toString(),
 				EnumBaseObjectTypeIds.CMIS_RELATIONSHIP,
-				"customerRelationships", false, true, null, "New Relationship",
-				null, "cmis:objectTypeId", true);
+				"customerRelationships", false, false, null,
+				"New Relationship", null, "cmis:objectTypeId", true);
 
 		EntryTypeHelper eh = new EntryTypeHelper(e);
 
@@ -2444,8 +2490,8 @@ public class ExampleTest extends TestCase {
 		String r = UUID.randomUUID().toString();
 		EntryType e1 = newAtomEntryType(r,
 				EnumBaseObjectTypeIds.CMIS_RELATIONSHIP,
-				"customerRelationships", true, false, null, "New Relationship",
-				null, null, false);
+				"customerRelationships", false, false, null,
+				"New Relationship", null, null, false);
 
 		// save
 		JAXBElement<EntryType> resultSet = atomFactory.createEntry(e1);
@@ -2469,7 +2515,7 @@ public class ExampleTest extends TestCase {
 		f.getEntry().add(
 				newAtomEntryType(UUID.randomUUID().toString(),
 						EnumBaseObjectTypeIds.CMIS_DOCUMENT, "invoice", false,
-						true, null, "Invoice (Version1)", null,
+						false, null, "Invoice (Version1)", null,
 						"cmis:objectId", false));
 
 		// save the size
@@ -2492,7 +2538,7 @@ public class ExampleTest extends TestCase {
 		f.getEntry().add(
 				newAtomEntryType(UUID.randomUUID().toString(),
 						EnumBaseObjectTypeIds.CMIS_FOLDER, "customerpolicy",
-						true, true, EnumTypeOfChanges.UPDATED,
+						true, false, EnumTypeOfChanges.UPDATED,
 						"CMIS Example Folder as Customer Policy type",
 						"policy", null, false));
 
@@ -2500,7 +2546,7 @@ public class ExampleTest extends TestCase {
 		f.getEntry().add(
 				newAtomEntryType(UUID.randomUUID().toString(),
 						EnumBaseObjectTypeIds.CMIS_DOCUMENT, "document", false,
-						true, EnumTypeOfChanges.SECURITY,
+						false, EnumTypeOfChanges.SECURITY,
 						"CMIS Example Document", "invoice.pdf", null, false));
 
 		// save the size
@@ -2526,7 +2572,7 @@ public class ExampleTest extends TestCase {
 		// folder1
 		String fUUID = UUID.randomUUID().toString();
 		e = newAtomEntryType(fUUID, EnumBaseObjectTypeIds.CMIS_FOLDER,
-				"customer", true, true, null,
+				"customer", false, false, null,
 				"CMIS Example Folder as Customer type", "customer", null, false);
 
 		// folder1 has a couple of docs
@@ -2536,7 +2582,7 @@ public class ExampleTest extends TestCase {
 		f1.getEntry().add(
 				newAtomEntryType(UUID.randomUUID().toString(),
 						EnumBaseObjectTypeIds.CMIS_DOCUMENT, "invoice", false,
-						true, null, "CMIS Example Doc as Invoice type",
+						false, null, "CMIS Example Doc as Invoice type",
 						"invoice1.pdf", null, false));
 
 		// save the size
@@ -2571,7 +2617,7 @@ public class ExampleTest extends TestCase {
 		// folder1
 		String fUUID = UUID.randomUUID().toString();
 		e = newAtomEntryType(fUUID, EnumBaseObjectTypeIds.CMIS_FOLDER,
-				"customer", true, true, null, "Customer Folder", "customer",
+				"customer", false, false, null, "Customer Folder", "customer",
 				null, false);
 
 		f.getEntry().add(e);
@@ -2592,19 +2638,17 @@ public class ExampleTest extends TestCase {
 		FeedType f = newAtomFeedType(cmisFeedTypes.OBJECTPARENTS, oId,
 				"Parent Feed for " + oId, true, null);
 
-		f.getEntry()
-				.add(
-						newAtomEntryType(UUID.randomUUID().toString(),
-								EnumBaseObjectTypeIds.CMIS_FOLDER, "customer",
-								true, true, null, "Customer Folder",
-								"customer1", null, false));
+		f.getEntry().add(
+				newAtomEntryType(UUID.randomUUID().toString(),
+						EnumBaseObjectTypeIds.CMIS_FOLDER, "customer", false,
+						false, null, "Customer Folder", "customer1", null,
+						false));
 
-		f.getEntry()
-				.add(
-						newAtomEntryType(UUID.randomUUID().toString(),
-								EnumBaseObjectTypeIds.CMIS_FOLDER, "invoices",
-								true, true, null, "Invoices Folder",
-								"invoice92", null, false));
+		f.getEntry().add(
+				newAtomEntryType(UUID.randomUUID().toString(),
+						EnumBaseObjectTypeIds.CMIS_FOLDER, "invoices", false,
+						false, null, "Invoices Folder", "invoice92", null,
+						false));
 
 		// save the size
 		f.getAnyOther().add(
@@ -2717,8 +2761,8 @@ public class ExampleTest extends TestCase {
 
 		// do the response
 		EntryType e = newAtomEntryType(d, EnumBaseObjectTypeIds.CMIS_DOCUMENT,
-				"invoice", false, true, null, "Invoice", null, "cmis:objectId",
-				false);
+				"invoice", false, false, null, "Invoice", null,
+				"cmis:objectId", false);
 
 		// save
 		JAXBElement<EntryType> resultSet = atomFactory.createEntry(e);
@@ -2741,7 +2785,7 @@ public class ExampleTest extends TestCase {
 
 		// do the response
 		EntryType e = newAtomEntryType(d, EnumBaseObjectTypeIds.CMIS_FOLDER,
-				"cmis:folder", false, true, null, "Customer Folder", null,
+				"cmis:folder", false, false, null, "Customer Folder", null,
 				"cmis:objectId", false);
 
 		// save
@@ -2766,7 +2810,7 @@ public class ExampleTest extends TestCase {
 
 		// do the response
 		EntryType e = newAtomEntryType(d, EnumBaseObjectTypeIds.CMIS_POLICY,
-				"cmis:policy", false, true, null, "Security Policy", null,
+				"cmis:policy", false, false, null, "Security Policy", null,
 				"cmis:objectId", false);
 
 		// save
@@ -2791,7 +2835,7 @@ public class ExampleTest extends TestCase {
 
 		// do the response
 		EntryType e = newAtomEntryType(d, EnumBaseObjectTypeIds.CMIS_DOCUMENT,
-				"invoice", true, true, null, "Invoice", null, "cmis:objectId",
+				"invoice", true, false, null, "Invoice", null, "cmis:objectId",
 				false);
 
 		// save
@@ -2817,7 +2861,7 @@ public class ExampleTest extends TestCase {
 		// do the response
 		EntryType e = newAtomEntryType(d,
 				EnumBaseObjectTypeIds.CMIS_RELATIONSHIP,
-				"customerrelationship", false, true, null,
+				"customerrelationship", false, false, null,
 				"Customer Relationship", null, "cmis:objectId", false);
 
 		// save
@@ -2857,7 +2901,7 @@ public class ExampleTest extends TestCase {
 	public void test50EX_SVC_CHECKEDOUTPOST() {
 		HashMap<String, String> headers = null;
 		EntryType e = newAtomEntryType(UUID.randomUUID().toString(),
-				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "customer", false, true,
+				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "customer", false, false,
 				null, "CMIS Example Document to checkout", null,
 				"cmis:objectId", true);
 

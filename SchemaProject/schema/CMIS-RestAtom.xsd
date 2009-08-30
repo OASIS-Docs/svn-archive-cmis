@@ -35,16 +35,6 @@
 			</xs:documentation>
 		</xs:annotation>
 	</xs:attribute>
-	<xs:attribute name="href" type="xs:anyURI">
-		<xs:annotation>
-			<xs:documentation>
-				This is the AtomPub extension attribute that will
-				be
-				used to the URI to the atom entry for the id in the cmis
-				propertyId element
-			</xs:documentation>
-		</xs:annotation>
-	</xs:attribute>
 
 	<xs:element name="repositoryInfo" type="cmis:cmisRepositoryInfoType">
 		<xs:annotation>
@@ -360,15 +350,17 @@
 			<xs:enumeration value="direction" />
 			<xs:enumeration value="filter" />
 			<xs:enumeration value="folderId" />
+			<xs:enumeration value="includeACL" />
 			<xs:enumeration value="includeAllowableActions" />
 			<xs:enumeration value="includePropertyDefinitions" />
+			<xs:enumeration value="includePolicyIds" />
 			<xs:enumeration value="includeRelationships" />
-			<xs:enumeration value="includeSubrelationshipTypes" />
+			<xs:enumeration value="includeSubRelationshipTypes" />
 			<xs:enumeration value="length" />
 			<xs:enumeration value="major" />
 			<xs:enumeration value="maxItems" />
-			<xs:enumeration value="offset" />
 			<xs:enumeration value="removeFrom" />
+			<xs:enumeration value="relationshipDirection" />
 			<xs:enumeration value="relationshipType" />
 			<xs:enumeration value="repositoryId" />
 			<xs:enumeration value="returnVersion" />
@@ -376,7 +368,7 @@
 			<xs:enumeration value="thisVersion" />
 			<xs:enumeration value="typeId" />
 			<xs:enumeration value="types" />
-			<xs:enumeration value="unfileMultiFiledDocuments" />
+			<xs:enumeration value="unfileObject" />
 			<xs:enumeration value="versioningState" />
 		</xs:restriction>
 	</xs:simpleType>

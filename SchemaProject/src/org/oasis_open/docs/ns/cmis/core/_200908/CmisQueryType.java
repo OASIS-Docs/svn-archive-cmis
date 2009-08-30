@@ -6,13 +6,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javax.xml.bind.JAXBElement;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlAnyAttribute;
 import javax.xml.bind.annotation.XmlAnyElement;
 import javax.xml.bind.annotation.XmlElement;
-import javax.xml.bind.annotation.XmlElementRef;
 import javax.xml.bind.annotation.XmlType;
 import javax.xml.namespace.QName;
 import org.w3c.dom.Element;
@@ -33,7 +31,8 @@ import org.w3c.dom.Element;
  *         &lt;element name="searchAllVersions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="includeAllowableActions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="includeRelationships" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}enumIncludeRelationships" minOccurs="0"/>
- *         &lt;element name="rednitionFilter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         &lt;element name="includeRenditions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
+ *         &lt;element name="renditionFilter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="maxItems" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
  *         &lt;element name="skipCount" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
  *         &lt;any/>
@@ -53,7 +52,8 @@ import org.w3c.dom.Element;
     "searchAllVersions",
     "includeAllowableActions",
     "includeRelationships",
-    "rednitionFilter",
+    "includeRenditions",
+    "renditionFilter",
     "maxItems",
     "skipCount",
     "any"
@@ -64,12 +64,10 @@ public class CmisQueryType {
     @XmlElement(required = true)
     protected String statement;
     protected Boolean searchAllVersions;
-    @XmlElementRef(name = "includeAllowableActions", namespace = "http://docs.oasis-open.org/ns/cmis/core/200908/", type = JAXBElement.class)
-    protected JAXBElement<Boolean> includeAllowableActions;
-    @XmlElementRef(name = "includeRelationships", namespace = "http://docs.oasis-open.org/ns/cmis/core/200908/", type = JAXBElement.class)
-    protected JAXBElement<EnumIncludeRelationships> includeRelationships;
-    @XmlElementRef(name = "rednitionFilter", namespace = "http://docs.oasis-open.org/ns/cmis/core/200908/", type = JAXBElement.class)
-    protected JAXBElement<String> rednitionFilter;
+    protected Boolean includeAllowableActions;
+    protected EnumIncludeRelationships includeRelationships;
+    protected Boolean includeRenditions;
+    protected String renditionFilter;
     protected BigInteger maxItems;
     protected BigInteger skipCount;
     @XmlAnyElement(lax = true)
@@ -154,10 +152,10 @@ public class CmisQueryType {
      * 
      * @return
      *     possible object is
-     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     {@link Boolean }
      *     
      */
-    public JAXBElement<Boolean> getIncludeAllowableActions() {
+    public Boolean isIncludeAllowableActions() {
         return includeAllowableActions;
     }
 
@@ -166,11 +164,11 @@ public class CmisQueryType {
      * 
      * @param value
      *     allowed object is
-     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
+     *     {@link Boolean }
      *     
      */
-    public void setIncludeAllowableActions(JAXBElement<Boolean> value) {
-        this.includeAllowableActions = ((JAXBElement<Boolean> ) value);
+    public void setIncludeAllowableActions(Boolean value) {
+        this.includeAllowableActions = value;
     }
 
     /**
@@ -178,10 +176,10 @@ public class CmisQueryType {
      * 
      * @return
      *     possible object is
-     *     {@link JAXBElement }{@code <}{@link EnumIncludeRelationships }{@code >}
+     *     {@link EnumIncludeRelationships }
      *     
      */
-    public JAXBElement<EnumIncludeRelationships> getIncludeRelationships() {
+    public EnumIncludeRelationships getIncludeRelationships() {
         return includeRelationships;
     }
 
@@ -190,35 +188,59 @@ public class CmisQueryType {
      * 
      * @param value
      *     allowed object is
-     *     {@link JAXBElement }{@code <}{@link EnumIncludeRelationships }{@code >}
+     *     {@link EnumIncludeRelationships }
      *     
      */
-    public void setIncludeRelationships(JAXBElement<EnumIncludeRelationships> value) {
-        this.includeRelationships = ((JAXBElement<EnumIncludeRelationships> ) value);
+    public void setIncludeRelationships(EnumIncludeRelationships value) {
+        this.includeRelationships = value;
     }
 
     /**
-     * Gets the value of the rednitionFilter property.
+     * Gets the value of the includeRenditions property.
      * 
      * @return
      *     possible object is
-     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     {@link Boolean }
      *     
      */
-    public JAXBElement<String> getRednitionFilter() {
-        return rednitionFilter;
+    public Boolean isIncludeRenditions() {
+        return includeRenditions;
     }
 
     /**
-     * Sets the value of the rednitionFilter property.
+     * Sets the value of the includeRenditions property.
      * 
      * @param value
      *     allowed object is
-     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     {@link Boolean }
      *     
      */
-    public void setRednitionFilter(JAXBElement<String> value) {
-        this.rednitionFilter = ((JAXBElement<String> ) value);
+    public void setIncludeRenditions(Boolean value) {
+        this.includeRenditions = value;
+    }
+
+    /**
+     * Gets the value of the renditionFilter property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getRenditionFilter() {
+        return renditionFilter;
+    }
+
+    /**
+     * Sets the value of the renditionFilter property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setRenditionFilter(String value) {
+        this.renditionFilter = value;
     }
 
     /**
@@ -287,8 +309,8 @@ public class CmisQueryType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link Element }
      * {@link Object }
+     * {@link Element }
      * 
      * 
      */

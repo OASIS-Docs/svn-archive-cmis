@@ -1,7 +1,6 @@
 
 package org.oasis_open.docs.ns.cmis.ws._200908;
 
-import java.util.List;
 import javax.jws.WebMethod;
 import javax.jws.WebParam;
 import javax.jws.WebService;
@@ -86,7 +85,7 @@ public interface ACLServicePort {
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
         @WebParam(name = "ACL", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
-        Holder<List<CmisAccessControlListType>> acl,
+        Holder<CmisAccessControlListType> acl,
         @WebParam(name = "exact", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
         Holder<Boolean> exact)
         throws CmisException

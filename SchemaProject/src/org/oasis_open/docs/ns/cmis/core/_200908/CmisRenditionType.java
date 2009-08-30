@@ -23,10 +23,10 @@ import org.w3c.dom.Element;
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
  *         &lt;element name="streamId" type="{http://www.w3.org/2001/XMLSchema}string"/>
- *         &lt;element name="mimetype" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
- *         &lt;element name="length" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
+ *         &lt;element name="mimetype" type="{http://www.w3.org/2001/XMLSchema}string"/>
+ *         &lt;element name="length" type="{http://www.w3.org/2001/XMLSchema}integer"/>
+ *         &lt;element name="kind" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="title" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
- *         &lt;element name="kind" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="height" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
  *         &lt;element name="width" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
  *         &lt;element name="renditionDocumentId" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
@@ -44,8 +44,8 @@ import org.w3c.dom.Element;
     "streamId",
     "mimetype",
     "length",
-    "title",
     "kind",
+    "title",
     "height",
     "width",
     "renditionDocumentId",
@@ -55,10 +55,13 @@ public class CmisRenditionType {
 
     @XmlElement(required = true)
     protected String streamId;
+    @XmlElement(required = true)
     protected String mimetype;
+    @XmlElement(required = true)
     protected BigInteger length;
-    protected String title;
+    @XmlElement(required = true)
     protected String kind;
+    protected String title;
     protected BigInteger height;
     protected BigInteger width;
     protected String renditionDocumentId;
@@ -138,30 +141,6 @@ public class CmisRenditionType {
     }
 
     /**
-     * Gets the value of the title property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
-     */
-    public String getTitle() {
-        return title;
-    }
-
-    /**
-     * Sets the value of the title property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
-     */
-    public void setTitle(String value) {
-        this.title = value;
-    }
-
-    /**
      * Gets the value of the kind property.
      * 
      * @return
@@ -183,6 +162,30 @@ public class CmisRenditionType {
      */
     public void setKind(String value) {
         this.kind = value;
+    }
+
+    /**
+     * Gets the value of the title property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getTitle() {
+        return title;
+    }
+
+    /**
+     * Sets the value of the title property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setTitle(String value) {
+        this.title = value;
     }
 
     /**
@@ -275,8 +278,8 @@ public class CmisRenditionType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link Element }
      * {@link Object }
+     * {@link Element }
      * 
      * 
      */

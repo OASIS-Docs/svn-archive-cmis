@@ -1,6 +1,6 @@
-POST /relationships/source/cbd2ab6b-6175-4b51-9455-9259a094df27 HTTP/1.1
+POST /relationships/source/59913e45-7703-4642-b91b-d5cdf20625e1 HTTP/1.1
 Host: example.org
-Content-Length: 2512
+Content-Length: 1432
 Content-Type: application/atom+xml;type=entry
 
 
@@ -9,35 +9,22 @@ Content-Type: application/atom+xml;type=entry
     <atom:author>
         <atom:name>Al Brown</atom:name>
     </atom:author>
-    <atom:content src="http://cmisexample.oasis-open.org/rep1/cd25d7c6-4ec5-4346-9281-12f72f6fb4b1"/>
-    <atom:id>urn:uuid:cd25d7c6-4ec5-4346-9281-12f72f6fb4b1</atom:id>
+    <atom:content src="http://cmisexample.oasis-open.org/rep1/19da1af6-da05-4feb-9b0f-f84c2e3c9974"/>
+    <atom:id>urn:uuid:19da1af6-da05-4feb-9b0f-f84c2e3c9974</atom:id>
     <atom:title type="text">New Relationship</atom:title>
-    <atom:updated>2009-08-30T13:05:53.937-07:00</atom:updated>
+    <atom:updated>2009-08-30T14:58:44.078-07:00</atom:updated>
     <cmisra:object>
         <cmis:properties>
-            <cmis:propertyId localName="rep-cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId" cmisra:href="http://cmisexample.oasis-open.org/rep1/customerRelationships">
+            <cmis:propertyId localName="rep-cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
                 <cmis:value>customerRelationships</cmis:value>
             </cmis:propertyId>
-            <cmis:propertyId localName="rep-cmis:sourceId" propertyDefinitionId="cmis:sourceId" cmisra:href="http://cmisexample.oasis-open.org/rep1/cbd2ab6b-6175-4b51-9455-9259a094df27">
-                <cmis:value>cbd2ab6b-6175-4b51-9455-9259a094df27</cmis:value>
+            <cmis:propertyId localName="rep-cmis:sourceId" propertyDefinitionId="cmis:sourceId">
+                <cmis:value>59913e45-7703-4642-b91b-d5cdf20625e1</cmis:value>
             </cmis:propertyId>
-            <cmis:propertyId localName="rep-cmis:targetId" propertyDefinitionId="cmis:targetId" cmisra:href="http://cmisexample.oasis-open.org/rep1/cf392dae-e470-4389-bdfa-9c5ee38cd317">
-                <cmis:value>cf392dae-e470-4389-bdfa-9c5ee38cd317</cmis:value>
+            <cmis:propertyId localName="rep-cmis:targetId" propertyDefinitionId="cmis:targetId">
+                <cmis:value>7e84141f-9983-4baf-9202-6e40e62b9ad0</cmis:value>
             </cmis:propertyId>
         </cmis:properties>
-        <cmis:allowableActions>
-            <cmis:canDeleteObject>true</cmis:canDeleteObject>
-            <cmis:canUpdateProperties>true</cmis:canUpdateProperties>
-            <cmis:canGetProperties>true</cmis:canGetProperties>
-            <cmis:canGetObjectRelationships>true</cmis:canGetObjectRelationships>
-            <cmis:canMoveObject>true</cmis:canMoveObject>
-            <cmis:canAddObjectToFolder>true</cmis:canAddObjectToFolder>
-            <cmis:canRemoveObjectFromFolder>true</cmis:canRemoveObjectFromFolder>
-            <cmis:canApplyPolicy>true</cmis:canApplyPolicy>
-            <cmis:canGetAppliedPolicies>true</cmis:canGetAppliedPolicies>
-            <cmis:canRemovePolicy>true</cmis:canRemovePolicy>
-            <cmis:canCreateRelationship>true</cmis:canCreateRelationship>
-        </cmis:allowableActions>
     </cmisra:object>
 </atom:entry>
 
