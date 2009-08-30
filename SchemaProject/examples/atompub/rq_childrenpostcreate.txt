@@ -1,6 +1,6 @@
-POST /CheckedOut HTTP/1.1
+POST /obj/be02bce9-8c7c-4254-8999-1d3d902591d2 HTTP/1.1
 Host: example.org
-Content-Length: 2475
+Content-Length: 2682
 Content-Type: application/atom+xml;type=entry
 
 
@@ -9,14 +9,17 @@ Content-Type: application/atom+xml;type=entry
     <atom:author>
         <atom:name>Al Brown</atom:name>
     </atom:author>
-    <atom:content src="http://cmisexample.oasis-open.org/rep1/fd21c575-706c-413d-a845-4d270de990b0"/>
-    <atom:id>urn:uuid:fd21c575-706c-413d-a845-4d270de990b0</atom:id>
-    <atom:title type="text">CMIS Example Document to checkout</atom:title>
-    <atom:updated>2009-08-18T16:00:42.343-07:00</atom:updated>
+    <atom:id>urn:uuid:be02bce9-8c7c-4254-8999-1d3d902591d2</atom:id>
+    <atom:title type="text">New Invoice</atom:title>
+    <atom:updated>2009-08-30T13:05:53.812-07:00</atom:updated>
+    <atom:content type="text">this is the content of the new document</atom:content>
     <cmisra:object>
         <cmis:properties>
-            <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId" cmisra:href="http://cmisexample.oasis-open.org/rep1/fd21c575-706c-413d-a845-4d270de990b0">
-                <cmis:value>fd21c575-706c-413d-a845-4d270de990b0</cmis:value>
+            <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId" cmisra:href="http://cmisexample.oasis-open.org/rep1/be02bce9-8c7c-4254-8999-1d3d902591d2">
+                <cmis:value>be02bce9-8c7c-4254-8999-1d3d902591d2</cmis:value>
+            </cmis:propertyId>
+            <cmis:propertyId localName="rep-cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId" cmisra:href="http://cmisexample.oasis-open.org/rep1/invoice">
+                <cmis:value>invoice</cmis:value>
             </cmis:propertyId>
         </cmis:properties>
         <cmis:allowableActions>

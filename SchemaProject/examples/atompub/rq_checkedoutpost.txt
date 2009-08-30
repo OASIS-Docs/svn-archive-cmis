@@ -1,0 +1,45 @@
+POST /CheckedOut HTTP/1.1
+Host: example.org
+Content-Length: 2475
+Content-Type: application/atom+xml;type=entry
+
+
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<atom:entry xmlns:app="http://www.w3.org/2007/app" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:cmis="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:cmism="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:cmisra="http://docs.oasis-open.org/ns/cmis/restatom/200908/">
+    <atom:author>
+        <atom:name>Al Brown</atom:name>
+    </atom:author>
+    <atom:content src="http://cmisexample.oasis-open.org/rep1/fc9bf31d-2bd9-4363-96d1-843902255dfb"/>
+    <atom:id>urn:uuid:fc9bf31d-2bd9-4363-96d1-843902255dfb</atom:id>
+    <atom:title type="text">CMIS Example Document to checkout</atom:title>
+    <atom:updated>2009-08-30T13:05:55.062-07:00</atom:updated>
+    <cmisra:object>
+        <cmis:properties>
+            <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId" cmisra:href="http://cmisexample.oasis-open.org/rep1/fc9bf31d-2bd9-4363-96d1-843902255dfb">
+                <cmis:value>fc9bf31d-2bd9-4363-96d1-843902255dfb</cmis:value>
+            </cmis:propertyId>
+        </cmis:properties>
+        <cmis:allowableActions>
+            <cmis:canDeleteObject>true</cmis:canDeleteObject>
+            <cmis:canUpdateProperties>true</cmis:canUpdateProperties>
+            <cmis:canGetProperties>true</cmis:canGetProperties>
+            <cmis:canGetObjectRelationships>true</cmis:canGetObjectRelationships>
+            <cmis:canGetObjectParents>true</cmis:canGetObjectParents>
+            <cmis:canMoveObject>true</cmis:canMoveObject>
+            <cmis:canDeleteContentStream>true</cmis:canDeleteContentStream>
+            <cmis:canCheckOut>true</cmis:canCheckOut>
+            <cmis:canCancelCheckOut>true</cmis:canCancelCheckOut>
+            <cmis:canCheckIn>true</cmis:canCheckIn>
+            <cmis:canSetContentStream>true</cmis:canSetContentStream>
+            <cmis:canGetAllVersions>true</cmis:canGetAllVersions>
+            <cmis:canAddObjectToFolder>true</cmis:canAddObjectToFolder>
+            <cmis:canRemoveObjectFromFolder>true</cmis:canRemoveObjectFromFolder>
+            <cmis:canGetContentStream>true</cmis:canGetContentStream>
+            <cmis:canApplyPolicy>true</cmis:canApplyPolicy>
+            <cmis:canGetAppliedPolicies>true</cmis:canGetAppliedPolicies>
+            <cmis:canRemovePolicy>true</cmis:canRemovePolicy>
+            <cmis:canCreateDocument>true</cmis:canCreateDocument>
+        </cmis:allowableActions>
+    </cmisra:object>
+</atom:entry>
+

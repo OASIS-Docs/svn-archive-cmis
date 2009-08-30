@@ -107,7 +107,7 @@ public class ExampleTest extends TestCase {
 	}
 
 	private static enum httpStatus {
-		S201("201 Created");
+		S201("201 Created"), S200("Ok");
 
 		private final String code;
 
@@ -449,7 +449,7 @@ public class ExampleTest extends TestCase {
 		sb.append("\n\n" + body);
 		sb.append("\n");
 
-		String fname = "examples/" + file + ".xml";
+		String fname = "examples/" + file + ".txt";
 
 		FileOutputStream fos = null;
 		OutputStreamWriter out = null;
@@ -526,7 +526,7 @@ public class ExampleTest extends TestCase {
 			sb.append("\n");
 		}
 
-		String fname = "examples/" + file + ".xml";
+		String fname = "examples/" + file + ".txt";
 
 		FileOutputStream fos = null;
 		OutputStreamWriter out = null;
@@ -935,10 +935,6 @@ public class ExampleTest extends TestCase {
 					atomFactory.createSummary(getAtomText(
 							"HTML summary of Entry  " + objectId, "html")));
 
-			// Bools
-			f.addProperty(cpt, getPropertyBoolean(
-					EnumPropertiesDocument.CMIS_IS_IMMUTABLE.value(), false));
-
 			// Dates
 			f.addProperty(cpt, getPropertyDate(
 					EnumPropertiesBase.CMIS_CREATION_DATE.value(), new Date()));
@@ -987,6 +983,12 @@ public class ExampleTest extends TestCase {
 				f.addProperty(cpt, getPropertyBoolean(
 						EnumPropertiesDocument.CMIS_IS_LATEST_MAJOR_VERSION
 								.value(), false));
+
+				// Bools
+				f.addProperty(cpt,
+						getPropertyBoolean(
+								EnumPropertiesDocument.CMIS_IS_IMMUTABLE
+										.value(), false));
 
 				f.addProperty(cpt, getPropertyString(
 						EnumPropertiesDocument.CMIS_CHECKIN_COMMENT.value(),
@@ -1186,6 +1188,14 @@ public class ExampleTest extends TestCase {
 						getAtomLink(EnumLinkRelations.CMIS_ACL.value(),
 								URL_BASE + objectId + "/acl", MIMETYPE_CMISACL,
 								null, null, null));
+
+				f.addProperty(cpt, getPropertyId(
+						EnumPropertiesRelationship.CMIS_SOURCE_ID.value(), UUID
+								.randomUUID().toString()));
+
+				f.addProperty(cpt, getPropertyId(
+						EnumPropertiesRelationship.CMIS_TARGET_ID.value(), UUID
+								.randomUUID().toString()));
 				break;
 			}
 		}
@@ -2115,7 +2125,7 @@ public class ExampleTest extends TestCase {
 
 	public void test30ChangeLog() {
 		FeedType f = newAtomFeedType(cmisFeedTypes.CHANGELOG, "folder1feed",
-				"changelog feed", true, UUID.randomUUID().toString());
+				"changelog feed", true, null);
 
 		// add a couple of folders
 		f.getEntry().add(
@@ -2278,6 +2288,570 @@ public class ExampleTest extends TestCase {
 		// write it
 		JAXBElement<EntryType> element = atomFactory.createEntry(e);
 		writeOutput("atompub/CMISAtomForPost", element);
+	}
+
+	public void test50EX_COL_CHILDRENPOST() {
+		HashMap<String, String> headers = null;
+
+		String d = UUID.randomUUID().toString();
+		String r = UUID.randomUUID().toString();
+		String n = UUID.randomUUID().toString();
+
+		HashMap<String, String> h = new HashMap<String, String>();
+
+		EntryType e = newAtomEntryType(d, EnumBaseObjectTypeIds.CMIS_DOCUMENT,
+				"invoice", false, true, null, "Document - To Be Moved", null,
+				"cmis:objectId cmis:objectTypeId", true);
+
+		EntryTypeHelper eh = new EntryTypeHelper(e);
+
+		Content c = new Content();
+		c.setSrc(URL_BASE + "/content/" + d);
+		eh.setContent(c);
+
+		JAXBElement<EntryType> element = atomFactory.createEntry(eh
+				.getEntryType());
+		String req = convertElementToString(element);
+
+		writePOSTRequest("atompub/rq_childrenpost", "/obj/" + d
+				+ "?sourceFolderId=" + n, null, MIMETYPE_ATOMENTRY, req);
+
+		// do the response
+		EntryType e1 = newAtomEntryType(r, EnumBaseObjectTypeIds.CMIS_DOCUMENT,
+				"invoice", true, false, null, "Document - To Be Moved", null,
+				null, false);
+
+		// save
+		JAXBElement<EntryType> resultSet = atomFactory.createEntry(e1);
+		String resp = convertElementToString(resultSet);
+
+		headers = new HashMap<String, String>();
+		String u = URL_BASE + r;
+		headers.put("Location", u);
+		headers.put("Content-Location", u);
+
+		writePOSTResponse("atompub/rp_childrenpost", headers, httpStatus.S201,
+				MIMETYPE_ATOMENTRY, resp);
+	}
+
+	public void test50EX_COL_CHILDRENPOSTCREATE() {
+		HashMap<String, String> headers = null;
+
+		String d = UUID.randomUUID().toString();
+		String r = UUID.randomUUID().toString();
+		String n = UUID.randomUUID().toString();
+
+		HashMap<String, String> h = new HashMap<String, String>();
+
+		EntryType e = newAtomEntryType(d, EnumBaseObjectTypeIds.CMIS_DOCUMENT,
+				"invoice", false, true, null, "New Invoice", null,
+				"cmis:objectId cmis:objectTypeId", true);
+
+		EntryTypeHelper eh = new EntryTypeHelper(e);
+
+		Content c = new Content();
+		c.getType().add("text");
+		c.getContent().add("this is the content of the new document");
+		eh.setContent(c);
+
+		JAXBElement<EntryType> element = atomFactory.createEntry(eh
+				.getEntryType());
+		String req = convertElementToString(element);
+
+		writePOSTRequest("atompub/rq_childrenpostcreate", "/obj/" + d, null,
+				MIMETYPE_ATOMENTRY, req);
+
+		// do the response
+		EntryType e1 = newAtomEntryType(r, EnumBaseObjectTypeIds.CMIS_DOCUMENT,
+				"invoice", true, false, null, "New Invoice", null, null, false);
+
+		// save
+		JAXBElement<EntryType> resultSet = atomFactory.createEntry(e1);
+		String resp = convertElementToString(resultSet);
+
+		headers = new HashMap<String, String>();
+		String u = URL_BASE + r;
+		headers.put("Location", u);
+		headers.put("Content-Location", u);
+
+		writePOSTResponse("atompub/rp_childrenpostcreate", headers,
+				httpStatus.S201, MIMETYPE_ATOMENTRY, resp);
+	}
+
+	public void test50EX_COL_POLICYPOST() {
+		HashMap<String, String> headers = null;
+		String s = UUID.randomUUID().toString();
+		String t = UUID.randomUUID().toString();
+		EntryType e = newAtomEntryType(s, EnumBaseObjectTypeIds.CMIS_POLICY,
+				"generalSecurityPolicy", false, true, null,
+				"Security Policy for Invoices", null, "cmis:objectId", true);
+
+		EntryTypeHelper eh = new EntryTypeHelper(e);
+
+		JAXBElement<EntryType> element = atomFactory.createEntry(eh
+				.getEntryType());
+		String req = convertElementToString(element);
+
+		writePOSTRequest("atompub/rq_policypost", "/policies/" + s, null,
+				MIMETYPE_ATOMENTRY, req);
+
+		// do the response
+		String r = UUID.randomUUID().toString();
+		EntryType e1 = newAtomEntryType(r, EnumBaseObjectTypeIds.CMIS_POLICY,
+				"generalSecurityPolicy", true, false, null,
+				"Security Policy for Invoices", null, null, false);
+
+		// save
+		JAXBElement<EntryType> resultSet = atomFactory.createEntry(e1);
+		String resp = convertElementToString(resultSet);
+
+		headers = new HashMap<String, String>();
+		String u = URL_BASE + r;
+		headers.put("Location", u);
+		headers.put("Content-Location", u);
+
+		writePOSTResponse("atompub/rp_policypost", headers, httpStatus.S201,
+				MIMETYPE_ATOMENTRY, resp);
+	}
+
+	public void test50EX_COL_RELATIONSHIPSPOST() {
+		HashMap<String, String> headers = null;
+		String s = UUID.randomUUID().toString();
+		String t = UUID.randomUUID().toString();
+		EntryType e = newAtomEntryType(UUID.randomUUID().toString(),
+				EnumBaseObjectTypeIds.CMIS_RELATIONSHIP,
+				"customerRelationships", false, true, null, "New Relationship",
+				null, "cmis:objectTypeId", true);
+
+		EntryTypeHelper eh = new EntryTypeHelper(e);
+
+		eh.getObject().getProperties().getProperty().add(
+				getPropertyId(
+						EnumPropertiesRelationship.CMIS_SOURCE_ID.value(), s));
+
+		eh.getObject().getProperties().getProperty().add(
+				getPropertyId(
+						EnumPropertiesRelationship.CMIS_TARGET_ID.value(), t));
+
+		JAXBElement<EntryType> element = atomFactory.createEntry(eh
+				.getEntryType());
+		String req = convertElementToString(element);
+
+		writePOSTRequest("atompub/rq_relationshipspost",
+				"/relationships/source/" + s, null, MIMETYPE_ATOMENTRY, req);
+
+		// do the response
+		String r = UUID.randomUUID().toString();
+		EntryType e1 = newAtomEntryType(r,
+				EnumBaseObjectTypeIds.CMIS_RELATIONSHIP,
+				"customerRelationships", true, false, null, "New Relationship",
+				null, null, false);
+
+		// save
+		JAXBElement<EntryType> resultSet = atomFactory.createEntry(e1);
+		String resp = convertElementToString(resultSet);
+
+		headers = new HashMap<String, String>();
+		String u = URL_BASE + r;
+		headers.put("Location", u);
+		headers.put("Content-Location", u);
+
+		writePOSTResponse("atompub/rp_relationshipspost", headers,
+				httpStatus.S201, MIMETYPE_ATOMENTRY, resp);
+	}
+
+	public void test50EX_FD_ALLVERSIONS() {
+		UUID pUUID = UUID.randomUUID();
+
+		FeedType f = newAtomFeedType(cmisFeedTypes.ALLVERSIONS, pUUID
+				.toString(), "AllVersions for Document " + pUUID, false, null);
+
+		f.getEntry().add(
+				newAtomEntryType(UUID.randomUUID().toString(),
+						EnumBaseObjectTypeIds.CMIS_DOCUMENT, "invoice", false,
+						true, null, "Invoice (Version1)", null,
+						"cmis:objectId", false));
+
+		// save the size
+		f.getAnyOther().add(
+				raFactory.createNumItems(BigInteger
+						.valueOf(f.getEntry().size())));
+
+		// write it
+		JAXBElement<FeedType> element = atomFactory.createFeed(f);
+		writeOutput("atompub/fd_allversions", element);
+	}
+
+	public void test50EX_FD_CHANGES() {
+		String oId = UUID.randomUUID().toString();
+
+		FeedType f = newAtomFeedType(cmisFeedTypes.CHANGELOG, "oId",
+				"changelog feed", true, null);
+
+		// add a couple of folders
+		f.getEntry().add(
+				newAtomEntryType(UUID.randomUUID().toString(),
+						EnumBaseObjectTypeIds.CMIS_FOLDER, "customerpolicy",
+						true, true, EnumTypeOfChanges.UPDATED,
+						"CMIS Example Folder as Customer Policy type",
+						"policy", null, false));
+
+		// add in a doc
+		f.getEntry().add(
+				newAtomEntryType(UUID.randomUUID().toString(),
+						EnumBaseObjectTypeIds.CMIS_DOCUMENT, "document", false,
+						true, EnumTypeOfChanges.SECURITY,
+						"CMIS Example Document", "invoice.pdf", null, false));
+
+		// save the size
+		f.getAnyOther().add(
+				raFactory.createNumItems(BigInteger
+						.valueOf(f.getEntry().size())));
+
+		// write it
+		JAXBElement<FeedType> element = atomFactory.createFeed(f);
+		writeOutput("atompub/fd_changes", element);
+	}
+
+	public void test50EX_FD_FOLDERDESCENDANTS() {
+		UUID pUUID = UUID.randomUUID();
+
+		FeedType f = newAtomFeedType(cmisFeedTypes.FOLDERDESCENDANTS, pUUID
+				.toString(), "Feed for folder1", false, UUID.randomUUID()
+				.toString());
+
+		// add a couple of folders
+		EntryType e = null;
+
+		// folder1
+		String fUUID = UUID.randomUUID().toString();
+		e = newAtomEntryType(fUUID, EnumBaseObjectTypeIds.CMIS_FOLDER,
+				"customer", true, true, null,
+				"CMIS Example Folder as Customer type", "customer", null, false);
+
+		// folder1 has a couple of docs
+		FeedType f1 = newAtomFeedType(cmisFeedTypes.FOLDERDESCENDANTS, fUUID,
+				"CMIS Example Folder as Customer type", false, pUUID.toString());
+
+		f1.getEntry().add(
+				newAtomEntryType(UUID.randomUUID().toString(),
+						EnumBaseObjectTypeIds.CMIS_DOCUMENT, "invoice", false,
+						true, null, "CMIS Example Doc as Invoice type",
+						"invoice1.pdf", null, false));
+
+		// save the size
+		f1.getAnyOther().add(
+				raFactory.createNumItems(BigInteger.valueOf(f1.getEntry()
+						.size())));
+		// save
+		JAXBElement<FeedType> kids = raFactory.createChildren(f1);
+		e.getAnyOther().add(kids);
+		f.getEntry().add(e);
+
+		// save the size
+		f.getAnyOther().add(
+				raFactory.createNumItems(BigInteger
+						.valueOf(f.getEntry().size())));
+
+		// write it
+		JAXBElement<FeedType> element = atomFactory.createFeed(f);
+		writeOutput("atompub/fd_folderdescendants", element);
+	}
+
+	public void test50EX_FD_FOLDERTREE() {
+		UUID pUUID = UUID.randomUUID();
+
+		FeedType f = newAtomFeedType(cmisFeedTypes.FOLDERTREE,
+				pUUID.toString(), "FolderTree Feed of Folder1", false, UUID
+						.randomUUID().toString());
+
+		// add a couple of folders
+		EntryType e = null;
+
+		// folder1
+		String fUUID = UUID.randomUUID().toString();
+		e = newAtomEntryType(fUUID, EnumBaseObjectTypeIds.CMIS_FOLDER,
+				"customer", true, true, null, "Customer Folder", "customer",
+				null, false);
+
+		f.getEntry().add(e);
+
+		// save the size
+		f.getAnyOther().add(
+				raFactory.createNumItems(BigInteger
+						.valueOf(f.getEntry().size())));
+
+		// write it
+		JAXBElement<FeedType> element = atomFactory.createFeed(f);
+		writeOutput("atompub/fd_foldertree", element);
+	}
+
+	public void test50EX_FD_OBJECTPARENTS() {
+		String oId = UUID.randomUUID().toString();
+
+		FeedType f = newAtomFeedType(cmisFeedTypes.OBJECTPARENTS, oId,
+				"Parent Feed for " + oId, true, null);
+
+		f.getEntry()
+				.add(
+						newAtomEntryType(UUID.randomUUID().toString(),
+								EnumBaseObjectTypeIds.CMIS_FOLDER, "customer",
+								true, true, null, "Customer Folder",
+								"customer1", null, false));
+
+		f.getEntry()
+				.add(
+						newAtomEntryType(UUID.randomUUID().toString(),
+								EnumBaseObjectTypeIds.CMIS_FOLDER, "invoices",
+								true, true, null, "Invoices Folder",
+								"invoice92", null, false));
+
+		// save the size
+		f.getAnyOther().add(
+				raFactory.createNumItems(BigInteger
+						.valueOf(f.getEntry().size())));
+
+		// write it
+		JAXBElement<FeedType> element = atomFactory.createFeed(f);
+		writeOutput("atompub/fd_objectparents", element);
+	}
+
+	public void test50EX_FD_TYPEDESCENDANTS() {
+		UUID pUUID = UUID.randomUUID();
+
+		FeedType f = newAtomFeedType(cmisFeedTypes.TYPEDESCENDANTS, "",
+				"Base Types", false, null);
+		FeedType f1 = null;
+		EntryType e = null;
+		JAXBElement<FeedType> kids = null;
+
+		e = newTypeDefinitionType("cmis:document",
+				EnumBaseObjectTypeIds.CMIS_DOCUMENT, false);
+
+		f1 = newAtomFeedType(cmisFeedTypes.TYPEDESCENDANTS, "cmis:document",
+				"Children for Document", false, "document");
+		f1.getEntry().add(
+				newTypeDefinitionType("invoice-document",
+						EnumBaseObjectTypeIds.CMIS_DOCUMENT, false));
+		f1.getAnyOther().add(
+				raFactory.createNumItems(BigInteger.valueOf(f1.getEntry()
+						.size())));
+		kids = raFactory.createChildren(f1);
+		e.getAnyOther().add(kids);
+		f.getEntry().add(e);
+
+		e = newTypeDefinitionType("cmis:folder",
+				EnumBaseObjectTypeIds.CMIS_FOLDER, false);
+		f1 = newAtomFeedType(cmisFeedTypes.TYPEDESCENDANTS, "cmis:folder",
+				"Children for Folder", false, "cmis:folder");
+		f1.getEntry().add(
+				newTypeDefinitionType("customer-folder",
+						EnumBaseObjectTypeIds.CMIS_FOLDER, false));
+		f1.getAnyOther().add(
+				raFactory.createNumItems(BigInteger.valueOf(f1.getEntry()
+						.size())));
+		kids = raFactory.createChildren(f1);
+		e.getAnyOther().add(kids);
+		f.getEntry().add(e);
+
+		e = newTypeDefinitionType("cmis:relationship",
+				EnumBaseObjectTypeIds.CMIS_RELATIONSHIP, false);
+		f1 = newAtomFeedType(cmisFeedTypes.TYPEDESCENDANTS,
+				"cmis:relationship", "Children for Relationship", false,
+				"cmis:folder");
+		f1.getEntry().add(
+				newTypeDefinitionType("customer-relationship",
+						EnumBaseObjectTypeIds.CMIS_RELATIONSHIP, false));
+		f1.getAnyOther().add(
+				raFactory.createNumItems(BigInteger.valueOf(f1.getEntry()
+						.size())));
+		kids = raFactory.createChildren(f1);
+		e.getAnyOther().add(kids);
+		f.getEntry().add(e);
+
+		e = newTypeDefinitionType("cmis:policy",
+				EnumBaseObjectTypeIds.CMIS_POLICY, false);
+		f.getEntry().add(e);
+
+		// save the size
+		f.getAnyOther().add(
+				raFactory.createNumItems(BigInteger.valueOf(f1.getEntry()
+						.size())));
+
+		// write it
+		JAXBElement<FeedType> element = atomFactory.createFeed(f);
+		writeOutput("atompub/fd_typedescendants", element);
+	}
+
+	public void test50EX_RSGET_ACL() {
+		String d = UUID.randomUUID().toString();
+		String url = "/objacl/" + d;
+		String type = "acl";
+		HashMap<String, String> headers = null;
+
+		writePOSTRequest("atompub/rsget_" + type, url, null, MIMETYPE_CMISACL,
+				null);
+
+		// do the response
+		CmisAccessControlListType acl = getACL();
+
+		// save
+		JAXBElement<CmisAccessControlListType> resultSet = coreFactory
+				.createAcl(acl);
+		String resp = convertElementToString(resultSet);
+
+		headers = new HashMap<String, String>();
+		headers.put("Location", url);
+
+		writePOSTResponse("atompub/rsget_" + type + "_resp", headers,
+				httpStatus.S200, MIMETYPE_CMISACL, resp);
+	}
+
+	public void test50EX_RSGET_DOCUMENT() {
+		String d = UUID.randomUUID().toString();
+		String url = "/obj/" + d + "?filter=cmis:objectId";
+		HashMap<String, String> headers = null;
+
+		writePOSTRequest("atompub/rsget_document", url, null,
+				MIMETYPE_ATOMENTRY, null);
+
+		// do the response
+		EntryType e = newAtomEntryType(d, EnumBaseObjectTypeIds.CMIS_DOCUMENT,
+				"invoice", false, true, null, "Invoice", null, "cmis:objectId",
+				false);
+
+		// save
+		JAXBElement<EntryType> resultSet = atomFactory.createEntry(e);
+		String resp = convertElementToString(resultSet);
+
+		headers = new HashMap<String, String>();
+		headers.put("Location", url);
+
+		writePOSTResponse("atompub/rsget_document_resp", headers,
+				httpStatus.S200, MIMETYPE_ATOMENTRY, resp);
+	}
+
+	public void test50EX_RSGET_FOLDER() {
+		String d = UUID.randomUUID().toString();
+		String url = "/obj/" + d + "?filter=cmis:objectId";
+		HashMap<String, String> headers = null;
+
+		writePOSTRequest("atompub/rsget_folder", url, null, MIMETYPE_ATOMENTRY,
+				null);
+
+		// do the response
+		EntryType e = newAtomEntryType(d, EnumBaseObjectTypeIds.CMIS_FOLDER,
+				"cmis:folder", false, true, null, "Customer Folder", null,
+				"cmis:objectId", false);
+
+		// save
+		JAXBElement<EntryType> resultSet = atomFactory.createEntry(e);
+		String resp = convertElementToString(resultSet);
+
+		headers = new HashMap<String, String>();
+		headers.put("Location", url);
+
+		writePOSTResponse("atompub/rsget_folder_resp", headers,
+				httpStatus.S200, MIMETYPE_ATOMENTRY, resp);
+	}
+
+	public void test50EX_RSGET_POLICY() {
+		String d = UUID.randomUUID().toString();
+		String url = "/obj/" + d + "?filter=cmis:objectId";
+		String type = "policy";
+		HashMap<String, String> headers = null;
+
+		writePOSTRequest("atompub/rsget_" + type, url, null,
+				MIMETYPE_ATOMENTRY, null);
+
+		// do the response
+		EntryType e = newAtomEntryType(d, EnumBaseObjectTypeIds.CMIS_POLICY,
+				"cmis:policy", false, true, null, "Security Policy", null,
+				"cmis:objectId", false);
+
+		// save
+		JAXBElement<EntryType> resultSet = atomFactory.createEntry(e);
+		String resp = convertElementToString(resultSet);
+
+		headers = new HashMap<String, String>();
+		headers.put("Location", url);
+
+		writePOSTResponse("atompub/rsget_" + type + "_resp", headers,
+				httpStatus.S200, MIMETYPE_ATOMENTRY, resp);
+	}
+
+	public void test50EX_RSGET_PWC() {
+		String d = UUID.randomUUID().toString();
+		String url = "/obj/" + d + "?filter=cmis:objectId";
+		String type = "pwc";
+		HashMap<String, String> headers = null;
+
+		writePOSTRequest("atompub/rsget_" + type, url, null,
+				MIMETYPE_ATOMENTRY, null);
+
+		// do the response
+		EntryType e = newAtomEntryType(d, EnumBaseObjectTypeIds.CMIS_DOCUMENT,
+				"invoice", true, true, null, "Invoice", null, "cmis:objectId",
+				false);
+
+		// save
+		JAXBElement<EntryType> resultSet = atomFactory.createEntry(e);
+		String resp = convertElementToString(resultSet);
+
+		headers = new HashMap<String, String>();
+		headers.put("Location", url);
+
+		writePOSTResponse("atompub/rsget_" + type + "_resp", headers,
+				httpStatus.S200, MIMETYPE_ATOMENTRY, resp);
+	}
+
+	public void test50EX_RSGET_RELATIONSHIP() {
+		String d = UUID.randomUUID().toString();
+		String url = "/obj/" + d + "?filter=cmis:objectId";
+		String type = "relationship";
+		HashMap<String, String> headers = null;
+
+		writePOSTRequest("atompub/rsget_" + type, url, null,
+				MIMETYPE_ATOMENTRY, null);
+
+		// do the response
+		EntryType e = newAtomEntryType(d,
+				EnumBaseObjectTypeIds.CMIS_RELATIONSHIP,
+				"customerrelationship", false, true, null,
+				"Customer Relationship", null, "cmis:objectId", false);
+
+		// save
+		JAXBElement<EntryType> resultSet = atomFactory.createEntry(e);
+		String resp = convertElementToString(resultSet);
+
+		headers = new HashMap<String, String>();
+		headers.put("Location", url);
+
+		writePOSTResponse("atompub/rsget_" + type + "_resp", headers,
+				httpStatus.S200, MIMETYPE_ATOMENTRY, resp);
+	}
+
+	public void test50EX_RSGET_TYPE() {
+		String d = UUID.randomUUID().toString();
+		HashMap<String, String> headers = null;
+
+		writePOSTRequest("atompub/rsget_type", "/obj/" + d, null,
+				MIMETYPE_ATOMENTRY, null);
+
+		// do the response
+		EntryType e = newTypeDefinitionType("cmis:document",
+				EnumBaseObjectTypeIds.CMIS_DOCUMENT, false);
+
+		// save
+		JAXBElement<EntryType> resultSet = atomFactory.createEntry(e);
+		String resp = convertElementToString(resultSet);
+
+		headers = new HashMap<String, String>();
+		String u = URL_BASE + "cmis:document";
+		headers.put("Location", u);
+
+		writePOSTResponse("atompub/rsget_type_resp", headers, httpStatus.S200,
+				MIMETYPE_ATOMENTRY, resp);
 	}
 
 	public void test50EX_SVC_CHECKEDOUTPOST() {

@@ -386,6 +386,7 @@ public class EntryTypeHelper {
 	 * @return the links
 	 */
 	public List<Link> getLinks() {
+		dirtyLinks = true;
 		return _links;
 	}
 
@@ -407,6 +408,8 @@ public class EntryTypeHelper {
 	 * @return the rights
 	 */
 	public List<AtomTextConstruct> getRights() {
+		dirtyRights = true;
+
 		return _rights;
 	}
 
