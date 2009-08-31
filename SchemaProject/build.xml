@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project name="CMIS Schema" default="compile" basedir=".">
-	
+
 	<property name="eclipse.path" value="/Java/eclipse" />
 	<property name="jaxws.output" value="src" />
 	<property name="jaxws.home" value="c:/java/jaxws-ri" />
+	<property name="cmis.version" value="63a" />
+	<property name="spec.folder" value="../CMIS Specification" />
 
 
 
@@ -15,10 +17,7 @@
 	<!-- jaxb -->
 	<taskdef name="xjc" classname="com.sun.tools.xjc.XJCTask">
 		<classpath>
-			<fileset dir="${eclipse.path}/plugins/org.jvnet.jaxbw.eclipse_1.1.0/lib"
-			         includes="*.jar"
-			         excludes="ant.jar"
-			/>
+			<fileset dir="${eclipse.path}/plugins/org.jvnet.jaxbw.eclipse_1.1.0/lib" includes="*.jar" excludes="ant.jar" />
 			<fileset dir="../../..">
 				<include name="jaxp/**/*.jar" />
 				<include name="jwsdp-shared/lib/**/*.jar" />
@@ -30,18 +29,10 @@
 		<!-- Create build directories as needed -->
 		<echo message="Starting the xjc stub generation." />
 		<!-- mkdir dir="${basedir}\src.generated" / -->
-		<xjc destdir="${basedir}\src"
-		     schema="${basedir}\schema\APP.xsd"
-		     extension="true"
-		     removeOldOutput="yes"
-		/>
-		<xjc destdir="${basedir}\src"
-		     schema="${basedir}\schema\CMIS-RestAtom.xsd"
-		     extension="true"
-		     removeOldOutput="yes"
-		/>
+		<xjc destdir="${basedir}\src" schema="${basedir}\schema\APP.xsd" extension="true" removeOldOutput="yes" />
+		<xjc destdir="${basedir}\src" schema="${basedir}\schema\CMIS-RestAtom.xsd" extension="true" removeOldOutput="yes" />
 	</target>
-	
+
 	<target name="GenerateJaxws">
 
 		<!-- jaxws -->
@@ -52,19 +43,53 @@
 				</fileset>
 			</classpath>
 		</taskdef>
-		
-		<wsimport wsdl="./schema/CMISWS-Service.wsdl"
-				          destdir="${jaxws.output}"
-				          sourcedestdir="src"
-				          keep="true"
-				          extension="false"
-				          verbose="true"
-				          wsdllocation="CMISWS-Service.wsdl"
-				>
-				</wsimport>
-		
+
+		<wsimport wsdl="./schema/CMISWS-Service.wsdl" destdir="${jaxws.output}" sourcedestdir="src" keep="true" extension="false" verbose="true" wsdllocation="CMISWS-Service.wsdl">
+		</wsimport>
+
 		<!-- Create build directories as needed -->
 		<echo message="Starting the WSDL stub generation." />
 	</target>
 
+
+	<target name="makeSpec">
+		<echo>Opening Open Office</echo>
+		<exec failonerror="false" spawn="true" executable="C:\Program Files\OpenOffice.org 3\program\soffice.exe">
+			<arg line="-headless" />
+			<arg line="-accept='socket,port=8100;urp;'" />
+		</exec>
+		<echo>Open Office open</echo>
+
+		<echo>Creating PDF for P1</echo>
+		<java jar="jdo/jodconverter-cli-2.2.2.jar" fork="true">
+			<arg value="${spec.folder}/CMIS Part I -- Domain Model.doc" />
+			<arg value="${spec.folder}/CMIS Part I -- Domain Model.pdf" />
+		</java>
+		<echo>Creating PDF for P2 Atom</echo>
+		<java jar="jdo/jodconverter-cli-2.2.2.jar" fork="true">
+			<arg value="${spec.folder}/CMIS Part II -- ReSTful AtomPub binding.doc" />
+			<arg value="${spec.folder}/CMIS Part II -- ReSTful AtomPub binding.pdf" />
+		</java>
+		<echo>Creating PDF for P2 WS</echo>
+		<java jar="jdo/jodconverter-cli-2.2.2.jar" fork="true">
+			<arg value="${spec.folder}/CMIS Part II -- Web Services binding.doc" />
+			<arg value="${spec.folder}/CMIS Part II -- Web Services binding.pdf" />
+		</java>
+
+	
+		<mkdir dir="drafts">
+		</mkdir>
+		<delete file="CMIS-${cmis.version}.zip" />
+
+		<zip destfile="drafts/CMIS-${cmis.version}.zip">
+			<fileset dir="." includes="src/**" />
+			<fileset dir="." includes="schema/**" />
+			<fileset dir="." includes="examples/**" />
+			<fileset dir="${spec.folder}" includes="*.doc" />
+			<fileset dir="${spec.folder}" includes="*.pdf" />
+		</zip>
+		<delete file="${spec.folder}/CMIS Part I -- Domain Model.pdf" />
+		<delete file="${spec.folder}/CMIS Part II -- Web Services binding.pdf" />
+		<delete file="${spec.folder}/CMIS Part II -- ReSTful AtomPub binding.pdf" />
+	</target>
 </project>
