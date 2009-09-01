@@ -31,6 +31,7 @@
 	<xs:simpleType name="enumServiceException">
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="constraint" />
+			<xs:enumeration value="nameConstraintViolation" />
 			<xs:enumeration value="contentAlreadyExists" />
 			<xs:enumeration value="filterNotValid" />
 			<xs:enumeration value="invalidArgument" />
@@ -64,6 +65,19 @@
 		</xs:sequence>
 	</xs:complexType>
 
+	<xs:complexType name="cmisTypeDefinitionListType">
+		<xs:sequence>
+			<xs:element name="types" type="cmis:cmisTypeDefinitionType"
+				minOccurs="0" maxOccurs="unbounded" />
+			<xs:element name="hasMoreItems" type="xs:boolean"
+				minOccurs="1" maxOccurs="1" />
+			<xs:element name="numItems" type="xs:integer" minOccurs="0"
+				maxOccurs="1" />
+			<xs:any namespace="##other" processContents="lax" minOccurs="0"
+				maxOccurs="unbounded" />				
+		</xs:sequence>
+	</xs:complexType>
+	
 	<xs:complexType name="cmisObjectInFolderContainerType">
 		<xs:sequence>
 			<xs:element name="objectInFolder" type="cmism:cmisObjectInFolderType"
@@ -75,6 +89,19 @@
 		</xs:sequence>
 	</xs:complexType>
 
+	<xs:complexType name="cmisObjectListType">
+		<xs:sequence>
+			<xs:element name="objects" type="cmis:cmisObjectType"
+				minOccurs="0" maxOccurs="unbounded" />
+			<xs:element name="hasMoreItems" type="xs:boolean"
+				minOccurs="1" maxOccurs="1" />
+			<xs:element name="numItems" type="xs:integer" minOccurs="0"
+				maxOccurs="1" />
+			<xs:any namespace="##other" processContents="lax" minOccurs="0"
+				maxOccurs="unbounded" />				
+		</xs:sequence>
+	</xs:complexType>
+	
 	<xs:complexType name="cmisObjectInFolderType">
 		<xs:sequence>
 			<xs:element name="object" type="cmis:cmisObjectType" 
@@ -86,6 +113,19 @@
 		</xs:sequence>
 	</xs:complexType>
 
+	<xs:complexType name="cmisObjectInFolderListType">
+		<xs:sequence>
+			<xs:element name="objects" type="cmism:cmisObjectInFolderType"
+				minOccurs="0" maxOccurs="unbounded" />
+			<xs:element name="hasMoreItems" type="xs:boolean"
+				minOccurs="1" maxOccurs="1" />
+			<xs:element name="numItems" type="xs:integer" minOccurs="0"
+				maxOccurs="1" />
+			<xs:any namespace="##other" processContents="lax" minOccurs="0"
+				maxOccurs="unbounded" />				
+		</xs:sequence>
+	</xs:complexType>
+	
 	<xs:complexType name="cmisRepositoryEntryType">
 		<xs:sequence>
 			<xs:element name="id" type="xs:string" minOccurs="1"
@@ -131,19 +171,8 @@
 	<xs:element name="getRepositoriesResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="repository" type="cmism:cmisRepositoryEntryType"
+				<xs:element name="repositories" type="cmism:cmisRepositoryEntryType"
 					minOccurs="0" maxOccurs="unbounded" nillable="true" />
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
-
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -174,17 +203,6 @@
 			<xs:sequence>
 				<xs:element name="repositoryInfo" type="cmis:cmisRepositoryInfoType" 
 					minOccurs="1" maxOccurs="1"/>
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
-
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -221,24 +239,8 @@
 	<xs:element name="getTypeChildrenResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="type" type="cmis:cmisTypeDefinitionType"
-					minOccurs="0" maxOccurs="unbounded" />
-				<xs:element name="hasMoreItems" type="xs:boolean"
+				<xs:element name="types" type="cmism:cmisTypeDefinitionListType"
 					minOccurs="1" maxOccurs="1" />
-				<xs:element name="numItems" type="xs:integer" minOccurs="0"
-					maxOccurs="1" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
-
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -273,20 +275,8 @@
 	<xs:element name="getTypeDescendantsResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="type" type="cmism:cmisTypeContainer"
+				<xs:element name="types" type="cmism:cmisTypeContainer"
 					minOccurs="0" maxOccurs="unbounded" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
-
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -318,18 +308,6 @@
 			<xs:sequence>
 				<xs:element name="type" type="cmis:cmisTypeDefinitionType"
 					minOccurs="0" maxOccurs="1" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
-
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -373,20 +351,8 @@
 	<xs:element name="getDescendantsResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmism:cmisObjectInFolderContainerType"
+				<xs:element name="objects" type="cmism:cmisObjectInFolderContainerType"
 					minOccurs="0" maxOccurs="unbounded" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
-
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -430,20 +396,8 @@
 	<xs:element name="getFolderTreeResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmism:cmisObjectInFolderContainerType"
+				<xs:element name="objects" type="cmism:cmisObjectInFolderContainerType"
 					minOccurs="0" maxOccurs="unbounded" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
-
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -491,24 +445,8 @@
 	<xs:element name="getChildrenResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmism:cmisObjectInFolderType"
-					minOccurs="0" maxOccurs="unbounded" />
-				<xs:element name="hasMoreItems" type="xs:boolean"
+				<xs:element name="objects" type="cmism:cmisObjectInFolderListType"
 					minOccurs="1" maxOccurs="1" />
-				<xs:element name="numItems" type="xs:integer" minOccurs="0"
-					maxOccurs="1" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
-
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -543,17 +481,6 @@
 			<xs:sequence>
 				<xs:element name="object" type="cmism:cmisObjectInFolderType"
 					minOccurs="1" maxOccurs="1" />
-					
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -575,7 +502,7 @@
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="renditionFilter" type="xs:string"
 					minOccurs="0" maxOccurs="1" nillable="true" />
-				<xs:element name="includeObjectPaths" type="xs:boolean"
+				<xs:element name="includePathSegment" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"
@@ -594,19 +521,8 @@
 	<xs:element name="getObjectParentsResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="parent" type="cmism:cmisObjectInFolderType"
+				<xs:element name="parents" type="cmism:cmisObjectInFolderType"
 					minOccurs="0" maxOccurs="unbounded" />
-					
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -643,20 +559,8 @@
 	<xs:element name="getRenditionsResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="rendition" type="cmis:cmisRenditionType"
+				<xs:element name="renditions" type="cmis:cmisRenditionType"
 					minOccurs="0" maxOccurs="unbounded" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
-
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -702,24 +606,8 @@
 	<xs:element name="getCheckedOutDocsResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmis:cmisObjectType"
-					minOccurs="0" maxOccurs="unbounded" />
-				<xs:element name="hasMoreItems" type="xs:boolean"
+				<xs:element name="objects" type="cmism:cmisObjectListType"
 					minOccurs="1" maxOccurs="1" />
-				<xs:element name="numItems" type="xs:integer" minOccurs="0"
-					maxOccurs="1" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
-
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -789,6 +677,8 @@
 					minOccurs="1" maxOccurs="1" />
 				<xs:element name="sourceId" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
+				<xs:element name="properties" type="cmis:cmisPropertiesType"
+					minOccurs="1" maxOccurs="1" />					
 				<xs:element name="folderId" type="xs:string" minOccurs="0"
 					maxOccurs="1" nillable="true" />
 				<xs:element name="versioningState" type="cmis:enumVersioningState"
@@ -1018,16 +908,6 @@
 			<xs:sequence>
 				<xs:element name="allowableActions" type="cmis:cmisAllowableActionsType"
 					minOccurs="1" maxOccurs="1" />
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -1068,17 +948,6 @@
 					minOccurs="1" maxOccurs="1" />
 				<xs:element name="allowableActions" type="cmis:cmisAllowableActionsType"
 					minOccurs="0" maxOccurs="1" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -1103,7 +972,7 @@
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="renditionFilter" type="xs:string"
 					minOccurs="0" maxOccurs="1" nillable="true" />
-				<xs:element name="includePolicyIDs" type="xs:boolean"
+				<xs:element name="includePolicyIds" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includeACL" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
@@ -1126,17 +995,6 @@
 			<xs:sequence>
 				<xs:element name="object" type="cmis:cmisObjectType"
 					minOccurs="1" maxOccurs="1" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -1162,7 +1020,7 @@
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="renditionFilter" type="xs:string"
 					minOccurs="0" maxOccurs="1" nillable="true" />
-				<xs:element name="includePolicyIDs" type="xs:boolean"
+				<xs:element name="includePolicyIds" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includeACL" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
@@ -1185,17 +1043,6 @@
 			<xs:sequence>
 				<xs:element name="object" type="cmis:cmisObjectType"
 					minOccurs="1" maxOccurs="1" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-					</xs:documentation>
-					</xs:annotation>
-				</xs:element>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -1237,17 +1084,6 @@
 			<xs:sequence>
 				<xs:element name="contentStream" type="cmism:cmisContentStreamType"
 					minOccurs="1" maxOccurs="1" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-					</xs:documentation>
-					</xs:annotation>
-				</xs:element>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -1438,31 +1274,12 @@
 				<xs:element name="failedToDelete">
 					<xs:complexType>
 						<xs:sequence>
-							<xs:element name="objectId" type="xs:string"
+							<xs:element name="objectIds" type="xs:string"
 								minOccurs="0" maxOccurs="unbounded" />
-							<xs:element name="extension" type="cmism:cmisExtensionType"
-								minOccurs="0" maxOccurs="1" nillable="true">
-								<xs:annotation>
-									<xs:documentation>
-										This is an extension element to hold any
-										repository or
-										vendor-specific extensions
-									</xs:documentation>
-								</xs:annotation>
-							</xs:element>
+							<xs:any namespace="##other" minOccurs="0" maxOccurs="unbounded"
+								processContents="lax" />
 						</xs:sequence>
 					</xs:complexType>
-				</xs:element>
-				
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
 				</xs:element>
 			</xs:sequence>
 		</xs:complexType>
@@ -1717,28 +1534,13 @@
 	<xs:element name="queryResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmis:cmisObjectType"
-					minOccurs="0" maxOccurs="unbounded" />
-				<xs:element name="hasMoreItems" type="xs:boolean"
+				<xs:element name="objects" type="cmism:cmisObjectListType"
 					minOccurs="1" maxOccurs="1" />
-				<xs:element name="numItems" type="xs:integer" minOccurs="0"
-					maxOccurs="1" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
 
-
+	<!-- getContentChanges operation-->
 	<xs:element name="getContentChanges">
 		<xs:complexType>
 			<xs:sequence>
@@ -1750,7 +1552,7 @@
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="filter" type="xs:string" minOccurs="0"
 					maxOccurs="1" nillable="true" />
-				<xs:element name="includePolicyIDs" type="xs:boolean"
+				<xs:element name="includePolicyIds" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includeACL" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
@@ -1773,25 +1575,10 @@
 	<xs:element name="getContentChangesResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="changeEvents" type="cmis:cmisObjectType"
-					minOccurs="0" maxOccurs="unbounded" />
+				<xs:element name="objects" type="cmism:cmisObjectListType"
+					minOccurs="1" maxOccurs="1" />
 				<xs:element name="changeLogToken" type="xs:string"
 					minOccurs="1" maxOccurs="1" />
-				<xs:element name="hasMoreItems" type="xs:boolean"
-					minOccurs="1" maxOccurs="1" />
-				<xs:element name="numItems" type="xs:integer" minOccurs="0"
-					maxOccurs="1" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -1989,17 +1776,6 @@
 					minOccurs="1" maxOccurs="1" />
 				<xs:element name="allowableActions" type="cmis:cmisAllowableActionsType"
 					minOccurs="0" maxOccurs="1" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -2024,7 +1800,7 @@
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="renditionFilter" type="xs:string"
 					minOccurs="0" maxOccurs="1" nillable="true" />
-				<xs:element name="includePolicyIDs" type="xs:boolean"
+				<xs:element name="includePolicyIds" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includeACL" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
@@ -2047,17 +1823,6 @@
 			<xs:sequence>
 				<xs:element name="object" type="cmis:cmisObjectType"
 					minOccurs="1" maxOccurs="1" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -2096,19 +1861,8 @@
 	<xs:element name="getAllVersionsResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmis:cmisObjectType"
+				<xs:element name="objects" type="cmis:cmisObjectType"
 					minOccurs="0" maxOccurs="unbounded" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -2167,23 +1921,8 @@
 	<xs:element name="getObjectRelationshipsResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmis:cmisObjectType"
-					minOccurs="0" maxOccurs="unbounded" />
-				<xs:element name="hasMoreItems" type="xs:boolean"
+				<xs:element name="objects" type="cmism:cmisObjectListType"
 					minOccurs="1" maxOccurs="1" />
-				<xs:element name="numItems" type="xs:integer" minOccurs="0"
-					maxOccurs="1" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -2312,19 +2051,8 @@
 	<xs:element name="getAppliedPoliciesResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmis:cmisObjectType"
+				<xs:element name="objects" type="cmis:cmisObjectType"
 					minOccurs="0" maxOccurs="unbounded" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
@@ -2334,6 +2062,7 @@
 		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 		- - - - - - - - - - - - - - - - -
 	-->
+	<!--getACL Operation-->
 	<xs:element name="getACL">
 		<xs:complexType>
 			<xs:sequence>
@@ -2364,20 +2093,11 @@
 					minOccurs="1" maxOccurs="1"/>
 				<xs:element name="exact" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
+	
+	<!--applyACL Operation-->
 	<xs:element name="applyACL">
 		<xs:complexType>
 			<xs:sequence>
@@ -2386,9 +2106,9 @@
 				<xs:element name="objectId" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
 				<xs:element name="addACEs" type="cmis:cmisAccessControlListType"
-					minOccurs="1" maxOccurs="1" />
+					minOccurs="0" maxOccurs="1" />
 				<xs:element name="removeACEs" type="cmis:cmisAccessControlListType"
-					minOccurs="1" maxOccurs="1" />
+					minOccurs="0" maxOccurs="1" />
 				<xs:element name="propogationType" type="cmis:enumACLPropagation"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 
@@ -2412,17 +2132,6 @@
 					minOccurs="1" maxOccurs="1" />
 				<xs:element name="exact" type="xs:boolean" 
 					minOccurs="0" maxOccurs="1" nillable="true"/>
-
-				<xs:element name="extension" type="cmism:cmisExtensionType"
-					minOccurs="0" maxOccurs="1" nillable="true">
-					<xs:annotation>
-						<xs:documentation>
-							This is an extension element to hold any
-							repository or
-							vendor-specific extensions
-						</xs:documentation>
-					</xs:annotation>
-				</xs:element>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
