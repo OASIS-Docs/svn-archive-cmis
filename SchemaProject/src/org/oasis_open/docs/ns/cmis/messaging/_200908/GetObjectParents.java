@@ -27,7 +27,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumIncludeRelationships;
  *         &lt;element name="includeAllowableActions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="includeRelationships" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}enumIncludeRelationships" minOccurs="0"/>
  *         &lt;element name="renditionFilter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
- *         &lt;element name="includeObjectPaths" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
+ *         &lt;element name="includeRelativePathSegment" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
@@ -45,7 +45,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumIncludeRelationships;
     "includeAllowableActions",
     "includeRelationships",
     "renditionFilter",
-    "includeObjectPaths",
+    "includeRelativePathSegment",
     "extension"
 })
 @XmlRootElement(name = "getObjectParents")
@@ -63,8 +63,8 @@ public class GetObjectParents {
     protected JAXBElement<EnumIncludeRelationships> includeRelationships;
     @XmlElementRef(name = "renditionFilter", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<String> renditionFilter;
-    @XmlElementRef(name = "includeObjectPaths", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
-    protected JAXBElement<Boolean> includeObjectPaths;
+    @XmlElementRef(name = "includeRelativePathSegment", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<Boolean> includeRelativePathSegment;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<CmisExtensionType> extension;
 
@@ -213,27 +213,27 @@ public class GetObjectParents {
     }
 
     /**
-     * Gets the value of the includeObjectPaths property.
+     * Gets the value of the includeRelativePathSegment property.
      * 
      * @return
      *     possible object is
      *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
      *     
      */
-    public JAXBElement<Boolean> getIncludeObjectPaths() {
-        return includeObjectPaths;
+    public JAXBElement<Boolean> getIncludeRelativePathSegment() {
+        return includeRelativePathSegment;
     }
 
     /**
-     * Sets the value of the includeObjectPaths property.
+     * Sets the value of the includeRelativePathSegment property.
      * 
      * @param value
      *     allowed object is
      *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
      *     
      */
-    public void setIncludeObjectPaths(JAXBElement<Boolean> value) {
-        this.includeObjectPaths = ((JAXBElement<Boolean> ) value);
+    public void setIncludeRelativePathSegment(JAXBElement<Boolean> value) {
+        this.includeRelativePathSegment = ((JAXBElement<Boolean> ) value);
     }
 
     /**

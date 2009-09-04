@@ -53,8 +53,10 @@ public class GetContentStream {
     protected String objectId;
     @XmlElementRef(name = "streamId", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<String> streamId;
-    protected BigInteger offset;
-    protected BigInteger length;
+    @XmlElementRef(name = "offset", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<BigInteger> offset;
+    @XmlElementRef(name = "length", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<BigInteger> length;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<CmisExtensionType> extension;
 
@@ -135,10 +137,10 @@ public class GetContentStream {
      * 
      * @return
      *     possible object is
-     *     {@link BigInteger }
+     *     {@link JAXBElement }{@code <}{@link BigInteger }{@code >}
      *     
      */
-    public BigInteger getOffset() {
+    public JAXBElement<BigInteger> getOffset() {
         return offset;
     }
 
@@ -147,11 +149,11 @@ public class GetContentStream {
      * 
      * @param value
      *     allowed object is
-     *     {@link BigInteger }
+     *     {@link JAXBElement }{@code <}{@link BigInteger }{@code >}
      *     
      */
-    public void setOffset(BigInteger value) {
-        this.offset = value;
+    public void setOffset(JAXBElement<BigInteger> value) {
+        this.offset = ((JAXBElement<BigInteger> ) value);
     }
 
     /**
@@ -159,10 +161,10 @@ public class GetContentStream {
      * 
      * @return
      *     possible object is
-     *     {@link BigInteger }
+     *     {@link JAXBElement }{@code <}{@link BigInteger }{@code >}
      *     
      */
-    public BigInteger getLength() {
+    public JAXBElement<BigInteger> getLength() {
         return length;
     }
 
@@ -171,11 +173,11 @@ public class GetContentStream {
      * 
      * @param value
      *     allowed object is
-     *     {@link BigInteger }
+     *     {@link JAXBElement }{@code <}{@link BigInteger }{@code >}
      *     
      */
-    public void setLength(BigInteger value) {
-        this.length = value;
+    public void setLength(JAXBElement<BigInteger> value) {
+        this.length = ((JAXBElement<BigInteger> ) value);
     }
 
     /**

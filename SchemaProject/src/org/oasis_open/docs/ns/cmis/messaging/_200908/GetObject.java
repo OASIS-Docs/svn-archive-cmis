@@ -27,7 +27,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumIncludeRelationships;
  *         &lt;element name="includeAllowableActions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="includeRelationships" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}enumIncludeRelationships" minOccurs="0"/>
  *         &lt;element name="renditionFilter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
- *         &lt;element name="includePolicyIDs" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
+ *         &lt;element name="includePolicyIds" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="includeACL" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
@@ -46,7 +46,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumIncludeRelationships;
     "includeAllowableActions",
     "includeRelationships",
     "renditionFilter",
-    "includePolicyIDs",
+    "includePolicyIds",
     "includeACL",
     "extension"
 })
@@ -65,8 +65,8 @@ public class GetObject {
     protected JAXBElement<EnumIncludeRelationships> includeRelationships;
     @XmlElementRef(name = "renditionFilter", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<String> renditionFilter;
-    @XmlElementRef(name = "includePolicyIDs", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
-    protected JAXBElement<Boolean> includePolicyIDs;
+    @XmlElementRef(name = "includePolicyIds", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<Boolean> includePolicyIds;
     @XmlElementRef(name = "includeACL", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<Boolean> includeACL;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
@@ -217,27 +217,27 @@ public class GetObject {
     }
 
     /**
-     * Gets the value of the includePolicyIDs property.
+     * Gets the value of the includePolicyIds property.
      * 
      * @return
      *     possible object is
      *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
      *     
      */
-    public JAXBElement<Boolean> getIncludePolicyIDs() {
-        return includePolicyIDs;
+    public JAXBElement<Boolean> getIncludePolicyIds() {
+        return includePolicyIds;
     }
 
     /**
-     * Sets the value of the includePolicyIDs property.
+     * Sets the value of the includePolicyIds property.
      * 
      * @param value
      *     allowed object is
      *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
      *     
      */
-    public void setIncludePolicyIDs(JAXBElement<Boolean> value) {
-        this.includePolicyIDs = ((JAXBElement<Boolean> ) value);
+    public void setIncludePolicyIds(JAXBElement<Boolean> value) {
+        this.includePolicyIds = ((JAXBElement<Boolean> ) value);
     }
 
     /**

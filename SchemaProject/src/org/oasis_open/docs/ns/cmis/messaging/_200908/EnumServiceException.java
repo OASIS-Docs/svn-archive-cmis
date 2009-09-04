@@ -15,6 +15,7 @@ import javax.xml.bind.annotation.XmlType;
  * &lt;simpleType name="enumServiceException">
  *   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}string">
  *     &lt;enumeration value="constraint"/>
+ *     &lt;enumeration value="nameConstraintViolation"/>
  *     &lt;enumeration value="contentAlreadyExists"/>
  *     &lt;enumeration value="filterNotValid"/>
  *     &lt;enumeration value="invalidArgument"/>
@@ -37,6 +38,8 @@ public enum EnumServiceException {
 
     @XmlEnumValue("constraint")
     CONSTRAINT("constraint"),
+    @XmlEnumValue("nameConstraintViolation")
+    NAME_CONSTRAINT_VIOLATION("nameConstraintViolation"),
     @XmlEnumValue("contentAlreadyExists")
     CONTENT_ALREADY_EXISTS("contentAlreadyExists"),
     @XmlEnumValue("filterNotValid")

@@ -410,22 +410,15 @@ public class ExampleTest extends TestCase {
 		StringBuffer sb = new StringBuffer();
 
 		/*
-		 * POST /edit/ HTTP/1.1
-		 * Host: example.org
-		 * User-Agent: Thingio/1.0
-		 * Authorization: Basic ZGFmZnk6c2VjZXJldA==
-		 * Content-Type: application/atom+xml;type=entry
-		 * Content-Length: nnn
-		 * Slug: First Post
+		 * POST /edit/ HTTP/1.1 Host: example.org User-Agent: Thingio/1.0
+		 * Authorization: Basic ZGFmZnk6c2VjZXJldA== Content-Type:
+		 * application/atom+xml;type=entry Content-Length: nnn Slug: First Post
 		 * 
-		 * <?xml version="1.0"?>
-		 * <entry xmlns="http://www.w3.org/2005/Atom">
+		 * <?xml version="1.0"?> <entry xmlns="http://www.w3.org/2005/Atom">
 		 * <title>Atom-Powered Robots Run Amok</title>
 		 * <id>urn:uuid:1225c695-cfb8-4ebb-aaaa-80da344efa6a</id>
-		 * <updated>2003-12-13T18:30:02Z</updated>
-		 * <author><name>John Doe</name></author>
-		 * <content>Some text.</content>
-		 * </entry>
+		 * <updated>2003-12-13T18:30:02Z</updated> <author><name>John
+		 * Doe</name></author> <content>Some text.</content> </entry>
 		 */
 
 		sb.append("POST " + uri + " HTTP/1.1");
@@ -496,12 +489,10 @@ public class ExampleTest extends TestCase {
 		StringBuffer sb = new StringBuffer();
 
 		/*
-		 * HTTP/1.1 201 Created
-		 * Date: Fri, 7 Oct 2005 17:17:11 GMT
-		 * Content-Length: nnn
-		 * Content-Type: application/atom+xml;type=entry;charset="utf-8"
-		 * Location: http://example.org/edit/first-post.atom
-		 * ETag: "c180de84f991g8"
+		 * HTTP/1.1 201 Created Date: Fri, 7 Oct 2005 17:17:11 GMT
+		 * Content-Length: nnn Content-Type:
+		 * application/atom+xml;type=entry;charset="utf-8" Location:
+		 * http://example.org/edit/first-post.atom ETag: "c180de84f991g8"
 		 */
 
 		Date d = new Date();
@@ -2638,17 +2629,18 @@ public class ExampleTest extends TestCase {
 		FeedType f = newAtomFeedType(cmisFeedTypes.OBJECTPARENTS, oId,
 				"Parent Feed for " + oId, true, null);
 
-		f.getEntry().add(
-				newAtomEntryType(UUID.randomUUID().toString(),
-						EnumBaseObjectTypeIds.CMIS_FOLDER, "customer", false,
-						false, null, "Customer Folder", "customer1", null,
-						false));
+		EntryType e = null;
+		e = newAtomEntryType(UUID.randomUUID().toString(),
+				EnumBaseObjectTypeIds.CMIS_FOLDER, "customer", false, false,
+				null, "Customer Folder", null, null, false);
+		e.getAnyOther().add(raFactory.createRelativePathSegment("customer1"));
+		f.getEntry().add(e);
 
-		f.getEntry().add(
-				newAtomEntryType(UUID.randomUUID().toString(),
-						EnumBaseObjectTypeIds.CMIS_FOLDER, "invoices", false,
-						false, null, "Invoices Folder", "invoice92", null,
-						false));
+		e = newAtomEntryType(UUID.randomUUID().toString(),
+				EnumBaseObjectTypeIds.CMIS_FOLDER, "invoices", false, false,
+				null, "Invoices Folder", null, null, false);
+		e.getAnyOther().add(raFactory.createRelativePathSegment("invoice92"));
+		f.getEntry().add(e);
 
 		// save the size
 		f.getAnyOther().add(
@@ -3071,34 +3063,24 @@ public class ExampleTest extends TestCase {
 	}
 
 	/*
-	 * POST /edit/ HTTP/1.1
-	 * Host: example.org
-	 * User-Agent: Thingio/1.0
-	 * Authorization: Basic ZGFmZnk6c2VjZXJldA==
-	 * Content-Type: application/atom+xml;type=entry
-	 * Content-Length: nnn
-	 * Slug: First Post
+	 * POST /edit/ HTTP/1.1 Host: example.org User-Agent: Thingio/1.0
+	 * Authorization: Basic ZGFmZnk6c2VjZXJldA== Content-Type:
+	 * application/atom+xml;type=entry Content-Length: nnn Slug: First Post
 	 * 
-	 * <?xml version="1.0"?>
-	 * <entry xmlns="http://www.w3.org/2005/Atom">
+	 * <?xml version="1.0"?> <entry xmlns="http://www.w3.org/2005/Atom">
 	 * <title>Atom-Powered Robots Run Amok</title>
 	 * <id>urn:uuid:1225c695-cfb8-4ebb-aaaa-80da344efa6a</id>
-	 * <updated>2003-12-13T18:30:02Z</updated>
-	 * <author><name>John Doe</name></author>
-	 * <content>Some text.</content>
-	 * </entry>
+	 * <updated>2003-12-13T18:30:02Z</updated> <author><name>John
+	 * Doe</name></author> <content>Some text.</content> </entry>
 	 * 
-	 * The server signals a successful creation with a status code of 201.
-	 * The response includes a Location header indicating the Member Entry
-	 * URI of the Atom Entry, and a representation of that Entry in the body
-	 * of the response.
+	 * The server signals a successful creation with a status code of 201. The
+	 * response includes a Location header indicating the Member Entry URI of
+	 * the Atom Entry, and a representation of that Entry in the body of the
+	 * response.
 	 * 
-	 * HTTP/1.1 201 Created
-	 * Date: Fri, 7 Oct 2005 17:17:11 GMT
-	 * Content-Length: nnn
-	 * Content-Type: application/atom+xml;type=entry;charset="utf-8"
-	 * Location: http://example.org/edit/first-post.atom
-	 * ETag: "c180de84f991g8"
+	 * HTTP/1.1 201 Created Date: Fri, 7 Oct 2005 17:17:11 GMT Content-Length:
+	 * nnn Content-Type: application/atom+xml;type=entry;charset="utf-8"
+	 * Location: http://example.org/edit/first-post.atom ETag: "c180de84f991g8"
 	 */
 
 }

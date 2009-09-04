@@ -5,9 +5,9 @@ import java.math.BigInteger;
 import java.util.List;
 import javax.jws.WebMethod;
 import javax.jws.WebParam;
+import javax.jws.WebResult;
 import javax.jws.WebService;
 import javax.xml.bind.annotation.XmlSeeAlso;
-import javax.xml.ws.Holder;
 import javax.xml.ws.RequestWrapper;
 import javax.xml.ws.ResponseWrapper;
 import org.oasis_open.docs.ns.cmis.core._200908.CmisRepositoryInfoType;
@@ -15,6 +15,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.CmisTypeDefinitionType;
 import org.oasis_open.docs.ns.cmis.messaging._200908.CmisExtensionType;
 import org.oasis_open.docs.ns.cmis.messaging._200908.CmisRepositoryEntryType;
 import org.oasis_open.docs.ns.cmis.messaging._200908.CmisTypeContainer;
+import org.oasis_open.docs.ns.cmis.messaging._200908.CmisTypeDefinitionListType;
 
 
 /**
@@ -25,8 +26,8 @@ import org.oasis_open.docs.ns.cmis.messaging._200908.CmisTypeContainer;
  */
 @WebService(name = "RepositoryServicePort", targetNamespace = "http://docs.oasis-open.org/ns/cmis/ws/200908/")
 @XmlSeeAlso({
-    org.oasis_open.docs.ns.cmis.messaging._200908.ObjectFactory.class,
-    org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory.class
+    org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory.class,
+    org.oasis_open.docs.ns.cmis.messaging._200908.ObjectFactory.class
 })
 public interface RepositoryServicePort {
 
@@ -34,57 +35,57 @@ public interface RepositoryServicePort {
     /**
      * 
      * @param extension
-     * @param repository
+     * @return
+     *     returns java.util.List<org.oasis_open.docs.ns.cmis.messaging._200908.CmisRepositoryEntryType>
      * @throws CmisException
      */
     @WebMethod
+    @WebResult(name = "repositories", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
     @RequestWrapper(localName = "getRepositories", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.GetRepositories")
     @ResponseWrapper(localName = "getRepositoriesResponse", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.GetRepositoriesResponse")
-    public void getRepositories(
-        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
-        Holder<CmisExtensionType> extension,
-        @WebParam(name = "repository", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
-        Holder<List<CmisRepositoryEntryType>> repository)
+    public List<CmisRepositoryEntryType> getRepositories(
+        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        CmisExtensionType extension)
         throws CmisException
     ;
 
     /**
      * 
      * @param extension
-     * @param repositoryInfo
      * @param repositoryId
+     * @return
+     *     returns org.oasis_open.docs.ns.cmis.core._200908.CmisRepositoryInfoType
      * @throws CmisException
      */
     @WebMethod
+    @WebResult(name = "repositoryInfo", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
     @RequestWrapper(localName = "getRepositoryInfo", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.GetRepositoryInfo")
     @ResponseWrapper(localName = "getRepositoryInfoResponse", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.GetRepositoryInfoResponse")
-    public void getRepositoryInfo(
+    public CmisRepositoryInfoType getRepositoryInfo(
         @WebParam(name = "repositoryId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String repositoryId,
-        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
-        Holder<CmisExtensionType> extension,
-        @WebParam(name = "repositoryInfo", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
-        Holder<CmisRepositoryInfoType> repositoryInfo)
+        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        CmisExtensionType extension)
         throws CmisException
     ;
 
     /**
      * 
      * @param extension
-     * @param hasMoreItems
-     * @param type
      * @param skipCount
      * @param maxItems
      * @param typeId
      * @param repositoryId
      * @param includePropertyDefinitions
-     * @param numItems
+     * @return
+     *     returns org.oasis_open.docs.ns.cmis.messaging._200908.CmisTypeDefinitionListType
      * @throws CmisException
      */
     @WebMethod
+    @WebResult(name = "types", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
     @RequestWrapper(localName = "getTypeChildren", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.GetTypeChildren")
     @ResponseWrapper(localName = "getTypeChildrenResponse", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.GetTypeChildrenResponse")
-    public void getTypeChildren(
+    public CmisTypeDefinitionListType getTypeChildren(
         @WebParam(name = "repositoryId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String repositoryId,
         @WebParam(name = "typeId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
@@ -95,31 +96,27 @@ public interface RepositoryServicePort {
         BigInteger maxItems,
         @WebParam(name = "skipCount", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         BigInteger skipCount,
-        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
-        Holder<CmisExtensionType> extension,
-        @WebParam(name = "type", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
-        Holder<List<CmisTypeDefinitionType>> type,
-        @WebParam(name = "hasMoreItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
-        Holder<Boolean> hasMoreItems,
-        @WebParam(name = "numItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
-        Holder<BigInteger> numItems)
+        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        CmisExtensionType extension)
         throws CmisException
     ;
 
     /**
      * 
      * @param extension
-     * @param type
      * @param typeId
      * @param repositoryId
      * @param includePropertyDefinitions
      * @param depth
+     * @return
+     *     returns java.util.List<org.oasis_open.docs.ns.cmis.messaging._200908.CmisTypeContainer>
      * @throws CmisException
      */
     @WebMethod
+    @WebResult(name = "types", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
     @RequestWrapper(localName = "getTypeDescendants", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.GetTypeDescendants")
     @ResponseWrapper(localName = "getTypeDescendantsResponse", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.GetTypeDescendantsResponse")
-    public void getTypeDescendants(
+    public List<CmisTypeContainer> getTypeDescendants(
         @WebParam(name = "repositoryId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String repositoryId,
         @WebParam(name = "typeId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
@@ -128,33 +125,31 @@ public interface RepositoryServicePort {
         BigInteger depth,
         @WebParam(name = "includePropertyDefinitions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         Boolean includePropertyDefinitions,
-        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
-        Holder<CmisExtensionType> extension,
-        @WebParam(name = "type", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
-        Holder<List<CmisTypeContainer>> type)
+        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        CmisExtensionType extension)
         throws CmisException
     ;
 
     /**
      * 
      * @param extension
-     * @param type
      * @param typeId
      * @param repositoryId
+     * @return
+     *     returns org.oasis_open.docs.ns.cmis.core._200908.CmisTypeDefinitionType
      * @throws CmisException
      */
     @WebMethod
+    @WebResult(name = "type", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
     @RequestWrapper(localName = "getTypeDefinition", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.GetTypeDefinition")
     @ResponseWrapper(localName = "getTypeDefinitionResponse", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.GetTypeDefinitionResponse")
-    public void getTypeDefinition(
+    public CmisTypeDefinitionType getTypeDefinition(
         @WebParam(name = "repositoryId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String repositoryId,
         @WebParam(name = "typeId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String typeId,
-        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
-        Holder<CmisExtensionType> extension,
-        @WebParam(name = "type", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
-        Holder<CmisTypeDefinitionType> type)
+        @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        CmisExtensionType extension)
         throws CmisException
     ;
 

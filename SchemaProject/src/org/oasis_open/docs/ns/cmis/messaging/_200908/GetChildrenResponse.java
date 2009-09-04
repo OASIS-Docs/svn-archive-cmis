@@ -1,13 +1,9 @@
 
 package org.oasis_open.docs.ns.cmis.messaging._200908;
 
-import java.math.BigInteger;
-import java.util.ArrayList;
-import java.util.List;
-import javax.xml.bind.JAXBElement;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlElementRef;
+import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 
@@ -22,10 +18,7 @@ import javax.xml.bind.annotation.XmlType;
  *   &lt;complexContent>
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
- *         &lt;element name="object" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisObjectInFolderType" maxOccurs="unbounded" minOccurs="0"/>
- *         &lt;element name="hasMoreItems" type="{http://www.w3.org/2001/XMLSchema}boolean"/>
- *         &lt;element name="numItems" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
- *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
+ *         &lt;element name="objects" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisObjectInFolderListType"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
  *   &lt;/complexContent>
@@ -36,111 +29,36 @@ import javax.xml.bind.annotation.XmlType;
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
-    "object",
-    "hasMoreItems",
-    "numItems",
-    "extension"
+    "objects"
 })
 @XmlRootElement(name = "getChildrenResponse")
 public class GetChildrenResponse {
 
-    protected List<CmisObjectInFolderType> object;
-    protected boolean hasMoreItems;
-    protected BigInteger numItems;
-    @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
-    protected JAXBElement<CmisExtensionType> extension;
+    @XmlElement(required = true)
+    protected CmisObjectInFolderListType objects;
 
     /**
-     * Gets the value of the object property.
-     * 
-     * <p>
-     * This accessor method returns a reference to the live list,
-     * not a snapshot. Therefore any modification you make to the
-     * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the object property.
-     * 
-     * <p>
-     * For example, to add a new item, do as follows:
-     * <pre>
-     *    getObject().add(newItem);
-     * </pre>
-     * 
-     * 
-     * <p>
-     * Objects of the following type(s) are allowed in the list
-     * {@link CmisObjectInFolderType }
-     * 
-     * 
-     */
-    public List<CmisObjectInFolderType> getObject() {
-        if (object == null) {
-            object = new ArrayList<CmisObjectInFolderType>();
-        }
-        return this.object;
-    }
-
-    /**
-     * Gets the value of the hasMoreItems property.
-     * 
-     */
-    public boolean isHasMoreItems() {
-        return hasMoreItems;
-    }
-
-    /**
-     * Sets the value of the hasMoreItems property.
-     * 
-     */
-    public void setHasMoreItems(boolean value) {
-        this.hasMoreItems = value;
-    }
-
-    /**
-     * Gets the value of the numItems property.
+     * Gets the value of the objects property.
      * 
      * @return
      *     possible object is
-     *     {@link BigInteger }
+     *     {@link CmisObjectInFolderListType }
      *     
      */
-    public BigInteger getNumItems() {
-        return numItems;
+    public CmisObjectInFolderListType getObjects() {
+        return objects;
     }
 
     /**
-     * Sets the value of the numItems property.
+     * Sets the value of the objects property.
      * 
      * @param value
      *     allowed object is
-     *     {@link BigInteger }
+     *     {@link CmisObjectInFolderListType }
      *     
      */
-    public void setNumItems(BigInteger value) {
-        this.numItems = value;
-    }
-
-    /**
-     * Gets the value of the extension property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link JAXBElement }{@code <}{@link CmisExtensionType }{@code >}
-     *     
-     */
-    public JAXBElement<CmisExtensionType> getExtension() {
-        return extension;
-    }
-
-    /**
-     * Sets the value of the extension property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link JAXBElement }{@code <}{@link CmisExtensionType }{@code >}
-     *     
-     */
-    public void setExtension(JAXBElement<CmisExtensionType> value) {
-        this.extension = ((JAXBElement<CmisExtensionType> ) value);
+    public void setObjects(CmisObjectInFolderListType value) {
+        this.objects = value;
     }
 
 }

@@ -25,7 +25,7 @@ import javax.xml.bind.annotation.XmlType;
  *         &lt;element name="changeLogToken" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="includeProperties" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="filter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
- *         &lt;element name="includePolicyIDs" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
+ *         &lt;element name="includePolicyIds" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="includeACL" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="maxItems" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
@@ -43,7 +43,7 @@ import javax.xml.bind.annotation.XmlType;
     "changeLogToken",
     "includeProperties",
     "filter",
-    "includePolicyIDs",
+    "includePolicyIds",
     "includeACL",
     "maxItems",
     "extension"
@@ -59,8 +59,8 @@ public class GetContentChanges {
     protected JAXBElement<Boolean> includeProperties;
     @XmlElementRef(name = "filter", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<String> filter;
-    @XmlElementRef(name = "includePolicyIDs", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
-    protected JAXBElement<Boolean> includePolicyIDs;
+    @XmlElementRef(name = "includePolicyIds", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<Boolean> includePolicyIds;
     @XmlElementRef(name = "includeACL", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<Boolean> includeACL;
     @XmlElementRef(name = "maxItems", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
@@ -165,27 +165,27 @@ public class GetContentChanges {
     }
 
     /**
-     * Gets the value of the includePolicyIDs property.
+     * Gets the value of the includePolicyIds property.
      * 
      * @return
      *     possible object is
      *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
      *     
      */
-    public JAXBElement<Boolean> getIncludePolicyIDs() {
-        return includePolicyIDs;
+    public JAXBElement<Boolean> getIncludePolicyIds() {
+        return includePolicyIds;
     }
 
     /**
-     * Sets the value of the includePolicyIDs property.
+     * Sets the value of the includePolicyIds property.
      * 
      * @param value
      *     allowed object is
      *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
      *     
      */
-    public void setIncludePolicyIDs(JAXBElement<Boolean> value) {
-        this.includePolicyIDs = ((JAXBElement<Boolean> ) value);
+    public void setIncludePolicyIds(JAXBElement<Boolean> value) {
+        this.includePolicyIds = ((JAXBElement<Boolean> ) value);
     }
 
     /**

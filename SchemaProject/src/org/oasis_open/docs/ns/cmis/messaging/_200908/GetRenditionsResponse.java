@@ -3,10 +3,8 @@ package org.oasis_open.docs.ns.cmis.messaging._200908;
 
 import java.util.ArrayList;
 import java.util.List;
-import javax.xml.bind.JAXBElement;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlElementRef;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import org.oasis_open.docs.ns.cmis.core._200908.CmisRenditionType;
@@ -22,8 +20,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.CmisRenditionType;
  *   &lt;complexContent>
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
- *         &lt;element name="rendition" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisRenditionType" maxOccurs="unbounded" minOccurs="0"/>
- *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
+ *         &lt;element name="renditions" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisRenditionType" maxOccurs="unbounded" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
  *   &lt;/complexContent>
@@ -34,29 +31,26 @@ import org.oasis_open.docs.ns.cmis.core._200908.CmisRenditionType;
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
-    "rendition",
-    "extension"
+    "renditions"
 })
 @XmlRootElement(name = "getRenditionsResponse")
 public class GetRenditionsResponse {
 
-    protected List<CmisRenditionType> rendition;
-    @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
-    protected JAXBElement<CmisExtensionType> extension;
+    protected List<CmisRenditionType> renditions;
 
     /**
-     * Gets the value of the rendition property.
+     * Gets the value of the renditions property.
      * 
      * <p>
      * This accessor method returns a reference to the live list,
      * not a snapshot. Therefore any modification you make to the
      * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the rendition property.
+     * This is why there is not a <CODE>set</CODE> method for the renditions property.
      * 
      * <p>
      * For example, to add a new item, do as follows:
      * <pre>
-     *    getRendition().add(newItem);
+     *    getRenditions().add(newItem);
      * </pre>
      * 
      * 
@@ -66,35 +60,11 @@ public class GetRenditionsResponse {
      * 
      * 
      */
-    public List<CmisRenditionType> getRendition() {
-        if (rendition == null) {
-            rendition = new ArrayList<CmisRenditionType>();
+    public List<CmisRenditionType> getRenditions() {
+        if (renditions == null) {
+            renditions = new ArrayList<CmisRenditionType>();
         }
-        return this.rendition;
-    }
-
-    /**
-     * Gets the value of the extension property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link JAXBElement }{@code <}{@link CmisExtensionType }{@code >}
-     *     
-     */
-    public JAXBElement<CmisExtensionType> getExtension() {
-        return extension;
-    }
-
-    /**
-     * Sets the value of the extension property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link JAXBElement }{@code <}{@link CmisExtensionType }{@code >}
-     *     
-     */
-    public void setExtension(JAXBElement<CmisExtensionType> value) {
-        this.extension = ((JAXBElement<CmisExtensionType> ) value);
+        return this.renditions;
     }
 
 }

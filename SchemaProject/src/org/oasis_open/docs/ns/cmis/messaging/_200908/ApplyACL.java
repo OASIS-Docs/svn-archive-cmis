@@ -24,9 +24,9 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumACLPropagation;
  *       &lt;sequence>
  *         &lt;element name="repositoryId" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="objectId" type="{http://www.w3.org/2001/XMLSchema}string"/>
- *         &lt;element name="addACEs" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisAccessControlListType"/>
- *         &lt;element name="removeACEs" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisAccessControlListType"/>
- *         &lt;element name="propogationType" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}enumACLPropagation" minOccurs="0"/>
+ *         &lt;element name="addACEs" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisAccessControlListType" minOccurs="0"/>
+ *         &lt;element name="removeACEs" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisAccessControlListType" minOccurs="0"/>
+ *         &lt;element name="ACLPropagation" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}enumACLPropagation" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
@@ -42,7 +42,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumACLPropagation;
     "objectId",
     "addACEs",
     "removeACEs",
-    "propogationType",
+    "aclPropagation",
     "extension"
 })
 @XmlRootElement(name = "applyACL")
@@ -52,12 +52,10 @@ public class ApplyACL {
     protected String repositoryId;
     @XmlElement(required = true)
     protected String objectId;
-    @XmlElement(required = true)
     protected CmisAccessControlListType addACEs;
-    @XmlElement(required = true)
     protected CmisAccessControlListType removeACEs;
-    @XmlElementRef(name = "propogationType", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
-    protected JAXBElement<EnumACLPropagation> propogationType;
+    @XmlElementRef(name = "ACLPropagation", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
+    protected JAXBElement<EnumACLPropagation> aclPropagation;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<CmisExtensionType> extension;
 
@@ -158,27 +156,27 @@ public class ApplyACL {
     }
 
     /**
-     * Gets the value of the propogationType property.
+     * Gets the value of the aclPropagation property.
      * 
      * @return
      *     possible object is
      *     {@link JAXBElement }{@code <}{@link EnumACLPropagation }{@code >}
      *     
      */
-    public JAXBElement<EnumACLPropagation> getPropogationType() {
-        return propogationType;
+    public JAXBElement<EnumACLPropagation> getACLPropagation() {
+        return aclPropagation;
     }
 
     /**
-     * Sets the value of the propogationType property.
+     * Sets the value of the aclPropagation property.
      * 
      * @param value
      *     allowed object is
      *     {@link JAXBElement }{@code <}{@link EnumACLPropagation }{@code >}
      *     
      */
-    public void setPropogationType(JAXBElement<EnumACLPropagation> value) {
-        this.propogationType = ((JAXBElement<EnumACLPropagation> ) value);
+    public void setACLPropagation(JAXBElement<EnumACLPropagation> value) {
+        this.aclPropagation = ((JAXBElement<EnumACLPropagation> ) value);
     }
 
     /**
