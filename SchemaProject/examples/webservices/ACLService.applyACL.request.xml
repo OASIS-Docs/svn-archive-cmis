@@ -15,8 +15,7 @@
                     <ns2:direct>true</ns2:direct>
                 </ns2:permission>
             </addACEs>
-            <removeACEs/>
-            <propogationType>objectonly</propogationType>
+            <ACLPropagation>objectonly</ACLPropagation>
         </applyACL>
     </S:Body>
 </S:Envelope>

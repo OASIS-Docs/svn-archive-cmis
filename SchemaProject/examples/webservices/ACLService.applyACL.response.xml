@@ -4,30 +4,32 @@
         <applyACLResponse
             xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
             <ACL>
-                <ns2:permission>
-                    <ns2:principal>
-                        <ns2:principalId>admin</ns2:principalId>
-                    </ns2:principal>
-                    <ns2:permission>cmis:all</ns2:permission>
-                    <ns2:direct>true</ns2:direct>
-                </ns2:permission>
-                <ns2:permission>
-                    <ns2:principal>
-                        <ns2:principalId>guest</ns2:principalId>
-                    </ns2:principal>
-                    <ns2:permission>cmis:read</ns2:permission>
-                    <ns2:direct>true</ns2:direct>
-                </ns2:permission>
-                <ns2:permission>
-                    <ns2:principal>
-                        <ns2:principalId>fmueller</ns2:principalId>
-                    </ns2:principal>
-                    <ns2:permission>cmis:read</ns2:permission>
-                    <ns2:permission>cmis:write</ns2:permission>
-                    <ns2:direct>true</ns2:direct>
-                </ns2:permission>
+                <ACL>
+                    <ns2:permission>
+                        <ns2:principal>
+                            <ns2:principalId>admin</ns2:principalId>
+                        </ns2:principal>
+                        <ns2:permission>cmis:all</ns2:permission>
+                        <ns2:direct>true</ns2:direct>
+                    </ns2:permission>
+                    <ns2:permission>
+                        <ns2:principal>
+                            <ns2:principalId>guest</ns2:principalId>
+                        </ns2:principal>
+                        <ns2:permission>cmis:read</ns2:permission>
+                        <ns2:direct>true</ns2:direct>
+                    </ns2:permission>
+                    <ns2:permission>
+                        <ns2:principal>
+                            <ns2:principalId>fmueller</ns2:principalId>
+                        </ns2:principal>
+                        <ns2:permission>cmis:read</ns2:permission>
+                        <ns2:permission>cmis:write</ns2:permission>
+                        <ns2:direct>true</ns2:direct>
+                    </ns2:permission>
+                </ACL>
+                <exact>false</exact>
             </ACL>
-            <exact>false</exact>
         </applyACLResponse>
     </S:Body>
 </S:Envelope>

@@ -63,6 +63,7 @@
 			<xs:any namespace="##other" processContents="lax" minOccurs="0"
 				maxOccurs="unbounded" />
 		</xs:sequence>
+		<xs:attributeGroup ref="cmis:cmisUndefinedAttribute" />
 	</xs:complexType>
 
 	<xs:complexType name="cmisTypeDefinitionListType">
@@ -74,8 +75,9 @@
 			<xs:element name="numItems" type="xs:integer" minOccurs="0"
 				maxOccurs="1" />
 			<xs:any namespace="##other" processContents="lax" minOccurs="0"
-				maxOccurs="unbounded" />				
+				maxOccurs="unbounded" />
 		</xs:sequence>
+		<xs:attributeGroup ref="cmis:cmisUndefinedAttribute" />
 	</xs:complexType>
 	
 	<xs:complexType name="cmisObjectInFolderContainerType">
@@ -87,6 +89,7 @@
 			<xs:any namespace="##other" processContents="lax" minOccurs="0"
 				maxOccurs="unbounded" />
 		</xs:sequence>
+		<xs:attributeGroup ref="cmis:cmisUndefinedAttribute" />	
 	</xs:complexType>
 
 	<xs:complexType name="cmisObjectListType">
@@ -98,8 +101,9 @@
 			<xs:element name="numItems" type="xs:integer" minOccurs="0"
 				maxOccurs="1" />
 			<xs:any namespace="##other" processContents="lax" minOccurs="0"
-				maxOccurs="unbounded" />				
+				maxOccurs="unbounded" />
 		</xs:sequence>
+		<xs:attributeGroup ref="cmis:cmisUndefinedAttribute" />		
 	</xs:complexType>
 	
 	<xs:complexType name="cmisObjectInFolderType">
@@ -108,9 +112,12 @@
 				minOccurs="1" maxOccurs="1"/>
 			<xs:element name="pathSegment" type="xs:string" minOccurs="0"
 				maxOccurs="1" />
+			<xs:element name="relativePathSegment" type="xs:string" minOccurs="0"
+				maxOccurs="1" />
 			<xs:any namespace="##other" processContents="lax" minOccurs="0"
 				maxOccurs="unbounded" />
 		</xs:sequence>
+		<xs:attributeGroup ref="cmis:cmisUndefinedAttribute" />		
 	</xs:complexType>
 
 	<xs:complexType name="cmisObjectInFolderListType">
@@ -122,15 +129,16 @@
 			<xs:element name="numItems" type="xs:integer" minOccurs="0"
 				maxOccurs="1" />
 			<xs:any namespace="##other" processContents="lax" minOccurs="0"
-				maxOccurs="unbounded" />				
+				maxOccurs="unbounded" />
 		</xs:sequence>
+		<xs:attributeGroup ref="cmis:cmisUndefinedAttribute" />
 	</xs:complexType>
 	
 	<xs:complexType name="cmisRepositoryEntryType">
 		<xs:sequence>
-			<xs:element name="id" type="xs:string" minOccurs="1"
+			<xs:element name="repositoryId" type="xs:string" minOccurs="1"
 				maxOccurs="1" />
-			<xs:element name="name" type="xs:string" minOccurs="1"
+			<xs:element name="repositoryName" type="xs:string" minOccurs="1"
 				maxOccurs="1" />
 			<xs:any namespace="##other" minOccurs="0" maxOccurs="unbounded"
 				processContents="lax" />
@@ -151,7 +159,22 @@
 		<xs:attributeGroup ref="cmis:cmisUndefinedAttribute" />
 	</xs:complexType>
 
-	<!--[Repository Services]-->
+	<xs:complexType name="cmisACLType">
+		<xs:sequence>
+			<xs:element name="ACL" type="cmis:cmisAccessControlListType"
+				minOccurs="1" maxOccurs="1" />
+			<xs:element name="exact" type="xs:boolean" 
+				minOccurs="0" maxOccurs="1"/>
+			<xs:any namespace="##other" processContents="lax" minOccurs="0"
+				maxOccurs="unbounded" />
+		</xs:sequence>
+		<xs:attributeGroup ref="cmis:cmisUndefinedAttribute" />
+	</xs:complexType>
+	
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+	<!-- [Repository Services] -->
+	
+	<!-- getRepositories Operation -->
 	<xs:element name="getRepositories">
 		<xs:complexType>
 			<xs:sequence>
@@ -311,8 +334,10 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-
-	<!--[Navigation Services]-->
+	
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+	<!-- [Navigation Services] -->
+	
 	<!-- getDescendants Operation -->
 	<xs:element name="getDescendants">
 		<xs:complexType>
@@ -479,7 +504,7 @@
 	<xs:element name="getFolderParentResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="object" type="cmism:cmisObjectInFolderType"
+				<xs:element name="object" type="cmis:cmisObjectType"
 					minOccurs="1" maxOccurs="1" />
 			</xs:sequence>
 		</xs:complexType>
@@ -502,7 +527,7 @@
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="renditionFilter" type="xs:string"
 					minOccurs="0" maxOccurs="1" nillable="true" />
-				<xs:element name="includePathSegment" type="xs:boolean"
+				<xs:element name="includeRelativePathSegment" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"
@@ -527,7 +552,7 @@
 		</xs:complexType>
 	</xs:element>
 
-	<!-- getRenditions Operation-->
+	<!-- getRenditions Operation -->
 	<xs:element name="getRenditions">
 		<xs:complexType>
 			<xs:sequence>
@@ -612,8 +637,9 @@
 		</xs:complexType>
 	</xs:element>
 
-	<!--[Object Services]-->
-
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+	<!-- [Object Services] -->
+	
 	<!-- createDocument Operation -->
 	<xs:element name="createDocument">
 		<xs:complexType>
@@ -670,6 +696,7 @@
 		</xs:complexType>
 	</xs:element>
 
+	<!-- createDocumentFromSource Operation -->
 	<xs:element name="createDocumentFromSource">
 		<xs:complexType>
 			<xs:sequence>
@@ -827,7 +854,7 @@
 		</xs:complexType>
 	</xs:element>
 
-	<!--createPolicy Operation-->
+	<!-- createPolicy Operation -->
 	<xs:element name="createPolicy">
 		<xs:complexType>
 			<xs:sequence>
@@ -877,10 +904,7 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
+	
 	<!-- getAllowableActions Operation -->
 	<xs:element name="getAllowableActions">
 		<xs:complexType>
@@ -911,10 +935,7 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
+
 	<!-- getProperties Operation -->
 	<xs:element name="getProperties">
 		<xs:complexType>
@@ -951,10 +972,7 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
+
 	<!-- getObject Operation -->
 	<xs:element name="getObject">
 		<xs:complexType>
@@ -999,11 +1017,7 @@
 		</xs:complexType>
 	</xs:element>
 
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
-	<!-- getFolderByPath Operation -->
+	<!-- getObjectByPath Operation -->
 	<xs:element name="getObjectByPath">
 		<xs:complexType>
 			<xs:sequence>
@@ -1047,10 +1061,6 @@
 		</xs:complexType>
 	</xs:element>
 
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
 	<!-- getContentStream Operation -->
 	<xs:element name="getContentStream">
 		<xs:complexType>
@@ -1062,9 +1072,9 @@
 				<xs:element name="streamId" type="xs:string" minOccurs="0"
 					maxOccurs="1" nillable="true" />
 				<xs:element name="offset" type="xs:integer" minOccurs="0"
-					maxOccurs="1" />
+					maxOccurs="1" nillable="true" />
 				<xs:element name="length" type="xs:integer" minOccurs="0"
-					maxOccurs="1" />
+					maxOccurs="1" nillable="true" />
 					
 				<xs:element name="extension" type="cmism:cmisExtensionType"
 					minOccurs="0" maxOccurs="1" nillable="true">
@@ -1087,10 +1097,7 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
+
 	<!-- updateProperties Operation -->
 	<xs:element name="updateProperties">
 		<xs:complexType>
@@ -1143,10 +1150,6 @@
 		</xs:complexType>
 	</xs:element>
 
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
 	<!-- moveObject Operation -->
 	<xs:element name="moveObject">
 		<xs:complexType>
@@ -1192,10 +1195,7 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
+
 	<!-- deleteObject Operation -->
 	<xs:element name="deleteObject">
 		<xs:complexType>
@@ -1236,10 +1236,7 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
+
 	<!-- deleteTree Operation -->
 	<xs:element name="deleteTree">
 		<xs:complexType>
@@ -1284,10 +1281,7 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
+
 	<!-- setContentStream Operation -->
 	<xs:element name="setContentStream">
 		<xs:complexType>
@@ -1338,10 +1332,7 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
+
 	<!-- deleteContentStream Operation -->
 	<xs:element name="deleteContentStream">
 		<xs:complexType>
@@ -1387,16 +1378,11 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
+	
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 	<!--[Multi-filing Services]-->
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
-	<!-- addObjectToFolder Operation-->
+
+	<!-- addObjectToFolder Operation -->
 	<xs:element name="addObjectToFolder">
 		<xs:complexType>
 			<xs:sequence>
@@ -1438,11 +1424,8 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
-	<!-- removeObjectFromFolder Operation-->
+
+	<!-- removeObjectFromFolder Operation -->
 	<xs:element name="removeObjectFromFolder">
 		<xs:complexType>
 			<xs:sequence>
@@ -1482,20 +1465,11 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
-	<!--[Discovery Services]-->
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
+	
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+	<!-- [Discovery Services] -->
+	
 	<!-- query Operation -->
-	<!--
-		This already provided in CMIS-Core <xs:element name="query"
-		type="cmis:cmisQueryType" />
-	-->
 	<xs:element name="query">
 		<xs:complexType>
 			<xs:sequence>
@@ -1540,7 +1514,7 @@
 		</xs:complexType>
 	</xs:element>
 
-	<!-- getContentChanges operation-->
+	<!-- getContentChanges operation -->
 	<xs:element name="getContentChanges">
 		<xs:complexType>
 			<xs:sequence>
@@ -1583,15 +1557,9 @@
 		</xs:complexType>
 	</xs:element>
 
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
-	<!--[Versioning Services]-->
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+	<!-- [Versioning Services] -->
+
 	<!-- checkOut Operation -->
 	<xs:element name="checkOut">
 		<xs:complexType>
@@ -1635,10 +1603,7 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
+
 	<!-- cancelCheckOut Operation -->
 	<xs:element name="cancelCheckOut">
 		<xs:complexType>
@@ -1677,10 +1642,7 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
+
 	<!-- checkIn Operation -->
 	<xs:element name="checkIn">
 		<xs:complexType>
@@ -1737,11 +1699,8 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
-	<!--getPropertiesOfLatestVersion-->
+
+	<!-- getPropertiesOfLatestVersion -->
 	<xs:element name="getPropertiesOfLatestVersion">
 		<xs:complexType>
 			<xs:sequence>
@@ -1779,10 +1738,7 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-		<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
+
 	<!-- getObjectOfLatestVersion Operation -->
 	<xs:element name="getObjectOfLatestVersion">
 		<xs:complexType>
@@ -1791,7 +1747,8 @@
 					minOccurs="1" maxOccurs="1" />
 				<xs:element name="objectId" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
-
+				<xs:element name="major" type="xs:boolean" minOccurs="0"
+					maxOccurs="1" />
 				<xs:element name="filter" type="xs:string" 
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="includeAllowableActions" type="xs:boolean"
@@ -1827,10 +1784,6 @@
 		</xs:complexType>
 	</xs:element>
 
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
 	<!-- getAllVersions Operation -->
 	<xs:element name="getAllVersions">
 		<xs:complexType>
@@ -1866,20 +1819,10 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
 
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 	<!--[Relationship Services]-->
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
+
 	<!-- getRelationships Operation -->
 	<xs:element name="getObjectRelationships">
 		<xs:complexType>
@@ -1926,16 +1869,11 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
+
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 	<!--[Policy Services]-->
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
-	<!--applyPolicy Operation-->
+
+	<!-- applyPolicy Operation -->
 	<xs:element name="applyPolicy">
 		<xs:complexType>
 			<xs:sequence>
@@ -1975,11 +1913,8 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
-	<!--removePolicy Operation-->
+
+	<!-- removePolicy Operation -->
 	<xs:element name="removePolicy">
 		<xs:complexType>
 			<xs:sequence>
@@ -2020,11 +1955,8 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
-	<!--getAppliedPolicies Operation-->
+
+	<!-- getAppliedPolicies Operation -->
 	<xs:element name="getAppliedPolicies">
 		<xs:complexType>
 			<xs:sequence>
@@ -2057,12 +1989,7 @@
 		</xs:complexType>
 	</xs:element>
 
-
-	<!--
-		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		- - - - - - - - - - - - - - - - -
-	-->
-	<!--getACL Operation-->
+	<!-- getACL Operation -->
 	<xs:element name="getACL">
 		<xs:complexType>
 			<xs:sequence>
@@ -2089,15 +2016,13 @@
 	<xs:element name="getACLResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="acl" type="cmis:cmisAccessControlListType" 
-					minOccurs="1" maxOccurs="1"/>
-				<xs:element name="exact" type="xs:boolean"
-					minOccurs="0" maxOccurs="1" nillable="true" />
+				<xs:element name="ACL" type="cmism:cmisACLType"
+					minOccurs="1" maxOccurs="1" />
 			</xs:sequence>
-		</xs:complexType>
+		</xs:complexType>	
 	</xs:element>
 	
-	<!--applyACL Operation-->
+	<!-- applyACL Operation -->
 	<xs:element name="applyACL">
 		<xs:complexType>
 			<xs:sequence>
@@ -2109,7 +2034,7 @@
 					minOccurs="0" maxOccurs="1" />
 				<xs:element name="removeACEs" type="cmis:cmisAccessControlListType"
 					minOccurs="0" maxOccurs="1" />
-				<xs:element name="propogationType" type="cmis:enumACLPropagation"
+				<xs:element name="ACLPropagation" type="cmis:enumACLPropagation"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"
@@ -2128,10 +2053,8 @@
 	<xs:element name="applyACLResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="ACL" type="cmis:cmisAccessControlListType"
+				<xs:element name="ACL" type="cmism:cmisACLType"
 					minOccurs="1" maxOccurs="1" />
-				<xs:element name="exact" type="xs:boolean" 
-					minOccurs="0" maxOccurs="1" nillable="true"/>
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
