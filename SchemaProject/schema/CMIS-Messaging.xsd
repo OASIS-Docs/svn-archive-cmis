@@ -112,14 +112,24 @@
 				minOccurs="1" maxOccurs="1"/>
 			<xs:element name="pathSegment" type="xs:string" minOccurs="0"
 				maxOccurs="1" />
-			<xs:element name="relativePathSegment" type="xs:string" minOccurs="0"
-				maxOccurs="1" />
 			<xs:any namespace="##other" processContents="lax" minOccurs="0"
 				maxOccurs="unbounded" />
 		</xs:sequence>
 		<xs:attributeGroup ref="cmis:cmisUndefinedAttribute" />		
 	</xs:complexType>
 
+	<xs:complexType name="cmisObjectParentsType">
+		<xs:sequence>
+			<xs:element name="object" type="cmis:cmisObjectType" 
+				minOccurs="1" maxOccurs="1"/>
+			<xs:element name="relativePathSegment" type="xs:string" minOccurs="0"
+				maxOccurs="1" />
+			<xs:any namespace="##other" processContents="lax" minOccurs="0"
+				maxOccurs="unbounded" />
+		</xs:sequence>
+		<xs:attributeGroup ref="cmis:cmisUndefinedAttribute" /> 
+	</xs:complexType>
+	
 	<xs:complexType name="cmisObjectInFolderListType">
 		<xs:sequence>
 			<xs:element name="objects" type="cmism:cmisObjectInFolderType"
@@ -546,7 +556,7 @@
 	<xs:element name="getObjectParentsResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="parents" type="cmism:cmisObjectInFolderType"
+				<xs:element name="parents" type="cmism:cmisObjectParentsType"
 					minOccurs="0" maxOccurs="unbounded" />
 			</xs:sequence>
 		</xs:complexType>
