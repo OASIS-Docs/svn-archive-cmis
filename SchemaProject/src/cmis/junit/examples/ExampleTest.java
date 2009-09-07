@@ -2093,7 +2093,7 @@ public class ExampleTest extends TestCase {
 
 		// write it
 		JAXBElement<FeedType> element = atomFactory.createFeed(f);
-		writeOutput("FolderChildren", element);
+		writeOutput("TypeChildren", element);
 	}
 
 	public void test20Acl() {
@@ -2207,12 +2207,12 @@ public class ExampleTest extends TestCase {
 		e = newTypeDefinitionType("security-policy",
 				EnumBaseObjectTypeIds.CMIS_POLICY, false);
 		element = atomFactory.createEntry(e);
-		writeOutput("TypeRelationshipWithout", element);
+		writeOutput("TypePolicyWithout", element);
 
 		e = newTypeDefinitionType("security-policy",
 				EnumBaseObjectTypeIds.CMIS_POLICY, true);
 		element = atomFactory.createEntry(e);
-		writeOutput("TypeRelationshipWith", element);
+		writeOutput("TypePolicyWith", element);
 	}
 
 	public void test50EX_ATOMHEIRARCHY() {
