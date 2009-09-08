@@ -1,106 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
     <S:Body>
-        <getObjectRelationshipsResponse
-            xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
-            <objects>
-                <objects>
-                    <ns2:properties>
-                        <ns2:propertyId
-                            localName="example-prop:objectId" propertyDefinitionId="cmis:objectId">
-                            <ns2:value>rel-id-1111</ns2:value>
-                        </ns2:propertyId>
-                        <ns2:propertyId
+        <ns2:getObjectRelationshipsResponse
+            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:objects>
+                <ns2:objects>
+                    <properties>
+                        <propertyId localName="example-prop:objectId" propertyDefinitionId="cmis:objectId">
+                            <value>rel-id-1111</value>
+                        </propertyId>
+                        <propertyId
                             localName="example-prop:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
-                            <ns2:value>example:Relationship1</ns2:value>
-                        </ns2:propertyId>
-                        <ns2:propertyId
-                            localName="example-prop:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
-                            <ns2:value>cmis:relationship</ns2:value>
-                        </ns2:propertyId>
-                        <ns2:propertyString
-                            localName="example-prop:name" propertyDefinitionId="cmis:name">
-                            <ns2:value>CMIS Example Relationship 1</ns2:value>
-                        </ns2:propertyString>
-                        <ns2:propertyString
+                            <value>example:Relationship1</value>
+                        </propertyId>
+                        <propertyId localName="example-prop:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                            <value>cmis:relationship</value>
+                        </propertyId>
+                        <propertyString localName="example-prop:name" propertyDefinitionId="cmis:name">
+                            <value>CMIS Example Relationship 1</value>
+                        </propertyString>
+                        <propertyString
                             localName="example-prop:createdBy" propertyDefinitionId="cmis:createdBy">
-                            <ns2:value>Florian Müller</ns2:value>
-                        </ns2:propertyString>
-                        <ns2:propertyDateTime
+                            <value>Florian Müller</value>
+                        </propertyString>
+                        <propertyDateTime
                             localName="example-prop:creationDate" propertyDefinitionId="cmis:creationDate">
-                            <ns2:value>2009-08-25T11:03:31+01:00</ns2:value>
-                        </ns2:propertyDateTime>
-                        <ns2:propertyString
+                            <value>2009-08-25T11:03:31+01:00</value>
+                        </propertyDateTime>
+                        <propertyString
                             localName="example-prop:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
-                            <ns2:value>Florian Müller</ns2:value>
-                        </ns2:propertyString>
-                        <ns2:propertyDateTime
+                            <value>Florian Müller</value>
+                        </propertyString>
+                        <propertyDateTime
                             localName="example-prop:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                            <ns2:value>2009-08-25T11:03:31+01:00</ns2:value>
-                        </ns2:propertyDateTime>
-                        <ns2:propertyId localName="example-prop:source" propertyDefinitionId="cmis:sourceId">
-                            <ns2:value>doc-id-1111</ns2:value>
-                        </ns2:propertyId>
-                        <ns2:propertyId localName="example-prop:target" propertyDefinitionId="cmis:targetId">
-                            <ns2:value>doc-id-2222</ns2:value>
-                        </ns2:propertyId>
-                        <ns2:propertyString
+                            <value>2009-08-25T11:03:31+01:00</value>
+                        </propertyDateTime>
+                        <propertyId localName="example-prop:source" propertyDefinitionId="cmis:sourceId">
+                            <value>doc-id-1111</value>
+                        </propertyId>
+                        <propertyId localName="example-prop:target" propertyDefinitionId="cmis:targetId">
+                            <value>doc-id-2222</value>
+                        </propertyId>
+                        <propertyString
                             displayName="A relationship example property"
                             localName="rel_prop1" propertyDefinitionId="example:RelProperty1">
-                            <ns2:value>green relationship</ns2:value>
-                        </ns2:propertyString>
-                    </ns2:properties>
-                </objects>
-                <objects>
-                    <ns2:properties>
-                        <ns2:propertyId
-                            localName="example-prop:objectId" propertyDefinitionId="cmis:objectId">
-                            <ns2:value>rel-id-2222</ns2:value>
-                        </ns2:propertyId>
-                        <ns2:propertyId
+                            <value>green relationship</value>
+                        </propertyString>
+                    </properties>
+                </ns2:objects>
+                <ns2:objects>
+                    <properties>
+                        <propertyId localName="example-prop:objectId" propertyDefinitionId="cmis:objectId">
+                            <value>rel-id-2222</value>
+                        </propertyId>
+                        <propertyId
                             localName="example-prop:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
-                            <ns2:value>example:Relationship1</ns2:value>
-                        </ns2:propertyId>
-                        <ns2:propertyId
-                            localName="example-prop:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
-                            <ns2:value>cmis:relationship</ns2:value>
-                        </ns2:propertyId>
-                        <ns2:propertyString
-                            localName="example-prop:name" propertyDefinitionId="cmis:name">
-                            <ns2:value>CMIS Example Relationship 2</ns2:value>
-                        </ns2:propertyString>
-                        <ns2:propertyString
+                            <value>example:Relationship1</value>
+                        </propertyId>
+                        <propertyId localName="example-prop:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                            <value>cmis:relationship</value>
+                        </propertyId>
+                        <propertyString localName="example-prop:name" propertyDefinitionId="cmis:name">
+                            <value>CMIS Example Relationship 2</value>
+                        </propertyString>
+                        <propertyString
                             localName="example-prop:createdBy" propertyDefinitionId="cmis:createdBy">
-                            <ns2:value>Florian Müller</ns2:value>
-                        </ns2:propertyString>
-                        <ns2:propertyDateTime
+                            <value>Florian Müller</value>
+                        </propertyString>
+                        <propertyDateTime
                             localName="example-prop:creationDate" propertyDefinitionId="cmis:creationDate">
-                            <ns2:value>2009-08-25T11:05:34+01:00</ns2:value>
-                        </ns2:propertyDateTime>
-                        <ns2:propertyString
+                            <value>2009-08-25T11:05:34+01:00</value>
+                        </propertyDateTime>
+                        <propertyString
                             localName="example-prop:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
-                            <ns2:value>Florian Müller</ns2:value>
-                        </ns2:propertyString>
-                        <ns2:propertyDateTime
+                            <value>Florian Müller</value>
+                        </propertyString>
+                        <propertyDateTime
                             localName="example-prop:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                            <ns2:value>2009-08-25T11:05:34+01:00</ns2:value>
-                        </ns2:propertyDateTime>
-                        <ns2:propertyId localName="example-prop:source" propertyDefinitionId="cmis:sourceId">
-                            <ns2:value>doc-id-1111</ns2:value>
-                        </ns2:propertyId>
-                        <ns2:propertyId localName="example-prop:target" propertyDefinitionId="cmis:targetId">
-                            <ns2:value>doc-id-3333</ns2:value>
-                        </ns2:propertyId>
-                        <ns2:propertyString
+                            <value>2009-08-25T11:05:34+01:00</value>
+                        </propertyDateTime>
+                        <propertyId localName="example-prop:source" propertyDefinitionId="cmis:sourceId">
+                            <value>doc-id-1111</value>
+                        </propertyId>
+                        <propertyId localName="example-prop:target" propertyDefinitionId="cmis:targetId">
+                            <value>doc-id-3333</value>
+                        </propertyId>
+                        <propertyString
                             displayName="A relationship example property"
                             localName="rel_prop1" propertyDefinitionId="example:RelProperty1">
-                            <ns2:value>red relationship</ns2:value>
-                        </ns2:propertyString>
-                    </ns2:properties>
-                </objects>
-                <hasMoreItems>false</hasMoreItems>
-                <numItems>2</numItems>
-            </objects>
-        </getObjectRelationshipsResponse>
+                            <value>red relationship</value>
+                        </propertyString>
+                    </properties>
+                </ns2:objects>
+                <ns2:hasMoreItems>false</ns2:hasMoreItems>
+                <ns2:numItems>2</ns2:numItems>
+            </ns2:objects>
+        </ns2:getObjectRelationshipsResponse>
     </S:Body>
 </S:Envelope>

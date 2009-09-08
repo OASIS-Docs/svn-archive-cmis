@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
     <S:Body>
-        <checkIn
-            xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
-            <repositoryId>repid1</repositoryId>
-            <documentId>doc-id-1111</documentId>
-            <major>true</major>
-            <properties>
-                <ns2:propertyString propertyDefinitionId="cmis:name">
-                    <ns2:value>CMIS Example Document</ns2:value>
-                </ns2:propertyString>
-                <ns2:propertyString propertyDefinitionId="example:Property1">
-                    <ns2:value>I'm a string value</ns2:value>
-                </ns2:propertyString>
-                <ns2:propertyInteger propertyDefinitionId="example:Property2">
-                    <ns2:value>42</ns2:value>
-                </ns2:propertyInteger>
-            </properties>
-            <contentStream>
-                <length>16</length>
-                <mimeType>text/plain</mimeType>
-                <filename>example.txt</filename>
-                <stream>
+        <ns2:checkIn
+            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:repositoryId>repid1</ns2:repositoryId>
+            <ns2:documentId>doc-id-1111</ns2:documentId>
+            <ns2:major>true</ns2:major>
+            <ns2:properties>
+                <propertyString propertyDefinitionId="cmis:name">
+                    <value>CMIS Example Document</value>
+                </propertyString>
+                <propertyString propertyDefinitionId="example:Property1">
+                    <value>I'm a string value</value>
+                </propertyString>
+                <propertyInteger propertyDefinitionId="example:Property2">
+                    <value>42</value>
+                </propertyInteger>
+            </ns2:properties>
+            <ns2:contentStream>
+                <ns2:length>16</ns2:length>
+                <ns2:mimeType>text/plain</ns2:mimeType>
+                <ns2:filename>example.txt</ns2:filename>
+                <ns2:stream>
                     <xop:Include
-                        href="cid:4ad2ab8d-1125-4448-8d23-33dde0785219@example.jaxws.sun.com" xmlns:xop="http://www.w3.org/2004/08/xop/include"/>
-                </stream>
-            </contentStream>
-            <checkinComment>Major update</checkinComment>
-        </checkIn>
+                        href="cid:388e3970-787b-4407-9aa0-e61580aaff6c@example.jaxws.sun.com" xmlns:xop="http://www.w3.org/2004/08/xop/include"/>
+                </ns2:stream>
+            </ns2:contentStream>
+            <ns2:checkinComment>Major update</ns2:checkinComment>
+        </ns2:checkIn>
     </S:Body>
 </S:Envelope>

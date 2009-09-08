@@ -5,13 +5,12 @@
             <faultcode>S:Server</faultcode>
             <faultstring>Object obj-id-1234 not found!</faultstring>
             <detail>
-                <cmisFault:cmisFault
-                    xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/"
-                    xmlns:cmisFault="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
-                    <type>objectNotFound</type>
-                    <code>562</code>
-                    <message>Object obj-id-1234 not found!</message>
-                </cmisFault:cmisFault>
+                <ns2:cmisFault
+                    xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+                    <ns2:type>objectNotFound</ns2:type>
+                    <ns2:code>562</ns2:code>
+                    <ns2:message>Object obj-id-1234 not found!</ns2:message>
+                </ns2:cmisFault>
             </detail>
         </S:Fault>
     </S:Body>

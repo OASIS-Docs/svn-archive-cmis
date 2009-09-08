@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
     <S:Body>
-        <getObjectRelationships
-            xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
-            <repositoryId>repid1</repositoryId>
-            <objectId>doc-id-1111</objectId>
-            <includeSubRelationshipTypes>true</includeSubRelationshipTypes>
-            <relationshipDirection>source</relationshipDirection>
-            <includeAllowableActions>false</includeAllowableActions>
-        </getObjectRelationships>
+        <ns2:getObjectRelationships
+            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:repositoryId>repid1</ns2:repositoryId>
+            <ns2:objectId>doc-id-1111</ns2:objectId>
+            <ns2:includeSubRelationshipTypes>true</ns2:includeSubRelationshipTypes>
+            <ns2:relationshipDirection>source</ns2:relationshipDirection>
+            <ns2:includeAllowableActions>false</ns2:includeAllowableActions>
+        </ns2:getObjectRelationships>
     </S:Body>
 </S:Envelope>

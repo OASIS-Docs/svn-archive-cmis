@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
     <S:Body>
-        <cancelCheckOut
-            xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
-            <repositoryId>repid1</repositoryId>
-            <documentId>doc-id-1111</documentId>
-        </cancelCheckOut>
+        <ns2:cancelCheckOut
+            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:repositoryId>repid1</ns2:repositoryId>
+            <ns2:documentId>doc-id-1111</ns2:documentId>
+        </ns2:cancelCheckOut>
     </S:Body>
 </S:Envelope>
