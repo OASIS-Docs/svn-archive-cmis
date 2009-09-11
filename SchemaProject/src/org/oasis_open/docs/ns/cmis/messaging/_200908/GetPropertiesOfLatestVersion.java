@@ -24,7 +24,6 @@ import javax.xml.bind.annotation.XmlType;
  *         &lt;element name="objectId" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *         &lt;element name="major" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="filter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
- *         &lt;element name="includeAllowableActions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="extension" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisExtensionType" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
@@ -40,7 +39,6 @@ import javax.xml.bind.annotation.XmlType;
     "objectId",
     "major",
     "filter",
-    "includeAllowableActions",
     "extension"
 })
 @XmlRootElement(name = "getPropertiesOfLatestVersion")
@@ -53,8 +51,6 @@ public class GetPropertiesOfLatestVersion {
     protected Boolean major;
     @XmlElementRef(name = "filter", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<String> filter;
-    @XmlElementRef(name = "includeAllowableActions", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
-    protected JAXBElement<Boolean> includeAllowableActions;
     @XmlElementRef(name = "extension", namespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", type = JAXBElement.class)
     protected JAXBElement<CmisExtensionType> extension;
 
@@ -152,30 +148,6 @@ public class GetPropertiesOfLatestVersion {
      */
     public void setFilter(JAXBElement<String> value) {
         this.filter = ((JAXBElement<String> ) value);
-    }
-
-    /**
-     * Gets the value of the includeAllowableActions property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
-     *     
-     */
-    public JAXBElement<Boolean> getIncludeAllowableActions() {
-        return includeAllowableActions;
-    }
-
-    /**
-     * Sets the value of the includeAllowableActions property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link JAXBElement }{@code <}{@link Boolean }{@code >}
-     *     
-     */
-    public void setIncludeAllowableActions(JAXBElement<Boolean> value) {
-        this.includeAllowableActions = ((JAXBElement<Boolean> ) value);
     }
 
     /**

@@ -1,6 +1,6 @@
 POST /Query HTTP/1.1
 Host: example.org
-Content-Length: 805
+Content-Length: 746
 Content-Type: application/cmisquery+xml
 
 
@@ -10,7 +10,6 @@ Content-Type: application/cmisquery+xml
     <cmis:searchAllVersions>true</cmis:searchAllVersions>
     <cmis:includeAllowableActions>false</cmis:includeAllowableActions>
     <cmis:includeRelationships>none</cmis:includeRelationships>
-    <cmis:includeRenditions>false</cmis:includeRenditions>
     <cmis:renditionFilter>*</cmis:renditionFilter>
     <cmis:maxItems>50</cmis:maxItems>
     <cmis:skipCount>0</cmis:skipCount>

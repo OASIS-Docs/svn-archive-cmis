@@ -31,7 +31,6 @@ import org.w3c.dom.Element;
  *         &lt;element name="searchAllVersions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="includeAllowableActions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="includeRelationships" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}enumIncludeRelationships" minOccurs="0"/>
- *         &lt;element name="includeRenditions" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/>
  *         &lt;element name="renditionFilter" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;element name="maxItems" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
  *         &lt;element name="skipCount" type="{http://www.w3.org/2001/XMLSchema}integer" minOccurs="0"/>
@@ -52,7 +51,6 @@ import org.w3c.dom.Element;
     "searchAllVersions",
     "includeAllowableActions",
     "includeRelationships",
-    "includeRenditions",
     "renditionFilter",
     "maxItems",
     "skipCount",
@@ -66,7 +64,6 @@ public class CmisQueryType {
     protected Boolean searchAllVersions;
     protected Boolean includeAllowableActions;
     protected EnumIncludeRelationships includeRelationships;
-    protected Boolean includeRenditions;
     protected String renditionFilter;
     protected BigInteger maxItems;
     protected BigInteger skipCount;
@@ -193,30 +190,6 @@ public class CmisQueryType {
      */
     public void setIncludeRelationships(EnumIncludeRelationships value) {
         this.includeRelationships = value;
-    }
-
-    /**
-     * Gets the value of the includeRenditions property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link Boolean }
-     *     
-     */
-    public Boolean isIncludeRenditions() {
-        return includeRenditions;
-    }
-
-    /**
-     * Sets the value of the includeRenditions property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link Boolean }
-     *     
-     */
-    public void setIncludeRenditions(Boolean value) {
-        this.includeRenditions = value;
     }
 
     /**

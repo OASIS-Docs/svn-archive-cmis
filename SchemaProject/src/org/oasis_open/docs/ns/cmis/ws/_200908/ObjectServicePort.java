@@ -288,32 +288,26 @@ public interface ObjectServicePort {
     /**
      * 
      * @param extension
-     * @param allowableActions
      * @param objectId
-     * @param properties
-     * @param includeAllowableActions
      * @param repositoryId
      * @param filter
+     * @return
+     *     returns org.oasis_open.docs.ns.cmis.core._200908.CmisPropertiesType
      * @throws CmisException
      */
     @WebMethod
+    @WebResult(name = "properties", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
     @RequestWrapper(localName = "getProperties", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.GetProperties")
     @ResponseWrapper(localName = "getPropertiesResponse", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.GetPropertiesResponse")
-    public void getProperties(
+    public CmisPropertiesType getProperties(
         @WebParam(name = "repositoryId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String repositoryId,
         @WebParam(name = "objectId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String objectId,
         @WebParam(name = "filter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String filter,
-        @WebParam(name = "includeAllowableActions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        Boolean includeAllowableActions,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        CmisExtensionType extension,
-        @WebParam(name = "properties", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
-        Holder<CmisPropertiesType> properties,
-        @WebParam(name = "allowableActions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
-        Holder<CmisAllowableActionsType> allowableActions)
+        CmisExtensionType extension)
         throws CmisException
     ;
 

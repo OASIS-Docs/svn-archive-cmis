@@ -15,8 +15,8 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumIncludeRelationships;
 import org.oasis_open.docs.ns.cmis.messaging._200908.CmisExtensionType;
 import org.oasis_open.docs.ns.cmis.messaging._200908.CmisObjectInFolderContainerType;
 import org.oasis_open.docs.ns.cmis.messaging._200908.CmisObjectInFolderListType;
-import org.oasis_open.docs.ns.cmis.messaging._200908.CmisObjectInFolderType;
 import org.oasis_open.docs.ns.cmis.messaging._200908.CmisObjectListType;
+import org.oasis_open.docs.ns.cmis.messaging._200908.CmisObjectParentsType;
 
 
 /**
@@ -199,14 +199,14 @@ public interface NavigationServicePort {
      * @param filter
      * @param includeRelativePathSegment
      * @return
-     *     returns java.util.List<org.oasis_open.docs.ns.cmis.messaging._200908.CmisObjectInFolderType>
+     *     returns java.util.List<org.oasis_open.docs.ns.cmis.messaging._200908.CmisObjectParentsType>
      * @throws CmisException
      */
     @WebMethod
     @WebResult(name = "parents", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
     @RequestWrapper(localName = "getObjectParents", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.GetObjectParents")
     @ResponseWrapper(localName = "getObjectParentsResponse", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", className = "org.oasis_open.docs.ns.cmis.messaging._200908.GetObjectParentsResponse")
-    public List<CmisObjectInFolderType> getObjectParents(
+    public List<CmisObjectParentsType> getObjectParents(
         @WebParam(name = "repositoryId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String repositoryId,
         @WebParam(name = "objectId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")

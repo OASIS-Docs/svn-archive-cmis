@@ -1,4 +1,4 @@
-POST /relationships/source/2a57f3f3-606e-4cf1-95d2-64471659170d HTTP/1.1
+POST /relationships/source/4034b10f-54b5-40c0-849b-3c58a878a8c5 HTTP/1.1
 Host: example.org
 Content-Length: 1432
 Content-Type: application/atom+xml;type=entry
@@ -9,20 +9,20 @@ Content-Type: application/atom+xml;type=entry
     <atom:author>
         <atom:name>Al Brown</atom:name>
     </atom:author>
-    <atom:content src="http://cmisexample.oasis-open.org/rep1/589142e8-5373-4005-b22e-d486e49d5fa5"/>
-    <atom:id>urn:uuid:589142e8-5373-4005-b22e-d486e49d5fa5</atom:id>
+    <atom:content src="http://cmisexample.oasis-open.org/rep1/fd26306f-c5ce-4eec-be53-f07bdf5753a2"/>
+    <atom:id>urn:uuid:fd26306f-c5ce-4eec-be53-f07bdf5753a2</atom:id>
     <atom:title type="text">New Relationship</atom:title>
-    <atom:updated>2009-09-04T10:02:56.312-07:00</atom:updated>
+    <atom:updated>2009-09-10T22:20:44.625-07:00</atom:updated>
     <cmisra:object>
         <cmis:properties>
             <cmis:propertyId localName="rep-cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
                 <cmis:value>customerRelationships</cmis:value>
             </cmis:propertyId>
             <cmis:propertyId localName="rep-cmis:sourceId" propertyDefinitionId="cmis:sourceId">
-                <cmis:value>2a57f3f3-606e-4cf1-95d2-64471659170d</cmis:value>
+                <cmis:value>4034b10f-54b5-40c0-849b-3c58a878a8c5</cmis:value>
             </cmis:propertyId>
             <cmis:propertyId localName="rep-cmis:targetId" propertyDefinitionId="cmis:targetId">
-                <cmis:value>783b541c-4986-40a7-bee7-f7c4dd512439</cmis:value>
+                <cmis:value>01a86ed2-9279-49a5-a284-bef1d3de2a3d</cmis:value>
             </cmis:propertyId>
         </cmis:properties>
     </cmisra:object>

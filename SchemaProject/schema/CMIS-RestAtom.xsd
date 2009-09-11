@@ -24,7 +24,17 @@
 		should be a member of enumRepositoryRelationship. However, it can be
 		extended, so not constrained.
 	-->
-	<xs:attribute name="id" type="xs:string" />
+	
+	<xs:attribute name="id" type="xs:string">
+		<xs:annotation>
+			<xs:documentation>
+				This attribute MAY be used on XML elements that refer to a CMIS resources.  Examples are:
+				- atom:link
+				- cmis:type
+			</xs:documentation>
+		</xs:annotation>
+	</xs:attribute>
+	
 	<xs:attribute name="renditionKind" type="xs:string">
 		<xs:annotation>
 			<xs:documentation>

@@ -28,7 +28,6 @@ import org.w3c.dom.Element;
  *       &lt;sequence>
  *         &lt;element name="object" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisObjectType"/>
  *         &lt;element name="pathSegment" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
- *         &lt;element name="relativePathSegment" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         &lt;any/>
  *       &lt;/sequence>
  *       &lt;attGroup ref="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisUndefinedAttribute"/>
@@ -43,7 +42,6 @@ import org.w3c.dom.Element;
 @XmlType(name = "cmisObjectInFolderType", propOrder = {
     "object",
     "pathSegment",
-    "relativePathSegment",
     "any"
 })
 public class CmisObjectInFolderType {
@@ -51,7 +49,6 @@ public class CmisObjectInFolderType {
     @XmlElement(required = true)
     protected CmisObjectType object;
     protected String pathSegment;
-    protected String relativePathSegment;
     @XmlAnyElement(lax = true)
     protected List<Object> any;
     @XmlAnyAttribute
@@ -103,30 +100,6 @@ public class CmisObjectInFolderType {
      */
     public void setPathSegment(String value) {
         this.pathSegment = value;
-    }
-
-    /**
-     * Gets the value of the relativePathSegment property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
-     */
-    public String getRelativePathSegment() {
-        return relativePathSegment;
-    }
-
-    /**
-     * Sets the value of the relativePathSegment property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
-     */
-    public void setRelativePathSegment(String value) {
-        this.relativePathSegment = value;
     }
 
     /**

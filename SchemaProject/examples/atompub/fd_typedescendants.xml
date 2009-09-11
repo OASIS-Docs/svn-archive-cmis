@@ -6,8 +6,8 @@
         <atom:uri>http://www.ibm.com/</atom:uri>
         <atom:email>albertcbrown@us.ibm.com</atom:email>
     </atom:author>
-    <atom:updated>2009-09-04T10:02:56.968-07:00</atom:updated>
-    <atom:id>urn:uuid:ff021a76-d7db-4d52-a9b2-027285f2432d</atom:id>
+    <atom:updated>2009-09-10T22:20:45.375-07:00</atom:updated>
+    <atom:id>urn:uuid:30e4b6d0-32c9-46c1-8fb2-6d65e63939e0</atom:id>
     <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1//3"/>
     <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1//service"/>
     <atom:link type="application/atom+xml;type=entry" rel="via" href="http://cmisexample.oasis-open.org/rep1/"/>
@@ -27,12 +27,12 @@
         <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/type/cmis:document/parent"/>
         <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/cmis:document/children/flat"/>
         <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/cmis:document/children/tree"/>
-        <atom:published>2009-09-04T10:02:56.968-07:00</atom:published>
+        <atom:published>2009-09-10T22:20:45.375-07:00</atom:published>
         <atom:summary type="html">HTML summary of Type Definition  cmis:document</atom:summary>
         <atom:title type="text">Type Definition - cmis:document</atom:title>
-        <atom:updated>2009-09-04T10:02:56.984-07:00</atom:updated>
-        <app:edited>2009-09-04T10:02:56.984-07:00</app:edited>
-        <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeDocumentDefinitionType">
+        <atom:updated>2009-09-10T22:20:45.390-07:00</atom:updated>
+        <app:edited>2009-09-10T22:20:45.390-07:00</app:edited>
+        <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeDocumentDefinitionType" cmisra:id="cmis:document">
             <cmis:id>dtcmis:document</cmis:id>
             <cmis:localName>myrepname-cmis:document</cmis:localName>
             <cmis:localNamespace xsi:nil="true"/>
@@ -58,8 +58,8 @@
                 <atom:uri>http://www.ibm.com/</atom:uri>
                 <atom:email>albertcbrown@us.ibm.com</atom:email>
             </atom:author>
-            <atom:updated>2009-09-04T10:02:56.984-07:00</atom:updated>
-            <atom:id>urn:uuid:9e09bc7d-0330-4520-ba7d-b5b8552ad322</atom:id>
+            <atom:updated>2009-09-10T22:20:45.390-07:00</atom:updated>
+            <atom:id>urn:uuid:d1e95c99-83bf-4ecf-b284-f0c24816ef30</atom:id>
             <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1/cmis:document/3"/>
             <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1//service"/>
             <atom:link type="application/atom+xml;type=entry" rel="via" href="http://cmisexample.oasis-open.org/rep1/cmis:document"/>
@@ -80,12 +80,12 @@
                 <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/type/invoice-document/parent"/>
                 <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/invoice-document/children/flat"/>
                 <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/invoice-document/children/tree"/>
-                <atom:published>2009-09-04T10:02:56.984-07:00</atom:published>
+                <atom:published>2009-09-10T22:20:45.390-07:00</atom:published>
                 <atom:summary type="html">HTML summary of Type Definition  invoice-document</atom:summary>
                 <atom:title type="text">Type Definition - invoice-document</atom:title>
-                <atom:updated>2009-09-04T10:02:56.984-07:00</atom:updated>
-                <app:edited>2009-09-04T10:02:56.984-07:00</app:edited>
-                <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeDocumentDefinitionType">
+                <atom:updated>2009-09-10T22:20:45.390-07:00</atom:updated>
+                <app:edited>2009-09-10T22:20:45.390-07:00</app:edited>
+                <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeDocumentDefinitionType" cmisra:id="invoice-document">
                     <cmis:id>dtinvoice-document</cmis:id>
                     <cmis:localName>myrepname-invoice-document</cmis:localName>
                     <cmis:localNamespace xsi:nil="true"/>
@@ -121,12 +121,12 @@
         <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/type/cmis:folder/parent"/>
         <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/cmis:folder/children/flat"/>
         <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/cmis:folder/children/tree"/>
-        <atom:published>2009-09-04T10:02:56.984-07:00</atom:published>
+        <atom:published>2009-09-10T22:20:45.390-07:00</atom:published>
         <atom:summary type="html">HTML summary of Type Definition  cmis:folder</atom:summary>
         <atom:title type="text">Type Definition - cmis:folder</atom:title>
-        <atom:updated>2009-09-04T10:02:56.984-07:00</atom:updated>
-        <app:edited>2009-09-04T10:02:56.984-07:00</app:edited>
-        <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeFolderDefinitionType">
+        <atom:updated>2009-09-10T22:20:45.390-07:00</atom:updated>
+        <app:edited>2009-09-10T22:20:45.390-07:00</app:edited>
+        <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeFolderDefinitionType" cmisra:id="cmis:folder">
             <cmis:id>dtcmis:folder</cmis:id>
             <cmis:localName>myrepname-cmis:folder</cmis:localName>
             <cmis:localNamespace xsi:nil="true"/>
@@ -150,8 +150,8 @@
                 <atom:uri>http://www.ibm.com/</atom:uri>
                 <atom:email>albertcbrown@us.ibm.com</atom:email>
             </atom:author>
-            <atom:updated>2009-09-04T10:02:56.984-07:00</atom:updated>
-            <atom:id>urn:uuid:3d5b37c6-b643-41be-b5c3-a2d5b5b4a112</atom:id>
+            <atom:updated>2009-09-10T22:20:45.390-07:00</atom:updated>
+            <atom:id>urn:uuid:fd9d3641-936a-4c89-bb95-ab8dc3fceac1</atom:id>
             <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1/cmis:folder/3"/>
             <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1//service"/>
             <atom:link type="application/atom+xml;type=entry" rel="via" href="http://cmisexample.oasis-open.org/rep1/cmis:folder"/>
@@ -172,12 +172,12 @@
                 <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/type/customer-folder/parent"/>
                 <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/customer-folder/children/flat"/>
                 <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/customer-folder/children/tree"/>
-                <atom:published>2009-09-04T10:02:56.984-07:00</atom:published>
+                <atom:published>2009-09-10T22:20:45.390-07:00</atom:published>
                 <atom:summary type="html">HTML summary of Type Definition  customer-folder</atom:summary>
                 <atom:title type="text">Type Definition - customer-folder</atom:title>
-                <atom:updated>2009-09-04T10:02:57.000-07:00</atom:updated>
-                <app:edited>2009-09-04T10:02:57.000-07:00</app:edited>
-                <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeFolderDefinitionType">
+                <atom:updated>2009-09-10T22:20:45.390-07:00</atom:updated>
+                <app:edited>2009-09-10T22:20:45.390-07:00</app:edited>
+                <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeFolderDefinitionType" cmisra:id="customer-folder">
                     <cmis:id>dtcustomer-folder</cmis:id>
                     <cmis:localName>myrepname-customer-folder</cmis:localName>
                     <cmis:localNamespace xsi:nil="true"/>
@@ -211,12 +211,12 @@
         <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/type/cmis:relationship/parent"/>
         <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/cmis:relationship/children/flat"/>
         <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/cmis:relationship/children/tree"/>
-        <atom:published>2009-09-04T10:02:57.000-07:00</atom:published>
+        <atom:published>2009-09-10T22:20:45.390-07:00</atom:published>
         <atom:summary type="html">HTML summary of Type Definition  cmis:relationship</atom:summary>
         <atom:title type="text">Type Definition - cmis:relationship</atom:title>
-        <atom:updated>2009-09-04T10:02:57.000-07:00</atom:updated>
-        <app:edited>2009-09-04T10:02:57.000-07:00</app:edited>
-        <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeRelationshipDefinitionType">
+        <atom:updated>2009-09-10T22:20:45.390-07:00</atom:updated>
+        <app:edited>2009-09-10T22:20:45.406-07:00</app:edited>
+        <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeRelationshipDefinitionType" cmisra:id="cmis:relationship">
             <cmis:id>dtcmis:relationship</cmis:id>
             <cmis:localName>myrepname-cmis:relationship</cmis:localName>
             <cmis:localNamespace xsi:nil="true"/>
@@ -243,8 +243,8 @@
                 <atom:uri>http://www.ibm.com/</atom:uri>
                 <atom:email>albertcbrown@us.ibm.com</atom:email>
             </atom:author>
-            <atom:updated>2009-09-04T10:02:57.000-07:00</atom:updated>
-            <atom:id>urn:uuid:499ef612-c853-40c8-a4eb-2aba4033dba7</atom:id>
+            <atom:updated>2009-09-10T22:20:45.406-07:00</atom:updated>
+            <atom:id>urn:uuid:7a033f44-73b4-41dc-86e0-ef616356c264</atom:id>
             <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1/cmis:relationship/3"/>
             <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1//service"/>
             <atom:link type="application/atom+xml;type=entry" rel="via" href="http://cmisexample.oasis-open.org/rep1/cmis:relationship"/>
@@ -265,12 +265,12 @@
                 <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/type/customer-relationship/parent"/>
                 <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/customer-relationship/children/flat"/>
                 <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/customer-relationship/children/tree"/>
-                <atom:published>2009-09-04T10:02:57.000-07:00</atom:published>
+                <atom:published>2009-09-10T22:20:45.406-07:00</atom:published>
                 <atom:summary type="html">HTML summary of Type Definition  customer-relationship</atom:summary>
                 <atom:title type="text">Type Definition - customer-relationship</atom:title>
-                <atom:updated>2009-09-04T10:02:57.000-07:00</atom:updated>
-                <app:edited>2009-09-04T10:02:57.000-07:00</app:edited>
-                <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeRelationshipDefinitionType">
+                <atom:updated>2009-09-10T22:20:45.406-07:00</atom:updated>
+                <app:edited>2009-09-10T22:20:45.406-07:00</app:edited>
+                <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeRelationshipDefinitionType" cmisra:id="customer-relationship">
                     <cmis:id>dtcustomer-relationship</cmis:id>
                     <cmis:localName>myrepname-customer-relationship</cmis:localName>
                     <cmis:localNamespace xsi:nil="true"/>
@@ -307,12 +307,12 @@
         <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/type/cmis:policy/parent"/>
         <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/cmis:policy/children/flat"/>
         <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/cmis:policy/children/tree"/>
-        <atom:published>2009-09-04T10:02:57.000-07:00</atom:published>
+        <atom:published>2009-09-10T22:20:45.406-07:00</atom:published>
         <atom:summary type="html">HTML summary of Type Definition  cmis:policy</atom:summary>
         <atom:title type="text">Type Definition - cmis:policy</atom:title>
-        <atom:updated>2009-09-04T10:02:57.000-07:00</atom:updated>
-        <app:edited>2009-09-04T10:02:57.015-07:00</app:edited>
-        <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypePolicyDefinitionType">
+        <atom:updated>2009-09-10T22:20:45.406-07:00</atom:updated>
+        <app:edited>2009-09-10T22:20:45.406-07:00</app:edited>
+        <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypePolicyDefinitionType" cmisra:id="cmis:policy">
             <cmis:id>dtcmis:policy</cmis:id>
             <cmis:localName>myrepname-cmis:policy</cmis:localName>
             <cmis:localNamespace xsi:nil="true"/>

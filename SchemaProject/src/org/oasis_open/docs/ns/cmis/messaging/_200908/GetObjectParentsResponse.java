@@ -19,7 +19,7 @@ import javax.xml.bind.annotation.XmlType;
  *   &lt;complexContent>
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
- *         &lt;element name="parents" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisObjectInFolderType" maxOccurs="unbounded" minOccurs="0"/>
+ *         &lt;element name="parents" type="{http://docs.oasis-open.org/ns/cmis/messaging/200908/}cmisObjectParentsType" maxOccurs="unbounded" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
  *   &lt;/complexContent>
@@ -35,7 +35,7 @@ import javax.xml.bind.annotation.XmlType;
 @XmlRootElement(name = "getObjectParentsResponse")
 public class GetObjectParentsResponse {
 
-    protected List<CmisObjectInFolderType> parents;
+    protected List<CmisObjectParentsType> parents;
 
     /**
      * Gets the value of the parents property.
@@ -55,13 +55,13 @@ public class GetObjectParentsResponse {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link CmisObjectInFolderType }
+     * {@link CmisObjectParentsType }
      * 
      * 
      */
-    public List<CmisObjectInFolderType> getParents() {
+    public List<CmisObjectParentsType> getParents() {
         if (parents == null) {
-            parents = new ArrayList<CmisObjectInFolderType>();
+            parents = new ArrayList<CmisObjectParentsType>();
         }
         return this.parents;
     }

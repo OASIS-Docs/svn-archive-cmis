@@ -108,7 +108,7 @@ public class ExampleTest extends TestCase {
 	}
 
 	private static enum httpStatus {
-		S201("201 Created"), S200("Ok");
+		S201("201 Created"), S200("200 Ok");
 
 		private final String code;
 
@@ -384,7 +384,6 @@ public class ExampleTest extends TestCase {
 
 		cqt.setIncludeAllowableActions(false);
 		cqt.setIncludeRelationships(EnumIncludeRelationships.NONE);
-		cqt.setIncludeRenditions(false);
 		cqt.setRenditionFilter("*");
 
 		return cqt;
@@ -1904,6 +1903,15 @@ public class ExampleTest extends TestCase {
 				}
 			}
 
+			// add in optional id attribute
+
+			ctdt
+					.getOtherAttributes()
+					.put(
+							new QName(
+									"http://docs.oasis-open.org/ns/cmis/restatom/200908/",
+									"id"), name);
+
 			e.getAnyOther().add(raFactory.createType(ctdt));
 		}
 		return e;
@@ -2636,12 +2644,6 @@ public class ExampleTest extends TestCase {
 		e.getAnyOther().add(raFactory.createRelativePathSegment("customer1"));
 		f.getEntry().add(e);
 
-		e = newAtomEntryType(UUID.randomUUID().toString(),
-				EnumBaseObjectTypeIds.CMIS_FOLDER, "invoices", false, false,
-				null, "Invoices Folder", null, null, false);
-		e.getAnyOther().add(raFactory.createRelativePathSegment("invoice92"));
-		f.getEntry().add(e);
-
 		// save the size
 		f.getAnyOther().add(
 				raFactory.createNumItems(BigInteger
@@ -3018,7 +3020,7 @@ public class ExampleTest extends TestCase {
 		cut.setType(EnumUriTemplateType.QUERY.value());
 		cut
 				.setTemplate(URL_BASE
-						+ "query?q={path}&searchAllVersions={searchAllVersions}&maxItems={maxItems}&skipCount={skipCount}&includeAllowableActions={includeAllowableActions}=&includeRelationships={includeRelationships}");
+						+ "query?q={q}&searchAllVersions={searchAllVersions}&maxItems={maxItems}&skipCount={skipCount}&includeAllowableActions={includeAllowableActions}=&includeRelationships={includeRelationships}");
 		elUri = raFactory.createUritemplate(cut);
 		writeOutput("atompub/uriquery", elUri);
 	}

@@ -6,7 +6,6 @@ import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
-import org.oasis_open.docs.ns.cmis.core._200908.CmisAllowableActionsType;
 import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertiesType;
 
 
@@ -21,7 +20,6 @@ import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertiesType;
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *       &lt;sequence>
  *         &lt;element name="properties" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisPropertiesType"/>
- *         &lt;element name="allowableActions" type="{http://docs.oasis-open.org/ns/cmis/core/200908/}cmisAllowableActionsType" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
  *   &lt;/complexContent>
@@ -32,15 +30,13 @@ import org.oasis_open.docs.ns.cmis.core._200908.CmisPropertiesType;
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
-    "properties",
-    "allowableActions"
+    "properties"
 })
 @XmlRootElement(name = "getPropertiesResponse")
 public class GetPropertiesResponse {
 
     @XmlElement(required = true)
     protected CmisPropertiesType properties;
-    protected CmisAllowableActionsType allowableActions;
 
     /**
      * Gets the value of the properties property.
@@ -64,30 +60,6 @@ public class GetPropertiesResponse {
      */
     public void setProperties(CmisPropertiesType value) {
         this.properties = value;
-    }
-
-    /**
-     * Gets the value of the allowableActions property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link CmisAllowableActionsType }
-     *     
-     */
-    public CmisAllowableActionsType getAllowableActions() {
-        return allowableActions;
-    }
-
-    /**
-     * Sets the value of the allowableActions property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link CmisAllowableActionsType }
-     *     
-     */
-    public void setAllowableActions(CmisAllowableActionsType value) {
-        this.allowableActions = value;
     }
 
 }
