@@ -113,14 +113,14 @@ public class CmisTypeDefinitionType {
     protected boolean controllablePolicy;
     protected boolean controllableACL;
     @XmlElements({
-        @XmlElement(name = "propertyDecimalDefinition", type = CmisPropertyDecimalDefinitionType.class),
-        @XmlElement(name = "propertyUriDefinition", type = CmisPropertyUriDefinitionType.class),
         @XmlElement(name = "propertyDateTimeDefinition", type = CmisPropertyDateTimeDefinitionType.class),
+        @XmlElement(name = "propertyBooleanDefinition", type = CmisPropertyBooleanDefinitionType.class),
+        @XmlElement(name = "propertyUriDefinition", type = CmisPropertyUriDefinitionType.class),
         @XmlElement(name = "propertyIdDefinition", type = CmisPropertyIdDefinitionType.class),
         @XmlElement(name = "propertyIntegerDefinition", type = CmisPropertyIntegerDefinitionType.class),
         @XmlElement(name = "propertyStringDefinition", type = CmisPropertyStringDefinitionType.class),
-        @XmlElement(name = "propertyBooleanDefinition", type = CmisPropertyBooleanDefinitionType.class),
-        @XmlElement(name = "propertyHtmlDefinition", type = CmisPropertyHtmlDefinitionType.class)
+        @XmlElement(name = "propertyHtmlDefinition", type = CmisPropertyHtmlDefinitionType.class),
+        @XmlElement(name = "propertyDecimalDefinition", type = CmisPropertyDecimalDefinitionType.class)
     })
     protected List<CmisPropertyDefinitionType> propertyDefinition;
     @XmlAnyElement(lax = true)
@@ -450,14 +450,14 @@ public class CmisTypeDefinitionType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link CmisPropertyDecimalDefinitionType }
-     * {@link CmisPropertyUriDefinitionType }
      * {@link CmisPropertyDateTimeDefinitionType }
+     * {@link CmisPropertyBooleanDefinitionType }
+     * {@link CmisPropertyUriDefinitionType }
      * {@link CmisPropertyIdDefinitionType }
      * {@link CmisPropertyIntegerDefinitionType }
      * {@link CmisPropertyStringDefinitionType }
-     * {@link CmisPropertyBooleanDefinitionType }
      * {@link CmisPropertyHtmlDefinitionType }
+     * {@link CmisPropertyDecimalDefinitionType }
      * 
      * 
      */

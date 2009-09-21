@@ -14,6 +14,7 @@ import javax.xml.bind.annotation.XmlType;
  * <pre>
  * &lt;simpleType name="enumVersioningState">
  *   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}string">
+ *     &lt;enumeration value="none"/>
  *     &lt;enumeration value="checkedout"/>
  *     &lt;enumeration value="minor"/>
  *     &lt;enumeration value="major"/>
@@ -26,6 +27,8 @@ import javax.xml.bind.annotation.XmlType;
 @XmlEnum
 public enum EnumVersioningState {
 
+    @XmlEnumValue("none")
+    NONE("none"),
     @XmlEnumValue("checkedout")
     CHECKEDOUT("checkedout"),
     @XmlEnumValue("minor")

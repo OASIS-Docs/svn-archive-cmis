@@ -3016,13 +3016,20 @@ public class ExampleTest extends TestCase {
 		writeOutput("atompub/uriobjectbypath", elUri);
 
 		cut = new CmisUriTemplateType();
-		cut.setMediatype(MIMETYPE_ATOMENTRY);
+		cut.setMediatype(MIMETYPE_ATOMFEED);
 		cut.setType(EnumUriTemplateType.QUERY.value());
 		cut
 				.setTemplate(URL_BASE
 						+ "query?q={q}&searchAllVersions={searchAllVersions}&maxItems={maxItems}&skipCount={skipCount}&includeAllowableActions={includeAllowableActions}=&includeRelationships={includeRelationships}");
 		elUri = raFactory.createUritemplate(cut);
 		writeOutput("atompub/uriquery", elUri);
+
+		cut = new CmisUriTemplateType();
+		cut.setMediatype(MIMETYPE_ATOMENTRY);
+		cut.setType(EnumUriTemplateType.QUERY.value());
+		cut.setTemplate(URL_BASE + "type?id={id}");
+		elUri = raFactory.createUritemplate(cut);
+		writeOutput("atompub/uritypebyid", elUri);
 	}
 
 	public <T> void writeOutput(String file, Object o) {

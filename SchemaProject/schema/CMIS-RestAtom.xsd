@@ -125,6 +125,7 @@
 			<xs:enumeration value="objectbyid" />
 			<xs:enumeration value="objectbypath" />
 			<xs:enumeration value="query" />
+			<xs:enumeration value="typebyid" />
 		</xs:restriction>
 	</xs:simpleType>
 
@@ -218,7 +219,7 @@
 			<xs:enumeration value="this">
 				<xs:annotation>
 					<xs:documentation>
-						This is getProperties
+						This is getObject service for the version specified
 			</xs:documentation>
 				</xs:annotation>
 
@@ -227,7 +228,7 @@
 				<xs:annotation>
 					<xs:documentation>
 						This is the same as major==false on
-						getPropertiesOfLatestVersion
+						getObjectOfLatestVersion
 					</xs:documentation>
 				</xs:annotation>
 
@@ -236,7 +237,7 @@
 				<xs:annotation>
 					<xs:documentation>
 						This is the same as major==true on
-						getPropertiesOfLatestVersion
+						getObjectOfLatestVersion
 					</xs:documentation>
 				</xs:annotation>
 			</xs:enumeration>
@@ -380,6 +381,7 @@
 			<xs:enumeration value="folderId" />
 			<xs:enumeration value="includeACL" />
 			<xs:enumeration value="includeAllowableActions" />
+			<xs:enumeration value="includeProperties" />
 			<xs:enumeration value="includePropertyDefinitions" />
 			<xs:enumeration value="includePolicyIds" />
 			<xs:enumeration value="includeRelationships" />
@@ -387,7 +389,7 @@
 			<xs:enumeration value="length" />
 			<xs:enumeration value="major" />
 			<xs:enumeration value="maxItems" />
-      <xs:enumeration value="overwriteFlag" />
+      		<xs:enumeration value="overwriteFlag" />
 			<xs:enumeration value="removeFrom" />
 			<xs:enumeration value="relationshipDirection" />
 			<xs:enumeration value="relationshipType" />
