@@ -4,10 +4,8 @@
 	<property name="eclipse.path" value="/Java/eclipse" />
 	<property name="jaxws.output" value="src" />
 	<property name="jaxws.home" value="c:/java/jaxws-ri" />
-	<property name="cmis.version" value="63d" />
+	<property name="cmis.version" value="70b" />
 	<property name="spec.folder" value="../CMIS Specification" />
-
-
 
 	<target name="compile">
 		<antcall target="GenerateJaxb" />
@@ -54,6 +52,12 @@
 
 	<target name="makeSpec">
 		<echo>Opening Open Office</echo>
+
+		<copy file="schema/CMIS-Core.xsd" tofile="${spec.folder}/CMIS-Core.xsd" />
+		<copy file="schema/CMIS-Messaging.xsd" tofile="${spec.folder}/CMIS-Messaging.xsd" />
+		<copy file="schema/CMIS-RestAtom.xsd" tofile="${spec.folder}/CMIS-RestAtom.xsd" />
+		<copy file="schema/CMISWS-Service.wsdl" tofile="${spec.folder}/CMISWS-Service.wsdl" />
+
 		<exec failonerror="false" spawn="true" executable="C:\Program Files\OpenOffice.org 3\program\soffice.exe">
 			<arg line="-headless" />
 			<arg line="-accept='socket,port=8100;urp;'" />
@@ -62,34 +66,43 @@
 
 		<echo>Creating PDF for P1</echo>
 		<java jar="jdo/jodconverter-cli-2.2.2.jar" fork="true">
-			<arg value="${spec.folder}/CMIS Part I -- Domain Model.doc" />
-			<arg value="${spec.folder}/CMIS Part I -- Domain Model.pdf" />
+			<arg value="${spec.folder}/CMIS Domain Model.doc" />
+			<arg value="${spec.folder}/CMIS Domain Model.pdf" />
 		</java>
 		<echo>Creating PDF for P2 Atom</echo>
 		<java jar="jdo/jodconverter-cli-2.2.2.jar" fork="true">
-			<arg value="${spec.folder}/CMIS Part II -- ReSTful AtomPub binding.doc" />
-			<arg value="${spec.folder}/CMIS Part II -- ReSTful AtomPub binding.pdf" />
+			<arg value="${spec.folder}/CMIS ReSTful AtomPub Binding.doc" />
+			<arg value="${spec.folder}/CMIS ReSTful AtomPub Binding.pdf" />
 		</java>
 		<echo>Creating PDF for P2 WS</echo>
 		<java jar="jdo/jodconverter-cli-2.2.2.jar" fork="true">
-			<arg value="${spec.folder}/CMIS Part II -- Web Services binding.doc" />
-			<arg value="${spec.folder}/CMIS Part II -- Web Services binding.pdf" />
+			<arg value="${spec.folder}/CMIS Web Services Binding.doc" />
+			<arg value="${spec.folder}/CMIS Web Services Binding.pdf" />
 		</java>
 
-	
+
 		<mkdir dir="drafts">
 		</mkdir>
+
 		<delete file="CMIS-${cmis.version}.zip" />
 
 		<zip destfile="drafts/CMIS-${cmis.version}.zip">
 			<fileset dir="." includes="src/**" />
-			<fileset dir="." includes="schema/**" />
 			<fileset dir="." includes="examples/**" />
 			<fileset dir="${spec.folder}" includes="*.doc" />
 			<fileset dir="${spec.folder}" includes="*.pdf" />
+			<fileset dir="${spec.folder}" includes="*.xsd" />
+			<fileset dir="${spec.folder}" includes="*.wsdl" />
 		</zip>
-		<delete file="${spec.folder}/CMIS Part I -- Domain Model.pdf" />
-		<delete file="${spec.folder}/CMIS Part II -- Web Services binding.pdf" />
-		<delete file="${spec.folder}/CMIS Part II -- ReSTful AtomPub binding.pdf" />
+
+		<!-- remove the old files -->
+		<delete file="${spec.folder}/CMIS Domain Model.pdf" />
+		<delete file="${spec.folder}/CMIS Web Services binding.pdf" />
+		<delete file="${spec.folder}/CMIS Restful AtomPub binding.pdf" />
+		<delete file="${spec.folder}/CMIS-Core.xsd" />
+		<delete file="${spec.folder}/CMIS-Messaging.xsd" />
+		<delete file="${spec.folder}/CMIS-RestAtom.xsd" />
+		<delete file="${spec.folder}/CMISWS-Service.wsdl" />
+
 	</target>
 </project>

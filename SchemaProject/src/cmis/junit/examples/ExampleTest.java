@@ -107,6 +107,10 @@ public class ExampleTest extends TestCase {
 		FOLDERCHILDREN, FOLDERDESCENDANTS, FOLDERTREE, QUERY, CHECKEDOUT, UNFILED, TYPECHILDREN, TYPEDESCENDANTS, POLICIES, ALLVERSIONS, CHANGELOG, OBJECTPARENTS
 	}
 
+	private static enum httpMethod {
+		GET, POST, PUT, DELETE;
+	}
+
 	private static enum httpStatus {
 		S201("201 Created"), S200("200 Ok");
 
@@ -404,8 +408,9 @@ public class ExampleTest extends TestCase {
 	 * @param bodyMediaType
 	 * @param body
 	 */
-	private static void writePOSTRequest(String file, String uri,
-			Map<String, String> headers, String bodyMediaType, String body) {
+	private static void writeHTTPRequest(httpMethod hm, String file,
+			String uri, Map<String, String> headers, String bodyMediaType,
+			String body) {
 		StringBuffer sb = new StringBuffer();
 
 		/*
@@ -420,7 +425,7 @@ public class ExampleTest extends TestCase {
 		 * Doe</name></author> <content>Some text.</content> </entry>
 		 */
 
-		sb.append("POST " + uri + " HTTP/1.1");
+		sb.append(hm.toString() + " " + uri + " HTTP/1.1");
 		sb.append("\n");
 		sb.append("Host: example.org\n");
 
@@ -482,7 +487,7 @@ public class ExampleTest extends TestCase {
 	 * @param bodyMediaType
 	 * @param body
 	 */
-	private static void writePOSTResponse(String file,
+	private static void writeHTTPResponse(String file,
 			Map<String, String> headers, httpStatus status,
 			String bodyMediaType, String body) {
 		StringBuffer sb = new StringBuffer();
@@ -2358,8 +2363,8 @@ public class ExampleTest extends TestCase {
 				.getEntryType());
 		String req = convertElementToString(element);
 
-		writePOSTRequest("atompub/rq_childrenpost", "/obj/" + d
-				+ "?sourceFolderId=" + n, null, MIMETYPE_ATOMENTRY, req);
+		writeHTTPRequest(httpMethod.POST, "atompub/rq_childrenpost", "/obj/"
+				+ d + "?sourceFolderId=" + n, null, MIMETYPE_ATOMENTRY, req);
 
 		// do the response
 		EntryType e1 = newAtomEntryType(r, EnumBaseObjectTypeIds.CMIS_DOCUMENT,
@@ -2375,7 +2380,7 @@ public class ExampleTest extends TestCase {
 		headers.put("Location", u);
 		headers.put("Content-Location", u);
 
-		writePOSTResponse("atompub/rp_childrenpost", headers, httpStatus.S201,
+		writeHTTPResponse("atompub/rp_childrenpost", headers, httpStatus.S201,
 				MIMETYPE_ATOMENTRY, resp);
 	}
 
@@ -2403,8 +2408,8 @@ public class ExampleTest extends TestCase {
 				.getEntryType());
 		String req = convertElementToString(element);
 
-		writePOSTRequest("atompub/rq_childrenpostcreate", "/obj/" + d, null,
-				MIMETYPE_ATOMENTRY, req);
+		writeHTTPRequest(httpMethod.POST, "atompub/rq_childrenpostcreate",
+				"/obj/" + d, null, MIMETYPE_ATOMENTRY, req);
 
 		// do the response
 		EntryType e1 = newAtomEntryType(r, EnumBaseObjectTypeIds.CMIS_DOCUMENT,
@@ -2419,7 +2424,7 @@ public class ExampleTest extends TestCase {
 		headers.put("Location", u);
 		headers.put("Content-Location", u);
 
-		writePOSTResponse("atompub/rp_childrenpostcreate", headers,
+		writeHTTPResponse("atompub/rp_childrenpostcreate", headers,
 				httpStatus.S201, MIMETYPE_ATOMENTRY, resp);
 	}
 
@@ -2437,8 +2442,8 @@ public class ExampleTest extends TestCase {
 				.getEntryType());
 		String req = convertElementToString(element);
 
-		writePOSTRequest("atompub/rq_policypost", "/policies/" + s, null,
-				MIMETYPE_ATOMENTRY, req);
+		writeHTTPRequest(httpMethod.POST, "atompub/rq_policypost", "/policies/"
+				+ s, null, MIMETYPE_ATOMENTRY, req);
 
 		// do the response
 		String r = UUID.randomUUID().toString();
@@ -2455,7 +2460,7 @@ public class ExampleTest extends TestCase {
 		headers.put("Location", u);
 		headers.put("Content-Location", u);
 
-		writePOSTResponse("atompub/rp_policypost", headers, httpStatus.S201,
+		writeHTTPResponse("atompub/rp_policypost", headers, httpStatus.S201,
 				MIMETYPE_ATOMENTRY, resp);
 	}
 
@@ -2482,7 +2487,7 @@ public class ExampleTest extends TestCase {
 				.getEntryType());
 		String req = convertElementToString(element);
 
-		writePOSTRequest("atompub/rq_relationshipspost",
+		writeHTTPRequest(httpMethod.POST, "atompub/rq_relationshipspost",
 				"/relationships/source/" + s, null, MIMETYPE_ATOMENTRY, req);
 
 		// do the response
@@ -2501,7 +2506,7 @@ public class ExampleTest extends TestCase {
 		headers.put("Location", u);
 		headers.put("Content-Location", u);
 
-		writePOSTResponse("atompub/rp_relationshipspost", headers,
+		writeHTTPResponse("atompub/rp_relationshipspost", headers,
 				httpStatus.S201, MIMETYPE_ATOMENTRY, resp);
 	}
 
@@ -2727,8 +2732,8 @@ public class ExampleTest extends TestCase {
 		String type = "acl";
 		HashMap<String, String> headers = null;
 
-		writePOSTRequest("atompub/rsget_" + type, url, null, MIMETYPE_CMISACL,
-				null);
+		writeHTTPRequest(httpMethod.GET, "atompub/rsget_" + type, url, null,
+				MIMETYPE_CMISACL, null);
 
 		// do the response
 		CmisAccessControlListType acl = getACL();
@@ -2741,7 +2746,7 @@ public class ExampleTest extends TestCase {
 		headers = new HashMap<String, String>();
 		headers.put("Location", url);
 
-		writePOSTResponse("atompub/rsget_" + type + "_resp", headers,
+		writeHTTPResponse("atompub/rsget_" + type + "_resp", headers,
 				httpStatus.S200, MIMETYPE_CMISACL, resp);
 	}
 
@@ -2750,7 +2755,7 @@ public class ExampleTest extends TestCase {
 		String url = "/obj/" + d + "?filter=cmis:objectId";
 		HashMap<String, String> headers = null;
 
-		writePOSTRequest("atompub/rsget_document", url, null,
+		writeHTTPRequest(httpMethod.GET, "atompub/rsget_document", url, null,
 				MIMETYPE_ATOMENTRY, null);
 
 		// do the response
@@ -2765,7 +2770,7 @@ public class ExampleTest extends TestCase {
 		headers = new HashMap<String, String>();
 		headers.put("Location", url);
 
-		writePOSTResponse("atompub/rsget_document_resp", headers,
+		writeHTTPResponse("atompub/rsget_document_resp", headers,
 				httpStatus.S200, MIMETYPE_ATOMENTRY, resp);
 	}
 
@@ -2774,8 +2779,8 @@ public class ExampleTest extends TestCase {
 		String url = "/obj/" + d + "?filter=cmis:objectId";
 		HashMap<String, String> headers = null;
 
-		writePOSTRequest("atompub/rsget_folder", url, null, MIMETYPE_ATOMENTRY,
-				null);
+		writeHTTPRequest(httpMethod.GET, "atompub/rsget_folder", url, null,
+				MIMETYPE_ATOMENTRY, null);
 
 		// do the response
 		EntryType e = newAtomEntryType(d, EnumBaseObjectTypeIds.CMIS_FOLDER,
@@ -2789,7 +2794,7 @@ public class ExampleTest extends TestCase {
 		headers = new HashMap<String, String>();
 		headers.put("Location", url);
 
-		writePOSTResponse("atompub/rsget_folder_resp", headers,
+		writeHTTPResponse("atompub/rsget_folder_resp", headers,
 				httpStatus.S200, MIMETYPE_ATOMENTRY, resp);
 	}
 
@@ -2799,7 +2804,7 @@ public class ExampleTest extends TestCase {
 		String type = "policy";
 		HashMap<String, String> headers = null;
 
-		writePOSTRequest("atompub/rsget_" + type, url, null,
+		writeHTTPRequest(httpMethod.GET, "atompub/rsget_" + type, url, null,
 				MIMETYPE_ATOMENTRY, null);
 
 		// do the response
@@ -2814,7 +2819,7 @@ public class ExampleTest extends TestCase {
 		headers = new HashMap<String, String>();
 		headers.put("Location", url);
 
-		writePOSTResponse("atompub/rsget_" + type + "_resp", headers,
+		writeHTTPResponse("atompub/rsget_" + type + "_resp", headers,
 				httpStatus.S200, MIMETYPE_ATOMENTRY, resp);
 	}
 
@@ -2824,7 +2829,7 @@ public class ExampleTest extends TestCase {
 		String type = "pwc";
 		HashMap<String, String> headers = null;
 
-		writePOSTRequest("atompub/rsget_" + type, url, null,
+		writeHTTPRequest(httpMethod.GET, "atompub/rsget_" + type, url, null,
 				MIMETYPE_ATOMENTRY, null);
 
 		// do the response
@@ -2839,7 +2844,7 @@ public class ExampleTest extends TestCase {
 		headers = new HashMap<String, String>();
 		headers.put("Location", url);
 
-		writePOSTResponse("atompub/rsget_" + type + "_resp", headers,
+		writeHTTPResponse("atompub/rsget_" + type + "_resp", headers,
 				httpStatus.S200, MIMETYPE_ATOMENTRY, resp);
 	}
 
@@ -2849,7 +2854,7 @@ public class ExampleTest extends TestCase {
 		String type = "relationship";
 		HashMap<String, String> headers = null;
 
-		writePOSTRequest("atompub/rsget_" + type, url, null,
+		writeHTTPRequest(httpMethod.GET, "atompub/rsget_" + type, url, null,
 				MIMETYPE_ATOMENTRY, null);
 
 		// do the response
@@ -2865,7 +2870,7 @@ public class ExampleTest extends TestCase {
 		headers = new HashMap<String, String>();
 		headers.put("Location", url);
 
-		writePOSTResponse("atompub/rsget_" + type + "_resp", headers,
+		writeHTTPResponse("atompub/rsget_" + type + "_resp", headers,
 				httpStatus.S200, MIMETYPE_ATOMENTRY, resp);
 	}
 
@@ -2873,8 +2878,8 @@ public class ExampleTest extends TestCase {
 		String d = UUID.randomUUID().toString();
 		HashMap<String, String> headers = null;
 
-		writePOSTRequest("atompub/rsget_type", "/obj/" + d, null,
-				MIMETYPE_ATOMENTRY, null);
+		writeHTTPRequest(httpMethod.GET, "atompub/rsget_type", "/obj/" + d,
+				null, MIMETYPE_ATOMENTRY, null);
 
 		// do the response
 		EntryType e = newTypeDefinitionType("cmis:document",
@@ -2888,7 +2893,7 @@ public class ExampleTest extends TestCase {
 		String u = URL_BASE + "cmis:document";
 		headers.put("Location", u);
 
-		writePOSTResponse("atompub/rsget_type_resp", headers, httpStatus.S200,
+		writeHTTPResponse("atompub/rsget_type_resp", headers, httpStatus.S200,
 				MIMETYPE_ATOMENTRY, resp);
 	}
 
@@ -2902,8 +2907,8 @@ public class ExampleTest extends TestCase {
 		JAXBElement<EntryType> element = atomFactory.createEntry(e);
 		String req = convertElementToString(element);
 
-		writePOSTRequest("atompub/rq_checkedoutpost", "/CheckedOut", null,
-				MIMETYPE_ATOMENTRY, req);
+		writeHTTPRequest(httpMethod.POST, "atompub/rq_checkedoutpost",
+				"/CheckedOut", null, MIMETYPE_ATOMENTRY, req);
 
 		// do the response
 		String uuid = UUID.randomUUID().toString();
@@ -2920,7 +2925,7 @@ public class ExampleTest extends TestCase {
 		headers.put("Location", u);
 		headers.put("Content-Location", u);
 
-		writePOSTResponse("atompub/rp_checkedoutpost", headers,
+		writeHTTPResponse("atompub/rp_checkedoutpost", headers,
 				httpStatus.S201, MIMETYPE_ATOMENTRY, resp);
 	}
 
@@ -2932,25 +2937,23 @@ public class ExampleTest extends TestCase {
 		JAXBElement<CmisQueryType> element = coreFactory.createQuery(q);
 		String req = convertElementToString(element);
 
-		writePOSTRequest("atompub/rq_querypost", "/Query", null,
-				MIMETYPE_CMISQUERY, req);
+		writeHTTPRequest(httpMethod.POST, "atompub/rq_querypost", "/Query",
+				null, MIMETYPE_CMISQUERY, req);
 
 		// do the response
 
 		// result has 1 doc
 		FeedType f1 = newAtomFeedType(cmisFeedTypes.FOLDERDESCENDANTS, UUID
-				.randomUUID().toString(),
-				"CMIS Example Folder as Customer type", false, UUID
-						.randomUUID().toString());
+				.randomUUID().toString(), "CMIS Query Result for "
+				+ q.getStatement(), false, UUID.randomUUID().toString());
 
 		EntryType e = newAtomEntryType(UUID.randomUUID().toString(),
 				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "customer", true, false,
-				null, "CMIS Example Child of Folder", null, "cmis:objectId",
-				true);
+				null, "Resulting Document", null, "cmis:objectId", true);
 		f1.getEntry().add(e);
 
 		// save
-		JAXBElement<FeedType> resultSet = raFactory.createChildren(f1);
+		JAXBElement<FeedType> resultSet = atomFactory.createFeed(f1);
 		String resp = convertElementToString(resultSet);
 
 		headers = new HashMap<String, String>();
@@ -2958,7 +2961,7 @@ public class ExampleTest extends TestCase {
 		headers.put("Location", u);
 		headers.put("Content-Location", u);
 
-		writePOSTResponse("atompub/rp_querypost", headers, httpStatus.S201,
+		writeHTTPResponse("atompub/rp_querypost", headers, httpStatus.S201,
 				MIMETYPE_ATOMFEED, resp);
 	}
 
@@ -2972,8 +2975,8 @@ public class ExampleTest extends TestCase {
 		JAXBElement<EntryType> element = atomFactory.createEntry(e);
 		String req = convertElementToString(element);
 
-		writePOSTRequest("atompub/rq_unfiledpost", "/Unfiled", null,
-				MIMETYPE_ATOMENTRY, req);
+		writeHTTPRequest(httpMethod.POST, "atompub/rq_unfiledpost", "/Unfiled",
+				null, MIMETYPE_ATOMENTRY, req);
 
 		// do the response
 		String uuid = UUID.randomUUID().toString();
@@ -2990,7 +2993,7 @@ public class ExampleTest extends TestCase {
 		headers.put("Location", u);
 		headers.put("Content-Location", u);
 
-		writePOSTResponse("atompub/rp_unfiledpost", headers, httpStatus.S201,
+		writeHTTPResponse("atompub/rp_unfiledpost", headers, httpStatus.S201,
 				MIMETYPE_ATOMENTRY, resp);
 	}
 
