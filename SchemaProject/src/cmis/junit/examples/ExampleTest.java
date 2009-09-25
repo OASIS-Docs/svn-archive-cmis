@@ -2931,8 +2931,8 @@ public class ExampleTest extends TestCase {
 
 	public void test50EX_SVC_QUERYPOST() {
 		HashMap<String, String> headers = null;
-		CmisQueryType q = getQueryType("SELECT objectId FROM Document", 50, 0,
-				true, true);
+		CmisQueryType q = getQueryType("SELECT objectId FROM cmis:document",
+				50, 0, true, true);
 
 		JAXBElement<CmisQueryType> element = coreFactory.createQuery(q);
 		String req = convertElementToString(element);
