@@ -20,11 +20,6 @@
 		schemaLocation="ATOM.xsd" />
 
 
-	<!--
-		should be a member of enumRepositoryRelationship. However, it can be
-		extended, so not constrained.
-	-->
-	
 	<xs:attribute name="id" type="xs:string">
 		<xs:annotation>
 			<xs:documentation>
