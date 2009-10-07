@@ -1294,7 +1294,7 @@
 			<xs:sequence>
 				<xs:element name="repositoryId" type="xs:string"
 					minOccurs="1" maxOccurs="1" />
-				<xs:element name="documentId" type="xs:string" minOccurs="1"
+				<xs:element name="objectId" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
 				<xs:element name="overwriteFlag" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
@@ -1319,7 +1319,7 @@
 	<xs:element name="setContentStreamResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="documentId" type="xs:string" minOccurs="1"
+				<xs:element name="objectId" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
 				<xs:element name="changeToken" type="xs:string"
 					minOccurs="0" maxOccurs="1" />
@@ -1345,7 +1345,7 @@
 			<xs:sequence>
 				<xs:element name="repositoryId" type="xs:string"
 					minOccurs="1" maxOccurs="1" />
-				<xs:element name="documentId" type="xs:string" minOccurs="1"
+				<xs:element name="objectId" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
 				<xs:element name="changeToken" type="xs:string"
 					minOccurs="0" maxOccurs="1" />
@@ -1366,7 +1366,7 @@
 	<xs:element name="deleteContentStreamResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="documentId" type="xs:string" minOccurs="1"
+				<xs:element name="objectId" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
 				<xs:element name="changeToken" type="xs:string"
 					minOccurs="0" maxOccurs="1" />
@@ -1572,7 +1572,7 @@
 			<xs:sequence>
 				<xs:element name="repositoryId" type="xs:string"
 					minOccurs="1" maxOccurs="1" />
-				<xs:element name="documentId" type="xs:string" minOccurs="1"
+				<xs:element name="objectId" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"
@@ -1591,7 +1591,7 @@
 	<xs:element name="checkOutResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="documentId" type="xs:string" minOccurs="1"
+				<xs:element name="objectId" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
 				<xs:element name="contentCopied" type="xs:boolean"
 					minOccurs="1" maxOccurs="1" />
@@ -1616,7 +1616,7 @@
 			<xs:sequence>
 				<xs:element name="repositoryId" type="xs:string"
 					minOccurs="1" maxOccurs="1" />
-				<xs:element name="documentId" type="xs:string" minOccurs="1"
+				<xs:element name="objectId" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"
@@ -1655,7 +1655,7 @@
 			<xs:sequence>
 				<xs:element name="repositoryId" type="xs:string"
 					minOccurs="1" maxOccurs="1" />
-				<xs:element name="documentId" type="xs:string" minOccurs="1"
+				<xs:element name="objectId" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
 				<xs:element name="major" type="xs:boolean" minOccurs="0"
 					maxOccurs="1" nillable="true" />
@@ -1689,7 +1689,7 @@
 	<xs:element name="checkInResponse">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="documentId" type="xs:string" minOccurs="1"
+				<xs:element name="objectId" type="xs:string" minOccurs="1"
 					maxOccurs="1" />
 
 				<xs:element name="extension" type="cmism:cmisExtensionType"

@@ -4,7 +4,7 @@
         <ns2:checkIn
             xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
             <ns2:repositoryId>repid1</ns2:repositoryId>
-            <ns2:documentId>doc-id-1111</ns2:documentId>
+            <ns2:objectId>doc-id-1111</ns2:objectId>
             <ns2:major>true</ns2:major>
             <ns2:properties>
                 <propertyString propertyDefinitionId="cmis:name">
@@ -23,7 +23,7 @@
                 <ns2:filename>example.txt</ns2:filename>
                 <ns2:stream>
                     <xop:Include
-                        href="cid:388e3970-787b-4407-9aa0-e61580aaff6c@example.jaxws.sun.com" xmlns:xop="http://www.w3.org/2004/08/xop/include"/>
+                        href="cid:df4b094f-1ee9-407e-aba2-2756ac64d690@example.jaxws.sun.com" xmlns:xop="http://www.w3.org/2004/08/xop/include"/>
                 </ns2:stream>
             </ns2:contentStream>
             <ns2:checkinComment>Major update</ns2:checkinComment>
