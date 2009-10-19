@@ -54,14 +54,14 @@ import org.w3c.dom.Element;
 public class CmisPropertiesType {
 
     @XmlElements({
+        @XmlElement(name = "propertyUri", type = CmisPropertyUri.class, nillable = true),
+        @XmlElement(name = "propertyString", type = CmisPropertyString.class, nillable = true),
         @XmlElement(name = "propertyInteger", type = CmisPropertyInteger.class, nillable = true),
         @XmlElement(name = "propertyBoolean", type = CmisPropertyBoolean.class, nillable = true),
-        @XmlElement(name = "propertyString", type = CmisPropertyString.class, nillable = true),
         @XmlElement(name = "propertyDateTime", type = CmisPropertyDateTime.class, nillable = true),
-        @XmlElement(name = "propertyUri", type = CmisPropertyUri.class, nillable = true),
-        @XmlElement(name = "propertyDecimal", type = CmisPropertyDecimal.class, nillable = true),
+        @XmlElement(name = "propertyId", type = CmisPropertyId.class, nillable = true),
         @XmlElement(name = "propertyHtml", type = CmisPropertyHtml.class, nillable = true),
-        @XmlElement(name = "propertyId", type = CmisPropertyId.class, nillable = true)
+        @XmlElement(name = "propertyDecimal", type = CmisPropertyDecimal.class, nillable = true)
     })
     protected List<CmisProperty> property;
     @XmlAnyElement(lax = true)
@@ -87,14 +87,14 @@ public class CmisPropertiesType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
+     * {@link CmisPropertyUri }
+     * {@link CmisPropertyString }
      * {@link CmisPropertyInteger }
      * {@link CmisPropertyBoolean }
-     * {@link CmisPropertyString }
      * {@link CmisPropertyDateTime }
-     * {@link CmisPropertyUri }
-     * {@link CmisPropertyDecimal }
-     * {@link CmisPropertyHtml }
      * {@link CmisPropertyId }
+     * {@link CmisPropertyHtml }
+     * {@link CmisPropertyDecimal }
      * 
      * 
      */
@@ -123,8 +123,8 @@ public class CmisPropertiesType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link Element }
      * {@link Object }
+     * {@link Element }
      * 
      * 
      */

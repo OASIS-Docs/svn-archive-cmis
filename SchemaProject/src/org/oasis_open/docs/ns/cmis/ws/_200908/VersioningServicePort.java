@@ -26,8 +26,8 @@ import org.oasis_open.docs.ns.cmis.messaging._200908.CmisExtensionType;
  */
 @WebService(name = "VersioningServicePort", targetNamespace = "http://docs.oasis-open.org/ns/cmis/ws/200908/")
 @XmlSeeAlso({
-    org.oasis_open.docs.ns.cmis.messaging._200908.ObjectFactory.class,
-    org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory.class
+    org.oasis_open.docs.ns.cmis.core._200908.ObjectFactory.class,
+    org.oasis_open.docs.ns.cmis.messaging._200908.ObjectFactory.class
 })
 public interface VersioningServicePort {
 
@@ -36,8 +36,8 @@ public interface VersioningServicePort {
      * 
      * @param contentCopied
      * @param extension
+     * @param objectId
      * @param repositoryId
-     * @param documentId
      * @throws CmisException
      */
     @WebMethod
@@ -46,8 +46,8 @@ public interface VersioningServicePort {
     public void checkOut(
         @WebParam(name = "repositoryId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String repositoryId,
-        @WebParam(name = "documentId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
-        Holder<String> documentId,
+        @WebParam(name = "objectId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
+        Holder<String> objectId,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension,
         @WebParam(name = "contentCopied", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.OUT)
@@ -58,8 +58,8 @@ public interface VersioningServicePort {
     /**
      * 
      * @param extension
+     * @param objectId
      * @param repositoryId
-     * @param documentId
      * @throws CmisException
      */
     @WebMethod
@@ -68,8 +68,8 @@ public interface VersioningServicePort {
     public void cancelCheckOut(
         @WebParam(name = "repositoryId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String repositoryId,
-        @WebParam(name = "documentId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        String documentId,
+        @WebParam(name = "objectId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        String objectId,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
         Holder<CmisExtensionType> extension)
         throws CmisException
@@ -80,13 +80,13 @@ public interface VersioningServicePort {
      * @param extension
      * @param addACEs
      * @param checkinComment
+     * @param objectId
      * @param properties
      * @param removeACEs
      * @param contentStream
      * @param repositoryId
      * @param policies
      * @param major
-     * @param documentId
      * @throws CmisException
      */
     @WebMethod
@@ -95,8 +95,8 @@ public interface VersioningServicePort {
     public void checkIn(
         @WebParam(name = "repositoryId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String repositoryId,
-        @WebParam(name = "documentId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
-        Holder<String> documentId,
+        @WebParam(name = "objectId", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/", mode = WebParam.Mode.INOUT)
+        Holder<String> objectId,
         @WebParam(name = "major", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         Boolean major,
         @WebParam(name = "properties", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")

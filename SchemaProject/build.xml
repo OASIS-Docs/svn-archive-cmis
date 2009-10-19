@@ -4,7 +4,7 @@
 	<property name="eclipse.path" value="/Java/eclipse" />
 	<property name="jaxws.output" value="src" />
 	<property name="jaxws.home" value="c:/java/jaxws-ri" />
-	<property name="cmis.version" value="70b3" />
+	<property name="cmis.version" value="cd04" />
 	<property name="spec.folder" value="../CMIS Specification" />
 
 	<target name="compile">
@@ -66,18 +66,8 @@
 
 		<echo>Creating PDF for P1</echo>
 		<java jar="jdo/jodconverter-cli-2.2.2.jar" fork="true">
-			<arg value="${spec.folder}/CMIS Domain Model.doc" />
-			<arg value="${spec.folder}/CMIS Domain Model.pdf" />
-		</java>
-		<echo>Creating PDF for P2 Atom</echo>
-		<java jar="jdo/jodconverter-cli-2.2.2.jar" fork="true">
-			<arg value="${spec.folder}/CMIS ReSTful AtomPub Binding.doc" />
-			<arg value="${spec.folder}/CMIS ReSTful AtomPub Binding.pdf" />
-		</java>
-		<echo>Creating PDF for P2 WS</echo>
-		<java jar="jdo/jodconverter-cli-2.2.2.jar" fork="true">
-			<arg value="${spec.folder}/CMIS Web Services Binding.doc" />
-			<arg value="${spec.folder}/CMIS Web Services Binding.pdf" />
+			<arg value="${spec.folder}/CMIS Specification.doc" />
+			<arg value="${spec.folder}/CMIS Specification.pdf" />
 		</java>
 
 
@@ -96,9 +86,7 @@
 		</zip>
 
 		<!-- remove the old files -->
-		<delete file="${spec.folder}/CMIS Domain Model.pdf" />
-		<delete file="${spec.folder}/CMIS Web Services binding.pdf" />
-		<delete file="${spec.folder}/CMIS Restful AtomPub binding.pdf" />
+		<delete file="${spec.folder}/CMIS Specification.pdf" />
 		<delete file="${spec.folder}/CMIS-Core.xsd" />
 		<delete file="${spec.folder}/CMIS-Messaging.xsd" />
 		<delete file="${spec.folder}/CMIS-RestAtom.xsd" />

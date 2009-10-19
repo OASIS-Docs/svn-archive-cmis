@@ -1,4 +1,4 @@
-POST /obj/cad91799-85b1-4db2-959c-f015e9c5e232?sourceFolderId=810c9da7-d18b-4e1a-8e2e-30af33737f13 HTTP/1.1
+POST /obj/8a7761eb-2a0c-4400-b515-964308d6cb5e?sourceFolderId=0571b0e4-8043-4e48-8a89-448206c2b365 HTTP/1.1
 Host: example.org
 Content-Length: 1227
 Content-Type: application/atom+xml;type=entry
@@ -9,14 +9,14 @@ Content-Type: application/atom+xml;type=entry
     <atom:author>
         <atom:name>Al Brown</atom:name>
     </atom:author>
-    <atom:id>urn:uuid:cad91799-85b1-4db2-959c-f015e9c5e232</atom:id>
+    <atom:id>urn:uuid:8a7761eb-2a0c-4400-b515-964308d6cb5e</atom:id>
     <atom:title type="text">Document - To Be Moved</atom:title>
-    <atom:updated>2009-09-25T12:33:22.187-07:00</atom:updated>
-    <atom:content src="http://cmisexample.oasis-open.org/rep1//content/cad91799-85b1-4db2-959c-f015e9c5e232"/>
+    <atom:updated>2009-10-19T10:09:59.640-07:00</atom:updated>
+    <atom:content src="http://cmisexample.oasis-open.org/rep1//content/8a7761eb-2a0c-4400-b515-964308d6cb5e"/>
     <cmisra:object>
         <cmis:properties>
             <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId">
-                <cmis:value>cad91799-85b1-4db2-959c-f015e9c5e232</cmis:value>
+                <cmis:value>8a7761eb-2a0c-4400-b515-964308d6cb5e</cmis:value>
             </cmis:propertyId>
             <cmis:propertyId localName="rep-cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
                 <cmis:value>invoice</cmis:value>

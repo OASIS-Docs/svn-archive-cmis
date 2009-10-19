@@ -12,10 +12,12 @@ import java.io.UnsupportedEncodingException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -70,6 +72,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumCapabilityQuery;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumCapabilityRendition;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumCardinality;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumContentStreamAllowed;
+import org.oasis_open.docs.ns.cmis.core._200908.EnumDateTimeResolution;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumIncludeRelationships;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumPropertiesBase;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumPropertiesDocument;
@@ -104,7 +107,7 @@ public class ExampleTest extends TestCase {
 	// TODO validate cmis:path is present
 
 	private static enum cmisFeedTypes {
-		FOLDERCHILDREN, FOLDERDESCENDANTS, FOLDERTREE, QUERY, CHECKEDOUT, UNFILED, TYPECHILDREN, TYPEDESCENDANTS, POLICIES, ALLVERSIONS, CHANGELOG, OBJECTPARENTS
+		FOLDERCHILDREN, FOLDERDESCENDANTS, FOLDERTREE, QUERY, QUERYRESULT, CHECKEDOUT, UNFILED, TYPECHILDREN, TYPEDESCENDANTS, POLICIES, ALLVERSIONS, CHANGELOG, OBJECTPARENTS
 	}
 
 	private static enum httpMethod {
@@ -326,10 +329,18 @@ public class ExampleTest extends TestCase {
 	}
 
 	private static CmisProperty getPropertyId(String pName, String v) {
+		return getPropertyId(pName, v, null);
+	}
+
+	private static CmisProperty getPropertyId(String pName, String v,
+			String queryName) {
 		CmisPropertyId p = new CmisPropertyId();
 		p.setLocalName("rep-" + pName);
 		p.setPropertyDefinitionId(pName);
 		p.getValue().add(v);
+
+		if (queryName != null)
+			p.setQueryName(queryName);
 
 		return p;
 	}
@@ -656,6 +667,8 @@ public class ExampleTest extends TestCase {
 		p.setQueryable(true);
 		p.setRequired(false);
 		p.setUpdatability(eu);
+
+		p.setResolution(EnumDateTimeResolution.TIME);
 
 		return p;
 	}
@@ -1287,6 +1300,9 @@ public class ExampleTest extends TestCase {
 		case QUERY:
 			apc.getAccept().add(MIMETYPE_CMISQUERY);
 			f.getAnyOther().add(appFactory.createCollection(apc));
+			break;
+
+		case QUERYRESULT:
 			break;
 
 		case ALLVERSIONS:
@@ -2119,8 +2135,8 @@ public class ExampleTest extends TestCase {
 	}
 
 	public void test20Query() {
-		CmisQueryType q = getQueryType("SELECT * FROM Document", 50, 0, true,
-				true);
+		CmisQueryType q = getQueryType("SELECT * FROM cmis:document", 50, 0,
+				true, true);
 
 		// write it
 		JAXBElement<CmisQueryType> element = coreFactory.createQuery(q);
@@ -2931,8 +2947,8 @@ public class ExampleTest extends TestCase {
 
 	public void test50EX_SVC_QUERYPOST() {
 		HashMap<String, String> headers = null;
-		CmisQueryType q = getQueryType("SELECT objectId FROM cmis:document",
-				50, 0, true, true);
+		CmisQueryType q = getQueryType(
+				"SELECT cmis:objectId FROM cmis:document", 50, 0, true, true);
 
 		JAXBElement<CmisQueryType> element = coreFactory.createQuery(q);
 		String req = convertElementToString(element);
@@ -2943,14 +2959,52 @@ public class ExampleTest extends TestCase {
 		// do the response
 
 		// result has 1 doc
-		FeedType f1 = newAtomFeedType(cmisFeedTypes.FOLDERDESCENDANTS, UUID
+		FeedType f1 = newAtomFeedType(cmisFeedTypes.QUERYRESULT, UUID
 				.randomUUID().toString(), "CMIS Query Result for "
 				+ q.getStatement(), false, UUID.randomUUID().toString());
 
-		EntryType e = newAtomEntryType(UUID.randomUUID().toString(),
+		String uuid = UUID.randomUUID().toString();
+		EntryType e = newAtomEntryType(uuid,
 				EnumBaseObjectTypeIds.CMIS_DOCUMENT, "customer", true, false,
 				null, "Resulting Document", null, "cmis:objectId", true);
-		f1.getEntry().add(e);
+
+		EntryTypeHelper eh = new EntryTypeHelper(e);
+
+		// remove all properties
+		eh.getObject().getProperties().getProperty().clear();
+
+		// add back in object id
+		eh.getObject().getProperties().getProperty().add(
+				getPropertyId(EnumPropertiesBase.CMIS_OBJECT_ID.value(), uuid,
+						"cmis:objectId"));
+
+		List<Link> lLinks = eh.getLinks();
+		List<Link> lRemove = new ArrayList<Link>();
+
+		System.out.println("Starting to process links - " + lLinks.size());
+
+		Iterator<Link> it = lLinks.iterator();
+		while (it.hasNext()) {
+			Link l = it.next();
+
+			if (l.getRel().equals("up")) {
+				System.out.println("Found up");
+				lRemove.add(l);
+			} else {
+				System.out.println("This was not up");
+			}
+
+			if (l.getRel().equals("down"))
+				lRemove.add(l);
+		}
+
+		it = lRemove.iterator();
+		while (it.hasNext()) {
+			Link l = it.next();
+			lLinks.remove(l);
+		}
+
+		f1.getEntry().add(eh.getEntryType());
 
 		// save
 		JAXBElement<FeedType> resultSet = atomFactory.createFeed(f1);
