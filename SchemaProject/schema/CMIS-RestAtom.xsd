@@ -388,12 +388,14 @@
 			<xs:enumeration value="major" />
 			<xs:enumeration value="maxItems" />
       		<xs:enumeration value="overwriteFlag" />
-			<xs:enumeration value="removeFrom" />
 			<xs:enumeration value="relationshipDirection" />
 			<xs:enumeration value="relationshipType" />
+			<xs:enumeration value="renditionFilter" />
+			<xs:enumeration value="removeFrom" />
 			<xs:enumeration value="repositoryId" />
 			<xs:enumeration value="returnVersion" />
 			<xs:enumeration value="skipCount" />
+			<xs:enumeration value="sourceFolderId" />
 			<xs:enumeration value="thisVersion" />
 			<xs:enumeration value="typeId" />
 			<xs:enumeration value="types" />
