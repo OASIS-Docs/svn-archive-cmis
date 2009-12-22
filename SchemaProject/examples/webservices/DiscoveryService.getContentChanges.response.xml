@@ -1,123 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
     <S:Body>
-        <ns2:getContentChangesResponse
-            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
-            <ns2:objects>
-                <ns2:objects>
-                    <properties>
-                        <propertyId propertyDefinitionId="cmis:objectId">
-                            <value>doc-id-9999</value>
-                        </propertyId>
-                    </properties>
-                    <changeEventInfo>
-                        <changeType>deleted</changeType>
-                        <changeTime>2009-09-06T10:05:00.000Z</changeTime>
-                    </changeEventInfo>
-                </ns2:objects>
-                <ns2:objects>
-                    <properties>
-                        <propertyId propertyDefinitionId="cmis:objectId">
-                            <value>doc-id-1111</value>
-                        </propertyId>
-                    </properties>
-                    <changeEventInfo>
-                        <changeType>updated</changeType>
-                        <changeTime>2009-09-06T10:06:00.000Z</changeTime>
-                    </changeEventInfo>
-                </ns2:objects>
-                <ns2:objects>
-                    <properties>
-                        <propertyId propertyDefinitionId="cmis:objectId">
-                            <value>doc-id-09763</value>
-                        </propertyId>
-                    </properties>
-                    <changeEventInfo>
-                        <changeType>created</changeType>
-                        <changeTime>2009-09-06T12:59:00.000Z</changeTime>
-                    </changeEventInfo>
-                </ns2:objects>
-                <ns2:objects>
-                    <properties>
-                        <propertyId propertyDefinitionId="cmis:objectId">
-                            <value>doc-id-19763</value>
-                        </propertyId>
-                    </properties>
-                    <changeEventInfo>
-                        <changeType>created</changeType>
-                        <changeTime>2009-09-06T13:02:00.000Z</changeTime>
-                    </changeEventInfo>
-                </ns2:objects>
-                <ns2:objects>
-                    <properties>
-                        <propertyId propertyDefinitionId="cmis:objectId">
-                            <value>doc-id-29763</value>
-                        </propertyId>
-                    </properties>
-                    <changeEventInfo>
-                        <changeType>created</changeType>
-                        <changeTime>2009-09-06T13:05:00.000Z</changeTime>
-                    </changeEventInfo>
-                </ns2:objects>
-                <ns2:objects>
-                    <properties>
-                        <propertyId propertyDefinitionId="cmis:objectId">
-                            <value>doc-id-39763</value>
-                        </propertyId>
-                    </properties>
-                    <changeEventInfo>
-                        <changeType>created</changeType>
-                        <changeTime>2009-09-06T13:08:00.000Z</changeTime>
-                    </changeEventInfo>
-                </ns2:objects>
-                <ns2:objects>
-                    <properties>
-                        <propertyId propertyDefinitionId="cmis:objectId">
-                            <value>doc-id-49763</value>
-                        </propertyId>
-                    </properties>
-                    <changeEventInfo>
-                        <changeType>created</changeType>
-                        <changeTime>2009-09-06T13:11:00.000Z</changeTime>
-                    </changeEventInfo>
-                </ns2:objects>
-                <ns2:objects>
-                    <properties>
-                        <propertyId propertyDefinitionId="cmis:objectId">
-                            <value>doc-id-59763</value>
-                        </propertyId>
-                    </properties>
-                    <changeEventInfo>
-                        <changeType>created</changeType>
-                        <changeTime>2009-09-06T13:14:00.000Z</changeTime>
-                    </changeEventInfo>
-                </ns2:objects>
-                <ns2:objects>
-                    <properties>
-                        <propertyId propertyDefinitionId="cmis:objectId">
-                            <value>doc-id-69763</value>
-                        </propertyId>
-                    </properties>
-                    <changeEventInfo>
-                        <changeType>created</changeType>
-                        <changeTime>2009-09-06T13:17:00.000Z</changeTime>
-                    </changeEventInfo>
-                </ns2:objects>
-                <ns2:objects>
-                    <properties>
-                        <propertyId propertyDefinitionId="cmis:objectId">
-                            <value>doc-id-79763</value>
-                        </propertyId>
-                    </properties>
-                    <changeEventInfo>
-                        <changeType>created</changeType>
-                        <changeTime>2009-09-06T13:20:00.000Z</changeTime>
-                    </changeEventInfo>
-                </ns2:objects>
-                <ns2:hasMoreItems>true</ns2:hasMoreItems>
-                <ns2:numItems>291174</ns2:numItems>
-            </ns2:objects>
-            <ns2:changeLogToken>clt-2d4ba990</ns2:changeLogToken>
-        </ns2:getContentChangesResponse>
+        <getContentChangesResponse
+            xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
+            <objects>
+                <objects>
+                    <ns2:properties>
+                        <ns2:propertyId propertyDefinitionId="cmis:objectId">
+                            <ns2:value>doc-id-9999</ns2:value>
+                        </ns2:propertyId>
+                    </ns2:properties>
+                    <ns2:changeEventInfo>
+                        <ns2:changeType>deleted</ns2:changeType>
+                        <ns2:changeTime>2009-09-06T10:05:00.000Z</ns2:changeTime>
+                    </ns2:changeEventInfo>
+                </objects>
+                <objects>
+                    <ns2:properties>
+                        <ns2:propertyId propertyDefinitionId="cmis:objectId">
+                            <ns2:value>doc-id-1111</ns2:value>
+                        </ns2:propertyId>
+                    </ns2:properties>
+                    <ns2:changeEventInfo>
+                        <ns2:changeType>updated</ns2:changeType>
+                        <ns2:changeTime>2009-09-06T10:06:00.000Z</ns2:changeTime>
+                    </ns2:changeEventInfo>
+                </objects>
+                <objects>
+                    <ns2:properties>
+                        <ns2:propertyId propertyDefinitionId="cmis:objectId">
+                            <ns2:value>doc-id-09763</ns2:value>
+                        </ns2:propertyId>
+                    </ns2:properties>
+                    <ns2:changeEventInfo>
+                        <ns2:changeType>created</ns2:changeType>
+                        <ns2:changeTime>2009-09-06T12:59:00.000Z</ns2:changeTime>
+                    </ns2:changeEventInfo>
+                </objects>
+                <objects>
+                    <ns2:properties>
+                        <ns2:propertyId propertyDefinitionId="cmis:objectId">
+                            <ns2:value>doc-id-19763</ns2:value>
+                        </ns2:propertyId>
+                    </ns2:properties>
+                    <ns2:changeEventInfo>
+                        <ns2:changeType>created</ns2:changeType>
+                        <ns2:changeTime>2009-09-06T13:02:00.000Z</ns2:changeTime>
+                    </ns2:changeEventInfo>
+                </objects>
+                <objects>
+                    <ns2:properties>
+                        <ns2:propertyId propertyDefinitionId="cmis:objectId">
+                            <ns2:value>doc-id-29763</ns2:value>
+                        </ns2:propertyId>
+                    </ns2:properties>
+                    <ns2:changeEventInfo>
+                        <ns2:changeType>created</ns2:changeType>
+                        <ns2:changeTime>2009-09-06T13:05:00.000Z</ns2:changeTime>
+                    </ns2:changeEventInfo>
+                </objects>
+                <objects>
+                    <ns2:properties>
+                        <ns2:propertyId propertyDefinitionId="cmis:objectId">
+                            <ns2:value>doc-id-39763</ns2:value>
+                        </ns2:propertyId>
+                    </ns2:properties>
+                    <ns2:changeEventInfo>
+                        <ns2:changeType>created</ns2:changeType>
+                        <ns2:changeTime>2009-09-06T13:08:00.000Z</ns2:changeTime>
+                    </ns2:changeEventInfo>
+                </objects>
+                <objects>
+                    <ns2:properties>
+                        <ns2:propertyId propertyDefinitionId="cmis:objectId">
+                            <ns2:value>doc-id-49763</ns2:value>
+                        </ns2:propertyId>
+                    </ns2:properties>
+                    <ns2:changeEventInfo>
+                        <ns2:changeType>created</ns2:changeType>
+                        <ns2:changeTime>2009-09-06T13:11:00.000Z</ns2:changeTime>
+                    </ns2:changeEventInfo>
+                </objects>
+                <objects>
+                    <ns2:properties>
+                        <ns2:propertyId propertyDefinitionId="cmis:objectId">
+                            <ns2:value>doc-id-59763</ns2:value>
+                        </ns2:propertyId>
+                    </ns2:properties>
+                    <ns2:changeEventInfo>
+                        <ns2:changeType>created</ns2:changeType>
+                        <ns2:changeTime>2009-09-06T13:14:00.000Z</ns2:changeTime>
+                    </ns2:changeEventInfo>
+                </objects>
+                <objects>
+                    <ns2:properties>
+                        <ns2:propertyId propertyDefinitionId="cmis:objectId">
+                            <ns2:value>doc-id-69763</ns2:value>
+                        </ns2:propertyId>
+                    </ns2:properties>
+                    <ns2:changeEventInfo>
+                        <ns2:changeType>created</ns2:changeType>
+                        <ns2:changeTime>2009-09-06T13:17:00.000Z</ns2:changeTime>
+                    </ns2:changeEventInfo>
+                </objects>
+                <objects>
+                    <ns2:properties>
+                        <ns2:propertyId propertyDefinitionId="cmis:objectId">
+                            <ns2:value>doc-id-79763</ns2:value>
+                        </ns2:propertyId>
+                    </ns2:properties>
+                    <ns2:changeEventInfo>
+                        <ns2:changeType>created</ns2:changeType>
+                        <ns2:changeTime>2009-09-06T13:20:00.000Z</ns2:changeTime>
+                    </ns2:changeEventInfo>
+                </objects>
+                <hasMoreItems>true</hasMoreItems>
+                <numItems>291174</numItems>
+            </objects>
+            <changeLogToken>clt-2d4ba990</changeLogToken>
+        </getContentChangesResponse>
     </S:Body>
 </S:Envelope>

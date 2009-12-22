@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
     <S:Body>
-        <ns2:updatePropertiesResponse
-            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
-            <ns2:objectId>doc-id-1111</ns2:objectId>
-            <ns2:changeToken>token-0002</ns2:changeToken>
-        </ns2:updatePropertiesResponse>
+        <updatePropertiesResponse
+            xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
+            <objectId>doc-id-1111</objectId>
+            <changeToken>token-0002</changeToken>
+        </updatePropertiesResponse>
     </S:Body>
 </S:Envelope>

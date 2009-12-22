@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
     <S:Body>
-        <ns2:query
-            xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
-            <ns2:repositoryId>repid1</ns2:repositoryId>
-            <ns2:statement>SELECT NAME,OBJECT_ID,OBJECT_TYPE_ID FROM cmis:document</ns2:statement>
-            <ns2:searchAllVersions>false</ns2:searchAllVersions>
-            <ns2:includeAllowableActions>false</ns2:includeAllowableActions>
-            <ns2:includeRelationships>none</ns2:includeRelationships>
-            <ns2:maxItems>10</ns2:maxItems>
-            <ns2:skipCount>0</ns2:skipCount>
-        </ns2:query>
+        <query
+            xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
+            <repositoryId>repid1</repositoryId>
+            <statement>SELECT NAME,OBJECT_ID,OBJECT_TYPE_ID FROM cmis:document</statement>
+            <searchAllVersions>false</searchAllVersions>
+            <includeAllowableActions>false</includeAllowableActions>
+            <includeRelationships>none</includeRelationships>
+            <maxItems>10</maxItems>
+            <skipCount>0</skipCount>
+        </query>
     </S:Body>
 </S:Envelope>
