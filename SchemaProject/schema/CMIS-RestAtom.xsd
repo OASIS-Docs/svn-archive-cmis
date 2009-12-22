@@ -17,9 +17,6 @@
 	
 	<xs:import namespace="http://docs.oasis-open.org/ns/cmis/core/200908/"
 		schemaLocation="CMIS-Core.xsd" />
-	<xs:import namespace="http://www.w3.org/2005/Atom"
-		schemaLocation="ATOM.xsd" />
-
 
 	<xs:attribute name="id" type="xs:string">
 		<xs:annotation>
@@ -81,11 +78,12 @@
 	</xs:element>
 
 
-	<xs:element name="children" type="atom:feedType">
+	<xs:element name="children">
 		<xs:annotation>
 			<xs:documentation>
 				This is the Atom extension element that will be
-				used to contain a feed inside an atom entry element.
+				used to contain a feed inside an atom entry element.  This element
+				MUST be of type atom:feedType
 			</xs:documentation>
 		</xs:annotation>
 	</xs:element>
@@ -399,8 +397,8 @@
 			<xs:enumeration value="thisVersion" />
 			<xs:enumeration value="typeId" />
 			<xs:enumeration value="types" />
-			<xs:enumeration value="unfileObject" />
-			<xs:enumeration value="versioningState" />
+			<xs:enumeration value="unfileObjects" />
+			<xs:enumeration value="versioningSstate" />
 		</xs:restriction>
 	</xs:simpleType>
 

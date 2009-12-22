@@ -1253,7 +1253,7 @@
 					maxOccurs="1" />
 				<xs:element name="allVersions" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
-				<xs:element name="unfileObject" type="cmis:enumUnfileObject"
+				<xs:element name="unfileObjects" type="cmis:enumUnfileObject"
 					minOccurs="0" maxOccurs="1" nillable="true" />
 				<xs:element name="continueOnFailure" type="xs:boolean"
 					minOccurs="0" maxOccurs="1" nillable="true" />
