@@ -3,6 +3,7 @@
  */
 package cmis.junit.examples;
 
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -26,6 +27,7 @@ import javax.xml.bind.JAXBElement;
 import javax.xml.bind.JAXBException;
 import javax.xml.bind.Marshaller;
 import javax.xml.bind.PropertyException;
+import javax.xml.bind.Unmarshaller;
 import javax.xml.datatype.DatatypeConfigurationException;
 import javax.xml.datatype.DatatypeFactory;
 import javax.xml.datatype.XMLGregorianCalendar;
@@ -278,6 +280,7 @@ public class ExampleTest extends TestCase {
 		try {
 			jaxbContext = JAXBContext.newInstance(JAXB_PACKAGE_LIST);
 			marshaller = jaxbContext.createMarshaller();
+			unmarshaller = jaxbContext.createUnmarshaller();
 
 			try {
 				marshaller.setProperty(Marshaller.JAXB_ENCODING, "UTF-8");
@@ -578,6 +581,7 @@ public class ExampleTest extends TestCase {
 			+ _ATOM + ":" + _APP + ":" + _RA;
 
 	private static Marshaller marshaller;
+	private static Unmarshaller unmarshaller;
 
 	private static JAXBContext jaxbContext;
 
@@ -2075,7 +2079,7 @@ public class ExampleTest extends TestCase {
 						true, null, "CMIS Example Doc as Invoice type",
 						"invoice2.pdf", null, false));
 		// save
-		JAXBElement<FeedType> kids = raFactory.createChildren(f1);
+		JAXBElement<Object> kids = raFactory.createChildren(f1);
 		e.getAnyOther().add(kids);
 		f.getEntry().add(e);
 
@@ -2095,6 +2099,57 @@ public class ExampleTest extends TestCase {
 		// write it
 		JAXBElement<FeedType> element = atomFactory.createFeed(f);
 		writeOutput("FolderDescendants", element);
+
+		// read it back in
+		if (unmarshaller == null)
+			getMarshaller();
+
+		assertNotNull(unmarshaller);
+		String fname = "examples/FolderDescendants.xml";
+		FileInputStream fis;
+		JAXBElement<FeedType> el = null;
+		try {
+			fis = new FileInputStream(fname);
+			el = (JAXBElement<FeedType>) unmarshaller.unmarshal(fis);
+
+			assertNotNull(el);
+			FeedType ft1 = el.getValue();
+
+			assertNotNull(ft1);
+			System.out.println("Unmarshalled: Feed with "
+					+ ft1.getEntry().size() + " items");
+
+			Iterator it1 = ft1.getAnyOther().iterator();
+			while (it1.hasNext()) {
+				Object o = it1.next();
+				System.out.println("Descendants: AnyOther has type "
+						+ o.getClass().getName());
+			}
+
+			it1 = ft1.getEntry().iterator();
+			while (it1.hasNext()) {
+				EntryType e1 = (EntryType) it1.next();
+				EntryTypeHelper eth1 = new EntryTypeHelper(e1);
+				FeedType eChildren = eth1.getChildren();
+				if (eChildren == null)
+					System.out.println("Entry "
+							+ eth1.getTitle().getContent().get(0)
+							+ " has no children");
+				else
+					System.out.println("Entry "
+							+ eth1.getTitle().getContent().get(0)
+							+ " has children - total "
+							+ eChildren.getEntry().size());
+			}
+
+		} catch (FileNotFoundException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		} catch (JAXBException e2) {
+			// TODO Auto-generated catch block
+			e2.printStackTrace();
+		}
+
 	}
 
 	public void test15TypeChildren() {
@@ -2268,7 +2323,7 @@ public class ExampleTest extends TestCase {
 		f1.getEntry().add(e2);
 
 		// save
-		JAXBElement<FeedType> kids = raFactory.createChildren(f1);
+		JAXBElement<Object> kids = raFactory.createChildren(f1);
 		e.getAnyOther().add(kids);
 
 		// write it
@@ -2340,7 +2395,7 @@ public class ExampleTest extends TestCase {
 						"invoice1.pdf", "cmis:objectId", false));
 
 		// save
-		JAXBElement<FeedType> kids = raFactory.createChildren(f1);
+		JAXBElement<Object> kids = raFactory.createChildren(f1);
 		e.getAnyOther().add(kids);
 		f.getEntry().add(e);
 
@@ -2610,7 +2665,7 @@ public class ExampleTest extends TestCase {
 				raFactory.createNumItems(BigInteger.valueOf(f1.getEntry()
 						.size())));
 		// save
-		JAXBElement<FeedType> kids = raFactory.createChildren(f1);
+		JAXBElement<Object> kids = raFactory.createChildren(f1);
 		e.getAnyOther().add(kids);
 		f.getEntry().add(e);
 
@@ -2682,7 +2737,7 @@ public class ExampleTest extends TestCase {
 				"Base Types", false, null);
 		FeedType f1 = null;
 		EntryType e = null;
-		JAXBElement<FeedType> kids = null;
+		JAXBElement<Object> kids = null;
 
 		e = newTypeDefinitionType("cmis:document",
 				EnumBaseObjectTypeIds.CMIS_DOCUMENT, false);

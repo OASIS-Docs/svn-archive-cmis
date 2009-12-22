@@ -66,10 +66,9 @@
 
 		<echo>Creating PDF for P1</echo>
 		<java jar="jdo/jodconverter-cli-2.2.2.jar" fork="true">
-			<arg value="${spec.folder}/CMIS Specification.doc" />
-			<arg value="${spec.folder}/CMIS Specification.pdf" />
+			<arg value="${spec.folder}/cmis-spec-v1.0.doc" />
+			<arg value="${spec.folder}/cmis-spec-v1.0.pdf" />
 		</java>
-
 
 		<mkdir dir="drafts">
 		</mkdir>
@@ -94,11 +93,10 @@
 		</zip>
 
 		<!-- remove the old files -->
-		<delete file="${spec.folder}/CMIS Specification.pdf" />
+		<delete file="${spec.folder}/cmis-spec-v1.0.pdf" />
 		<delete file="${spec.folder}/CMIS-Core.xsd" />
 		<delete file="${spec.folder}/CMIS-Messaging.xsd" />
 		<delete file="${spec.folder}/CMIS-RestAtom.xsd" />
 		<delete file="${spec.folder}/CMISWS-Service.wsdl" />
-
 	</target>
 </project>
