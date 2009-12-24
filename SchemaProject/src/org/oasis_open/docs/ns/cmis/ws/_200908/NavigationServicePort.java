@@ -36,7 +36,7 @@ public interface NavigationServicePort {
     /**
      * 
      * @param extension
-     * @param includePathSegments
+     * @param includePathSegment
      * @param includeRelationships
      * @param includeAllowableActions
      * @param repositoryId
@@ -67,8 +67,8 @@ public interface NavigationServicePort {
         EnumIncludeRelationships includeRelationships,
         @WebParam(name = "renditionFilter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String renditionFilter,
-        @WebParam(name = "includePathSegments", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        Boolean includePathSegments,
+        @WebParam(name = "includePathSegment", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        Boolean includePathSegment,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         CmisExtensionType extension)
         throws CmisException
@@ -77,8 +77,8 @@ public interface NavigationServicePort {
     /**
      * 
      * @param extension
+     * @param includePathSegment
      * @param orderBy
-     * @param includePathSegments
      * @param includeRelationships
      * @param includeAllowableActions
      * @param skipCount
@@ -110,8 +110,8 @@ public interface NavigationServicePort {
         EnumIncludeRelationships includeRelationships,
         @WebParam(name = "renditionFilter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String renditionFilter,
-        @WebParam(name = "includePathSegments", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        Boolean includePathSegments,
+        @WebParam(name = "includePathSegment", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        Boolean includePathSegment,
         @WebParam(name = "maxItems", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         BigInteger maxItems,
         @WebParam(name = "skipCount", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
@@ -150,7 +150,7 @@ public interface NavigationServicePort {
     /**
      * 
      * @param extension
-     * @param includePathSegments
+     * @param includePathSegment
      * @param includeRelationships
      * @param includeAllowableActions
      * @param repositoryId
@@ -181,8 +181,8 @@ public interface NavigationServicePort {
         EnumIncludeRelationships includeRelationships,
         @WebParam(name = "renditionFilter", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         String renditionFilter,
-        @WebParam(name = "includePathSegments", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        Boolean includePathSegments,
+        @WebParam(name = "includePathSegment", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        Boolean includePathSegment,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         CmisExtensionType extension)
         throws CmisException

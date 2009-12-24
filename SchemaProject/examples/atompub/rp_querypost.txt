@@ -1,9 +1,9 @@
 HTTP/1.1 201 Created
-Date: Wed, 23 Dec 2009 23:51:06 -0800
+Date: Thu, 24 Dec 2009 09:01:49 -0800
 Content-Length: 1830
 Content-Type: application/atom+xml;type=feed
-Content-Location: http://cmisexample.oasis-open.org/rep1/queryresult/cbe964cb-51d1-4d74-aac9-375f92fd3d17
-Location: http://cmisexample.oasis-open.org/rep1/queryresult/cbe964cb-51d1-4d74-aac9-375f92fd3d17
+Content-Location: http://cmisexample.oasis-open.org/rep1/queryresult/116471cf-09a1-4bb9-8a59-fdd0d68a2430
+Location: http://cmisexample.oasis-open.org/rep1/queryresult/116471cf-09a1-4bb9-8a59-fdd0d68a2430
 
 
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -14,22 +14,22 @@ Location: http://cmisexample.oasis-open.org/rep1/queryresult/cbe964cb-51d1-4d74-
         <atom:uri>http://www.ibm.com/</atom:uri>
         <atom:email>albertcbrown@us.ibm.com</atom:email>
     </atom:author>
-    <atom:updated>2009-12-23T23:51:06.875-08:00</atom:updated>
-    <atom:id>urn:uuid:e3d4ad32-e6a7-4ef2-b4cb-896c21985db8</atom:id>
-    <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1/fea1850e-caac-4450-95c5-6d0e31fc89d9/3"/>
+    <atom:updated>2009-12-24T09:01:49.390-08:00</atom:updated>
+    <atom:id>urn:uuid:ffe406a4-8f19-42d8-bc35-2ad578e9ee80</atom:id>
+    <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1/5f239449-507d-4f36-b7d2-4ab35dbcde5f/3"/>
     <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1//service"/>
     <atom:entry>
         <atom:author>
             <atom:name>Al Brown</atom:name>
         </atom:author>
-        <atom:content src="http://cmisexample.oasis-open.org/rep1/48dc2123-8cd5-4f14-a1c4-3f28ef8d7efc"/>
-        <atom:id>urn:uuid:48dc2123-8cd5-4f14-a1c4-3f28ef8d7efc</atom:id>
+        <atom:content src="http://cmisexample.oasis-open.org/rep1/e18a6af4-e781-4397-95b0-b2b894604bc8"/>
+        <atom:id>urn:uuid:e18a6af4-e781-4397-95b0-b2b894604bc8</atom:id>
         <atom:title type="text">Resulting Document</atom:title>
-        <atom:updated>2009-12-23T23:51:06.875-08:00</atom:updated>
+        <atom:updated>2009-12-24T09:01:49.390-08:00</atom:updated>
         <cmisra:object>
             <cmis:properties>
                 <cmis:propertyId queryName="cmis:objectId" localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId">
-                    <cmis:value>48dc2123-8cd5-4f14-a1c4-3f28ef8d7efc</cmis:value>
+                    <cmis:value>e18a6af4-e781-4397-95b0-b2b894604bc8</cmis:value>
                 </cmis:propertyId>
             </cmis:properties>
         </cmisra:object>

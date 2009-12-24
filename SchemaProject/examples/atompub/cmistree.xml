@@ -6,42 +6,42 @@
         <atom:uri>http://www.ibm.com/</atom:uri>
         <atom:email>albertcbrown@us.ibm.com</atom:email>
     </atom:author>
-    <atom:updated>2009-12-23T23:51:05.515-08:00</atom:updated>
-    <atom:id>urn:uuid:fab6e321-951b-4ee1-b928-10f63dc1b564</atom:id>
-    <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1/87e5082a-273c-476b-919e-8821481d0984/3"/>
+    <atom:updated>2009-12-24T09:01:48.125-08:00</atom:updated>
+    <atom:id>urn:uuid:3b0d70e2-d7e8-4faa-ba43-0f0f6d77f2e7</atom:id>
+    <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1/613aaddb-813d-4fd6-bb69-3991caa9fb25/3"/>
     <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1//service"/>
-    <atom:link type="application/atom+xml;type=entry" rel="via" href="http://cmisexample.oasis-open.org/rep1/87e5082a-273c-476b-919e-8821481d0984"/>
-    <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://cmisexample.oasis-open.org/rep1/87e5082a-273c-476b-919e-8821481d0984/foldertree"/>
-    <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/87e5082a-273c-476b-919e-8821481d0984/children"/>
-    <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/040627b2-8d03-4525-86b9-e6515c5074d0"/>
+    <atom:link type="application/atom+xml;type=entry" rel="via" href="http://cmisexample.oasis-open.org/rep1/613aaddb-813d-4fd6-bb69-3991caa9fb25"/>
+    <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://cmisexample.oasis-open.org/rep1/613aaddb-813d-4fd6-bb69-3991caa9fb25/foldertree"/>
+    <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/613aaddb-813d-4fd6-bb69-3991caa9fb25/children"/>
+    <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/f99b6e09-3df6-425b-b29a-ea8e907f4d88"/>
     <atom:entry>
         <atom:author>
             <atom:name>Al Brown</atom:name>
             <atom:uri>http://www.ibm.com/</atom:uri>
             <atom:email>albertcbrown@us.ibm.com</atom:email>
         </atom:author>
-        <atom:content src="http://cmisexample.oasis-open.org/rep1/a4817ddc-93cb-41d6-8494-d56022b37bb4"/>
-        <atom:id>urn:uuid:a4817ddc-93cb-41d6-8494-d56022b37bb4</atom:id>
+        <atom:content src="http://cmisexample.oasis-open.org/rep1/5007e7bc-b9c0-4a50-80e4-8ae3775ad44a"/>
+        <atom:id>urn:uuid:5007e7bc-b9c0-4a50-80e4-8ae3775ad44a</atom:id>
         <atom:title type="text">CMIS Example Folder as Customer type</atom:title>
-        <atom:updated>2009-12-23T23:51:05.531-08:00</atom:updated>
-        <atom:link rel="self" href="http://cmisexample.oasis-open.org/rep1/a4817ddc-93cb-41d6-8494-d56022b37bb4"/>
-        <atom:link rel="edit" href="http://cmisexample.oasis-open.org/rep1/a4817ddc-93cb-41d6-8494-d56022b37bb4"/>
-        <atom:link type="application/cmis+xml;type=allowableActions" rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://cmisexample.oasis-open.org/rep1/a4817ddc-93cb-41d6-8494-d56022b37bb4/allowableactions"/>
-        <atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://cmisexample.oasis-open.org/rep1/a4817ddc-93cb-41d6-8494-d56022b37bb4/type"/>
+        <atom:updated>2009-12-24T09:01:48.140-08:00</atom:updated>
+        <atom:link rel="self" href="http://cmisexample.oasis-open.org/rep1/5007e7bc-b9c0-4a50-80e4-8ae3775ad44a"/>
+        <atom:link rel="edit" href="http://cmisexample.oasis-open.org/rep1/5007e7bc-b9c0-4a50-80e4-8ae3775ad44a"/>
+        <atom:link type="application/cmis+xml;type=allowableActions" rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://cmisexample.oasis-open.org/rep1/5007e7bc-b9c0-4a50-80e4-8ae3775ad44a/allowableactions"/>
+        <atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://cmisexample.oasis-open.org/rep1/5007e7bc-b9c0-4a50-80e4-8ae3775ad44a/type"/>
         <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1//service"/>
-        <atom:published>2009-12-23T23:51:05.531-08:00</atom:published>
-        <atom:summary type="html">HTML summary of Entry  a4817ddc-93cb-41d6-8494-d56022b37bb4</atom:summary>
-        <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/a4817ddc-93cb-41d6-8494-d56022b37bb4/up"/>
-        <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/a4817ddc-93cb-41d6-8494-d56022b37bb4/children"/>
-        <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/a4817ddc-93cb-41d6-8494-d56022b37bb4/tree"/>
-        <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://cmisexample.oasis-open.org/rep1/a4817ddc-93cb-41d6-8494-d56022b37bb4/foldertree"/>
-        <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/relationships" href="http://cmisexample.oasis-open.org/rep1/a4817ddc-93cb-41d6-8494-d56022b37bb4/relationships"/>
-        <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/policies" href="http://cmisexample.oasis-open.org/rep1/a4817ddc-93cb-41d6-8494-d56022b37bb4/policies"/>
-        <atom:link type="application/cmisacl+xml" rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://cmisexample.oasis-open.org/rep1/a4817ddc-93cb-41d6-8494-d56022b37bb4/acl"/>
+        <atom:published>2009-12-24T09:01:48.140-08:00</atom:published>
+        <atom:summary type="html">HTML summary of Entry  5007e7bc-b9c0-4a50-80e4-8ae3775ad44a</atom:summary>
+        <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/5007e7bc-b9c0-4a50-80e4-8ae3775ad44a/up"/>
+        <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/5007e7bc-b9c0-4a50-80e4-8ae3775ad44a/children"/>
+        <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/5007e7bc-b9c0-4a50-80e4-8ae3775ad44a/tree"/>
+        <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://cmisexample.oasis-open.org/rep1/5007e7bc-b9c0-4a50-80e4-8ae3775ad44a/foldertree"/>
+        <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/relationships" href="http://cmisexample.oasis-open.org/rep1/5007e7bc-b9c0-4a50-80e4-8ae3775ad44a/relationships"/>
+        <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/policies" href="http://cmisexample.oasis-open.org/rep1/5007e7bc-b9c0-4a50-80e4-8ae3775ad44a/policies"/>
+        <atom:link type="application/cmisacl+xml" rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://cmisexample.oasis-open.org/rep1/5007e7bc-b9c0-4a50-80e4-8ae3775ad44a/acl"/>
         <cmisra:object>
             <cmis:properties>
                 <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId">
-                    <cmis:value>a4817ddc-93cb-41d6-8494-d56022b37bb4</cmis:value>
+                    <cmis:value>5007e7bc-b9c0-4a50-80e4-8ae3775ad44a</cmis:value>
                 </cmis:propertyId>
             </cmis:properties>
         </cmisra:object>
@@ -53,43 +53,43 @@
                 <atom:uri>http://www.ibm.com/</atom:uri>
                 <atom:email>albertcbrown@us.ibm.com</atom:email>
             </atom:author>
-            <atom:updated>2009-12-23T23:51:05.531-08:00</atom:updated>
-            <atom:id>urn:uuid:ea66748c-b299-4a01-aba0-451b0d7a2419</atom:id>
-            <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1/a4817ddc-93cb-41d6-8494-d56022b37bb4/3"/>
+            <atom:updated>2009-12-24T09:01:48.140-08:00</atom:updated>
+            <atom:id>urn:uuid:32b30566-675c-4109-b696-eb6052dca580</atom:id>
+            <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1/5007e7bc-b9c0-4a50-80e4-8ae3775ad44a/3"/>
             <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1//service"/>
-            <atom:link type="application/atom+xml;type=entry" rel="via" href="http://cmisexample.oasis-open.org/rep1/a4817ddc-93cb-41d6-8494-d56022b37bb4"/>
-            <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://cmisexample.oasis-open.org/rep1/a4817ddc-93cb-41d6-8494-d56022b37bb4/foldertree"/>
-            <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/a4817ddc-93cb-41d6-8494-d56022b37bb4/children"/>
-            <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/87e5082a-273c-476b-919e-8821481d0984"/>
+            <atom:link type="application/atom+xml;type=entry" rel="via" href="http://cmisexample.oasis-open.org/rep1/5007e7bc-b9c0-4a50-80e4-8ae3775ad44a"/>
+            <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://cmisexample.oasis-open.org/rep1/5007e7bc-b9c0-4a50-80e4-8ae3775ad44a/foldertree"/>
+            <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/5007e7bc-b9c0-4a50-80e4-8ae3775ad44a/children"/>
+            <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/613aaddb-813d-4fd6-bb69-3991caa9fb25"/>
             <atom:entry>
                 <atom:author>
                     <atom:name>Al Brown</atom:name>
                     <atom:uri>http://www.ibm.com/</atom:uri>
                     <atom:email>albertcbrown@us.ibm.com</atom:email>
                 </atom:author>
-                <atom:content src="http://cmisexample.oasis-open.org/rep1/5b7793ec-3bfe-4f49-898a-6b13e3745907"/>
-                <atom:id>urn:uuid:5b7793ec-3bfe-4f49-898a-6b13e3745907</atom:id>
+                <atom:content src="http://cmisexample.oasis-open.org/rep1/93fedb10-0ced-47e8-b45c-0e46e31db52a"/>
+                <atom:id>urn:uuid:93fedb10-0ced-47e8-b45c-0e46e31db52a</atom:id>
                 <atom:title type="text">CMIS Example Doc as Invoice type</atom:title>
-                <atom:updated>2009-12-23T23:51:05.531-08:00</atom:updated>
-                <atom:link rel="self" href="http://cmisexample.oasis-open.org/rep1/5b7793ec-3bfe-4f49-898a-6b13e3745907"/>
-                <atom:link rel="edit" href="http://cmisexample.oasis-open.org/rep1/5b7793ec-3bfe-4f49-898a-6b13e3745907"/>
-                <atom:link type="application/cmis+xml;type=allowableActions" rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://cmisexample.oasis-open.org/rep1/5b7793ec-3bfe-4f49-898a-6b13e3745907/allowableactions"/>
-                <atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://cmisexample.oasis-open.org/rep1/5b7793ec-3bfe-4f49-898a-6b13e3745907/type"/>
+                <atom:updated>2009-12-24T09:01:48.140-08:00</atom:updated>
+                <atom:link rel="self" href="http://cmisexample.oasis-open.org/rep1/93fedb10-0ced-47e8-b45c-0e46e31db52a"/>
+                <atom:link rel="edit" href="http://cmisexample.oasis-open.org/rep1/93fedb10-0ced-47e8-b45c-0e46e31db52a"/>
+                <atom:link type="application/cmis+xml;type=allowableActions" rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://cmisexample.oasis-open.org/rep1/93fedb10-0ced-47e8-b45c-0e46e31db52a/allowableactions"/>
+                <atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://cmisexample.oasis-open.org/rep1/93fedb10-0ced-47e8-b45c-0e46e31db52a/type"/>
                 <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1//service"/>
-                <atom:published>2009-12-23T23:51:05.531-08:00</atom:published>
-                <atom:summary type="html">HTML summary of Entry  5b7793ec-3bfe-4f49-898a-6b13e3745907</atom:summary>
-                <atom:link rel="edit-media" href="http://cmisexample.oasis-open.org/rep1/5b7793ec-3bfe-4f49-898a-6b13e3745907/edit-media"/>
-                <atom:link rel="alternate" href="http://cmisexample.oasis-open.org/rep1/5b7793ec-3bfe-4f49-898a-6b13e3745907/alternate"/>
-                <atom:link type="application/atom+xml;type=feed" rel="up" href="http://cmisexample.oasis-open.org/rep1/5b7793ec-3bfe-4f49-898a-6b13e3745907/parents"/>
-                <atom:link type="application/atom+xml;type=feed" rel="version-history" href="http://cmisexample.oasis-open.org/rep1/5b7793ec-3bfe-4f49-898a-6b13e3745907/allversions"/>
-                <atom:link type="application/atom+xml;type=entry" rel="current-version" href="http://cmisexample.oasis-open.org/rep1/5b7793ec-3bfe-4f49-898a-6b13e3745907/latest"/>
-                <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/relationships" href="http://cmisexample.oasis-open.org/rep1/5b7793ec-3bfe-4f49-898a-6b13e3745907/relationships"/>
-                <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/policies" href="http://cmisexample.oasis-open.org/rep1/5b7793ec-3bfe-4f49-898a-6b13e3745907/policies"/>
-                <atom:link type="application/cmisacl+xml" rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://cmisexample.oasis-open.org/rep1/5b7793ec-3bfe-4f49-898a-6b13e3745907/acl"/>
+                <atom:published>2009-12-24T09:01:48.140-08:00</atom:published>
+                <atom:summary type="html">HTML summary of Entry  93fedb10-0ced-47e8-b45c-0e46e31db52a</atom:summary>
+                <atom:link rel="edit-media" href="http://cmisexample.oasis-open.org/rep1/93fedb10-0ced-47e8-b45c-0e46e31db52a/edit-media"/>
+                <atom:link rel="alternate" href="http://cmisexample.oasis-open.org/rep1/93fedb10-0ced-47e8-b45c-0e46e31db52a/alternate"/>
+                <atom:link type="application/atom+xml;type=feed" rel="up" href="http://cmisexample.oasis-open.org/rep1/93fedb10-0ced-47e8-b45c-0e46e31db52a/parents"/>
+                <atom:link type="application/atom+xml;type=feed" rel="version-history" href="http://cmisexample.oasis-open.org/rep1/93fedb10-0ced-47e8-b45c-0e46e31db52a/allversions"/>
+                <atom:link type="application/atom+xml;type=entry" rel="current-version" href="http://cmisexample.oasis-open.org/rep1/93fedb10-0ced-47e8-b45c-0e46e31db52a/latest"/>
+                <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/relationships" href="http://cmisexample.oasis-open.org/rep1/93fedb10-0ced-47e8-b45c-0e46e31db52a/relationships"/>
+                <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/policies" href="http://cmisexample.oasis-open.org/rep1/93fedb10-0ced-47e8-b45c-0e46e31db52a/policies"/>
+                <atom:link type="application/cmisacl+xml" rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://cmisexample.oasis-open.org/rep1/93fedb10-0ced-47e8-b45c-0e46e31db52a/acl"/>
                 <cmisra:object>
                     <cmis:properties>
                         <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId">
-                            <cmis:value>5b7793ec-3bfe-4f49-898a-6b13e3745907</cmis:value>
+                            <cmis:value>93fedb10-0ced-47e8-b45c-0e46e31db52a</cmis:value>
                         </cmis:propertyId>
                     </cmis:properties>
                 </cmisra:object>
@@ -103,29 +103,29 @@
             <atom:uri>http://www.ibm.com/</atom:uri>
             <atom:email>albertcbrown@us.ibm.com</atom:email>
         </atom:author>
-        <atom:content src="http://cmisexample.oasis-open.org/rep1/43273a39-915b-4798-8c8c-f938b1ba014b"/>
-        <atom:id>urn:uuid:43273a39-915b-4798-8c8c-f938b1ba014b</atom:id>
+        <atom:content src="http://cmisexample.oasis-open.org/rep1/33d10fbf-e036-483c-9e50-56c0fc03a781"/>
+        <atom:id>urn:uuid:33d10fbf-e036-483c-9e50-56c0fc03a781</atom:id>
         <atom:title type="text">CMIS Example Doc as Invoice type</atom:title>
-        <atom:updated>2009-12-23T23:51:05.531-08:00</atom:updated>
-        <atom:link rel="self" href="http://cmisexample.oasis-open.org/rep1/43273a39-915b-4798-8c8c-f938b1ba014b"/>
-        <atom:link rel="edit" href="http://cmisexample.oasis-open.org/rep1/43273a39-915b-4798-8c8c-f938b1ba014b"/>
-        <atom:link type="application/cmis+xml;type=allowableActions" rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://cmisexample.oasis-open.org/rep1/43273a39-915b-4798-8c8c-f938b1ba014b/allowableactions"/>
-        <atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://cmisexample.oasis-open.org/rep1/43273a39-915b-4798-8c8c-f938b1ba014b/type"/>
+        <atom:updated>2009-12-24T09:01:48.140-08:00</atom:updated>
+        <atom:link rel="self" href="http://cmisexample.oasis-open.org/rep1/33d10fbf-e036-483c-9e50-56c0fc03a781"/>
+        <atom:link rel="edit" href="http://cmisexample.oasis-open.org/rep1/33d10fbf-e036-483c-9e50-56c0fc03a781"/>
+        <atom:link type="application/cmis+xml;type=allowableActions" rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://cmisexample.oasis-open.org/rep1/33d10fbf-e036-483c-9e50-56c0fc03a781/allowableactions"/>
+        <atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://cmisexample.oasis-open.org/rep1/33d10fbf-e036-483c-9e50-56c0fc03a781/type"/>
         <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1//service"/>
-        <atom:published>2009-12-23T23:51:05.531-08:00</atom:published>
-        <atom:summary type="html">HTML summary of Entry  43273a39-915b-4798-8c8c-f938b1ba014b</atom:summary>
-        <atom:link rel="edit-media" href="http://cmisexample.oasis-open.org/rep1/43273a39-915b-4798-8c8c-f938b1ba014b/edit-media"/>
-        <atom:link rel="alternate" href="http://cmisexample.oasis-open.org/rep1/43273a39-915b-4798-8c8c-f938b1ba014b/alternate"/>
-        <atom:link type="application/atom+xml;type=feed" rel="up" href="http://cmisexample.oasis-open.org/rep1/43273a39-915b-4798-8c8c-f938b1ba014b/parents"/>
-        <atom:link type="application/atom+xml;type=feed" rel="version-history" href="http://cmisexample.oasis-open.org/rep1/43273a39-915b-4798-8c8c-f938b1ba014b/allversions"/>
-        <atom:link type="application/atom+xml;type=entry" rel="current-version" href="http://cmisexample.oasis-open.org/rep1/43273a39-915b-4798-8c8c-f938b1ba014b/latest"/>
-        <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/relationships" href="http://cmisexample.oasis-open.org/rep1/43273a39-915b-4798-8c8c-f938b1ba014b/relationships"/>
-        <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/policies" href="http://cmisexample.oasis-open.org/rep1/43273a39-915b-4798-8c8c-f938b1ba014b/policies"/>
-        <atom:link type="application/cmisacl+xml" rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://cmisexample.oasis-open.org/rep1/43273a39-915b-4798-8c8c-f938b1ba014b/acl"/>
+        <atom:published>2009-12-24T09:01:48.140-08:00</atom:published>
+        <atom:summary type="html">HTML summary of Entry  33d10fbf-e036-483c-9e50-56c0fc03a781</atom:summary>
+        <atom:link rel="edit-media" href="http://cmisexample.oasis-open.org/rep1/33d10fbf-e036-483c-9e50-56c0fc03a781/edit-media"/>
+        <atom:link rel="alternate" href="http://cmisexample.oasis-open.org/rep1/33d10fbf-e036-483c-9e50-56c0fc03a781/alternate"/>
+        <atom:link type="application/atom+xml;type=feed" rel="up" href="http://cmisexample.oasis-open.org/rep1/33d10fbf-e036-483c-9e50-56c0fc03a781/parents"/>
+        <atom:link type="application/atom+xml;type=feed" rel="version-history" href="http://cmisexample.oasis-open.org/rep1/33d10fbf-e036-483c-9e50-56c0fc03a781/allversions"/>
+        <atom:link type="application/atom+xml;type=entry" rel="current-version" href="http://cmisexample.oasis-open.org/rep1/33d10fbf-e036-483c-9e50-56c0fc03a781/latest"/>
+        <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/relationships" href="http://cmisexample.oasis-open.org/rep1/33d10fbf-e036-483c-9e50-56c0fc03a781/relationships"/>
+        <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/policies" href="http://cmisexample.oasis-open.org/rep1/33d10fbf-e036-483c-9e50-56c0fc03a781/policies"/>
+        <atom:link type="application/cmisacl+xml" rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://cmisexample.oasis-open.org/rep1/33d10fbf-e036-483c-9e50-56c0fc03a781/acl"/>
         <cmisra:object>
             <cmis:properties>
                 <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId">
-                    <cmis:value>43273a39-915b-4798-8c8c-f938b1ba014b</cmis:value>
+                    <cmis:value>33d10fbf-e036-483c-9e50-56c0fc03a781</cmis:value>
                 </cmis:propertyId>
             </cmis:properties>
         </cmisra:object>

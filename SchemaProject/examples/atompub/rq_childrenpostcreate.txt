@@ -1,4 +1,4 @@
-POST /obj/54d1c182-4595-4bd2-8a1f-f38d03d60ede HTTP/1.1
+POST /obj/c647ec2b-0b14-4cef-919f-d139222c1b54 HTTP/1.1
 Host: example.org
 Content-Length: 1190
 Content-Type: application/atom+xml;type=entry
@@ -9,14 +9,14 @@ Content-Type: application/atom+xml;type=entry
     <atom:author>
         <atom:name>Al Brown</atom:name>
     </atom:author>
-    <atom:id>urn:uuid:54d1c182-4595-4bd2-8a1f-f38d03d60ede</atom:id>
+    <atom:id>urn:uuid:c647ec2b-0b14-4cef-919f-d139222c1b54</atom:id>
     <atom:title type="text">New Invoice</atom:title>
-    <atom:updated>2009-12-23T23:51:05.687-08:00</atom:updated>
+    <atom:updated>2009-12-24T09:01:48.296-08:00</atom:updated>
     <atom:content type="text">this is the content of the new document</atom:content>
     <cmisra:object>
         <cmis:properties>
             <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId">
-                <cmis:value>54d1c182-4595-4bd2-8a1f-f38d03d60ede</cmis:value>
+                <cmis:value>c647ec2b-0b14-4cef-919f-d139222c1b54</cmis:value>
             </cmis:propertyId>
             <cmis:propertyId localName="rep-cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
                 <cmis:value>invoice</cmis:value>

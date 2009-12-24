@@ -495,7 +495,7 @@ public interface ObjectServicePort {
      * 
      * @param extension
      * @param continueOnFailure
-     * @param unfileObject
+     * @param unfileObjects
      * @param allVersions
      * @param repositoryId
      * @param folderId
@@ -514,8 +514,8 @@ public interface ObjectServicePort {
         String folderId,
         @WebParam(name = "allVersions", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         Boolean allVersions,
-        @WebParam(name = "unfileObject", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
-        EnumUnfileObject unfileObject,
+        @WebParam(name = "unfileObjects", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
+        EnumUnfileObject unfileObjects,
         @WebParam(name = "continueOnFailure", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")
         Boolean continueOnFailure,
         @WebParam(name = "extension", targetNamespace = "http://docs.oasis-open.org/ns/cmis/messaging/200908/")

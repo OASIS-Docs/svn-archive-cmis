@@ -113,13 +113,13 @@ public class CmisTypeDefinitionType {
     protected boolean controllablePolicy;
     protected boolean controllableACL;
     @XmlElements({
+        @XmlElement(name = "propertyDecimalDefinition", type = CmisPropertyDecimalDefinitionType.class),
+        @XmlElement(name = "propertyHtmlDefinition", type = CmisPropertyHtmlDefinitionType.class),
         @XmlElement(name = "propertyBooleanDefinition", type = CmisPropertyBooleanDefinitionType.class),
         @XmlElement(name = "propertyIdDefinition", type = CmisPropertyIdDefinitionType.class),
-        @XmlElement(name = "propertyHtmlDefinition", type = CmisPropertyHtmlDefinitionType.class),
-        @XmlElement(name = "propertyUriDefinition", type = CmisPropertyUriDefinitionType.class),
-        @XmlElement(name = "propertyIntegerDefinition", type = CmisPropertyIntegerDefinitionType.class),
         @XmlElement(name = "propertyDateTimeDefinition", type = CmisPropertyDateTimeDefinitionType.class),
-        @XmlElement(name = "propertyDecimalDefinition", type = CmisPropertyDecimalDefinitionType.class),
+        @XmlElement(name = "propertyIntegerDefinition", type = CmisPropertyIntegerDefinitionType.class),
+        @XmlElement(name = "propertyUriDefinition", type = CmisPropertyUriDefinitionType.class),
         @XmlElement(name = "propertyStringDefinition", type = CmisPropertyStringDefinitionType.class)
     })
     protected List<CmisPropertyDefinitionType> propertyDefinition;
@@ -450,13 +450,13 @@ public class CmisTypeDefinitionType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
+     * {@link CmisPropertyDecimalDefinitionType }
+     * {@link CmisPropertyHtmlDefinitionType }
      * {@link CmisPropertyBooleanDefinitionType }
      * {@link CmisPropertyIdDefinitionType }
-     * {@link CmisPropertyHtmlDefinitionType }
-     * {@link CmisPropertyUriDefinitionType }
-     * {@link CmisPropertyIntegerDefinitionType }
      * {@link CmisPropertyDateTimeDefinitionType }
-     * {@link CmisPropertyDecimalDefinitionType }
+     * {@link CmisPropertyIntegerDefinitionType }
+     * {@link CmisPropertyUriDefinitionType }
      * {@link CmisPropertyStringDefinitionType }
      * 
      * 
@@ -486,8 +486,8 @@ public class CmisTypeDefinitionType {
      * 
      * <p>
      * Objects of the following type(s) are allowed in the list
-     * {@link Object }
      * {@link Element }
+     * {@link Object }
      * 
      * 
      */

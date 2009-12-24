@@ -10,7 +10,6 @@ import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.StringWriter;
 import java.io.UnsupportedEncodingException;
-import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -137,7 +136,7 @@ public class ExampleTest extends TestCase {
 
 	private static final String _APP = "org.w3._2007.app";
 
-	private static BigDecimal _CMIS_VERSION = BigDecimal.valueOf(0.62);
+	private static String _CMIS_VERSION = "1.0";
 	private static final String AUTHOR_NAME = "Al Brown";
 	private static final String AUTHOR_EMAIL = "albertcbrown@us.ibm.com";
 
