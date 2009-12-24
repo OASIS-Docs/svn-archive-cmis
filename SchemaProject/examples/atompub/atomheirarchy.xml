@@ -3,14 +3,14 @@
     <atom:author>
         <atom:name>Al Brown</atom:name>
     </atom:author>
-    <atom:content src="http://cmisexample.oasis-open.org/rep1/434931b7-5194-4b46-b329-41d14072adc8"/>
-    <atom:id>urn:uuid:434931b7-5194-4b46-b329-41d14072adc8</atom:id>
+    <atom:content src="http://cmisexample.oasis-open.org/rep1/b7be13e0-a36e-44f3-bea6-74697ec3bb04"/>
+    <atom:id>urn:uuid:b7be13e0-a36e-44f3-bea6-74697ec3bb04</atom:id>
     <atom:title type="text">CMIS Example Folder as Customer type</atom:title>
-    <atom:updated>2009-12-22T09:51:55.625-08:00</atom:updated>
+    <atom:updated>2009-12-23T23:51:05.000-08:00</atom:updated>
     <cmisra:object>
         <cmis:properties>
             <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId">
-                <cmis:value>434931b7-5194-4b46-b329-41d14072adc8</cmis:value>
+                <cmis:value>b7be13e0-a36e-44f3-bea6-74697ec3bb04</cmis:value>
             </cmis:propertyId>
         </cmis:properties>
     </cmisra:object>
@@ -22,26 +22,26 @@
             <atom:uri>http://www.ibm.com/</atom:uri>
             <atom:email>albertcbrown@us.ibm.com</atom:email>
         </atom:author>
-        <atom:updated>2009-12-22T09:51:55.640-08:00</atom:updated>
-        <atom:id>urn:uuid:0d61a7a4-059c-49eb-8ff2-8204ed0bb6c6</atom:id>
-        <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1/434931b7-5194-4b46-b329-41d14072adc8/3"/>
+        <atom:updated>2009-12-23T23:51:05.000-08:00</atom:updated>
+        <atom:id>urn:uuid:c7064952-f3a6-4449-9000-4d6be483fd9a</atom:id>
+        <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1/b7be13e0-a36e-44f3-bea6-74697ec3bb04/3"/>
         <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1//service"/>
-        <atom:link type="application/atom+xml;type=entry" rel="via" href="http://cmisexample.oasis-open.org/rep1/434931b7-5194-4b46-b329-41d14072adc8"/>
-        <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://cmisexample.oasis-open.org/rep1/434931b7-5194-4b46-b329-41d14072adc8/foldertree"/>
-        <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/434931b7-5194-4b46-b329-41d14072adc8/children"/>
-        <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/64716570-0019-421c-b81c-8a4632366d1e"/>
+        <atom:link type="application/atom+xml;type=entry" rel="via" href="http://cmisexample.oasis-open.org/rep1/b7be13e0-a36e-44f3-bea6-74697ec3bb04"/>
+        <atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://cmisexample.oasis-open.org/rep1/b7be13e0-a36e-44f3-bea6-74697ec3bb04/foldertree"/>
+        <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/b7be13e0-a36e-44f3-bea6-74697ec3bb04/children"/>
+        <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/e25c921a-bbb4-429e-a534-b327da4af074"/>
         <atom:entry>
             <atom:author>
                 <atom:name>Al Brown</atom:name>
             </atom:author>
-            <atom:content src="http://cmisexample.oasis-open.org/rep1/434931b7-5194-4b46-b329-41d14072adc8"/>
-            <atom:id>urn:uuid:434931b7-5194-4b46-b329-41d14072adc8</atom:id>
+            <atom:content src="http://cmisexample.oasis-open.org/rep1/b7be13e0-a36e-44f3-bea6-74697ec3bb04"/>
+            <atom:id>urn:uuid:b7be13e0-a36e-44f3-bea6-74697ec3bb04</atom:id>
             <atom:title type="text">CMIS Example Child of Folder</atom:title>
-            <atom:updated>2009-12-22T09:51:55.640-08:00</atom:updated>
+            <atom:updated>2009-12-23T23:51:05.000-08:00</atom:updated>
             <cmisra:object>
                 <cmis:properties>
                     <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId">
-                        <cmis:value>434931b7-5194-4b46-b329-41d14072adc8</cmis:value>
+                        <cmis:value>b7be13e0-a36e-44f3-bea6-74697ec3bb04</cmis:value>
                     </cmis:propertyId>
                 </cmis:properties>
             </cmisra:object>
