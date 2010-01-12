@@ -1,4 +1,4 @@
-POST /policies/d212de1f-04d3-49a0-8060-1f880d1652b0 HTTP/1.1
+POST /policies/c44a803f-cdca-44a2-8928-6410e747c70d HTTP/1.1
 Host: example.org
 Content-Length: 1039
 Content-Type: application/atom+xml;type=entry
@@ -9,14 +9,14 @@ Content-Type: application/atom+xml;type=entry
     <atom:author>
         <atom:name>Al Brown</atom:name>
     </atom:author>
-    <atom:content src="http://cmisexample.oasis-open.org/rep1/d212de1f-04d3-49a0-8060-1f880d1652b0"/>
-    <atom:id>urn:uuid:d212de1f-04d3-49a0-8060-1f880d1652b0</atom:id>
+    <atom:content src="http://cmisexample.oasis-open.org/rep1/c44a803f-cdca-44a2-8928-6410e747c70d"/>
+    <atom:id>urn:uuid:c44a803f-cdca-44a2-8928-6410e747c70d</atom:id>
     <atom:title type="text">Security Policy for Invoices</atom:title>
-    <atom:updated>2009-12-24T09:01:48.312-08:00</atom:updated>
+    <atom:updated>2010-01-11T14:54:58.342-08:00</atom:updated>
     <cmisra:object>
         <cmis:properties>
             <cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId">
-                <cmis:value>d212de1f-04d3-49a0-8060-1f880d1652b0</cmis:value>
+                <cmis:value>c44a803f-cdca-44a2-8928-6410e747c70d</cmis:value>
             </cmis:propertyId>
         </cmis:properties>
     </cmisra:object>

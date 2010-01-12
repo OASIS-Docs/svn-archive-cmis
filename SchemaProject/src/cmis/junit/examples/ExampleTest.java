@@ -84,6 +84,7 @@ import org.oasis_open.docs.ns.cmis.core._200908.EnumPropertyType;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumRenditionKind;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumTypeOfChanges;
 import org.oasis_open.docs.ns.cmis.core._200908.EnumUpdatability;
+import org.oasis_open.docs.ns.cmis.restatom._200908.CmisChildrenType;
 import org.oasis_open.docs.ns.cmis.restatom._200908.CmisUriTemplateType;
 import org.oasis_open.docs.ns.cmis.restatom._200908.EnumCollectionType;
 import org.oasis_open.docs.ns.cmis.restatom._200908.EnumLinkRelations;
@@ -583,6 +584,12 @@ public class ExampleTest extends TestCase {
 	private static Unmarshaller unmarshaller;
 
 	private static JAXBContext jaxbContext;
+
+	private CmisChildrenType createChildren(FeedType f) {
+		CmisChildrenType cct = raFactory.createCmisChildrenType();
+		cct.getAny().add(atomFactory.createFeed(f));
+		return cct;
+	}
 
 	private CmisAccessControlListType getACL() {
 		CmisAccessControlListType acl = new CmisAccessControlListType();
@@ -2078,7 +2085,8 @@ public class ExampleTest extends TestCase {
 						true, null, "CMIS Example Doc as Invoice type",
 						"invoice2.pdf", null, false));
 		// save
-		JAXBElement<Object> kids = raFactory.createChildren(f1);
+		JAXBElement<CmisChildrenType> kids = raFactory
+				.createChildren(createChildren(f1));
 		e.getAnyOther().add(kids);
 		f.getEntry().add(e);
 
@@ -2322,7 +2330,8 @@ public class ExampleTest extends TestCase {
 		f1.getEntry().add(e2);
 
 		// save
-		JAXBElement<Object> kids = raFactory.createChildren(f1);
+		JAXBElement<CmisChildrenType> kids = raFactory
+				.createChildren(createChildren(f1));
 		e.getAnyOther().add(kids);
 
 		// write it
@@ -2394,7 +2403,8 @@ public class ExampleTest extends TestCase {
 						"invoice1.pdf", "cmis:objectId", false));
 
 		// save
-		JAXBElement<Object> kids = raFactory.createChildren(f1);
+		JAXBElement<CmisChildrenType> kids = raFactory
+				.createChildren(createChildren(f1));
 		e.getAnyOther().add(kids);
 		f.getEntry().add(e);
 
@@ -2664,7 +2674,8 @@ public class ExampleTest extends TestCase {
 				raFactory.createNumItems(BigInteger.valueOf(f1.getEntry()
 						.size())));
 		// save
-		JAXBElement<Object> kids = raFactory.createChildren(f1);
+		JAXBElement<CmisChildrenType> kids = raFactory
+				.createChildren(createChildren(f1));
 		e.getAnyOther().add(kids);
 		f.getEntry().add(e);
 
@@ -2736,7 +2747,7 @@ public class ExampleTest extends TestCase {
 				"Base Types", false, null);
 		FeedType f1 = null;
 		EntryType e = null;
-		JAXBElement<Object> kids = null;
+		JAXBElement<CmisChildrenType> kids = null;
 
 		e = newTypeDefinitionType("cmis:document",
 				EnumBaseObjectTypeIds.CMIS_DOCUMENT, false);
@@ -2749,7 +2760,7 @@ public class ExampleTest extends TestCase {
 		f1.getAnyOther().add(
 				raFactory.createNumItems(BigInteger.valueOf(f1.getEntry()
 						.size())));
-		kids = raFactory.createChildren(f1);
+		kids = raFactory.createChildren(createChildren(f1));
 		e.getAnyOther().add(kids);
 		f.getEntry().add(e);
 
@@ -2763,7 +2774,7 @@ public class ExampleTest extends TestCase {
 		f1.getAnyOther().add(
 				raFactory.createNumItems(BigInteger.valueOf(f1.getEntry()
 						.size())));
-		kids = raFactory.createChildren(f1);
+		kids = raFactory.createChildren(createChildren(f1));
 		e.getAnyOther().add(kids);
 		f.getEntry().add(e);
 
@@ -2778,7 +2789,7 @@ public class ExampleTest extends TestCase {
 		f1.getAnyOther().add(
 				raFactory.createNumItems(BigInteger.valueOf(f1.getEntry()
 						.size())));
-		kids = raFactory.createChildren(f1);
+		kids = raFactory.createChildren(createChildren(f1));
 		e.getAnyOther().add(kids);
 		f.getEntry().add(e);
 
@@ -3143,6 +3154,27 @@ public class ExampleTest extends TestCase {
 		writeOutput("atompub/uritypebyid", elUri);
 	}
 
+	/*
+	 * POST /edit/ HTTP/1.1 Host: example.org User-Agent: Thingio/1.0
+	 * Authorization: Basic ZGFmZnk6c2VjZXJldA== Content-Type:
+	 * application/atom+xml;type=entry Content-Length: nnn Slug: First Post
+	 * 
+	 * <?xml version="1.0"?> <entry xmlns="http://www.w3.org/2005/Atom">
+	 * <title>Atom-Powered Robots Run Amok</title>
+	 * <id>urn:uuid:1225c695-cfb8-4ebb-aaaa-80da344efa6a</id>
+	 * <updated>2003-12-13T18:30:02Z</updated> <author><name>John
+	 * Doe</name></author> <content>Some text.</content> </entry>
+	 * 
+	 * The server signals a successful creation with a status code of 201. The
+	 * response includes a Location header indicating the Member Entry URI of
+	 * the Atom Entry, and a representation of that Entry in the body of the
+	 * response.
+	 * 
+	 * HTTP/1.1 201 Created Date: Fri, 7 Oct 2005 17:17:11 GMT Content-Length:
+	 * nnn Content-Type: application/atom+xml;type=entry;charset="utf-8"
+	 * Location: http://example.org/edit/first-post.atom ETag: "c180de84f991g8"
+	 */
+
 	public <T> void writeOutput(String file, Object o) {
 		FileOutputStream out = null;
 		boolean failed = ExampleTest.isTestFailed();
@@ -3181,26 +3213,4 @@ public class ExampleTest extends TestCase {
 
 		ExampleTest.setTestFailed(failed);
 	}
-
-	/*
-	 * POST /edit/ HTTP/1.1 Host: example.org User-Agent: Thingio/1.0
-	 * Authorization: Basic ZGFmZnk6c2VjZXJldA== Content-Type:
-	 * application/atom+xml;type=entry Content-Length: nnn Slug: First Post
-	 * 
-	 * <?xml version="1.0"?> <entry xmlns="http://www.w3.org/2005/Atom">
-	 * <title>Atom-Powered Robots Run Amok</title>
-	 * <id>urn:uuid:1225c695-cfb8-4ebb-aaaa-80da344efa6a</id>
-	 * <updated>2003-12-13T18:30:02Z</updated> <author><name>John
-	 * Doe</name></author> <content>Some text.</content> </entry>
-	 * 
-	 * The server signals a successful creation with a status code of 201. The
-	 * response includes a Location header indicating the Member Entry URI of
-	 * the Atom Entry, and a representation of that Entry in the body of the
-	 * response.
-	 * 
-	 * HTTP/1.1 201 Created Date: Fri, 7 Oct 2005 17:17:11 GMT Content-Length:
-	 * nnn Content-Type: application/atom+xml;type=entry;charset="utf-8"
-	 * Location: http://example.org/edit/first-post.atom ETag: "c180de84f991g8"
-	 */
-
 }

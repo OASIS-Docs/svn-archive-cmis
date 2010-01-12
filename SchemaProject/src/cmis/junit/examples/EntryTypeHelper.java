@@ -11,6 +11,7 @@ import javax.xml.namespace.QName;
 import org.oasis_open.docs.ns.cmis.core._200908.CmisObjectType;
 import org.oasis_open.docs.ns.cmis.core._200908.CmisProperty;
 import org.oasis_open.docs.ns.cmis.core._200908.CmisTypeDefinitionType;
+import org.oasis_open.docs.ns.cmis.restatom._200908.CmisChildrenType;
 import org.w3._2005.atom.AtomDateConstruct;
 import org.w3._2005.atom.AtomPersonConstruct;
 import org.w3._2005.atom.AtomTextConstruct;
@@ -526,7 +527,19 @@ public class EntryTypeHelper {
 				JAXBElement j = (JAXBElement) o;
 
 				if (j.getName().equals(_Children_QNAME)) {
-					_children = (FeedType) j.getValue();
+					CmisChildrenType cct = (CmisChildrenType) j.getValue();
+					Iterator<Object> itc = cct.getAny().iterator();
+					while (itc.hasNext()) {
+						Object o2 = itc.next();
+						if (o2 instanceof JAXBElement) {
+							JAXBElement<Object> j2 = (JAXBElement<Object>) o2;
+							Object o3 = j2.getValue();
+
+							if (o3 instanceof FeedType)
+								_children = (FeedType) o3;
+						}
+					}
+
 				} else if (j.getName().equals(_Type_QNAME)) {
 					_type = (CmisTypeDefinitionType) j.getValue();
 				} else if (j.getName().equals(_Object_QNAME)) {
@@ -579,7 +592,9 @@ public class EntryTypeHelper {
 		_children = children;
 
 		_entry.getItems().remove(origChildren);
-		origChildren = raFactory.createChildren(children);
+		CmisChildrenType cct = raFactory.createCmisChildrenType();
+		cct.getAny().add(atomFactory.createFeed(children));
+		origChildren = raFactory.createChildren(cct);
 		_entry.getItems().add(origChildren);
 	}
 

@@ -4,7 +4,7 @@
 	<property name="eclipse.path" value="/Java/eclipse" />
 	<property name="jaxws.output" value="src" />
 	<property name="jaxws.home" value="c:/java/jaxws-ri" />
-	<property name="cmis.version" value="cd05" />
+	<property name="cmis.version" value="cd06" />
 	<property name="spec.folder" value="../CMIS Specification" />
 
 	<target name="compile">
@@ -75,13 +75,6 @@
 
 		<delete file="CMIS-${cmis.version}.zip" />
 
-		<mkdir dir="${spec.folder}/other-schemas">
-		</mkdir>
-		
-		<copy file="schema/xml.xsd" tofile="${spec.folder}/other-schemas/xml.xsd" />
-		<copy file="schema/ATOM.xsd" tofile="${spec.folder}/other-schemas/ATOM.xsd" />
-		<copy file="schema/APP.xsd" tofile="${spec.folder}/other-schemas/APP.xsd" />
-			
 		<zip destfile="drafts/CMIS-${cmis.version}.zip">
 			<fileset dir="." includes="src/**" />
 			<fileset dir="." includes="examples/**" />
@@ -90,7 +83,6 @@
 			<fileset dir="${spec.folder}" includes="*.xsd" />
 			<fileset dir="${spec.folder}" includes="*.wsdl" />
 			<fileset dir="${spec.folder}" includes="*.html" />
-			<fileset dir="${spec.folder}" includes="other-schemas/**" />
 		</zip>
 
 		<!-- remove the old files -->
