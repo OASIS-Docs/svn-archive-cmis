@@ -70,6 +70,11 @@
 			<arg value="${spec.folder}/cmis-spec-v1.0.pdf" />
 		</java>
 
+		<java jar="jdo/jodconverter-cli-2.2.2.jar" fork="true">
+			<arg value="${spec.folder}/cmis-spec-v1.0-changes.doc" />
+			<arg value="${spec.folder}/cmis-spec-v1.0-changes.pdf" />
+		</java>
+
 		<mkdir dir="drafts">
 		</mkdir>
 
@@ -87,6 +92,7 @@
 
 		<!-- remove the old files -->
 		<delete file="${spec.folder}/cmis-spec-v1.0.pdf" />
+		<delete file="${spec.folder}/cmis-spec-v1.0-changes.pdf" />
 		<delete file="${spec.folder}/CMIS-Core.xsd" />
 		<delete file="${spec.folder}/CMIS-Messaging.xsd" />
 		<delete file="${spec.folder}/CMIS-RestAtom.xsd" />

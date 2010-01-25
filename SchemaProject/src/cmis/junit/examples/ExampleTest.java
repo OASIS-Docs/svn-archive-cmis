@@ -834,7 +834,6 @@ public class ExampleTest extends TestCase {
 			aa.setCanGetFolderParent(true);
 			break;
 		case CMIS_POLICY:
-			aa.setCanCreatePolicy(true);
 			break;
 		case CMIS_RELATIONSHIP:
 			aa.setCanCreateRelationship(true);
@@ -1504,12 +1503,12 @@ public class ExampleTest extends TestCase {
 		Link l = null;
 
 		l = getAtomLink(EnumLinkRelations.CMIS_TYPEDESCENDANTS.value(),
-				URL_BASE + "/typesdescendants", MIMETYPE_ATOMFEED, null, null,
+				URL_BASE + "/typesdescendants", MIMETYPE_CMISTREE, null, null,
 				"Types Descendants feed");
 
 		awt.getAny().add(l);
 		l = getAtomLink(EnumLinkRelations.CMIS_FOLDERTREE.value(), URL_BASE
-				+ "/foldertree", MIMETYPE_ATOMFEED, null, null,
+				+ "/foldertree", MIMETYPE_CMISTREE, null, null,
 				"Folder Tree feed for root folder");
 
 		awt.getAny().add(l);
