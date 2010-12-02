@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+    <S:Body>
+        <getDescendants
+            xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
+            <repositoryId>repid1</repositoryId>
+            <folderId>folder-id-2222</folderId>
+            <depth>-1</depth>
+            <filter>NAME OBJECT_ID OBJECT_TYPE_ID</filter>
+            <includeAllowableActions>false</includeAllowableActions>
+            <includeRelationships>none</includeRelationships>
+            <includePathSegment>false</includePathSegment>
+        </getDescendants>
+    </S:Body>
+</S:Envelope>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+    <S:Body>
+        <S:Fault xmlns:ns4="http://www.w3.org/2003/05/soap-envelope">
+            <faultcode>S:Server</faultcode>
+            <faultstring>Object obj-id-1234 not found!</faultstring>
+            <detail>
+                <cmisFault:cmisFault
+                    xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/"
+                    xmlns:cmisFault="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
+                    <type>objectNotFound</type>
+                    <code>562</code>
+                    <message>Object obj-id-1234 not found!</message>
+                </cmisFault:cmisFault>
+            </detail>
+        </S:Fault>
+    </S:Body>
+</S:Envelope>

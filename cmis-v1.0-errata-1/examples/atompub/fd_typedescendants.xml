@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<atom:feed xmlns:cmis="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:cmism="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:app="http://www.w3.org/2007/app" xmlns:cmisra="http://docs.oasis-open.org/ns/cmis/restatom/200908/">
+    <atom:title type="text">Base Types</atom:title>
+    <atom:author>
+        <atom:name>Al Brown</atom:name>
+        <atom:uri>http://www.ibm.com/</atom:uri>
+        <atom:email>albertcbrown@us.ibm.com</atom:email>
+    </atom:author>
+    <atom:updated>2010-01-25T10:20:59.911-08:00</atom:updated>
+    <atom:id>urn:uuid:c5d3d357-33ec-47c1-8436-563e0d94d2e5</atom:id>
+    <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1//3"/>
+    <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1//service"/>
+    <atom:link type="application/atom+xml;type=entry" rel="via" href="http://cmisexample.oasis-open.org/rep1/"/>
+    <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1//children"/>
+    <cmisra:numItems>1</cmisra:numItems>
+    <atom:entry>
+        <atom:author>
+            <atom:name>Al Brown</atom:name>
+            <atom:uri>http://www.ibm.com/</atom:uri>
+            <atom:email>albertcbrown@us.ibm.com</atom:email>
+        </atom:author>
+        <atom:content>Type Definition for cmis:document</atom:content>
+        <atom:id>http://cmisexample.oasis-open.org/rep1/type/cmis:document</atom:id>
+        <atom:link type="application/atom+xml;type=entry" rel="self" href="http://cmisexample.oasis-open.org/rep1/type/cmis:document"/>
+        <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1/type/cmis:document"/>
+        <atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://cmisexample.oasis-open.org/rep1/type/cmis:document"/>
+        <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/type/cmis:document/parent"/>
+        <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/cmis:document/children/flat"/>
+        <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/cmis:document/children/tree"/>
+        <atom:published>2010-01-25T10:20:59.927-08:00</atom:published>
+        <atom:summary type="html">HTML summary of Type Definition  cmis:document</atom:summary>
+        <atom:title type="text">Type Definition - cmis:document</atom:title>
+        <atom:updated>2010-01-25T10:20:59.927-08:00</atom:updated>
+        <app:edited>2010-01-25T10:20:59.927-08:00</app:edited>
+        <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeDocumentDefinitionType" cmisra:id="cmis:document">
+            <cmis:id>dtcmis:document</cmis:id>
+            <cmis:localName>myrepname-cmis:document</cmis:localName>
+            <cmis:localNamespace xsi:nil="true"/>
+            <cmis:displayName>cmis:document</cmis:displayName>
+            <cmis:queryName>cmis:document</cmis:queryName>
+            <cmis:description>Description for type definition cmis:document</cmis:description>
+            <cmis:baseId>cmis:document</cmis:baseId>
+            <cmis:parentId>parent</cmis:parentId>
+            <cmis:creatable>true</cmis:creatable>
+            <cmis:fileable>true</cmis:fileable>
+            <cmis:queryable>false</cmis:queryable>
+            <cmis:fulltextIndexed>false</cmis:fulltextIndexed>
+            <cmis:includedInSupertypeQuery>true</cmis:includedInSupertypeQuery>
+            <cmis:controllablePolicy>true</cmis:controllablePolicy>
+            <cmis:controllableACL>true</cmis:controllableACL>
+            <cmis:versionable>true</cmis:versionable>
+            <cmis:contentStreamAllowed>allowed</cmis:contentStreamAllowed>
+        </cmisra:type>
+        <cmisra:children>
+            <atom:feed>
+                <atom:title type="text">Children for Document</atom:title>
+                <atom:author>
+                    <atom:name>Al Brown</atom:name>
+                    <atom:uri>http://www.ibm.com/</atom:uri>
+                    <atom:email>albertcbrown@us.ibm.com</atom:email>
+                </atom:author>
+                <atom:updated>2010-01-25T10:20:59.927-08:00</atom:updated>
+                <atom:id>urn:uuid:6f1cdc44-bd89-41c0-8fad-89f3ad0f8f30</atom:id>
+                <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1/cmis:document/3"/>
+                <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1//service"/>
+                <atom:link type="application/atom+xml;type=entry" rel="via" href="http://cmisexample.oasis-open.org/rep1/cmis:document"/>
+                <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/cmis:document/children"/>
+                <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/document"/>
+                <cmisra:numItems>1</cmisra:numItems>
+                <atom:entry>
+                    <atom:author>
+                        <atom:name>Al Brown</atom:name>
+                        <atom:uri>http://www.ibm.com/</atom:uri>
+                        <atom:email>albertcbrown@us.ibm.com</atom:email>
+                    </atom:author>
+                    <atom:content>Type Definition for invoice-document</atom:content>
+                    <atom:id>http://cmisexample.oasis-open.org/rep1/type/invoice-document</atom:id>
+                    <atom:link type="application/atom+xml;type=entry" rel="self" href="http://cmisexample.oasis-open.org/rep1/type/invoice-document"/>
+                    <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1/type/invoice-document"/>
+                    <atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://cmisexample.oasis-open.org/rep1/type/cmis:document"/>
+                    <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/type/invoice-document/parent"/>
+                    <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/invoice-document/children/flat"/>
+                    <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/invoice-document/children/tree"/>
+                    <atom:published>2010-01-25T10:20:59.927-08:00</atom:published>
+                    <atom:summary type="html">HTML summary of Type Definition  invoice-document</atom:summary>
+                    <atom:title type="text">Type Definition - invoice-document</atom:title>
+                    <atom:updated>2010-01-25T10:20:59.927-08:00</atom:updated>
+                    <app:edited>2010-01-25T10:20:59.927-08:00</app:edited>
+                    <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeDocumentDefinitionType" cmisra:id="invoice-document">
+                        <cmis:id>dtinvoice-document</cmis:id>
+                        <cmis:localName>myrepname-invoice-document</cmis:localName>
+                        <cmis:localNamespace xsi:nil="true"/>
+                        <cmis:displayName>invoice-document</cmis:displayName>
+                        <cmis:queryName>invoice-document</cmis:queryName>
+                        <cmis:description>Description for type definition invoice-document</cmis:description>
+                        <cmis:baseId>cmis:document</cmis:baseId>
+                        <cmis:parentId>parent</cmis:parentId>
+                        <cmis:creatable>true</cmis:creatable>
+                        <cmis:fileable>true</cmis:fileable>
+                        <cmis:queryable>false</cmis:queryable>
+                        <cmis:fulltextIndexed>false</cmis:fulltextIndexed>
+                        <cmis:includedInSupertypeQuery>true</cmis:includedInSupertypeQuery>
+                        <cmis:controllablePolicy>true</cmis:controllablePolicy>
+                        <cmis:controllableACL>true</cmis:controllableACL>
+                        <cmis:versionable>true</cmis:versionable>
+                        <cmis:contentStreamAllowed>allowed</cmis:contentStreamAllowed>
+                    </cmisra:type>
+                </atom:entry>
+            </atom:feed>
+        </cmisra:children>
+    </atom:entry>
+    <atom:entry>
+        <atom:author>
+            <atom:name>Al Brown</atom:name>
+            <atom:uri>http://www.ibm.com/</atom:uri>
+            <atom:email>albertcbrown@us.ibm.com</atom:email>
+        </atom:author>
+        <atom:content>Type Definition for cmis:folder</atom:content>
+        <atom:id>http://cmisexample.oasis-open.org/rep1/type/cmis:folder</atom:id>
+        <atom:link type="application/atom+xml;type=entry" rel="self" href="http://cmisexample.oasis-open.org/rep1/type/cmis:folder"/>
+        <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1/type/cmis:folder"/>
+        <atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://cmisexample.oasis-open.org/rep1/type/cmis:folder"/>
+        <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/type/cmis:folder/parent"/>
+        <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/cmis:folder/children/flat"/>
+        <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/cmis:folder/children/tree"/>
+        <atom:published>2010-01-25T10:20:59.927-08:00</atom:published>
+        <atom:summary type="html">HTML summary of Type Definition  cmis:folder</atom:summary>
+        <atom:title type="text">Type Definition - cmis:folder</atom:title>
+        <atom:updated>2010-01-25T10:20:59.927-08:00</atom:updated>
+        <app:edited>2010-01-25T10:20:59.927-08:00</app:edited>
+        <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeFolderDefinitionType" cmisra:id="cmis:folder">
+            <cmis:id>dtcmis:folder</cmis:id>
+            <cmis:localName>myrepname-cmis:folder</cmis:localName>
+            <cmis:localNamespace xsi:nil="true"/>
+            <cmis:displayName>cmis:folder</cmis:displayName>
+            <cmis:queryName>cmis:folder</cmis:queryName>
+            <cmis:description>Description for type definition cmis:folder</cmis:description>
+            <cmis:baseId>cmis:folder</cmis:baseId>
+            <cmis:parentId>parent</cmis:parentId>
+            <cmis:creatable>true</cmis:creatable>
+            <cmis:fileable>true</cmis:fileable>
+            <cmis:queryable>false</cmis:queryable>
+            <cmis:fulltextIndexed>false</cmis:fulltextIndexed>
+            <cmis:includedInSupertypeQuery>true</cmis:includedInSupertypeQuery>
+            <cmis:controllablePolicy>true</cmis:controllablePolicy>
+            <cmis:controllableACL>true</cmis:controllableACL>
+        </cmisra:type>
+        <cmisra:children>
+            <atom:feed>
+                <atom:title type="text">Children for Folder</atom:title>
+                <atom:author>
+                    <atom:name>Al Brown</atom:name>
+                    <atom:uri>http://www.ibm.com/</atom:uri>
+                    <atom:email>albertcbrown@us.ibm.com</atom:email>
+                </atom:author>
+                <atom:updated>2010-01-25T10:20:59.927-08:00</atom:updated>
+                <atom:id>urn:uuid:361a3ac1-f7f7-47cb-b941-ae1200213fe0</atom:id>
+                <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1/cmis:folder/3"/>
+                <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1//service"/>
+                <atom:link type="application/atom+xml;type=entry" rel="via" href="http://cmisexample.oasis-open.org/rep1/cmis:folder"/>
+                <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/cmis:folder/children"/>
+                <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/cmis:folder"/>
+                <cmisra:numItems>1</cmisra:numItems>
+                <atom:entry>
+                    <atom:author>
+                        <atom:name>Al Brown</atom:name>
+                        <atom:uri>http://www.ibm.com/</atom:uri>
+                        <atom:email>albertcbrown@us.ibm.com</atom:email>
+                    </atom:author>
+                    <atom:content>Type Definition for customer-folder</atom:content>
+                    <atom:id>http://cmisexample.oasis-open.org/rep1/type/customer-folder</atom:id>
+                    <atom:link type="application/atom+xml;type=entry" rel="self" href="http://cmisexample.oasis-open.org/rep1/type/customer-folder"/>
+                    <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1/type/customer-folder"/>
+                    <atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://cmisexample.oasis-open.org/rep1/type/cmis:folder"/>
+                    <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/type/customer-folder/parent"/>
+                    <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/customer-folder/children/flat"/>
+                    <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/customer-folder/children/tree"/>
+                    <atom:published>2010-01-25T10:20:59.927-08:00</atom:published>
+                    <atom:summary type="html">HTML summary of Type Definition  customer-folder</atom:summary>
+                    <atom:title type="text">Type Definition - customer-folder</atom:title>
+                    <atom:updated>2010-01-25T10:20:59.927-08:00</atom:updated>
+                    <app:edited>2010-01-25T10:20:59.927-08:00</app:edited>
+                    <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeFolderDefinitionType" cmisra:id="customer-folder">
+                        <cmis:id>dtcustomer-folder</cmis:id>
+                        <cmis:localName>myrepname-customer-folder</cmis:localName>
+                        <cmis:localNamespace xsi:nil="true"/>
+                        <cmis:displayName>customer-folder</cmis:displayName>
+                        <cmis:queryName>customer-folder</cmis:queryName>
+                        <cmis:description>Description for type definition customer-folder</cmis:description>
+                        <cmis:baseId>cmis:folder</cmis:baseId>
+                        <cmis:parentId>parent</cmis:parentId>
+                        <cmis:creatable>true</cmis:creatable>
+                        <cmis:fileable>true</cmis:fileable>
+                        <cmis:queryable>false</cmis:queryable>
+                        <cmis:fulltextIndexed>false</cmis:fulltextIndexed>
+                        <cmis:includedInSupertypeQuery>true</cmis:includedInSupertypeQuery>
+                        <cmis:controllablePolicy>true</cmis:controllablePolicy>
+                        <cmis:controllableACL>true</cmis:controllableACL>
+                    </cmisra:type>
+                </atom:entry>
+            </atom:feed>
+        </cmisra:children>
+    </atom:entry>
+    <atom:entry>
+        <atom:author>
+            <atom:name>Al Brown</atom:name>
+            <atom:uri>http://www.ibm.com/</atom:uri>
+            <atom:email>albertcbrown@us.ibm.com</atom:email>
+        </atom:author>
+        <atom:content>Type Definition for cmis:relationship</atom:content>
+        <atom:id>http://cmisexample.oasis-open.org/rep1/type/cmis:relationship</atom:id>
+        <atom:link type="application/atom+xml;type=entry" rel="self" href="http://cmisexample.oasis-open.org/rep1/type/cmis:relationship"/>
+        <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1/type/cmis:relationship"/>
+        <atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://cmisexample.oasis-open.org/rep1/type/cmis:relationship"/>
+        <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/type/cmis:relationship/parent"/>
+        <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/cmis:relationship/children/flat"/>
+        <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/cmis:relationship/children/tree"/>
+        <atom:published>2010-01-25T10:20:59.943-08:00</atom:published>
+        <atom:summary type="html">HTML summary of Type Definition  cmis:relationship</atom:summary>
+        <atom:title type="text">Type Definition - cmis:relationship</atom:title>
+        <atom:updated>2010-01-25T10:20:59.943-08:00</atom:updated>
+        <app:edited>2010-01-25T10:20:59.943-08:00</app:edited>
+        <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeRelationshipDefinitionType" cmisra:id="cmis:relationship">
+            <cmis:id>dtcmis:relationship</cmis:id>
+            <cmis:localName>myrepname-cmis:relationship</cmis:localName>
+            <cmis:localNamespace xsi:nil="true"/>
+            <cmis:displayName>cmis:relationship</cmis:displayName>
+            <cmis:queryName>cmis:relationship</cmis:queryName>
+            <cmis:description>Description for type definition cmis:relationship</cmis:description>
+            <cmis:baseId>cmis:relationship</cmis:baseId>
+            <cmis:parentId>parent</cmis:parentId>
+            <cmis:creatable>true</cmis:creatable>
+            <cmis:fileable>false</cmis:fileable>
+            <cmis:queryable>false</cmis:queryable>
+            <cmis:fulltextIndexed>false</cmis:fulltextIndexed>
+            <cmis:includedInSupertypeQuery>true</cmis:includedInSupertypeQuery>
+            <cmis:controllablePolicy>true</cmis:controllablePolicy>
+            <cmis:controllableACL>true</cmis:controllableACL>
+            <cmis:allowedSourceTypes>invoice</cmis:allowedSourceTypes>
+            <cmis:allowedSourceTypes>capitalinvoice</cmis:allowedSourceTypes>
+            <cmis:allowedTargetTypes>customer</cmis:allowedTargetTypes>
+        </cmisra:type>
+        <cmisra:children>
+            <atom:feed>
+                <atom:title type="text">Children for Relationship</atom:title>
+                <atom:author>
+                    <atom:name>Al Brown</atom:name>
+                    <atom:uri>http://www.ibm.com/</atom:uri>
+                    <atom:email>albertcbrown@us.ibm.com</atom:email>
+                </atom:author>
+                <atom:updated>2010-01-25T10:20:59.943-08:00</atom:updated>
+                <atom:id>urn:uuid:9394ff3d-87c4-48c9-a951-ba725560faac</atom:id>
+                <atom:link type="application/atom+xml;type=feed" rel="self" href="http://cmisexample.oasis-open.org/rep1/cmis:relationship/3"/>
+                <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1//service"/>
+                <atom:link type="application/atom+xml;type=entry" rel="via" href="http://cmisexample.oasis-open.org/rep1/cmis:relationship"/>
+                <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/cmis:relationship/children"/>
+                <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/cmis:folder"/>
+                <cmisra:numItems>1</cmisra:numItems>
+                <atom:entry>
+                    <atom:author>
+                        <atom:name>Al Brown</atom:name>
+                        <atom:uri>http://www.ibm.com/</atom:uri>
+                        <atom:email>albertcbrown@us.ibm.com</atom:email>
+                    </atom:author>
+                    <atom:content>Type Definition for customer-relationship</atom:content>
+                    <atom:id>http://cmisexample.oasis-open.org/rep1/type/customer-relationship</atom:id>
+                    <atom:link type="application/atom+xml;type=entry" rel="self" href="http://cmisexample.oasis-open.org/rep1/type/customer-relationship"/>
+                    <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1/type/customer-relationship"/>
+                    <atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://cmisexample.oasis-open.org/rep1/type/cmis:relationship"/>
+                    <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/type/customer-relationship/parent"/>
+                    <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/customer-relationship/children/flat"/>
+                    <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/customer-relationship/children/tree"/>
+                    <atom:published>2010-01-25T10:20:59.943-08:00</atom:published>
+                    <atom:summary type="html">HTML summary of Type Definition  customer-relationship</atom:summary>
+                    <atom:title type="text">Type Definition - customer-relationship</atom:title>
+                    <atom:updated>2010-01-25T10:20:59.943-08:00</atom:updated>
+                    <app:edited>2010-01-25T10:20:59.943-08:00</app:edited>
+                    <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypeRelationshipDefinitionType" cmisra:id="customer-relationship">
+                        <cmis:id>dtcustomer-relationship</cmis:id>
+                        <cmis:localName>myrepname-customer-relationship</cmis:localName>
+                        <cmis:localNamespace xsi:nil="true"/>
+                        <cmis:displayName>customer-relationship</cmis:displayName>
+                        <cmis:queryName>customer-relationship</cmis:queryName>
+                        <cmis:description>Description for type definition customer-relationship</cmis:description>
+                        <cmis:baseId>cmis:relationship</cmis:baseId>
+                        <cmis:parentId>parent</cmis:parentId>
+                        <cmis:creatable>true</cmis:creatable>
+                        <cmis:fileable>false</cmis:fileable>
+                        <cmis:queryable>false</cmis:queryable>
+                        <cmis:fulltextIndexed>false</cmis:fulltextIndexed>
+                        <cmis:includedInSupertypeQuery>true</cmis:includedInSupertypeQuery>
+                        <cmis:controllablePolicy>true</cmis:controllablePolicy>
+                        <cmis:controllableACL>true</cmis:controllableACL>
+                        <cmis:allowedSourceTypes>invoice</cmis:allowedSourceTypes>
+                        <cmis:allowedSourceTypes>capitalinvoice</cmis:allowedSourceTypes>
+                        <cmis:allowedTargetTypes>customer</cmis:allowedTargetTypes>
+                    </cmisra:type>
+                </atom:entry>
+            </atom:feed>
+        </cmisra:children>
+    </atom:entry>
+    <atom:entry>
+        <atom:author>
+            <atom:name>Al Brown</atom:name>
+            <atom:uri>http://www.ibm.com/</atom:uri>
+            <atom:email>albertcbrown@us.ibm.com</atom:email>
+        </atom:author>
+        <atom:content>Type Definition for cmis:policy</atom:content>
+        <atom:id>http://cmisexample.oasis-open.org/rep1/type/cmis:policy</atom:id>
+        <atom:link type="application/atom+xml;type=entry" rel="self" href="http://cmisexample.oasis-open.org/rep1/type/cmis:policy"/>
+        <atom:link type="application/atomsvc+xml" rel="service" href="http://cmisexample.oasis-open.org/rep1/type/cmis:policy"/>
+        <atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://cmisexample.oasis-open.org/rep1/type/cmis:policy"/>
+        <atom:link type="application/atom+xml;type=entry" rel="up" href="http://cmisexample.oasis-open.org/rep1/type/cmis:policy/parent"/>
+        <atom:link type="application/atom+xml;type=feed" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/cmis:policy/children/flat"/>
+        <atom:link type="application/cmistree+xml" rel="down" href="http://cmisexample.oasis-open.org/rep1/type/cmis:policy/children/tree"/>
+        <atom:published>2010-01-25T10:20:59.943-08:00</atom:published>
+        <atom:summary type="html">HTML summary of Type Definition  cmis:policy</atom:summary>
+        <atom:title type="text">Type Definition - cmis:policy</atom:title>
+        <atom:updated>2010-01-25T10:20:59.943-08:00</atom:updated>
+        <app:edited>2010-01-25T10:20:59.943-08:00</app:edited>
+        <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmis:cmisTypePolicyDefinitionType" cmisra:id="cmis:policy">
+            <cmis:id>dtcmis:policy</cmis:id>
+            <cmis:localName>myrepname-cmis:policy</cmis:localName>
+            <cmis:localNamespace xsi:nil="true"/>
+            <cmis:displayName>cmis:policy</cmis:displayName>
+            <cmis:queryName>cmis:policy</cmis:queryName>
+            <cmis:description>Description for type definition cmis:policy</cmis:description>
+            <cmis:baseId>cmis:policy</cmis:baseId>
+            <cmis:parentId>parent</cmis:parentId>
+            <cmis:creatable>true</cmis:creatable>
+            <cmis:fileable>false</cmis:fileable>
+            <cmis:queryable>false</cmis:queryable>
+            <cmis:fulltextIndexed>false</cmis:fulltextIndexed>
+            <cmis:includedInSupertypeQuery>true</cmis:includedInSupertypeQuery>
+            <cmis:controllablePolicy>true</cmis:controllablePolicy>
+            <cmis:controllableACL>true</cmis:controllableACL>
+        </cmisra:type>
+    </atom:entry>
+</atom:feed>

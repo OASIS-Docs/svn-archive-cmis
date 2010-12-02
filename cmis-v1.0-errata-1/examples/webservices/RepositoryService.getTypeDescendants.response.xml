@@ -1,0 +1,743 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+    <S:Body>
+        <getTypeDescendantsResponse
+            xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
+            <types>
+                <type
+                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns2:cmisTypeDocumentDefinitionType">
+                    <ns2:id>example:DocumentType1</ns2:id>
+                    <ns2:localName>DocumentType1</ns2:localName>
+                    <ns2:localNamespace>http://example.org/cmis/</ns2:localNamespace>
+                    <ns2:displayName>Example Document Type</ns2:displayName>
+                    <ns2:queryName>EXDOCTYPE1</ns2:queryName>
+                    <ns2:description>Example Document Type</ns2:description>
+                    <ns2:baseId>cmis:document</ns2:baseId>
+                    <ns2:parentId>example:parentType</ns2:parentId>
+                    <ns2:creatable>true</ns2:creatable>
+                    <ns2:fileable>true</ns2:fileable>
+                    <ns2:queryable>true</ns2:queryable>
+                    <ns2:fulltextIndexed>true</ns2:fulltextIndexed>
+                    <ns2:includedInSupertypeQuery>true</ns2:includedInSupertypeQuery>
+                    <ns2:controllablePolicy>false</ns2:controllablePolicy>
+                    <ns2:controllableACL>true</ns2:controllableACL>
+                    <ns2:propertyIdDefinition>
+                        <ns2:id>cmis:baseTypeId</ns2:id>
+                        <ns2:localName>BaseTypeId</ns2:localName>
+                        <ns2:displayName>Base Type Id</ns2:displayName>
+                        <ns2:queryName>BASE_ITYPE_ID</ns2:queryName>
+                        <ns2:description>Base Type Id</ns2:description>
+                        <ns2:propertyType>id</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>true</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>true</ns2:orderable>
+                    </ns2:propertyIdDefinition>
+                    <ns2:propertyIdDefinition>
+                        <ns2:id>cmis:objectId</ns2:id>
+                        <ns2:localName>ObjectId</ns2:localName>
+                        <ns2:displayName>Object Id</ns2:displayName>
+                        <ns2:queryName>OBJECT_ID</ns2:queryName>
+                        <ns2:description>Object Id</ns2:description>
+                        <ns2:propertyType>id</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>true</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>true</ns2:orderable>
+                    </ns2:propertyIdDefinition>
+                    <ns2:propertyIdDefinition>
+                        <ns2:id>cmis:objectTypeId</ns2:id>
+                        <ns2:localName>ObjectTypeId</ns2:localName>
+                        <ns2:displayName>Type Id</ns2:displayName>
+                        <ns2:queryName>OBJECT_TYPE_ID</ns2:queryName>
+                        <ns2:description>Type Id</ns2:description>
+                        <ns2:propertyType>id</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>oncreate</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>true</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyIdDefinition>
+                    <ns2:propertyStringDefinition>
+                        <ns2:id>cmis:name</ns2:id>
+                        <ns2:localName>Name</ns2:localName>
+                        <ns2:displayName>Name</ns2:displayName>
+                        <ns2:queryName>NAME</ns2:queryName>
+                        <ns2:description>Name</ns2:description>
+                        <ns2:propertyType>string</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readwrite</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>true</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>true</ns2:orderable>
+                    </ns2:propertyStringDefinition>
+                    <ns2:propertyStringDefinition>
+                        <ns2:id>cmis:createdBy</ns2:id>
+                        <ns2:localName>CreatedBy</ns2:localName>
+                        <ns2:displayName>Created By</ns2:displayName>
+                        <ns2:queryName>CREATED_BY</ns2:queryName>
+                        <ns2:description>Created By</ns2:description>
+                        <ns2:propertyType>string</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>true</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyStringDefinition>
+                    <ns2:propertyDateTimeDefinition>
+                        <ns2:id>cmis:creationDate</ns2:id>
+                        <ns2:localName>CreationDate</ns2:localName>
+                        <ns2:displayName>Creation Date</ns2:displayName>
+                        <ns2:queryName>CREATION_DATE</ns2:queryName>
+                        <ns2:description>Creation Date</ns2:description>
+                        <ns2:propertyType>datetime</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>true</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyDateTimeDefinition>
+                    <ns2:propertyStringDefinition>
+                        <ns2:id>cmis:lastModifiedBy</ns2:id>
+                        <ns2:localName>LastModifiedBy</ns2:localName>
+                        <ns2:displayName>Last Modified By</ns2:displayName>
+                        <ns2:queryName>LAST_MODIFIED_BY</ns2:queryName>
+                        <ns2:description>Last Modified By</ns2:description>
+                        <ns2:propertyType>string</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>true</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyStringDefinition>
+                    <ns2:propertyDateTimeDefinition>
+                        <ns2:id>cmis:lastModificationDate</ns2:id>
+                        <ns2:localName>LastModificationDate</ns2:localName>
+                        <ns2:displayName>Last Modification Date</ns2:displayName>
+                        <ns2:queryName>LAST_MODIFICATION_DATE</ns2:queryName>
+                        <ns2:description>Last Modification Date</ns2:description>
+                        <ns2:propertyType>datetime</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>true</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyDateTimeDefinition>
+                    <ns2:propertyStringDefinition>
+                        <ns2:id>cmis:changeToken</ns2:id>
+                        <ns2:localName>ChangeToken</ns2:localName>
+                        <ns2:displayName>Change Token</ns2:displayName>
+                        <ns2:queryName>CHANGETOKEN</ns2:queryName>
+                        <ns2:description>Change Token</ns2:description>
+                        <ns2:propertyType>string</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>false</ns2:required>
+                        <ns2:queryable>false</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyStringDefinition>
+                    <ns2:propertyBooleanDefinition>
+                        <ns2:id>cmis:isImmutable</ns2:id>
+                        <ns2:localName>IsImmutable</ns2:localName>
+                        <ns2:displayName>Is Immutable</ns2:displayName>
+                        <ns2:queryName>IS_IMMUTABLE</ns2:queryName>
+                        <ns2:description>Is Immutable</ns2:description>
+                        <ns2:propertyType>boolean</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>false</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyBooleanDefinition>
+                    <ns2:propertyBooleanDefinition>
+                        <ns2:id>cmis:isLatestVersion</ns2:id>
+                        <ns2:localName>IsLatestVersion</ns2:localName>
+                        <ns2:displayName>Is Latest Version</ns2:displayName>
+                        <ns2:queryName>IS_LATEST_VERSION</ns2:queryName>
+                        <ns2:description>Is Latest Version</ns2:description>
+                        <ns2:propertyType>boolean</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>false</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyBooleanDefinition>
+                    <ns2:propertyBooleanDefinition>
+                        <ns2:id>cmis:isMajorVersion</ns2:id>
+                        <ns2:localName>IsMajorVersion</ns2:localName>
+                        <ns2:displayName>Is Major Version</ns2:displayName>
+                        <ns2:queryName>IS_MAJOR_VERSION</ns2:queryName>
+                        <ns2:description>Is Major Version</ns2:description>
+                        <ns2:propertyType>boolean</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>false</ns2:required>
+                        <ns2:queryable>false</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyBooleanDefinition>
+                    <ns2:propertyBooleanDefinition>
+                        <ns2:id>cmis:isLatestMajorVersion</ns2:id>
+                        <ns2:localName>IsLatestMajorVersion</ns2:localName>
+                        <ns2:displayName>Is Latest Major Version</ns2:displayName>
+                        <ns2:queryName>IS_LATEST_MAJOR_VERSION</ns2:queryName>
+                        <ns2:description>Is Latest Major Version</ns2:description>
+                        <ns2:propertyType>boolean</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>false</ns2:inherited>
+                        <ns2:required>false</ns2:required>
+                        <ns2:queryable>false</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyBooleanDefinition>
+                    <ns2:propertyStringDefinition>
+                        <ns2:id>cmis:versionLabel</ns2:id>
+                        <ns2:localName>VersionLabel</ns2:localName>
+                        <ns2:displayName>Version Label</ns2:displayName>
+                        <ns2:queryName>VERSION_LABEL</ns2:queryName>
+                        <ns2:description>Version Label</ns2:description>
+                        <ns2:propertyType>string</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>true</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyStringDefinition>
+                    <ns2:propertyIdDefinition>
+                        <ns2:id>cmis:versionSeriesId</ns2:id>
+                        <ns2:localName>VersionSeriesId</ns2:localName>
+                        <ns2:displayName>Version Series Id</ns2:displayName>
+                        <ns2:queryName>VERSION_SERIES_ID</ns2:queryName>
+                        <ns2:description>Version Series Id</ns2:description>
+                        <ns2:propertyType>id</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>true</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyIdDefinition>
+                    <ns2:propertyBooleanDefinition>
+                        <ns2:id>cmis:isVersionSeriesCheckedOut</ns2:id>
+                        <ns2:localName>IsVersionSeriesCheckedOut</ns2:localName>
+                        <ns2:displayName>Is Verison Series Checked Out</ns2:displayName>
+                        <ns2:queryName>CHECKED_OUT</ns2:queryName>
+                        <ns2:description>Is Verison Series Checked Out</ns2:description>
+                        <ns2:propertyType>boolean</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>true</ns2:required>
+                        <ns2:queryable>false</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyBooleanDefinition>
+                    <ns2:propertyStringDefinition>
+                        <ns2:id>cmis:versionSeriesCheckedOutBy</ns2:id>
+                        <ns2:localName>VersionSeriesCheckedOutBy</ns2:localName>
+                        <ns2:displayName>Version Series Checked Out By</ns2:displayName>
+                        <ns2:queryName>CHECKED_OUT_BY</ns2:queryName>
+                        <ns2:description>Version Series Checked Out By</ns2:description>
+                        <ns2:propertyType>string</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>false</ns2:inherited>
+                        <ns2:required>false</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyStringDefinition>
+                    <ns2:propertyIdDefinition>
+                        <ns2:id>cmis:versionSeriesCheckedOutId</ns2:id>
+                        <ns2:localName>VersionSeriesCheckedOutId</ns2:localName>
+                        <ns2:displayName>Version Series Checked Out Id</ns2:displayName>
+                        <ns2:queryName>CHECKED_OUT_ID</ns2:queryName>
+                        <ns2:description>Version Series Checked Out Id</ns2:description>
+                        <ns2:propertyType>id</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>false</ns2:required>
+                        <ns2:queryable>false</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyIdDefinition>
+                    <ns2:propertyStringDefinition>
+                        <ns2:id>cmis:checkinComment</ns2:id>
+                        <ns2:localName>CheckinComment</ns2:localName>
+                        <ns2:displayName>Checkin Comment</ns2:displayName>
+                        <ns2:queryName>CHECKIN_COMMENT</ns2:queryName>
+                        <ns2:description>Checkin Comment</ns2:description>
+                        <ns2:propertyType>string</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>false</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyStringDefinition>
+                    <ns2:propertyIntegerDefinition>
+                        <ns2:id>cmis:contentStreamLength</ns2:id>
+                        <ns2:localName>ContentStreamLength</ns2:localName>
+                        <ns2:displayName>Content Stream Length</ns2:displayName>
+                        <ns2:queryName>CONTENT_STREAM_LENGTH</ns2:queryName>
+                        <ns2:description>Content Stream Length</ns2:description>
+                        <ns2:propertyType>integer</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>false</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyIntegerDefinition>
+                    <ns2:propertyStringDefinition>
+                        <ns2:id>cmis:contentStreamMimeType</ns2:id>
+                        <ns2:localName>ContentStreamMimeType</ns2:localName>
+                        <ns2:displayName>MIME Type</ns2:displayName>
+                        <ns2:queryName>CONTENT_STREAM_MIME_TYPE</ns2:queryName>
+                        <ns2:description>MIME Type</ns2:description>
+                        <ns2:propertyType>string</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>false</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyStringDefinition>
+                    <ns2:propertyStringDefinition>
+                        <ns2:id>cmis:contentStreamFileName</ns2:id>
+                        <ns2:localName>ContentStreamFileName</ns2:localName>
+                        <ns2:displayName>Filename</ns2:displayName>
+                        <ns2:queryName>CONTENT_STREAM_FILE_NAME</ns2:queryName>
+                        <ns2:description>Filename</ns2:description>
+                        <ns2:propertyType>string</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>false</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyStringDefinition>
+                    <ns2:propertyIdDefinition>
+                        <ns2:id>cmis:contentStreamId</ns2:id>
+                        <ns2:localName>ContentStreamId</ns2:localName>
+                        <ns2:displayName>Content Stream Id</ns2:displayName>
+                        <ns2:queryName>CONTENT_STREAM_ID</ns2:queryName>
+                        <ns2:description>Content Stream Id</ns2:description>
+                        <ns2:propertyType>id</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readonly</ns2:updatability>
+                        <ns2:inherited>true</ns2:inherited>
+                        <ns2:required>false</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>false</ns2:orderable>
+                    </ns2:propertyIdDefinition>
+                    <ns2:propertyStringDefinition>
+                        <ns2:id>example:Property1</ns2:id>
+                        <ns2:localName>prop1</ns2:localName>
+                        <ns2:localNamespace>http://example.org/cmis/</ns2:localNamespace>
+                        <ns2:displayName>An example property</ns2:displayName>
+                        <ns2:queryName>PROP1</ns2:queryName>
+                        <ns2:description>Just a string</ns2:description>
+                        <ns2:propertyType>string</ns2:propertyType>
+                        <ns2:cardinality>single</ns2:cardinality>
+                        <ns2:updatability>readwrite</ns2:updatability>
+                        <ns2:inherited>false</ns2:inherited>
+                        <ns2:required>false</ns2:required>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:orderable>true</ns2:orderable>
+                    </ns2:propertyStringDefinition>
+                    <ns2:versionable>true</ns2:versionable>
+                    <ns2:contentStreamAllowed>required</ns2:contentStreamAllowed>
+                </type>
+                <children>
+                    <type
+                        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns2:cmisTypeDocumentDefinitionType">
+                        <ns2:id>example:DocumentType2</ns2:id>
+                        <ns2:localName>DocumentType2</ns2:localName>
+                        <ns2:localNamespace>http://example.org/cmis/</ns2:localNamespace>
+                        <ns2:displayName>Example Document Type</ns2:displayName>
+                        <ns2:queryName>EXDOCTYPE2</ns2:queryName>
+                        <ns2:description>Example Document Type</ns2:description>
+                        <ns2:baseId>cmis:document</ns2:baseId>
+                        <ns2:parentId>example:DocumentType1</ns2:parentId>
+                        <ns2:creatable>true</ns2:creatable>
+                        <ns2:fileable>true</ns2:fileable>
+                        <ns2:queryable>true</ns2:queryable>
+                        <ns2:fulltextIndexed>true</ns2:fulltextIndexed>
+                        <ns2:includedInSupertypeQuery>true</ns2:includedInSupertypeQuery>
+                        <ns2:controllablePolicy>false</ns2:controllablePolicy>
+                        <ns2:controllableACL>true</ns2:controllableACL>
+                        <ns2:propertyIdDefinition>
+                            <ns2:id>cmis:baseTypeId</ns2:id>
+                            <ns2:localName>BaseTypeId</ns2:localName>
+                            <ns2:displayName>Base Type Id</ns2:displayName>
+                            <ns2:queryName>BASE_ITYPE_ID</ns2:queryName>
+                            <ns2:description>Base Type Id</ns2:description>
+                            <ns2:propertyType>id</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>true</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>true</ns2:orderable>
+                        </ns2:propertyIdDefinition>
+                        <ns2:propertyIdDefinition>
+                            <ns2:id>cmis:objectId</ns2:id>
+                            <ns2:localName>ObjectId</ns2:localName>
+                            <ns2:displayName>Object Id</ns2:displayName>
+                            <ns2:queryName>OBJECT_ID</ns2:queryName>
+                            <ns2:description>Object Id</ns2:description>
+                            <ns2:propertyType>id</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>oncreate</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>true</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>true</ns2:orderable>
+                        </ns2:propertyIdDefinition>
+                        <ns2:propertyIdDefinition>
+                            <ns2:id>cmis:objectTypeId</ns2:id>
+                            <ns2:localName>ObjectTypeId</ns2:localName>
+                            <ns2:displayName>Type Id</ns2:displayName>
+                            <ns2:queryName>OBJECT_TYPE_ID</ns2:queryName>
+                            <ns2:description>Type Id</ns2:description>
+                            <ns2:propertyType>id</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>true</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyIdDefinition>
+                        <ns2:propertyStringDefinition>
+                            <ns2:id>cmis:name</ns2:id>
+                            <ns2:localName>Name</ns2:localName>
+                            <ns2:displayName>Name</ns2:displayName>
+                            <ns2:queryName>NAME</ns2:queryName>
+                            <ns2:description>Name</ns2:description>
+                            <ns2:propertyType>string</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readwrite</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>true</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>true</ns2:orderable>
+                        </ns2:propertyStringDefinition>
+                        <ns2:propertyStringDefinition>
+                            <ns2:id>cmis:createdBy</ns2:id>
+                            <ns2:localName>CreatedBy</ns2:localName>
+                            <ns2:displayName>Created By</ns2:displayName>
+                            <ns2:queryName>CREATED_BY</ns2:queryName>
+                            <ns2:description>Created By</ns2:description>
+                            <ns2:propertyType>string</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>true</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyStringDefinition>
+                        <ns2:propertyDateTimeDefinition>
+                            <ns2:id>cmis:creationDate</ns2:id>
+                            <ns2:localName>CreationDate</ns2:localName>
+                            <ns2:displayName>Creation Date</ns2:displayName>
+                            <ns2:queryName>CREATION_DATE</ns2:queryName>
+                            <ns2:description>Creation Date</ns2:description>
+                            <ns2:propertyType>datetime</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>true</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyDateTimeDefinition>
+                        <ns2:propertyStringDefinition>
+                            <ns2:id>cmis:lastModifiedBy</ns2:id>
+                            <ns2:localName>LastModifiedBy</ns2:localName>
+                            <ns2:displayName>Last Modified By</ns2:displayName>
+                            <ns2:queryName>LAST_MODIFIED_BY</ns2:queryName>
+                            <ns2:description>Last Modified By</ns2:description>
+                            <ns2:propertyType>string</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>true</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyStringDefinition>
+                        <ns2:propertyDateTimeDefinition>
+                            <ns2:id>cmis:lastModificationDate</ns2:id>
+                            <ns2:localName>LastModificationDate</ns2:localName>
+                            <ns2:displayName>Last Modification Date</ns2:displayName>
+                            <ns2:queryName>LAST_MODIFICATION_DATE</ns2:queryName>
+                            <ns2:description>Last Modification Date</ns2:description>
+                            <ns2:propertyType>datetime</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>true</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyDateTimeDefinition>
+                        <ns2:propertyStringDefinition>
+                            <ns2:id>cmis:changeToken</ns2:id>
+                            <ns2:localName>ChangeToken</ns2:localName>
+                            <ns2:displayName>Change Token</ns2:displayName>
+                            <ns2:queryName>CHANGETOKEN</ns2:queryName>
+                            <ns2:description>Change Token</ns2:description>
+                            <ns2:propertyType>string</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>false</ns2:required>
+                            <ns2:queryable>false</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyStringDefinition>
+                        <ns2:propertyBooleanDefinition>
+                            <ns2:id>cmis:isImmutable</ns2:id>
+                            <ns2:localName>IsImmutable</ns2:localName>
+                            <ns2:displayName>Is Immutable</ns2:displayName>
+                            <ns2:queryName>IS_IMMUTABLE</ns2:queryName>
+                            <ns2:description>Is Immutable</ns2:description>
+                            <ns2:propertyType>boolean</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>false</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyBooleanDefinition>
+                        <ns2:propertyBooleanDefinition>
+                            <ns2:id>cmis:isLatestVersion</ns2:id>
+                            <ns2:localName>IsLatestVersion</ns2:localName>
+                            <ns2:displayName>Is Latest Version</ns2:displayName>
+                            <ns2:queryName>IS_LATEST_VERSION</ns2:queryName>
+                            <ns2:description>Is Latest Version</ns2:description>
+                            <ns2:propertyType>boolean</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>false</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyBooleanDefinition>
+                        <ns2:propertyBooleanDefinition>
+                            <ns2:id>cmis:isMajorVersion</ns2:id>
+                            <ns2:localName>IsMajorVersion</ns2:localName>
+                            <ns2:displayName>Is Major Version</ns2:displayName>
+                            <ns2:queryName>IS_MAJOR_VERSION</ns2:queryName>
+                            <ns2:description>Is Major Version</ns2:description>
+                            <ns2:propertyType>boolean</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>false</ns2:required>
+                            <ns2:queryable>false</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyBooleanDefinition>
+                        <ns2:propertyBooleanDefinition>
+                            <ns2:id>cmis:isLatestMajorVersion</ns2:id>
+                            <ns2:localName>IsLatestMajorVersion</ns2:localName>
+                            <ns2:displayName>Is Latest Major Version</ns2:displayName>
+                            <ns2:queryName>IS_LATEST_MAJOR_VERSION</ns2:queryName>
+                            <ns2:description>Is Latest Major Version</ns2:description>
+                            <ns2:propertyType>boolean</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>false</ns2:inherited>
+                            <ns2:required>false</ns2:required>
+                            <ns2:queryable>false</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyBooleanDefinition>
+                        <ns2:propertyStringDefinition>
+                            <ns2:id>cmis:versionLabel</ns2:id>
+                            <ns2:localName>VersionLabel</ns2:localName>
+                            <ns2:displayName>Version Label</ns2:displayName>
+                            <ns2:queryName>VERSION_LABEL</ns2:queryName>
+                            <ns2:description>Version Label</ns2:description>
+                            <ns2:propertyType>string</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>true</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyStringDefinition>
+                        <ns2:propertyIdDefinition>
+                            <ns2:id>cmis:versionSeriesId</ns2:id>
+                            <ns2:localName>VersionSeriesId</ns2:localName>
+                            <ns2:displayName>Version Series Id</ns2:displayName>
+                            <ns2:queryName>VERSION_SERIES_ID</ns2:queryName>
+                            <ns2:description>Version Series Id</ns2:description>
+                            <ns2:propertyType>id</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>true</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyIdDefinition>
+                        <ns2:propertyBooleanDefinition>
+                            <ns2:id>cmis:isVersionSeriesCheckedOut</ns2:id>
+                            <ns2:localName>IsVersionSeriesCheckedOut</ns2:localName>
+                            <ns2:displayName>Is Verison Series Checked Out</ns2:displayName>
+                            <ns2:queryName>CHECKED_OUT</ns2:queryName>
+                            <ns2:description>Is Verison Series Checked Out</ns2:description>
+                            <ns2:propertyType>boolean</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>true</ns2:required>
+                            <ns2:queryable>false</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyBooleanDefinition>
+                        <ns2:propertyStringDefinition>
+                            <ns2:id>cmis:versionSeriesCheckedOutBy</ns2:id>
+                            <ns2:localName>VersionSeriesCheckedOutBy</ns2:localName>
+                            <ns2:displayName>Version Series Checked Out By</ns2:displayName>
+                            <ns2:queryName>CHECKED_OUT_BY</ns2:queryName>
+                            <ns2:description>Version Series Checked Out By</ns2:description>
+                            <ns2:propertyType>string</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>false</ns2:inherited>
+                            <ns2:required>false</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyStringDefinition>
+                        <ns2:propertyIdDefinition>
+                            <ns2:id>cmis:versionSeriesCheckedOutId</ns2:id>
+                            <ns2:localName>VersionSeriesCheckedOutId</ns2:localName>
+                            <ns2:displayName>Version Series Checked Out Id</ns2:displayName>
+                            <ns2:queryName>CHECKED_OUT_ID</ns2:queryName>
+                            <ns2:description>Version Series Checked Out Id</ns2:description>
+                            <ns2:propertyType>id</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>false</ns2:required>
+                            <ns2:queryable>false</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyIdDefinition>
+                        <ns2:propertyStringDefinition>
+                            <ns2:id>cmis:checkinComment</ns2:id>
+                            <ns2:localName>CheckinComment</ns2:localName>
+                            <ns2:displayName>Checkin Comment</ns2:displayName>
+                            <ns2:queryName>CHECKIN_COMMENT</ns2:queryName>
+                            <ns2:description>Checkin Comment</ns2:description>
+                            <ns2:propertyType>string</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>false</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyStringDefinition>
+                        <ns2:propertyIntegerDefinition>
+                            <ns2:id>cmis:contentStreamLength</ns2:id>
+                            <ns2:localName>ContentStreamLength</ns2:localName>
+                            <ns2:displayName>Content Stream Length</ns2:displayName>
+                            <ns2:queryName>CONTENT_STREAM_LENGTH</ns2:queryName>
+                            <ns2:description>Content Stream Length</ns2:description>
+                            <ns2:propertyType>integer</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>false</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyIntegerDefinition>
+                        <ns2:propertyStringDefinition>
+                            <ns2:id>cmis:contentStreamMimeType</ns2:id>
+                            <ns2:localName>ContentStreamMimeType</ns2:localName>
+                            <ns2:displayName>MIME Type</ns2:displayName>
+                            <ns2:queryName>CONTENT_STREAM_MIME_TYPE</ns2:queryName>
+                            <ns2:description>MIME Type</ns2:description>
+                            <ns2:propertyType>string</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>false</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyStringDefinition>
+                        <ns2:propertyStringDefinition>
+                            <ns2:id>cmis:contentStreamFileName</ns2:id>
+                            <ns2:localName>ContentStreamFileName</ns2:localName>
+                            <ns2:displayName>Filename</ns2:displayName>
+                            <ns2:queryName>CONTENT_STREAM_FILE_NAME</ns2:queryName>
+                            <ns2:description>Filename</ns2:description>
+                            <ns2:propertyType>string</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>false</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyStringDefinition>
+                        <ns2:propertyIdDefinition>
+                            <ns2:id>cmis:contentStreamId</ns2:id>
+                            <ns2:localName>ContentStreamId</ns2:localName>
+                            <ns2:displayName>Content Stream Id</ns2:displayName>
+                            <ns2:queryName>CONTENT_STREAM_ID</ns2:queryName>
+                            <ns2:description>Content Stream Id</ns2:description>
+                            <ns2:propertyType>id</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readonly</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>false</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>false</ns2:orderable>
+                        </ns2:propertyIdDefinition>
+                        <ns2:propertyStringDefinition>
+                            <ns2:id>example:Property1</ns2:id>
+                            <ns2:localName>prop1</ns2:localName>
+                            <ns2:localNamespace>http://example.org/cmis/</ns2:localNamespace>
+                            <ns2:displayName>An example property</ns2:displayName>
+                            <ns2:queryName>PROP1</ns2:queryName>
+                            <ns2:description>Just a string</ns2:description>
+                            <ns2:propertyType>string</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readwrite</ns2:updatability>
+                            <ns2:inherited>true</ns2:inherited>
+                            <ns2:required>false</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>true</ns2:orderable>
+                        </ns2:propertyStringDefinition>
+                        <ns2:propertyIntegerDefinition>
+                            <ns2:id>example:Property2</ns2:id>
+                            <ns2:localName>prop2</ns2:localName>
+                            <ns2:localNamespace>http://example.org/cmis/</ns2:localNamespace>
+                            <ns2:displayName>Another example property</ns2:displayName>
+                            <ns2:queryName>PROP2</ns2:queryName>
+                            <ns2:description>It's a number</ns2:description>
+                            <ns2:propertyType>integer</ns2:propertyType>
+                            <ns2:cardinality>single</ns2:cardinality>
+                            <ns2:updatability>readwrite</ns2:updatability>
+                            <ns2:inherited>false</ns2:inherited>
+                            <ns2:required>false</ns2:required>
+                            <ns2:queryable>true</ns2:queryable>
+                            <ns2:orderable>true</ns2:orderable>
+                            <ns2:maxValue>0</ns2:maxValue>
+                            <ns2:minValue>100</ns2:minValue>
+                        </ns2:propertyIntegerDefinition>
+                        <ns2:versionable>true</ns2:versionable>
+                        <ns2:contentStreamAllowed>required</ns2:contentStreamAllowed>
+                    </type>
+                </children>
+            </types>
+        </getTypeDescendantsResponse>
+    </S:Body>
+</S:Envelope>
