@@ -1,0 +1,557 @@
+Repository Info : http://docs.oasis-open.org/ns/cmis/browser/201103/repositoryInfo
+
+ object {
+      string repositoryId;
+      string repositoryName;
+      string repositoryDescription;
+      string vendorName;
+      string productName;
+      string productVersion;
+      string rootFolderId;
+      string rootFolderUrl;
+      string latestChangeLogToken?;
+      ref "http://docs.oasis-open.org/ns/cmis/browser/201103/capabilities" capabilities;
+      ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ACLcapabilities" aclCapabilities?;
+      string cmisVersionSupported;
+      string thinClientURI?;
+      boolean changesIncomplete?;
+      array { ref http://docs.oasis-open.org/ns/cmis/browser/201103/baseObjectType } changesOnType?;
+      string principalAnonymous?;
+      string principalAnyone?;
+ }*; 
+ 
+Repository Capabilities : http://docs.oasis-open.org/ns/cmis/browser/201103/repositoryCapabilities
+ 
+ object {                                     
+      string  capabilityACL ["none", "discover", "manage"];
+      boolean capabilityAllVersionsSearchable;
+      string  capabilityChanges [ "none", "objectidsonly", "properties", "all" ];
+      string  capabilityContentStreamUpdatability [ "anytime", "pwconly", "none" ];
+      boolean capabilityGetDescendants;
+      boolean capabilityGetFolderTree;
+      boolean capabilityMultifiling;
+      boolean capabilityPWCSearchable;
+      boolean capabilityPWCUpdatable;
+      string  capabilityQuery [ "none", "metadataonly", "fulltextonly", "bothseparate", "bothcombined" ];
+      string  capabilityRenditions [ "none", "read" ];
+      boolean capabilityUnfiling;
+      boolean capabilityVersionSpecificFiling;
+      string  capabilityJoin [ "none", "inneronly",  "innerandouter" ];
+ }*;
+ 
+ 
+Repository ACL Capabilities : http://docs.oasis-open.org/ns/cmis/browser/201103/ACLcapabilities
+
+ object {
+    string supportedPermissions [ "basic", "repository", "both" ];
+    string propagation [ "repositorydetermined", "objectonly", "propagate" ];
+    array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/permissionDefinition" } permissions;
+    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/permissionMapping" mapping?;
+ }*;
+
+
+Permission Mapping : http://docs.oasis-open.org/ns/cmis/browser/201103/permissionMapping
+
+ object {
+     string key  [
+                   "canGetDescendents.Folder",
+                   "canGetChildren.Folder",
+                   "canGetParents.Folder",
+                   "canGetFolderParent.Object",
+                   "canCreateDocument.Folder",
+                   "canCreateFolder.Folder",
+                   "canCreateRelationship.Source",
+                   "canCreateRelationship.Target",
+                   "canGetProperties.Object",
+                   "canViewContent.Object",
+                   "canUpdateProperties.Object",
+                   "canMove.Object",
+                   "canMove.Target",
+                   "canMove.Source",
+                   "canDelete.Object",
+                   "canDeleteTree.Folder",
+                   "canSetContent.Document",
+                   "canDeleteContent.Document",
+                   "canAddToFolder.Object",
+                   "canAddToFolder.Folder",
+                   "canRemoveFromFolder.Object",
+                   "canRemoveFromFolder.Folder",
+                   "canCheckout.Document",
+                   "canCancelCheckout.Document",
+                   "canCheckin.Document",
+                   "canGetAllVersions.VersionSeries",
+                   "canGetObjectRelationships.Object",
+                   "canAddPolicy.Object",
+                   "canAddPolicy.Policy",
+                   "canRemovePolicy.Object",
+                   "canRemovePolicy.Policy",
+                   "canGetAppliedPolicies.Object",
+                   "canGetACL.Object",
+                   "canApplyACL.Object"
+                   ];
+     array { string } permission;
+ }*; 
+ 
+
+Permission Definition : http://docs.oasis-open.org/ns/cmis/browser/201103/permissionDefinition
+
+ object {
+      string permission;
+      string description;
+ }*;
+ 
+ 
+Base Object Type : http://docs.oasis-open.org/ns/cmis/browser/201103/baseObjectType
+
+ object {
+      string type [ "cmis:document", "cmis:folder", "cmis:relationship", "cmis:policy" ];
+ };
+
+
+Object: http://docs.oasis-open.org/ns/cmis/browser/201103/object
+ 
+ object {
+      ref "http://docs.oasis-open.org/ns/cmis/browser/201103/properties"          properties?;
+      ref "http://docs.oasis-open.org/ns/cmis/browser/201103/allowableActions"    allowableActions?;
+      array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/object" }    relationships?;
+      ref "http://docs.oasis-open.org/ns/cmis/browser/201103/acl"                 acl?;
+      boolean                                                                     exactACL?;
+      array { string }                                                            policyIds?;
+      array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/rendition" } renditions?;
+ }*;
+ 
+ Properties: http://docs.oasis-open.org/ns/cmis/browser/201103/properties
+ 
+ array  { union {
+             ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyString";
+             ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyBoolean";
+             ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDecimal";
+             ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyInteger";
+             ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDateTime";
+             ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyUri";
+             ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyId";
+             ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyHtml"
+            } property;
+ };
+
+ Allowable Actions: http://docs.oasis-open.org/ns/cmis/browser/201103/allowableActions
+ 
+ object {                                     
+      boolean canDeleteObject?;              
+      boolean canUpdateProperties?;          
+      boolean canGetFolderTree?;             
+      boolean canGetProperties?;             
+      boolean canGetObjectRelationships?;    
+      boolean canGetObjectParents?;          
+      boolean canGetFolderParent?;           
+      boolean canGetDescendants?;            
+      boolean canMoveObject?;                
+      boolean canDeleteContentStream?;       
+      boolean canCheckOut?;                  
+      boolean canCancelCheckOut?;            
+      boolean canCheckIn?;                   
+      boolean canSetContentStream?;          
+      boolean canGetAllVersions?;            
+      boolean canAddObjectToFolder?;         
+      boolean canRemoveObjectFromFolder?;    
+      boolean canGetContentStream?;          
+      boolean canApplyPolicy?;               
+      boolean canGetAppliedPolicies?;        
+      boolean canRemovePolicy?;              
+      boolean canGetChildren?;               
+      boolean canCreateDocument?;            
+      boolean canCreateFolder?;              
+      boolean canCreateRelationship?;        
+      boolean canDeleteTree?;                
+      boolean canGetRenditions?;             
+      boolean canGetACL?;                    
+      boolean canApplyACL?;                  
+ }*;
+ 
+ 
+ Change Event: http://docs.oasis-open.org/ns/cmis/browser/201103/changeEvent
+ 
+ object {
+      string changeType [ "created", "updated", "deleted", "security" ];
+      integer changeTime;
+ }*;
+ 
+ 
+ ACL: http://docs.oasis-open.org/ns/cmis/browser/201103/acl
+ 
+ object {
+      array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ace" } aces;
+      boolean isExact?;
+ }*;
+ 
+ 
+ ACE: http://docs.oasis-open.org/ns/cmis/browser/201103/ace
+ 
+ object {
+      object {
+          string principalId;
+      }* principal;
+      array { string } permissions;
+      boolean isDirect;
+ }*;
+ 
+ 
+ Renditions: http://docs.oasis-open.org/ns/cmis/browser/201103/rendition
+ 
+ object {
+      string streamId;
+      string mimeType;
+      integer length;
+      string kind;
+      string title?;
+      integer height?;
+      integer width?;
+      string renditionDocumentId?;
+ }*;
+ 
+ 
+ Object in folder: http://docs.oasis-open.org/ns/cmis/browser/201103/objectInFolder
+ 
+ object {
+      ref "http://docs.oasis-open.org/ns/cmis/browser/201103/object" object;
+      string pathSegment?;
+ }*;
+ 
+ 
+ 
+ Folder list: http://docs.oasis-open.org/ns/cmis/browser/201103/objectInFolderList
+ 
+ object {
+      array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/objectInFolder" } objects;
+      boolean hasMoreItems?;
+      integer numItems?;
+ }*;
+ 
+ 
+ 
+ Type Definition Type: http://docs.oasis-open.org/ns/cmis/browser/201103/typeDefinitionType
+ 
+ object {
+      string id;
+      string localName;
+      string localNamespace;
+      string displayName?;
+      string queryName?;
+      string description?;
+      string baseId[ "cmis:document", "cmis:folder", "cmis:relationship", "cmis:policy" ];
+      string parentId?;
+      boolean creatable;
+      boolean fileable;
+      boolean queryable;
+      boolean fulltextIndexed;
+      boolean includedInSupertypeQuery;
+      boolean controllablePolicy;
+      boolean controllableACL;
+      array { 
+          union {
+            ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyStringDefinitionType";
+            ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyBooleanDefinitionType";
+            ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDecimalDefinitionType";
+            ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyIdDefinitionType";
+            ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDateTimeDefinitionType";
+            ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyUriDefinitionType";
+            ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyIdDefinitionType";
+            ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyHtmlDefinitionType"
+          } propertyDefinition;
+      } propertyDefinitions;
+ }*;
+ 
+Document Type Definition Type: http://docs.oasis-open.org/ns/cmis/browser/201103/typeDocumentDefinitionType
+ 
+ object {
+      ref "http://docs.oasis-open.org/ns/cmis/browser/201103/typeDefinitionType" base;
+      boolean versionable;
+      string  contentStreamAllowed [ "notallowed", "allowed", "required" ];
+ }*;
+
+Folder Type Definition Type: http://docs.oasis-open.org/ns/cmis/browser/201103/typeFolderDefinitionType
+ 
+ object {
+      ref "http://docs.oasis-open.org/ns/cmis/browser/201103/typeDefinitionType" base;
+ }*;
+
+Relationship Type Definition Type: http://docs.oasis-open.org/ns/cmis/browser/201103/typeRelationshipDefinitionType
+ 
+ object {
+      ref "http://docs.oasis-open.org/ns/cmis/browser/201103/typeDefinitionType" base;
+      array { string } allowedSourceTypes;
+      array { string } allowedTargetTypes;
+ }*;
+
+Policy Type Definition Type: http://docs.oasis-open.org/ns/cmis/browser/201103/typePolicyDefinitionType
+ 
+ object {
+      ref "http://docs.oasis-open.org/ns/cmis/browser/201103/typeDefinitionType" base;
+ }*;
+
+ 
+ Property Definition Type : http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDefinitionType
+
+  object {
+       string  id;
+       string  localName;
+       string  localNameSpace?;
+       string  displayName?;
+       string  queryName?;
+       string  description?;
+       string  propertyType [ "string", "boolean", "decimal", "integer", "datetime", "uri", "id", "html" ];
+       string  cardinality [ "single", "multi" ];
+       string  updatability ["readonly", "readwrite", "whencheckedout", "oncreate" ];
+       boolean inherited?;
+       boolean required;
+       boolean queryable;
+       boolean openChoice?;
+ }*;
+ 
+ Property String Definition Type : http://docs.oasis-open.org/ns/cmis/browser/201103/propertyStringDefinitionType
+
+  object {
+       ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDefinitionType" base;
+       integer maxLength?;
+       string defaultValue?;
+       ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceString" choice?;
+      };
+  
+ Property Choice String : http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceString
+
+  object {
+       string displayName;
+       array { string } value?;
+       array {ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceString" } choice?; 
+  };
+  
+ Property Boolean Definition Type : http://docs.oasis-open.org/ns/cmis/browser/201103/propertyBooleanDefinitionType
+
+  object {
+       ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDefinitionType" base;
+       boolean defaultValue?;
+       ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceBoolean" choice?;
+      };
+  
+ Property Choice Boolean : http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceBoolean
+
+  object {
+       string displayName;
+       array { boolean } value?;
+       array {ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceBoolean" } choice?; 
+  };
+ 
+ Property Decimal Definition Type : http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDecimalDefinitionType
+
+  object {
+       ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDefinitionType" base;
+       number minValue?;
+       number maxValue?;
+       string precision [ "32", "64" ]?;
+       number defaultValue?;
+       ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceDecimal" choice?;
+      };
+  
+ Property Choice Decimal : http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceDecimal
+
+  object {
+       string displayName;
+       array { number } value?;
+       array {ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceDecimal" } choice?; 
+  }; 
+  
+ Property Integer Definition Type : http://docs.oasis-open.org/ns/cmis/browser/201103/propertyIntegerDefinitionType
+
+  object {
+       ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDefinitionType" base;
+	   integer maxValue?;
+	   integer minValue?;
+       integer defaultValue?;
+       ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceInteger" choice?;
+      };
+  
+ Property Choice Integer : http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceInteger
+
+  object {
+       string displayName;
+       array { integer } value?;
+       array {ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceInteger" } choice?; 
+  }; 
+  
+ Property DateTime Definition Type : http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDateTimeDefinitionType
+
+  object {
+       ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDefinitionType" base;
+       string resolution [ "year", "date", "time" ];
+       integer defaultValue?;
+       ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceDateTime" choice?;
+      };
+  
+ Property Choice DateTime : http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceDateTime
+
+  object {
+       string displayName;
+       array { integer } value?;
+       array {ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceDateTime" } choice?; 
+  };
+  
+ Property Uri Definition Type : http://docs.oasis-open.org/ns/cmis/browser/201103/propertyUriDefinitionType
+
+  object {
+       ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDefinitionType" base;
+       number defaultValue?;
+       ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceUri" choice?;
+      };
+  
+ Property Choice Uri : http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceUri
+
+  object {
+       string displayName;
+       array { string } value?;
+       array {ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceUri" } choice?; 
+  };
+  
+ Property Id Definition Type : http://docs.oasis-open.org/ns/cmis/browser/201103/propertyIdDefinitionType
+
+  object {
+       ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDefinitionType" base;
+       string defaultValue?;
+       ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceId" choice?;
+      };
+  
+ Property Choice Id : http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceId
+
+  object {
+       string displayName;
+       array { string } value?;
+       array {ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceId" } choice?; 
+  };
+  
+ Property Html Definition Type : http://docs.oasis-open.org/ns/cmis/browser/201103/propertyHtmlDefinitionType
+
+  object {
+       ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDefinitionType" base;
+       string defaultValue?;
+       ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceId" choice?;
+      };
+  
+ Property Choice Html : http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceHtml
+
+  object {
+       string displayName;
+       array { string } value?;
+       array {ref "http://docs.oasis-open.org/ns/cmis/browser/201103/ChoiceHtml" } choice?; 
+  };
+
+ 
+ Property Boolean : http://docs.oasis-open.org/ns/cmis/browser/201103/propertyBoolean
+
+ object {
+      string propertyDefinitionId?;
+      string localName?;
+      string displayName?;
+      string queryName?;
+      union {
+           null;
+           boolean;
+           array { boolean }
+      } value;
+  }*;
+  
+ Property Id : http://docs.oasis-open.org/ns/cmis/browser/201103/propertyId
+
+ object {
+      string propertyDefinitionId?;
+      string localName?;
+      string displayName?;
+      string queryName?;
+      union {
+           null;
+           string;
+           array { string }
+      } value;
+  }*;    
+ 
+ Property Integer : http://docs.oasis-open.org/ns/cmis/browser/201103/propertyInteger
+
+ object {
+      string propertyDefinitionId?;
+      string localName?;
+      string displayName?;
+      string queryName?;
+      union {
+           null;
+           integer;
+           array { integer }
+      } value;
+  }*;
+ 
+ Property DateTime : http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDateTime
+
+ object {
+      string propertyDefinitionId?;
+      string localName?;
+      string displayName?;
+      string queryName?;
+      union {
+           null;
+           integer;
+           array { integer }
+      } value;
+ };
+ 
+ Property Decimal : http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDecimal
+ 
+ object {
+      string propertyDefinitionId?;
+      string localName?;
+      string displayName?;
+      string queryName?;
+      union {
+           null;
+           number;
+           array { number }
+      } value;
+  }*;
+  
+ Property HTML : http://docs.oasis-open.org/ns/cmis/browser/201103/propertyHtml
+
+ object {
+      string propertyDefinitionId?;
+      string localName?;
+      string displayName?;
+      string queryName?;
+      union {
+           null;
+           string;
+           array { string }
+      } value;
+  }*;
+    
+ Property String : http://docs.oasis-open.org/ns/cmis/browser/201103/propertyString
+
+ object {
+      string propertyDefinitionId?;
+      string localName?;
+      string displayName?;
+      string queryName?;
+      union {
+           null;
+           string;
+           array { string }
+      } value;
+  }*;
+   
+ Property Uri : http://docs.oasis-open.org/ns/cmis/browser/201103/propertyUri
+
+ object {
+      string propertyDefinitionId?;
+      string localName?;
+      string displayName?;
+      string queryName?;
+      union {
+           null;
+           string;
+           array { string }
+      } value;
+  }*;
