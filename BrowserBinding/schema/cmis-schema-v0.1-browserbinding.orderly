@@ -571,6 +571,11 @@
   }*;
   
  object {
+      id "http://docs.oasis-open.org/ns/cmis/browser/201103/ids";
+      array { string } ids;
+  }*;
+
+ object {
       id "http://docs.oasis-open.org/ns/cmis/browser/201103/transaction";
       int code;
       union { string; null } objectId;
