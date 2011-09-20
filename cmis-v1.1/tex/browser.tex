@@ -1,0 +1,1523 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Browser Binding
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Browser Binding}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Overview
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Overview}
+
+The CMIS Browser Binding is designed to allow developers build browser based applications that use CMIS content. It is based on technologies that developers who build such applications already understand, including HTML, HTML Forms, JavaScript and JSON. Importantly, it does not require a JavaScript library, but rather takes advantage of capabilities already built into modern browsers. 
+
+While this binding is optimized for use in browser applications; it can also be useful as a simpler HTTP based binding in other application models. 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Common Service Elements
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Common Service Elements}
+
+
+\subsection{Protocol}
+
+HTTP SHALL be used as the protocol for service requests. HTTP GET SHALL be used for reading content and HTTP POST SHALL be used for creating, updating and deleting content. Using just those two HTTP verbs makes it possible to develop applications that rely on built-in browser capabilities (e.g. HTML Forms) and typical server configurations. 
+
+The use of HTTPS is RECOMMENDED for repositories that contain non-public data.
+
+
+\subsection{Data Representation}
+
+Browser applications are typically written in JavaScript. A popular lightweight data representation format amongst JavaScript developers is JavaScript Object Notation (JSON) as described in RFC 4627 (see \url{http://www.ietf.org/rfc/rfc4627.txt}). JSON SHALL be used to represent the various CMIS objects described by the data model.
+
+
+\subsection{Schema}
+
+In order to make the the definition of the CMIS elements more precise and concise, and also allow implementations to validate CMIS JSON instances at run-time, this specification provides a formal definition of the CMIS elements.
+
+Since there is not yet a JSON schema language approved by a standards body, this specification uses a schema language called Orderly that is introduced by Lloyd Hilaiel on \url{http://orderly-json.org/}. Since the definition of Orderly on \url{http://orderly-json.org/} may proceed independently of this specification, and because we may need to extend Orderly to define some elements of CMIS, we provide a description of Orderly in appendix \ref{orderly}~\nameref{orderly} of this document. 
+
+
+\subsection{Mapping Schema Elements to JSON}
+
+JSON only defines a few types, including Object, String, Number, Boolean, Null and Arrays. Since not all the types used in the CMIS schema have direct JSON equivalents, some explanation of mapping is necessary.
+
+\begin{tabular}{p{2in}l}
+	\textbf{CMIS} & \textbf{JSON}\\
+	String & string\\
+	boolean & boolean\\
+	Decimal & number\\
+	Integer & number\\
+	Datetime & number (milliseconds since 1970/01/01, UTC)\\
+	Uri & string\\
+	Id & string\\
+	Html & string\\
+\end{tabular}
+
+
+\subsection{URL Patterns}
+
+The URLs used by the Browser Binding are meant to be predictable in order to simplify client development. The URL patterns allow objects to be referenced both by object ID and by path. Section \ref{browser:urls}~\nameref{browser:urls} provides the details of how clients can construct these URLs.
+
+
+\subsection{Multipart Forms}
+
+Browser applications also typically use HTTP multipart forms as described in RFC 2388 (see \url{http://tools.ietf.org/html/rfc2388}) to create and update content. This is especially useful for updating file content with the addition of the FILE attribute in RFC 1867 (see \url{http://tools.ietf.org/html/rfc1867}). In this binding, HTTP POST of multipart/form-data SHALL be used to update content streams.
+
+
+\subsection{Properties in a "value not set" state}
+
+The JSON value "null" SHALL be used by the server when returning values that have not been set.
+
+
+\subsection{Client Token}
+
+\todo{rename to callback?}
+
+The JSONP (JSON with Padding) pattern allows a client to fetch JSON content from a server, wrapped in a client provided token. For example, this pattern allows JSON content fetched by using the \texttt{src} attribute in JavaScript to be passed directly to a JavaScript function in an HTML page. This allows the handling of content from multiple servers which otherwise would be rejected by the browser following the "same origin policy".
+
+This binding introduces a parameter called \texttt{clientToken} to allow CMIS clients to use this pattern. 
+
+The \texttt{clientToken} MAY be included by clients on read operations defined by this protocol that answer a JSON object. The server SHALL respond to valid read requests containing this token by answering the token, followed by an open parenthesis, followed by the JSON object returned, followed by a close parenthesis. If the parameter is included in a request, the server SHALL validate that its value is not empty but the server SHALL NOT do any additional validation of the token, such as, for example, assuring it conforms to JavaScript function naming conventions. If the parameter value is empty, or if the parameter is used on a service for which it is not allowed, then the \cmisexceptionlink{invalidArgument} exception SHALL be used to signal the error.
+
+
+\subsection{Authentication}
+
+\todo{TODO: new section}
+
+
+\subsection{Error Handling and Return Codes}
+
+HTTP status codes SHALL be used to indicate success or failure of an operation. Please see the HTTP specification for more information on the HTTP status codes. These are provided as guidance from the HTTP specification. If any conflict arises, the HTTP specification is authoritative.
+
+\begin{tabular}{ll}
+	\textbf{CMIS Services Exception} & \textbf{HTTP Status Code}\\
+	\cmisexceptionlink{invalidArgument} & 400\\
+	\cmisexceptionlink{objectNotFound} & 404\\
+	\cmisexceptionlink{permissionDenied} & 403\\
+	\cmisexceptionlink{notSupported} & 405\\
+	\cmisexceptionlink{runtime} & 500\\
+	\cmisexceptionlink{constraint} & 409\\
+	\cmisexceptionlink{filterNotValid} & 400\\
+	\cmisexceptionlink{streamNotSupported} & 403\\
+	\cmisexceptionlink{storage} & 500\\
+	\cmisexceptionlink{contentAlreadyExists} & 409\\
+	\cmisexceptionlink{versioning} & 409\\
+	\cmisexceptionlink{updateConflict} & 409\\
+	\cmisexceptionlink{nameConstraintViolation} & 409\\
+\end{tabular}
+
+\hfill\\
+
+This binding also introduces an object to return additional information about the response. CMIS repositories SHOULD include this object in responses. When present, the object SHALL include the following JSON properties.
+
+
+\begin{description}
+	\item[string \texttt{exception}] A string containing one of the CMIS services exceptions describe in section \ref{dm:exceptions}~\nameref{dm:exceptions}.
+	\item[string \texttt{message}] A string containing a message that provides more information about what caused the exception.
+\end{description}
+
+Example: 
+
+\begin{lstlisting}
+GET /cmis/repository/123/myFolder?foo=bar&maxItems=20 HTTP/1.1
+Host: www.example.com
+User-Agent: Mozilla/5.0
+
+
+HTTP/1.1 400 OK
+Content-Type: application/json
+Content-Length: xxxx
+
+{
+  "exception": "invalidArgument",
+  "message": "The parameter 'foo' is not valid."
+}
+\end{lstlisting}
+
+
+If the query parameter \texttt{suppress\_response\_codes=true} is set, the repository MUST always return the HTTP status code 200.
+
+Example: 
+
+\begin{lstlisting}
+GET /cmis/repository/123/myFolder?foo=bar&maxItems=20&suppress_response_codes=true HTTP/1.1
+Host: www.example.com
+User-Agent: Mozilla/5.0
+
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: xxxx
+
+{
+  "exception": "invalidArgument",
+  "message": "The parameter 'foo' is not valid."
+}
+\end{lstlisting}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% URLs
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{URLs}
+\label{browser:urls}
+
+
+\subsection{Service URL}
+
+The document returned by the Service URL provides the repository information for all available repositories. How the client will get the Service URL is repository specific.   
+
+In addition to the repository information described by the CMIS 1.1 specification, the document answered by the Service URL MUST contain two additional properties:
+
+\begin{itemize}
+	\item The \nameref{browser:repositoryurl} (repository info property: \texttt{repositoryUrl}) 
+	\item The \nameref{browser:rooturl} (repository info property: \texttt{rootUrl}) 
+\end{itemize}
+
+
+\subsection{Repository URL}
+\label{browser:repositoryurl}
+
+The Repository URL provides access to data that is independent of the folder hierarchy such as type definitions, query and content changes. It can be obtained using the \cmisservicelink{getRepositories} or \cmisservicelink{getRepositoryInfo} services.
+
+
+\subsection{Root URL}
+\label{browser:rooturl}
+
+The Root URL is used to build Object URL’s.  It can be obtained using the \cmisservicelink{getRepositories} or \cmisservicelink{getRepositoryInfo} services.
+
+
+\subsection{Object URLs}
+
+An object is either identified by a parameter "objectId" added to the \nameref{browser:rooturl} or by a path that is appended to the \nameref{browser:rooturl}. If the parameter "objectId" is set, it takes precedence over the path.
+
+The two forms of an Object URL are:
+\begin{itemize}
+	\item \texttt{<root>}?objectId=\texttt{<objectId>}\\
+		where \texttt{<objectId>} is a CMIS object id.
+	\item \texttt{<root>}/\texttt{<path>}\\
+		where \texttt{<path>} is an absolute CMIS path to an object. 
+\end{itemize}
+
+
+Examples:
+
+\begin{itemize}
+	\item If the Root URL is \path{http://myrepository/cmis/repository/123} and the object id is \texttt{1a2b-3c4d-5e6f} then the Object URL is:\\
+		\path{http://myrepository/cmis/repository/123?objectId=1a2b-3c4d-5e6f}
+	\item If the Root URL is \path{http://myrepository/cmis/repository/123} and the object path is \texttt{/myFolder/myDocument} then the Object URL is:\\
+		\path{http://myrepository/cmis/repository/123/myFolder/myDocument}
+\end{itemize}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Services
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Services}
+\label{browser:services}
+
+Read operations use HTTP GET.  The particular data that is returned by a read operation is determined by the query parameter "cmisselector".
+
+If the "cmisselector" parameter is absent, the following default values are used: 
+\begin{itemize*}
+	\item For document objects: \texttt{content} 
+	\item For folder objects: \texttt{children}
+	\item For relationship objects: \texttt{object}
+	\item For policies objects: \texttt{object}
+\end{itemize*}
+
+The value of the "cmisselector" parameter is case insensitive.
+
+All operations that create, modify or delete objects or change the state of the repository in any way use HTTP POST. Since this binding is optimized for use in browser applications, the format of the transferred data is aligned to the capabilities of HTML forms and described in this specification in HTML terms. See section \ref{browser:htmlforms}~\nameref{browser:htmlforms} for a description of how HTML forms are used for CMIS services.
+
+All operations that retrun the HTTP status code 201 SHOULD also return a HTTP Location header.
+
+
+\subsection{Service URL}
+
+\cmisbrowserGET{getRepositories}
+{}
+{\textit{none}}
+{JSON representation of the list of repositories}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/repositories}
+
+The service URL has no selector.
+
+
+\subsection{Repository URL}
+
+\cmisbrowserGET{getRepositoryInfo}
+{repositoryInfo}
+{\textit{none}}
+{JSON representation of the specified repository}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/repositoryInfo}
+
+
+\cmisbrowserGET{getTypeChildren}
+{typeChildren}
+{
+\begin{itemize*}
+	\item typeId
+	\item includePropertyDefinitions
+	\item maxItems
+	\item skipCount
+\end{itemize*}
+}
+{JSON representation of the types that are immediate children of the specified typeId, or the base types if no typeId is provided}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/typeList}
+
+
+\cmisbrowserGET{getTypeDescendants}
+{typeDescendants}
+{
+\begin{itemize*}
+	\item typeId
+	\item depth
+	\item includePropertyDefinitions
+\end{itemize*}
+}
+{JSON representation of all types descended from the specified typeId, or all the types in the repository if no typeId is provided}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/typeContainer}
+
+
+\cmisbrowserGET{getTypeDefinition}
+{typeDefinition}
+{
+\begin{itemize*}
+	\item typeId
+\end{itemize*}
+}
+{JSON representation of the specified type}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/typeDefinitionType}
+
+
+\cmisbrowserGET{getCheckedOutDocs}
+{checkedout}
+{
+\begin{itemize*}
+	\item filter
+	\item maxItems
+	\item skipCount
+	\item renditionFilter 
+	\item includeAllowableActions
+	\item includeRelationships
+\end{itemize*}
+}
+{JSON representation of the documents that have been checked out in the repository}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/objectInFolderList}
+
+
+\cmisbrowserPOST{createDocument}
+{createDocument}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:singlevalueproperties}
+	\item \nameref{browser:control:multivalueproperties}
+	\item \nameref{browser:control:content}
+	\item \nameref{browser:control:versioningstate}
+	\item \nameref{browser:control:policies}
+	\item \nameref{browser:control:addaces}
+	\item \nameref{browser:control:removeaces}
+\end{itemize*}
+}
+{JSON representation of the newly created, unfiled document}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{201 Created}
+
+
+\cmisbrowserPOST{createDocumentFromSource}
+{createDocumentFromSource}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:sourceid}
+	\item \nameref{browser:control:singlevalueproperties}
+	\item \nameref{browser:control:multivalueproperties}
+	\item \nameref{browser:control:content}
+	\item \nameref{browser:control:versioningstate}
+	\item \nameref{browser:control:policies}
+	\item \nameref{browser:control:addaces}
+	\item \nameref{browser:control:removeaces}
+\end{itemize*}
+}
+{JSON representation of the newly created, unfiled document}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{201 Created}
+
+
+\cmisbrowserPOST{createRelationship}
+{createRelationship}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:singlevalueproperties}
+	\item \nameref{browser:control:multivalueproperties}
+	\item \nameref{browser:control:policies}
+	\item \nameref{browser:control:addaces}
+	\item \nameref{browser:control:removeaces}
+\end{itemize*}
+}
+{JSON representation of the newly created relationship}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{201 Created}
+
+
+\cmisbrowserPOST{createPolicy}
+{createPolicy}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:singlevalueproperties}
+	\item \nameref{browser:control:multivalueproperties}
+	\item \nameref{browser:control:policies}
+	\item \nameref{browser:control:addaces}
+	\item \nameref{browser:control:removeaces}
+\end{itemize*}
+}
+{JSON representation of the newly created, unfiled policy}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{201 Created}
+
+
+\cmisbrowserGET{query}
+{query}
+{
+\begin{itemize*}
+	\item q
+	\item maxItems
+	\item skipCount
+	\item includeAllowableActions
+	\item includeRelationships
+	\item renditionFilter
+\end{itemize*}
+}
+{JSON representation of the results of the query}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/queryResultList}
+
+
+\cmisbrowserPOST{query}
+{query}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:query}
+\end{itemize*}
+}
+{JSON representation of the results of the query}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/queryResultList}
+{200 OK}
+
+
+\cmisbrowserGET{getContentChanges}
+{contentChanges}
+{
+\begin{itemize*}
+	\item q
+	\item maxItems
+	\item skipCount
+	\item includeAllowableActions
+	\item includeRelationships
+	\item renditionFilter
+\end{itemize*}
+}
+{JSON representation of the changed objects}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/objectInFolderList}
+
+
+\cmisbrowserPOST{createType}
+{createType}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:type} (TODO)
+\end{itemize*}
+}
+{JSON representation of the newly created type}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/typeDefinitionType}
+{201 Created}
+
+
+\cmisbrowserPOST{updateType}
+{updateType}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:typeid}
+	\item \nameref{browser:control:propertydefinition} (TODO)
+\end{itemize*}
+
+}
+{JSON representation of the updated type}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/typeDefinitionType}
+{201}
+
+
+\cmisbrowserPOST{deleteType}
+{deleteType}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:typeid}
+\end{itemize*}
+}
+{\textit{empty}}
+{}
+{204}
+
+
+\cmisbrowserGET{}
+{lastResult}
+{
+\begin{itemize*}
+	\item cmistransaction
+\end{itemize*}
+}
+{See section \ref{browser:responsecontent}~\nameref{browser:responsecontent}}
+{}
+
+
+\subsection{Object URL}
+
+\cmisbrowserGET{getChildren}
+{children}
+{
+\begin{itemize*}
+	\item maxItems
+	\item skipCount
+	\item filter
+	\item includeAllowableActions
+	\item includeRelationships
+	\item renditionFilter
+	\item orderBy
+	\item includePathSegment
+\end{itemize*}
+}
+{JSON representation of the children of the specified folder}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/objectInFolderList}
+
+The selector can be omitted since \cmisservicelink{getChildren} only works on folders and the selector "children" is the default selector for folders.
+
+
+\cmisbrowserGET{getDescendants}
+{descendants}
+{
+\begin{itemize*}
+	\item filter
+	\item depth
+	\item includeAllowableActions
+	\item includeRelationships
+	\item renditionFilter
+	\item includePathSegment
+\end{itemize*}
+}
+{JSON representation of the descendants of the specified folder}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/objectContainer}
+
+
+\cmisbrowserGET{getFolderTree}
+{folderTree}
+{
+\begin{itemize*}
+	\item filter
+	\item depth
+	\item includeAllowableActions
+	\item includeRelationships
+	\item renditionFilter
+	\item includePathSegment
+\end{itemize*}
+}
+{JSON representation of the folder tree of the specified folder}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/objectContainer}
+
+
+\cmisbrowserGET{getFolderParent}
+{parent}
+{
+\begin{itemize*}
+	\item filter
+\end{itemize*}
+}
+{JSON representation of the parent folder of the specified folder}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+
+
+\cmisbrowserGET{getObjectParents}
+{parents}
+{
+\begin{itemize*}
+	\item filter
+	\item includeRelationships
+	\item renditionFilter
+	\item includeAllowableActions
+	\item includeRelativePathSegment
+\end{itemize*}
+}
+{JSON representation of the folders that are the parents of the specified object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/objectParentList}
+
+
+\cmisbrowserGET{getCheckedOutDocs}
+{checkedout}
+{
+\begin{itemize*}
+	\item filter
+	\item maxItems
+	\item skipCount
+	\item renditionFilter 
+	\item includeAllowableActions
+	\item includeRelationships
+\end{itemize*}
+}
+{JSON representation of the documents that have been checked out in this folder}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/objectInFolderList}
+
+
+\cmisbrowserPOST{createDocument}
+{createDocument}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:singlevalueproperties}
+	\item \nameref{browser:control:multivalueproperties}
+	\item \nameref{browser:control:content}
+	\item \nameref{browser:control:versioningstate}
+	\item \nameref{browser:control:policies}
+	\item \nameref{browser:control:addaces}
+	\item \nameref{browser:control:removeaces}
+\end{itemize*}
+}
+{JSON representation of the newly created document in this folder}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{201 Created}
+
+
+\cmisbrowserPOST{createDocumentFromSource}
+{createDocumentFromSource}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:sourceid}
+	\item \nameref{browser:control:singlevalueproperties}
+	\item \nameref{browser:control:multivalueproperties}
+	\item \nameref{browser:control:content}
+	\item \nameref{browser:control:versioningstate}
+	\item \nameref{browser:control:policies}
+	\item \nameref{browser:control:addaces}
+	\item \nameref{browser:control:removeaces}
+\end{itemize*}
+}
+{JSON representation of the newly created document in this folder}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{201 Created}
+
+
+\cmisbrowserPOST{createFolder}
+{createFolder}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:singlevalueproperties}
+	\item \nameref{browser:control:multivalueproperties}
+	\item \nameref{browser:control:policies}
+	\item \nameref{browser:control:addaces}
+	\item \nameref{browser:control:removeaces}
+\end{itemize*}
+}
+{JSON representation of the newly created folder in this folder}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{201 Created}
+
+
+\cmisbrowserPOST{createPolicy}
+{createPolicy}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:singlevalueproperties}
+	\item \nameref{browser:control:multivalueproperties}
+	\item \nameref{browser:control:policies}
+	\item \nameref{browser:control:addaces}
+	\item \nameref{browser:control:removeaces}
+\end{itemize*}
+}
+{JSON representation of the newly created policy in this folder}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{201 Created}
+
+
+\cmisbrowserGET{getObject}
+{object}
+{
+\begin{itemize*}
+	\item filter
+	\item includeRelationships
+	\item includePolicyIds
+	\item renditionFilter
+	\item includeACL
+	\item includeAllowableActions
+\end{itemize*}
+}
+{JSON representation of the specified object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+
+
+\cmisbrowserGET{getProperties}
+{properties}
+{
+\begin{itemize*}
+	\item filter
+\end{itemize*}
+}
+{JSON representation of the properties of the specified object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/properties}
+
+
+\cmisbrowserGET{getObjectByPath}
+{object}
+{
+\begin{itemize*}
+	\item filter
+	\item includeRelationships
+	\item includePolicyIds
+	\item renditionFilter
+	\item includeACL
+	\item includeAllowableActions
+\end{itemize*}
+}
+{JSON representation of the specified object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+
+
+\cmisbrowserGET{getContentStream}
+{content}
+{
+\begin{itemize*}
+	\item streamId
+\end{itemize*}
+}
+{The content stream}
+{}
+
+The selector can be omitted since \cmisservicelink{getContentStream} only works on documents and the selector "content" is the default selector for documents.
+
+
+\cmisbrowserGET{getRenditions}
+{renditions}
+{
+\begin{itemize*}
+	\item renditionFilter
+	\item maxItems
+	\item skipCount
+\end{itemize*}
+}
+{JSON representation of the renditions for the specified object}
+{<Array> http://docs.oasis-open.org/ns/cmis/browser/201103/rendition}
+
+
+\cmisbrowserPOST{updateProperties}
+{update}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:singlevalueproperties}
+	\item \nameref{browser:control:multivalueproperties}
+	\item \nameref{browser:control:changetoken}
+	\item \nameref{browser:control:content}
+\end{itemize*}
+}
+{JSON representation of the updated object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{200 OK, if the object has been updated\newline 201 Created, if a new version has been created}
+
+If a ‘file’ control is included in the form, the content stream of the object MAY be updated with the content of the file in the same operation. 
+
+
+\cmisbrowserPOST{moveObject}
+{move}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:targetfolderid}
+	\item \nameref{browser:control:sourcefolderid}
+\end{itemize*}
+}
+{JSON representation of the moved object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{201 Created}
+
+
+\cmisbrowserPOST{deleteObject}
+{delete}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:allversions}
+\end{itemize*}
+}
+{\textit{empty}}
+{}
+{204 No Content}
+
+
+\cmisbrowserPOST{deleteTree}
+{deleteTree}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:allversions}
+	\item \nameref{browser:control:unfileobjects}
+	\item \nameref{browser:control:continueonfailure}
+\end{itemize*}
+}
+{\textit{empty}}
+{}
+{204 No Content}
+
+When the operation fails, meaning that some objects in the tree are not deleted, an instance of type \path{http://docs.oasis-open.org/ns/cmis/browser/201103/ids} containing a list of ids of the objects not deleted and the status code 200 SHALL be returned.
+
+
+\cmisbrowserPOST{setContentStream}
+{setContent}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:overwriteflag}
+	\item \nameref{browser:control:changetoken}
+	\item \nameref{browser:control:content}
+\end{itemize*}
+}
+{JSON representation of the object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{201 Created}
+
+
+\cmisbrowserPOST{deleteContentStream}
+{deleteContent}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:changetoken}
+\end{itemize*}
+}
+{\textit{empty}}
+{}
+{204 No Content}
+
+
+\cmisbrowserPOST{addObjectToFolder}
+{addObjectToFolder}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:folderid} 
+	\item \nameref{browser:control:allversions}
+\end{itemize*}
+}
+{JSON representation of the object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{201 Created}
+
+
+\cmisbrowserPOST{removeObjectFromFolder}
+{removeObjectFromFolder}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:folderid} 
+\end{itemize*}
+}
+{JSON representation of the object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{201 Created}
+
+
+\cmisbrowserPOST{checkOut}
+{checkOut}
+{\textit{none}}
+{JSON representation of the private working copy}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{201 Created}
+
+
+\cmisbrowserPOST{cancelCheckOut}
+{cancelCheckOut}
+{\textit{none}}
+{\textit{empty}}
+{}
+{204 No Content}
+
+
+\cmisbrowserPOST{checkIn}
+{checkIn}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:major}
+	\item \nameref{browser:control:singlevalueproperties}
+	\item \nameref{browser:control:multivalueproperties}
+	\item \nameref{browser:control:content}
+	\item \nameref{browser:control:checkincomment}
+	\item \nameref{browser:control:policies}
+	\item \nameref{browser:control:addaces}
+	\item \nameref{browser:control:removeaces}
+\end{itemize*}
+}
+{JSON representation of the new version}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{201 Created}
+
+
+\cmisbrowserGET{getObjectOfLatestVersion}
+{object}
+{
+\begin{itemize*}
+	\item major
+	\item filter
+	\item includeRelationships
+	\item includePolicyIds
+	\item renditionFilter
+	\item includeACL
+	\item includeAllowableActions
+\end{itemize*}
+}
+{JSON representation of the specified object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+
+
+\cmisbrowserGET{getPropertiesOfLatestVersion}
+{properties}
+{
+\begin{itemize*}
+	\item major
+	\item filter
+\end{itemize*}
+}
+{JSON representation of the properties of the specified object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/properties}
+
+
+\cmisbrowserGET{getAllVersions}
+{versions}
+{
+\begin{itemize*}
+	\item filter
+	\item includeAllowableActions
+\end{itemize*}
+}
+{JSON representation of all the versions in the Version Series}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/objectInFolderList}
+
+
+\cmisbrowserGET{getObjectRelationships}
+{versions}
+{
+\begin{itemize*}
+	\item includeSubRelationshipTypes
+	\item relationshipDirection\item typeId
+	\item maxItems
+	\item skipCount
+	\item filter
+	\item includeAllowableActions
+\end{itemize*}
+}
+{JSON representation of the relationships of the specified object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/objectInFolderList}
+
+
+\cmisbrowserPOST{applyPolicy}
+{applyPolicy}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:policies}
+\end{itemize*}
+}
+{JSON representation of the updated object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{200}
+
+
+\cmisbrowserPOST{removePolicy}
+{removePolicy}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:policies}
+\end{itemize*}
+}
+{JSON representation of the updated object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{200 OK}
+
+
+\cmisbrowserPOST{applyACL}
+{applyACL}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:addaces}
+	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:aclpropagation}
+\end{itemize*}
+}
+{JSON representation of the updated ACL}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/acl}
+{200 OK}
+
+
+\cmisbrowserGET{getACL}
+{acl}
+{
+\begin{itemize*}
+	\item onlyBasicPermissions
+\end{itemize*}
+}
+{JSON representation of the ACL}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/acl}
+
+
+\subsection{Use of HTML Forms}
+\label{browser:htmlforms}
+
+As described in section \ref{browser:services}~\nameref{browser:services} HTML forms are used to create, update and delete CMIS content.   
+
+The form submission method (HTML form attribute "method") MUST be "POST". The encoding type (HTML form attribute "enctype") MUST be either \texttt{application/x-www-form-urlencoded} or \texttt{multipart/form-data} if no content stream is attached to the form. The encoding type MUST be \texttt{multipart/form-data} if a content stream is attached to the form data.
+
+The names of the controls within the form are defined by the patterns in the following sections. All control names are case-insensitive as defined by the HTML specification. Control names MUST be unique within a form. If the control value of an optional parameter is set to an empty string ("") the default value MUST be used.
+
+A client MAY add controls to a form that are not defined by CMIS as long as the control names don't conflict with the patterns described in this specification.
+
+Since control values are strings, all other data types have to be serialized to strings. 
+The same rules that apply to the serialization to JSON apply here.
+
+
+\subsubsection{Action}
+
+An HTML form used to POST CMIS content MUST include a control named "cmisaction" that indicates the CMIS operation to be performed. See section \ref{browser:services}~\nameref{browser:services} for valid control values.  The value of the control is case insensitive.
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="cmisaction" type="hidden" value="createDocument" />
+\end{lstlisting}
+
+
+\subsubsection{Structured and Array Parameters}
+
+Some CMIS operations require structured parameters and arrays of values. Since HTML forms don't support that usage, some CMIS operation parameters are split into multiple controls in a form. 
+
+For example, a CMIS property is split into a control that holds the property id and another control that hold property value. The association between the two controls is done by convention. 
+
+The entirety of all properties is made up of an array of these property controls.
+
+Names of controls that are part of an array end with "[\texttt{<index>}]" where \texttt{<index>} is a positive integer. Arrays MUST always start with the index 0 and MUST be gapless.
+
+Example:
+
+An array of three properties looks like this in a HTML form:
+
+\begin{lstlisting}[language=XML]
+<input name="propertyId[0]"    type="hidden" value="cmis:name" />
+<input name="propertyValue[0]" type="text"   value="my document" />
+
+<input name="propertyId[1]"    type="hidden" value="cmis:objectTypeId" />
+<input name="propertyValue[1]" type="hidden" value="my:firstObjectType" />
+
+<input name="propertyId[2]"    type="hidden" value="my:intProperty" />
+<input name="propertyValue[2]" type="text"   value="42" />
+\end{lstlisting}
+
+If a client sends invalid, incomplete or inconsistent data the repository SHOULD return an \cmisexceptionlink{invalidArgument} error.
+
+
+\subsubsection{CMIS Controls}
+
+This section lists all HTML form controls used by CMIS services.
+
+\paragraph{Object Id}
+\label{browser:control:objectid}
+
+\cmisbrowsercontrol{objectId}{Object Id}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="objectId" type="hidden" value="1234-abcd-5678" />
+\end{lstlisting}
+
+
+\paragraph{Folder Id}
+\label{browser:control:folderid}
+
+\cmisbrowsercontrol{folderId}{Folder Id}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="folderId" type="hidden" value="1234-abcd-5678" />
+\end{lstlisting}
+
+
+\paragraph{Source Id}
+\label{browser:control:sourceid}
+
+\cmisbrowsercontrol{sourceId}{Source Id}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="sourceId" type="hidden" value="1234-abcd-5678" />
+\end{lstlisting}
+
+
+\paragraph{Source folder Id}
+\label{browser:control:sourcefolderid}
+
+\cmisbrowsercontrol{sourceFolderId}{Folder Id}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="sourceFolderId" type="hidden" value="1234-abcd-5678" />
+\end{lstlisting}
+
+
+\paragraph{Target folder Id}
+\label{browser:control:targetfolderid}
+
+\cmisbrowsercontrol{targetFolderId}{Folder Id}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="targetFolderId" type="hidden" value="1234-abcd-5678" />
+\end{lstlisting}
+
+
+\paragraph{Type Id}
+\label{browser:control:typeid}
+
+\cmisbrowsercontrol{typeId}{Object-type Id}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="typeId" type="hidden" value="my:type" />
+\end{lstlisting}
+
+
+\paragraph{Single-value Properties}
+\label{browser:control:singlevalueproperties}
+
+A single-value property is made up of a pair of a \texttt{propertyId} control and a \texttt{propertyValue} control with the same \texttt{<propIndex>}. To unset the property, the \texttt{propertyValue} control MUST NOT be present.   
+
+\texttt{<propIndex>} does not imply any order.
+
+
+\subparagraph{Property Id}
+
+\cmisbrowsercontrol{propertyId[<propIndex>]}{Property Id}
+
+
+\subparagraph{Property Value}
+
+\cmisbrowsercontrol{propertyValue[<propIndex>]}{Property Value}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="propertyId[0]"    type="hidden" value="my:firstname" />
+<input name="propertyValue[0]" type="text"   value="John" />
+
+<input name="propertyId[1]"    type="hidden" value="my:lastname" />
+<input name="propertyValue[1]" type="text"   value="Smith" />
+\end{lstlisting}
+
+
+\paragraph{Multi-value Properties}
+\label{browser:control:multivalueproperties}
+
+A multi-value property is made up of a \texttt{propertyId} control and a series of \texttt{propertyValue} controls with the same \texttt{<propIndex>}. To unset the property, no \texttt{propertyValue} control MUST be present.
+
+\texttt{<propIndex>} does not imply any order, but \texttt{<seqIndex>} defines the order of the values.
+
+
+\subparagraph{Property Id}
+
+\cmisbrowsercontrol{propertyId[<propIndex>]}{Property Id}
+
+
+\subparagraph{Property Value}
+
+\cmisbrowsercontrol{propertyValue[<propIndex>][<seqIndex>]}{Property value at position \texttt{<seqIndex>}}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="propertyId[0]"       type="hidden" value="my:countries" />
+<input name="propertyValue[0][0]" type="text"   value="Germany" />
+<input name="propertyValue[0][1]" type="text"   value="United States" />
+<input name="propertyValue[0][2]" type="text"   value="France" />
+<input name="propertyValue[0][3]" type="text"   value="United Kingdom" />
+<input name="propertyValue[0][4]" type="text"   value="Switzerland" />
+
+<input name="propertyId[1]"       type="hidden" value="my:colors" />
+<input name="propertyValue[1][0]" type="text"   value="red" />
+<input name="propertyValue[1][1]" type="text"   value="green" />
+<input name="propertyValue[1][2]" type="text"   value="blue" />
+\end{lstlisting}
+
+
+\paragraph{Adding Access Control Entries (ACEs)}
+\label{browser:control:addaces}
+
+In order to add an ACE to a CMIS object, a control named \texttt{addACEPrincipal} is used with an \texttt{<addACEIndex>}, with zero or more \texttt{addACEPermission} controls, each with the same \texttt{<addACEIndex>} and another subindex, \texttt{<permIndex>}. 
+
+\texttt{<addACEIndex>} and \texttt{<permIndex>} don't imply any order.
+
+
+\subparagraph{Principal}
+
+\cmisbrowsercontrol{addACEPrincipal[<addACEIndex>]}{Principal Id}
+
+
+\subparagraph{Permission}
+
+\cmisbrowsercontrol{addACEPermission[<addACEIndex>]}{Permission String}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="addACEPrincipal[0]"     type="hidden" value="john" />
+<input name="addACEPermission[0][0]" type="hidden" value="cmis:read" />
+<input name="addACEPermission[0][1]" type="hidden" value="perm:publish" />
+
+<input name="addACEPrincipal[1]"     type="hidden" value="mary" />
+<input name="addACEPermission[1][0]" type="hidden" value="cmis:all" />
+\end{lstlisting}
+
+
+\paragraph{Removing Access Control Entries (ACEs)}
+\label{browser:control:removeaces}
+
+In order to remove an ACE to a CMIS object, a control named \texttt{removeACEPrincipal} is used with an \texttt{<removeACEIndex>}, with zero or more \texttt{removeACEPermission} controls, each with the same \texttt{<removeACEIndex>} and another subindex, \texttt{<permIndex>}. 
+
+\texttt{<removeACEIndex>} and \texttt{<permIndex>} don't imply any order.
+
+
+\subparagraph{Principal}
+
+\cmisbrowsercontrol{removeACEPrincipal[<removeACEIndex>]}{Principal Id}
+
+
+\subparagraph{Permission}
+
+\cmisbrowsercontrol{removeACEPermission[<removeACEIndex>]}{Permission String}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="removeACEPrincipal[0]"     type="hidden" value="tom" />
+<input name="removeACEPermission[0][0]" type="hidden" value="cmis:write" />
+<input name="removeACEPermission[0][1]" type="hidden" value="perm:publish" />
+
+<input name="removeACEPrincipal[1]"     type="hidden" value="bob" />
+<input name="removeACEPermission[1][0]" type="hidden" value="perm:forward" />
+\end{lstlisting}
+
+
+\paragraph{ACL propagation}
+\label{browser:control:aclpropagation}
+
+In order to specify how to propagate ACE’s, a control named \texttt{ACLPropagation} is used. 
+
+\cmisbrowsercontrol{ACLPropagation}{ACL propagation enum ("objectonly", "propagate", "repositorydetermined")}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="ACLPropagation" type="hidden" value="propagate" />
+\end{lstlisting}
+
+
+\paragraph{Policies}
+\label{browser:control:policies}
+
+Policies are assigned and removed to CMIS objects by including a control named \texttt{policy} with an index of \texttt{<policyIndex>}.  A policy list is made up of a series of these \texttt{policy} controls.
+
+\texttt{<policyIndex>} does not imply any order.
+
+\cmisbrowsercontrol{policy[<policyIndex>]}{Policy Id}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="policy[0]" type="hidden" value="1111-aaaa-2222" />
+<input name="policy[1]" type="hidden" value="3333-bbbb-4444" />
+<input name="policy[2]" type="hidden" value="5555-cccc-6666" />
+\end{lstlisting}
+
+
+\paragraph{Change Token}
+\label{browser:control:changetoken}
+
+A CMIS change token is included by using a form control named \texttt{changeToken}.  If the value of the control is set to the empty string, then the repository MUST treat the change token as not set. 
+
+\cmisbrowsercontrol{changeToken}{Change Token}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="changeToken" type="hidden" value="8923653942" />
+\end{lstlisting}
+
+
+\paragraph{All Versions}
+\label{browser:control:allversions}
+
+Indicates if only this version or all versions should be affected.
+
+\cmisbrowsercontrol{allVersions}{Boolean ("true", "false")}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="allVersions" type="hidden" value="true" />
+\end{lstlisting}
+
+
+\paragraph{Unfile Objects}
+\label{browser:control:unfileobjects}
+
+Indicates how \cmisservicelink{deleteTree} should delete objects.
+
+\cmisbrowsercontrol{unfileObjects}{enumUnfileObject ("unfile", "deletesinglefiled", "delete")}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="unfileObjects" type="hidden" value="delete" />
+\end{lstlisting}
+
+
+\paragraph{Continue On Failure}
+\label{browser:control:continueonfailure}
+
+Indicates if \cmisservicelink{deleteTree} should continue on failure.
+
+\cmisbrowsercontrol{continueOnFailure}{Boolean ("true", "false")}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="continueOnFailure" type="hidden" value="true" />
+\end{lstlisting}
+
+
+\paragraph{Overwrite Flag}
+\label{browser:control:overwriteflag}
+
+Indicates if \cmisservicelink{setContentStream} should overwirte the existing content.
+
+\cmisbrowsercontrol{overwriteFlag}{Boolean ("true", "false")}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="overwriteFlag" type="hidden" value="true" />
+\end{lstlisting}
+
+
+\paragraph{Major}
+\label{browser:control:major}
+
+Indicates if the major or minor version is expected.
+
+\cmisbrowsercontrol{major}{Boolean ("true", "false")}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="major" type="hidden" value="true" />
+\end{lstlisting}
+
+
+\paragraph{Versioning State}
+\label{browser:control:versioningstate}
+
+When a document is checked in, a control named \texttt{versioningState} is used to set the versioning state.
+
+\cmisbrowsercontrol{versioningState}{Versioning state enum ("none", "major", "minor", "checkedout")}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="versioningState" type="hidden" value="major" />
+\end{lstlisting}
+
+
+\paragraph{Checkin Comment}
+\label{browser:control:checkincomment}
+
+When a document is checked in, a control named \texttt{checkinComment} is used to include the checkin comment. 
+
+
+\cmisbrowsercontrol{checkinComment}{Checkin comment}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="checkinComment" type="text" value="My comment" />
+\end{lstlisting}
+
+
+\paragraph{Query}
+\label{browser:control:query}
+
+A CMIS query can be constructed using a control named \texttt{statement} and set of controls to specify the query options.
+
+
+\subparagraph{Statement}
+
+\cmisbrowsercontrol{statement}{CMIS query statement}
+
+
+\subparagraph{Search all versions}
+
+\cmisbrowsercontrol{searchAllVersions}{Boolean ("true", "false")}
+
+
+\subparagraph{Include relationships}
+
+\cmisbrowsercontrol{includeRelationships}{includeRelationships enum  ("none", "source" ,"target", "both")}
+
+
+\subparagraph{Rendition filter}
+
+\cmisbrowsercontrol{renditionFilter}{Rendition filter. See section \ref{dm:services:renditions}~\nameref{dm:services:renditions}.}
+
+
+\subparagraph{Include allowable actions}
+
+\cmisbrowsercontrol{includeAllowableActions}{Boolean ("true", "false")}
+
+
+\subparagraph{Max Items}
+
+\cmisbrowsercontrol{maxItems}{Non-negative integer. See section \ref{dm:paging}~\nameref{dm:paging}.}
+
+
+\subparagraph{Skip Count}
+
+\cmisbrowsercontrol{skipCount}{Non-negative integer. See section \ref{dm:paging}~\nameref{dm:paging}.}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="statement" type="text" value="SELECT * FROM cmis:document" />
+<input name="searchAllVersions"       type="hidden" value="false" />
+<input name="includeRelationships"    type="hidden" value="none" />
+<input name="renditionFilter"         type="hidden" value="cmis:none" />
+<input name="includeAllowableActions" type="hidden" value="false" />
+<input name="maxItems"                type="hidden" value="100" />
+<input name="skipCount"               type="hidden" value="0" />
+\end{lstlisting}
+
+
+\paragraph{Content}
+\label{browser:control:content}
+
+A file select control SHOULD be used to attach content.   
+
+\cmisbrowsercontrol{content}{\textit{none}}
+
+\begin{lstlisting}[language=XML]
+<input name="content" type="file" />
+\end{lstlisting}
+
+
+\subsubsection{Access to Form Response Content }
+\label{browser:responsecontent}
+
+JSON response content is subject to the same security constraints as any other kind of JavaScript which means that a browser will not allow JavaScript in a page to access JSON objects included in an HTML Form response if that response came from a different domain than the rest of the page content. For example, suppose a browser displayed an HTML Form from Web Server \texttt{foo.example.com} to create a document in a CMIS repository on server \texttt{bar.example.com}. When the user submits the form, there is no way for the page to access the JSON object representing the new document created as a response to the submitted form.   
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.8\textwidth]{transaction1.pdf}
+\caption{Web application cannot retrieve the JSON object returned by the repository}
+\end{figure}
+
+To make it possible for a browser client to access the JSON content answered from the CMIS repository, we introduce an optional token called "cmistransaction".  It is a client generated value that is intended to be used exactly once by the client to retrieve information about the results of a previous CMIS HTML Form post.   
+
+To make this work, the CMIS repository MUST keep the core result details (the status code, object id and error message) of a completed request and make those details available to the client in a later request.
+
+In order to correlate the result of a CMIS request with the later call to retrieve the result of that request, the client needs to generate a unique string and include this in the submitted HTML form in a form control with the name "cmistransaction".   The mechanism to generate the value for this form control is a client decision and the only requirement on this mechanism is that it should be generated in a way that makes it unique enough that the client can retrieve the intended result, within a relatively short period of time (within about one hour). For example, one approach would generate the value by concatenating the number of milliseconds since 1970/01/01, UTC,  with a random number and the name of the cmis object.
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="cmistransaction" type="hidden" value="1296216073275-4312331-document" />
+\end{lstlisting}
+
+After the operation has been performed, the client can retrieve the result by sending a HTTP GET requested to the \nameref{browser:repositoryurl} with the selector set to "lastResult" and an attribute "cmistransaction" which is set to the same string previously sent with the form.
+
+The result details MUST be answered as a JSON object containing these elements.
+
+\begin{description}
+	\item[integer \texttt{code}] An integer containing the HTTP status code for the operation.
+	\item[string \texttt{objectId}] A string containing the id of the object, if the operation was successful.   If the operation was not successful, the value of this string is undefined.
+	\item[string \texttt{exception}] A string containing the exception, if the operation was unsuccessful.   If the operation was successful, the value of this string is undefined.
+	\item[string \texttt{message}] A string containing the error message, if the operation was unsuccessful.   If the operation was successful, the value of this string is undefined.
+\end{description}
+
+The result details SHOULD 
+\begin{itemize}
+	\item only be available to the same client (as defined by the client’s IP address) that called the operation.
+	\item not be kept longer than an hour, since they are supposed to be retrieved immediately after the operation by the client.
+	\item only be retrievable once. That is, a second attempt SHOULD return an \cmisexceptionlink{invalidArgument} error (code = 0).
+\end{itemize}
+
+If the value of the parameter "cmistransaction" is invalid, the "code" field of this JSON object MUST be set to 0.
+
+If the "cmistransaction" control is not specified in the form, the repository does not need to keep the result details because there is no way for the client to retrieve them.
+
+Example:
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.8\textwidth]{transaction2.pdf}
+\caption{Selector "lastResult" returns the last service result from the repository}
+\end{figure}
+
+When the client submits the HTML form, it can include a form control with the name "cmistransction" like this…
+
+\begin{lstlisting}[language=XML]
+<input name="cmistransaction" type="hidden" value="1296216073275-4312331-document" />type="hidden" value="0" />
+\end{lstlisting}
+
+Soon thereafter, the client could retrieve the results of the form post by making a request like this
+
+\path{http://localhost:8080/opencmis/browser/A1?cmisselector=lastResult&clientToken=showNewDocumentId&cmistransaction=1296216073275-4312331-document}
+
+and then, the repository would answer a JSON object that contains the result details, like
+
+\begin{lstlisting}
+{
+   code : 201,
+   objectId : "21983210980-2132-23-objectId",
+   exception : null,
+   message : null
+}
+\end{lstlisting}
+
+The client can then retrieve the details for the object using its objectId.
+
+
+\paragraph{Client Implementation Hints}
+Most applications don’t want to show the JSON object representations to the end-user after (s)he clicks the form submit button.   After all, business users using web browsers don’t want to look at raw JSON content.
+
+To avoid showing JSON to the user, the POST response can instead be directed to a hidden iframe. The iframe’s onLoad event can be used as an operation status notification. When it is triggered the operation is complete on the repository side and it is safe then to retrieve the results. 
+
+
+\paragraph{Server Implementation Hints}
+The use of transaction id’s can make CMIS stateful since the server has to remember details of a previous service request.   However, the state can in fact be kept entirely on the client, to eliminate the need for the server to be stateful at all.   
+
+
+\subparagraph{State on Server}
+
+Result details are non-permanent data and don’t need to be persisted. A simple in-memory store would be sufficient.  
+
+When a repository receives a "lastResult" request it should check the IP address of the client and the expiration time of the result details before it replies.   This ensures that the data is not being retrieved by a malicious client, and that the requested data is relevant.
+
+
+\subparagraph{State on Client}
+
+The state can be managed on the client side using browser cookies, which keeps the repository stateless. 
+
+When  a "cmistransaction" control is sent with the form data, the repository can attach a cookie to its POST response. The cookie name is derived from the "cmistransaction" value and the cookie value would contain the result details.
+
+When the repository receives a "lastResult" request, it also receives the cookies from the browser.  So, if the repository can find a cookie that matches the "cmistransaction" parameter value it can send back the cookie value and delete the cookie.   If there is no corresponding cookie, it can reply with an error message.  
+
+Since the browser takes care of the cookie expiration and cookies can only be sent from the originating client, there are no new additional security and lifecycle issues for the repository to handle.
+
+

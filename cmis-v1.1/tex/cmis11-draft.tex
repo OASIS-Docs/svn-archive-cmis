@@ -1,0 +1,227 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% CMIS 1.1 Specification Draft
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[pdftex,11pt,titlepage]{report}
+
+\usepackage{fullpage}
+\usepackage{parskip}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{lineno} 
+\usepackage{listings}
+\usepackage{courier}
+\usepackage{fancyvrb}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{rotating}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{todonotes}
+\usepackage{titlesec}
+\usepackage{mdwlist}
+\usepackage{url}
+\usepackage{ifpdf}
+
+
+% define CMIS Working Draft number and date
+\newcommand{\cmisworkingdraft}{01b}
+\newcommand{\cmisworkingdraftdate}{September 2011}
+
+% new command: header and footer
+\newcommand{\cmisheaderfooter}{
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[L]{Content Management Interoperability Services (CMIS) Version 1.1}
+\fancyhead[R]{Working Draft \cmisworkingdraft}
+\renewcommand{\footrulewidth}{0.5pt}
+\fancyfoot[L]{Copyright © OASIS Open 2011. All Rights Reserved.\\Intended as a Standards Track Work Product}
+\fancyfoot[R]{\thepage\ of \pageref*{LastPage}}
+}
+
+% commands
+\input{commands.tex}
+
+% listings setup
+\definecolor{LISTING_background}{RGB}{245,245,245}
+\lstset{
+	basicstyle=\footnotesize\ttfamily,
+	extendedchars=true,
+	backgroundcolor=\color{LISTING_background},
+	showspaces=false, 
+	showstringspaces=false,
+	showtabs=false, 
+	frame=single, 
+	tabsize=2,  
+	breaklines=true, 
+	breakatwhitespace=true
+}
+
+\definecolor{XML_string}{RGB}{0,0,0}
+\definecolor{XML_identifier}{RGB}{0,0,128}
+\definecolor{XML_keyword}{RGB}{200,0,0}
+\lstdefinelanguage{XML}
+{
+	morestring=[b]",
+	morestring=[s]{>}{<},
+	morecomment=[s]{<?}{?>},
+	stringstyle=\color{XML_string},
+	identifierstyle=\color{XML_identifier},
+	keywordstyle=\color{XML_keyword},
+	morekeywords={cmis,cmisra,atom}
+}
+
+\lstdefinelanguage{CMISAtomPubHTTP}
+{
+	morestring=[b]",
+	morestring=[s]{>}{<},
+	morecomment=[s]{<?}{?>},
+	stringstyle=\color{XML_string},
+	identifierstyle=\color{XML_identifier},
+	keywordstyle=\color{XML_keyword},
+	morekeywords={cmis,cmisra,atom,HTTP,GET,POST,PUT,DELETE}
+}
+
+\definecolor{CMISQuery_string}{RGB}{0,0,0}
+\definecolor{CMISQuery_identifier}{RGB}{0,0,128}
+\definecolor{CMISQuery_keyword}{RGB}{200,0,0}
+\lstdefinelanguage{CMISQuery}
+{
+	morecomment=[l]{!!},
+	stringstyle=\color{CMISQuery_string},
+	identifierstyle=\color{CMISQuery_identifier},
+	keywordstyle=\color{CMISQuery_keyword},
+	morekeywords={SELECT,FROM,WHERE,ORDER,BY,AS,JOIN,LEFT,INNER,OUTER,ON,NOT,LIKE,IS,NULL,IN,ANY,IN_FOLDER,IN_TREE,TIMESTAMP,OR,AND,CONTAINS,SCORE,ASC,DESC}
+}
+
+\definecolor{Orderly_string}{RGB}{0,0,0}
+\definecolor{Orderly_identifier}{RGB}{0,0,128}
+\definecolor{Orderly_keyword}{RGB}{200,0,0}
+\lstdefinelanguage{Orderly }
+{
+	morestring=[b]",
+	morecomment=[l]{//},
+	morecomment=[l]{\#},
+	stringstyle=\color{Orderly_string},
+	identifierstyle=\color{Orderly_identifier},
+	keywordstyle=\color{Orderly_keyword},
+	morekeywords={object,string,id,integer,number,boolean,null,array,union,map,ref,any}
+}
+
+\definecolor{OrderlyGrammer_string}{RGB}{0,0,0}
+\definecolor{OrderlyGrammer_identifier}{RGB}{0,0,128}
+\definecolor{OrderlyGrammer_keyword}{RGB}{200,0,0}
+\lstdefinelanguage{OrderlyGrammer}
+{
+	morestring=[b]",
+	morestring=[b]',
+	morecomment=[l]{!!},
+	morecomment=[l]{\#},
+	morecomment=[l]{---},
+	stringstyle=\color{OrderlyGrammer_string},
+	identifierstyle=\color{OrderlyGrammer_identifier},
+	keywordstyle=\color{OrderlyGrammer_keyword}
+}
+
+
+% PDF setup
+\hypersetup{
+pdfauthor = {OASIS Content Management Interoperability Services (CMIS) TC},
+pdftitle = {Content Management Interoperability Services (CMIS) Version 1.1},
+pdfsubject = {Content Management Interoperability Services (CMIS) Version 1.1},
+pdfkeywords = {CMIS},
+colorlinks = {true}}
+
+% page setup
+\setlength{\headheight}{16pt}
+\setlength{\headsep}{10pt}
+\setlength{\extrarowheight}{0.05in}
+
+% headers setup
+\ifpdf
+\definecolor{oasis1}{RGB}{85,38,129}
+\definecolor{oasis2}{RGB}{227,175,27}
+
+\titleformat{\chapter}[display]{\color{oasis1}\normalfont\huge\bfseries}{\color{oasis1}\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titleformat{\section}{\color{oasis1}\normalfont\Large\bfseries}{\color{oasis1}\thesection}{1em}{}
+\titleformat{\subsection}{\color{oasis1}\normalfont\large\bfseries}{\color{oasis1}\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\color{oasis1}\normalfont\normalsize\bfseries}{\color{oasis1}\thesubsubsection}{1em}{}
+\titleformat{\paragraph}[hang]{\color{oasis1}\normalfont\normalsize\bfseries}{\color{oasis1}\theparagraph}{1em}{}
+\titleformat{\subparagraph}[hang]{\color{oasis1}\normalfont\normalsize\bfseries}{\color{oasis1}\thesubparagraph}{1em}{}
+\fi
+
+% section numbers 5 levels deep
+\setcounter{secnumdepth}{5}
+
+\begin{document}
+
+% title page
+\input{title.tex} 
+
+%%% define header and footer for ToC
+\pagestyle{fancy}
+\fancypagestyle{plain}{
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[L]{Content Management Interoperability Services (CMIS) Version 1.1}
+\fancyhead[R]{Working Draft \cmisworkingdraft}
+\renewcommand{\footrulewidth}{0.5pt}
+\fancyfoot[L]{Copyright © OASIS Open 2011. All Rights Reserved.\\Intended as a Standards Track Work Product}}
+
+% ToC
+\setcounter{tocdepth}{3}
+\renewcommand{\contentsname}{Table of Contents}
+\tableofcontents
+\newpage
+
+% start text
+\setcounter{page}{1}
+
+%%% define header and footer
+\cmisheaderfooter
+
+%%% define header an footer for chapter title pages
+\fancypagestyle{plain}{\fancyhf{}\cmisheaderfooter}
+
+%%% line numbers?
+%\linenumbers
+
+% introduction
+\input{introduction.tex} 
+
+% CMIS Domain Model
+\input{domain-model.tex} 
+
+% AtomPub Binding
+\input{atompub.tex} 
+
+% Web Services Binding
+\input{webservices.tex} 
+
+% Browser Binding
+\input{browser.tex} 
+
+% Conformance
+\input{conformance.tex}
+
+% appendix
+\appendix
+
+% IANA Considerations (AtomPub binding)
+\input{iana.tex} 
+
+% Orderly (Browser Binding)
+\input{Orderly.tex} 
+
+% acknowledgements
+\input{acknowledgements.tex} 
+
+% draft change log
+\input{changelog.tex} 
+
+\end{document} 

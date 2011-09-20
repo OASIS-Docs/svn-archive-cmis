@@ -1,0 +1,8 @@
+<xs:complexType name="cmisUriTemplateType">
+	<xs:sequence>
+		<xs:element name="template" type="xs:string" />
+		<xs:element name="type" type="xs:string" />
+		<xs:element name="mediatype" type="xs:string" />
+		<xs:any processContents="lax" namespace="##other" minOccurs="0" maxOccurs="unbounded" />
+	</xs:sequence>
+</xs:complexType>
