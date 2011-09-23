@@ -29,19 +29,39 @@
 
 
 % define CMIS Working Draft number and date
+\newcommand{\cmisversion}{Content Management Interoperability Services (CMIS) Version 1.1}
 \newcommand{\cmisworkingdraft}{01b}
 \newcommand{\cmisworkingdraftdate}{September 2011}
+\newcommand{\cmisoasiscopyright}{Copyright © OASIS Open 2011. All Rights Reserved.\\Intended as a Standards Track Work Product}
 
 % new command: header and footer
 \newcommand{\cmisheaderfooter}{
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.5pt}
-\fancyhead[L]{Content Management Interoperability Services (CMIS) Version 1.1}
+\fancyhead[L]{\cmisversion}
 \fancyhead[R]{Working Draft \cmisworkingdraft}
 \renewcommand{\footrulewidth}{0.5pt}
-\fancyfoot[L]{Copyright © OASIS Open 2011. All Rights Reserved.\\Intended as a Standards Track Work Product}
+\fancyfoot[L]{\cmisoasiscopyright}
 \fancyfoot[R]{\thepage\ of \pageref*{LastPage}}
+}
+
+\newcommand{\cmistocheaderfooter}{
+\pagestyle{fancy}
+\fancypagestyle{plain}{
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[L]{\cmisversion}
+\fancyhead[R]{Working Draft \cmisworkingdraft}
+\renewcommand{\footrulewidth}{0.5pt}
+\fancyfoot[L]{\cmisoasiscopyright}
+}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[L]{\cmisversion}
+\fancyhead[R]{Working Draft \cmisworkingdraft}
+\renewcommand{\footrulewidth}{0.5pt}
+\fancyfoot[L]{\cmisoasiscopyright}
 }
 
 % commands
@@ -85,6 +105,17 @@
 	identifierstyle=\color{XML_identifier},
 	keywordstyle=\color{XML_keyword},
 	morekeywords={cmis,cmisra,atom,HTTP,GET,POST,PUT,DELETE}
+}
+
+\lstdefinelanguage{CMISJSONHTTP}
+{
+	morestring=[b]",
+	morecomment=[l]{//},
+	morecomment=[l]{\#},
+	stringstyle=\color{XML_string},
+	identifierstyle=\color{XML_identifier},
+	keywordstyle=\color{XML_keyword},
+	morekeywords={HTTP,GET,POST,PUT,DELETE}
 }
 
 \definecolor{CMISQuery_string}{RGB}{0,0,0}
@@ -159,23 +190,15 @@ colorlinks = {true}}
 \setcounter{secnumdepth}{5}
 
 \begin{document}
+\pagestyle{fancy}
 
 % title page
 \input{title.tex} 
 
-%%% define header and footer for ToC
-\pagestyle{fancy}
-\fancypagestyle{plain}{
-\fancyhf{}
-\renewcommand{\headrulewidth}{0.5pt}
-\fancyhead[L]{Content Management Interoperability Services (CMIS) Version 1.1}
-\fancyhead[R]{Working Draft \cmisworkingdraft}
-\renewcommand{\footrulewidth}{0.5pt}
-\fancyfoot[L]{Copyright © OASIS Open 2011. All Rights Reserved.\\Intended as a Standards Track Work Product}}
-
 % ToC
 \setcounter{tocdepth}{3}
 \renewcommand{\contentsname}{Table of Contents}
+\addtocontents{toc}{\protect\cmistocheaderfooter}
 \tableofcontents
 \newpage
 

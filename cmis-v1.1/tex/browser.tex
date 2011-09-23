@@ -29,7 +29,7 @@ The use of HTTPS is RECOMMENDED for repositories that contain non-public data.
 
 \subsection{Data Representation}
 
-Browser applications are typically written in JavaScript. A popular lightweight data representation format amongst JavaScript developers is JavaScript Object Notation (JSON) as described in RFC 4627 (see \url{http://www.ietf.org/rfc/rfc4627.txt}). JSON SHALL be used to represent the various CMIS objects described by the data model.
+Browser applications are typically written in JavaScript. A popular lightweight data representation format amongst JavaScript developers is JavaScript Object Notation (JSON) as described in \hyperref[intro:rfc4627]{[RFC4627]}. JSON SHALL be used to represent the various CMIS objects described by the data model.
 
 
 \subsection{Schema}
@@ -63,7 +63,7 @@ The URLs used by the Browser Binding are meant to be predictable in order to sim
 
 \subsection{Multipart Forms}
 
-Browser applications also typically use HTTP multipart forms as described in RFC 2388 (see \url{http://tools.ietf.org/html/rfc2388}) to create and update content. This is especially useful for updating file content with the addition of the FILE attribute in RFC 1867 (see \url{http://tools.ietf.org/html/rfc1867}). In this binding, HTTP POST of multipart/form-data SHALL be used to update content streams.
+Browser applications also typically use HTTP multipart forms as described in \hyperref[intro:rfc2388]{[RFC2388]} to create and update content. This is especially useful for updating file content with the addition of the FILE attribute in \hyperref[intro:rfc1867]{[RFC1867]}. In this binding, HTTP POST of multipart/form-data SHALL be used to update content streams.
 
 
 \subsection{Properties in a "value not set" state}
@@ -72,6 +72,7 @@ The JSON value "null" SHALL be used by the server when returning values that hav
 
 
 \subsection{Client Token}
+\label{browser:clienttoken}
 
 \todo{rename to callback?}
 
@@ -84,7 +85,109 @@ The \texttt{clientToken} MAY be included by clients on read operations defined b
 
 \subsection{Authentication}
 
-\todo{TODO: new section}
+This specification RECOMMENDS the authentication mechanisms described in the following sections. Repositories MAY provide more, other or no authentication mechanisms.
+
+Furthermore, this specification RECOMMENDS the use of HTTP over TLS  (see \hyperref[intro:rfc2818]{[RFC2818]}) to protect credentials and data.
+
+
+\subsubsection{Basic Authentication for Non-Browser Clients}
+
+Repositories SHOULD accept HTTP Basic Authentication (see \hyperref[intro:rfc2617]{[RFC2617]} Section 2). 
+
+If the provided credentials are incorrect or unknown or entirely missing, a repository MAY return the HTTP status code 403 (Forbidden) instead of the HTTP status code 401 (Unauthorized). This prevents web browsers from providing a login dialog and subsequently remembering the credentials. This in turn can prevent a form of cross-site request forgery (CSRF).
+
+
+\subsubsection{OAuth} 
+
+\todo{needs further discussions}
+
+
+\subsubsection{Authentication with Tokens for Browser Clients}
+
+The authentication mechanism described in this section addresses the following scenario:
+
+The JavaScript application is hosted on one domain; the CMIS browser binding interface is served from another domain. There is no proxy processes on the application server. That is, all communication between the application and the repository has to happen in the web browser via JavaScript. The "same origin policy" enforced by the web browser prohibits a direct and secure two-way communication between the application and the repository.
+
+In order to access the repository, a user has to be authenticated and has to authorize the application (and only this application, not all scripts in the web browser) to make CMIS calls.
+
+
+\paragraph{Tokens}
+
+The repository MUST generate two tokens when the user logs in. Both tokens MUST ONLY consist of alphanumeric characters and MUST be at least 2 characters long. The tokens SHOULD be considerably longer.
+
+One token identifies the session between the user and the repository. 
+When a user logs in, the session starts and the repository generates the token. The repository decides when the session ends. For example, a session token may expire after some time. The session token MUST be added as an argument "cmissession" to all GET requests and as a control "cmissession" to all POST requests. If it is missing, the repository SHOULD return a \cmisexceptionlink{permissionDenied} error.
+
+The second token is also issued when the user logs in and is used together with the SHA-256 hash algorithm (see \hyperref[intro:rfc6234]{[RFC6234]}) to sign requests. This hash token MUST be kept secret by the application and MUST NOT be included in any request.
+
+GET requests MUST have an attribute "cmistimestamp" and an attribute "cmishash" attached to the URL. The "cmistimestamp" attribute value is the current time in milliseconds since 1970/01/01, UTC. The "cmishash" attribute value is the SHA-256 hash of:
+\begin{verbatim}
+[hash token] + ':' + [session token] + ':' + [timestamp] + ':' +
+  lowercase([cmisselector])
+\end{verbatim}
+
+\begin{sloppypar}
+For example, if the session token is "\texttt{1234567890}", the hash token is "\texttt{abcdefghij}", the timestamp is "\texttt{1293861600}" and the selector is "\texttt{object}" then the "cmishash" value must be the SHA-256 hash of "\texttt{abcdefghij:1234567890:1293861600:object}", which is "\texttt{69f9637d734c8fd064ca88ccad9ffcf78f56f9eee3674878a63fe1cf9473ea57}".
+\end{sloppypar}
+
+\begin{lstlisting}
+GET /cmis/repository/123/root?objectId=id1&cmisselector=object&
+	cmissession=1234567890&cmistimestamp=1293861600&
+	cmishash=69f9637d734c8fd064ca88ccad9ffcf78f56f9eee3674878a63fe1cf9473ea57
+\end{lstlisting}
+
+
+POST requests MUST contain a control "cmistimestamp" and a control "cmishash". The "cmistimestamp" control value is the current time in milliseconds since 1970/01/01, UTC. The "cmishash" control value is the SHA-256 hash of:
+\begin{verbatim}
+[hash token] + ':' + [session token] + ':' + [timestamp] + ':' +
+  lowercase([cmisaction])
+\end{verbatim}
+
+\begin{sloppypar}
+For example, if the session token is "\texttt{1234567890}", the hash token is "\texttt{abcdefghij}", the timestamp is "\texttt{1293861600}" and the action is "\texttt{createDocument}" then the "cmishash" value must be the SHA-256 hash of "\texttt{abcdefghij:1234567890:1293861600:createdocument}", which is "\texttt{2aeb65a83132f3163aa1d2bd760eea74a99a63e5794c0d1805c091896153ac4f}".
+\end{sloppypar}
+
+\begin{lstlisting}[language=XML]
+<input name="cmisaction" type="hidden" value="createDocument" />
+<input name="cmissession" type="hidden" value="1234567890" />
+<input name="cmistimestamp" type="hidden" value="1293861600" />
+<input name="cmishash" type="hidden" value="2aeb65a83132f3163aa1d2bd760eea74a99a63e5794c0d1805c091896153ac4f" />
+\end{lstlisting}
+
+
+\paragraph{User Login and Token Handover}
+
+The application communicates with the repository via the JavaScript operation \texttt{postMessage()} (see \hyperref[intro:rfcpostmessage]{[PostMessage]}). This is the login flow:
+
+\begin{enumerate}
+	\item The application embeds a hidden iframe. The content of this iframe is loaded from the repository server and contains JavaScript code that can handle messages.
+
+	\item The application sends the message "\texttt{tokenrequest}" to the iframe, requesting a session token and a hash token.
+
+	\item The JavaScript code in the iframe receives the message. If the repository doesn't require any authentication or if the user can be identified in any other way (e.g. SSO), the iframe sends a session token and a hash token to the application window. 
+
+The message MUST follow the pattern:\\\texttt{'tokens:' + [session token] + ':' + [hash token]}. 
+
+How these tokens are generated and managed (storage, expiration, etc.) is repository specific. 
+
+If the repository needs further authentication, it sends a URL to the application windows. The URL SHOULD point to a login page.
+
+The message MUST follow the pattern:\\\texttt{'url:' + [login page url]}
+
+	\item If the application receives the tokens, it should remember them for the rest of session. It could, for example, store them in a cookie.
+
+If the application receives a login URL, it SHOULD open this page in another iframe or a popup window. This iframe or window SHOULD be at least 400 pixels wide and 200 pixels high \todo{random numbers}. It is important that the application window is the parent of the login window. The repository can now do whatever is necessary to authenticate the user. For example, it can present a login form. Finally, it sends a session token and a hash token to its parent window, which is the application window or frame.
+
+The message MUST follow the pattern:\\\texttt{'tokens:' + [session token] + ':' + [hash token]}. 
+
+	\item The application finally receives the tokens.
+\end{enumerate}
+
+
+Message receivers SHOULD always check the message attributes \texttt{origin} and \texttt{source} to make sure that the message is legitimate!
+
+
+\todo{add diagram}
 
 
 \subsection{Error Handling and Return Codes}
@@ -720,7 +823,7 @@ The selector can be omitted since \cmisservicelink{getContentStream} only works 
 {http://docs.oasis-open.org/ns/cmis/browser/201103/object}
 {200 OK, if the object has been updated\newline 201 Created, if a new version has been created}
 
-If a ‘file’ control is included in the form, the content stream of the object MAY be updated with the content of the file in the same operation. 
+If a 'file' control is included in the form, the content stream of the object MAY be updated with the content of the file in the same operation. 
 
 
 \cmisbrowserPOST{moveObject}
@@ -916,7 +1019,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 }
 {JSON representation of the updated object}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/object}
-{200}
+{200 OK}
 
 
 \cmisbrowserPOST{removePolicy}
@@ -1209,7 +1312,7 @@ Example:
 \paragraph{ACL propagation}
 \label{browser:control:aclpropagation}
 
-In order to specify how to propagate ACE’s, a control named \texttt{ACLPropagation} is used. 
+In order to specify how to propagate ACE's, a control named \texttt{ACLPropagation} is used. 
 
 \cmisbrowsercontrol{ACLPropagation}{ACL propagation enum ("objectonly", "propagate", "repositorydetermined")}
 
@@ -1452,7 +1555,7 @@ The result details MUST be answered as a JSON object containing these elements.
 
 The result details SHOULD 
 \begin{itemize}
-	\item only be available to the same client (as defined by the client’s IP address) that called the operation.
+	\item only be available to the same client (as defined by the client's IP address) that called the operation.
 	\item not be kept longer than an hour, since they are supposed to be retrieved immediately after the operation by the client.
 	\item only be retrievable once. That is, a second attempt SHOULD return an \cmisexceptionlink{invalidArgument} error (code = 0).
 \end{itemize}
@@ -1469,7 +1572,7 @@ Example:
 \caption{Selector "lastResult" returns the last service result from the repository}
 \end{figure}
 
-When the client submits the HTML form, it can include a form control with the name "cmistransction" like this…
+When the client submits the HTML form, it can include a form control with the name "cmistransction" like this:
 
 \begin{lstlisting}[language=XML]
 <input name="cmistransaction" type="hidden" value="1296216073275-4312331-document" />type="hidden" value="0" />
@@ -1494,30 +1597,119 @@ The client can then retrieve the details for the object using its objectId.
 
 
 \paragraph{Client Implementation Hints}
-Most applications don’t want to show the JSON object representations to the end-user after (s)he clicks the form submit button.   After all, business users using web browsers don’t want to look at raw JSON content.
+Most applications don't want to show the JSON object representations to the end-user after (s)he clicks the form submit button. After all, business users using web browsers don't want to look at raw JSON content.
 
-To avoid showing JSON to the user, the POST response can instead be directed to a hidden iframe. The iframe’s onLoad event can be used as an operation status notification. When it is triggered the operation is complete on the repository side and it is safe then to retrieve the results. 
+To avoid showing JSON to the user, the POST response can instead be directed to a hidden iframe. The iframe's onLoad event can be used as an operation status notification. When it is triggered the operation is complete on the repository side and it is safe then to retrieve the results. 
 
 
 \paragraph{Server Implementation Hints}
-The use of transaction id’s can make CMIS stateful since the server has to remember details of a previous service request.   However, the state can in fact be kept entirely on the client, to eliminate the need for the server to be stateful at all.   
+The use of transaction ids can make CMIS stateful since the server has to remember details of a previous service request. However, the state can in fact be kept entirely on the client, to eliminate the need for the server to be stateful at all.   
 
 
 \subparagraph{State on Server}
 
-Result details are non-permanent data and don’t need to be persisted. A simple in-memory store would be sufficient.  
+Result details are non-permanent data and don't need to be persisted. A simple in-memory store would be sufficient.  
 
-When a repository receives a "lastResult" request it should check the IP address of the client and the expiration time of the result details before it replies.   This ensures that the data is not being retrieved by a malicious client, and that the requested data is relevant.
+When a repository receives a "lastResult" request it should check the IP address of the client and the expiration time of the result details before it replies. This ensures that the data is not being retrieved by a malicious client, and that the requested data is relevant.
 
 
 \subparagraph{State on Client}
 
 The state can be managed on the client side using browser cookies, which keeps the repository stateless. 
 
-When  a "cmistransaction" control is sent with the form data, the repository can attach a cookie to its POST response. The cookie name is derived from the "cmistransaction" value and the cookie value would contain the result details.
+When a "cmistransaction" control is sent with the form data, the repository can attach a cookie to its POST response. The cookie name is derived from the "cmistransaction" value and the cookie value would contain the result details.
 
-When the repository receives a "lastResult" request, it also receives the cookies from the browser.  So, if the repository can find a cookie that matches the "cmistransaction" parameter value it can send back the cookie value and delete the cookie.   If there is no corresponding cookie, it can reply with an error message.  
+When the repository receives a "lastResult" request, it also receives the cookies from the browser. So, if the repository can find a cookie that matches the "cmistransaction" parameter value it can send back the cookie value and delete the cookie. If there is no corresponding cookie, it can reply with an error message.  
 
 Since the browser takes care of the cookie expiration and cookies can only be sent from the originating client, there are no new additional security and lifecycle issues for the repository to handle.
 
 
+\subsection{Browser Binding Examples}
+\label{browser:examples}
+
+
+\subparagraph{Getting Repository Info}
+
+Repository information is retrieved using an HTTP GET of the service document URL. The response is a JSON object containing properties each of which describes a single CMIS repository as a nested JSON object.
+
+\cmisjsonhttp{Example server response}{repositories-response.txt}
+
+
+\subparagraph{Getting Folder Children}
+
+The content of a CMIS folder is obtained using an HTTP GET of an object URL for the folder.  The response is a JSON object which contains properties such as \texttt{hasMoreItems}, \texttt{numItems}, as well as an array of JSON objects each of which describes a child object, such as a \texttt{cmis:folder} or a \texttt{cmis:document}.
+
+There is no selector provided in this example, which means it falls back to the default selector for a folder: \texttt{children}
+
+\cmisjsonhttp{Example server response}{children-response.txt}
+
+
+\subparagraph{Client Token Example}
+
+As described in dection \ref{browser:clienttoken}, a client token can be passed into a CMIS read service request to simplify the handling of the returned JSON object. Here is an example of how that can be used in a \cmisservicelink{getRepositories} request.
+
+Suppose an HTTP GET of 
+
+\texttt{http://www.example.com/cmis/getRepositories}
+
+answered a JSON response like this:
+
+\begin{lstlisting}[language=CMISJSONHTTP]
+{"A1":
+  {
+      "repositoryDescription":"InMemory Test Repository",
+      "repositoryId":"A1",
+      "repositoryName":"InMemory Repository"
+  } 
+}
+\end{lstlisting}
+
+
+Note that the contents of the response are abbreviated for brevity. 
+
+Adding the \texttt{clientToken} parameter to the request like this 
+
+\texttt{http://www.example.com/cmis/getRepositories?clientToken=showRepositoryInfo}
+
+would result in this response:
+
+\begin{lstlisting}[language=CMISJSONHTTP]
+showRepositoryInfo (
+  {"A1":
+    {
+      "repositoryDescription":"InMemory Test Repository",
+      "repositoryId":"A1",
+      "repositoryName":"InMemory Repository"
+    } 
+  }
+) 
+\end{lstlisting}
+
+On the client side, the result is a call to the JavaScript function, \texttt{showRepositoryInfo}, with the JSON object passed as a parameter.
+
+
+\subparagraph{Creating a Document}
+
+\todo{TODO}
+
+
+\subparagraph{Query Example}
+
+
+A CMIS query can be run using either GET or POST.   Here is an example of a query by POSTing a simple HTML form with the cmisaction control set to 'query' and the query string set in the control named 'statement'. 
+
+\begin{lstlisting}[language=XML]
+<form id="queryForm" action="" method="POST">
+<input name="cmisaction" type="hidden" value="query" />
+Query: 
+<input name="statement" type="text" value="SELECT * FROM cmis:document" /><br/>
+Max Items: 
+<input name="maxItems" type="text" value="100" /><br/>
+Skip Count:
+<input name="skipCount" type="text" value="0" /><br/>
+<input type="submit" value="Go" />
+</form>
+\end{lstlisting}
+
+
+\cmisjsonhttp{Example server response}{query-response.txt}

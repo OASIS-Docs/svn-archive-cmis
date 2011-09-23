@@ -6,7 +6,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Overview}
 
-This binding is based upon the Atom (RFC4287) and Atom Publishing Protocol (RFC5023). Implementations of CMIS MUST be compliant with RFC4287 and RFC5023.
+This binding is based upon the Atom (\hyperref[intro:rfc4287]{[RFC4287]}) and Atom Publishing Protocol (\hyperref[intro:rfc5023]{[RFC5023]}). Implementations of CMIS MUST be compliant with \hyperref[intro:rfc4287]{[RFC4287]} and \hyperref[intro:rfc5023]{[RFC5023]}.
 
 In this binding, the client interacts with the repository by acquiring the service document. The client will request the service document by the URI provided by the vendor. The client will then choose a CMIS collection, and then start accessing the repository by following the references in the returned documents. 
 
@@ -33,7 +33,7 @@ This specification uses the following namespaces and prefixes when referring to 
 
 \subsection{Authentication}
 
-Authentication SHOULD be handled by the transport protocol.  Please see AtomPub (RFC5023)  section 14.
+Authentication SHOULD be handled by the transport protocol.  Please see AtomPub \hyperref[intro:rfc5023]{[RFC5023]} section 14.
 
 
 \subsection{Response Formats}
@@ -180,11 +180,11 @@ The following listing defines the HTTP status codes that repositories MUST retur
 \begin{description}
 	\item[415 Unsupported Media Type]\hfill\\ 
 		When a document is POST'ed to a collection that does not support the media type of the document, this status code MUST be returned
-	\item[422 Unprocessable Entity] (Defined in RFC4918 Section 11.2)\hfill\\ 
+	\item[422 Unprocessable Entity] (Defined in \hyperref[intro:rfc4918]{[RFC4918]} Section 11.2)\hfill\\ 
 		When a request has been POST'ed but cannot be processed, this status code MUST be returned
 \end{description}
 
-Please see RFC2616 Section 10 for more information.
+Please see \hyperref[intro:rfc2616]{[RFC2616]} Section 10 for more information.
 
 
 \section{Media Types}
@@ -343,7 +343,7 @@ This element is included inside the \texttt{atom:entry} element for CMIS Type De
 
 This element specifies the content of the atom:entry element.  The content is base64 encoded in the base64 element.  The elements of a \texttt{cmisra:content} element are:
 \begin{description}
-	\item[mediaType] This contains the media type of the content as described by RFC4288.
+	\item[mediaType] This contains the media type of the content as described by \hyperref[intro:rfc4288]{[RFC4288]}.
 	\item[base64]This contains the base64 content of the file
 \end{description}
 
@@ -908,7 +908,7 @@ The workspace element MUST contain the following link elements of the following 
 
 \hfill \\
 
-The workspace element may include \texttt{app:collection} elements for the collections that represent folders in the repository.  However, an alternative approach, especially for a repository with many folders, is to not enumerate those collections here, but include the \texttt{app:collection} element per RFC5023 in the Atom Feed document. 
+The workspace element may include \texttt{app:collection} elements for the collections that represent folders in the repository.  However, an alternative approach, especially for a repository with many folders, is to not enumerate those collections here, but include the \texttt{app:collection} element per \hyperref[intro:rfc5023]{[RFC5023]} in the Atom Feed document. 
 
 \hfill \\
 
@@ -951,7 +951,7 @@ http://example.org/rep1/getbyid/obj_1
 
 URI Templates MUST only be used with HTTP GET.
 
-Arguments that are substituted for URI template parameters MUST be percent escaped according to RFC3986.  Please see that RFC for more information. 
+Arguments that are substituted for URI template parameters MUST be percent escaped according to \hyperref[intro:rfc3986]{[RFC3986]}.  Please see that RFC for more information. 
 
 All variables MUST be in the template.
 
@@ -1104,11 +1104,11 @@ This is a collection for processing queries. If the implementation supports GET 
 
 The feed returned MUST contain a set of Atom entries representing the result set from the query.  
 
-The Atom entries should contain the bare minimum necessary for Atom compliance [RFC4287].  The Atom entries MUST contain the CMIS extension element (\texttt{cmisra:object}) containing the properties specified by the query in the select clause of the query statement.
+The Atom entries should contain the bare minimum necessary for Atom compliance \hyperref[intro:rfc4287]{[RFC4287]}.  The Atom entries MUST contain the CMIS extension element (\texttt{cmisra:object}) containing the properties specified by the query in the select clause of the query statement.
 
 If all the selected properties can be mapped to the same type reference, then the repository MAY include additional information in the Atom entry.
 
-Please see \url{http://tools.ietf.org/html/rfc5023#section-5.3}.
+Please see \hyperref[intro:rfc5023]{[RFC5023]} Section 5.3.
 
 \begin{cmisatompubdescs}{Link Relations}
 	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
@@ -1508,7 +1508,7 @@ For documents:
 	\item Content Streams MAY be provided by any of the following mechanisms:
 	\begin{itemize}
 		\item As part of the Atom entry via the \texttt{src} attribute on the content element. Implementers MAY support external references to content. If the URI in the \texttt{src} attribute is not reachable, then an appropriate HTTP status code should be returned.
-		\item As part of the Atom entry inlining via the AtomPub \texttt{content} element. Please see the AtomPub specification RFC5023 for the processing model of the content element.
+		\item As part of the Atom entry inlining via the AtomPub \texttt{content} element. Please see the AtomPub specification \hyperref[intro:rfc5023]{[RFC5023]} for the processing model of the content element.
 		\item If the \texttt{cmisra:content} is provided by the client inside the \texttt{atom:entry}, the  \texttt{cmisra:content} element MUST take precendence over the  \texttt{atom:content} element. This element  \texttt{cmisra:content} contains the content base64 encoded.
 		\item At a later time by replacing the \texttt{edit-media} link with a new content.
 	\end{itemize}
@@ -2528,7 +2528,7 @@ This is the content stream portion of the document object.
 
 This returns the content stream.  
 
-It is RECOMMENDED that HTTP Range requests are supported on this resource. Please see RFC2616 for more information on HTTP Range requests.  It is RECOMMENDED that HTTP compression is also supported.  
+It is RECOMMENDED that HTTP Range requests are supported on this resource. Please see \hyperref[intro:rfc2616]{[RFC2616]} for more information on HTTP Range requests.  It is RECOMMENDED that HTTP compression is also supported.  
 
 \begin{cmisatompubitems}{CMIS Services}
 	\item \cmisservicelink{getContentStream}
@@ -2548,7 +2548,7 @@ It is RECOMMENDED that HTTP Range requests are supported on this resource. Pleas
 
 Sets or replaces the content stream.
 
-If the client wishes to set a new filename, it MAY add a \texttt{Content-Disposition} header, which carries the new filename. The disposition type MUST be "attachment". The repository SHOULD use the "filename" parameter and SHOULD ignore all other parameters. (See RFC 2183 and RFC 2231.)
+If the client wishes to set a new filename, it MAY add a \texttt{Content-Disposition} header, which carries the new filename. The disposition type MUST be "attachment". The repository SHOULD use the "filename" parameter and SHOULD ignore all other parameters. (See \hyperref[intro:rfc2183]{[RFC2183]} and \hyperref[intro:rfc2231]{[RFC2231]}.)
 
 
 \begin{cmisatompubitems}{CMIS Services}

@@ -1,0 +1,434 @@
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: xxxx
+
+
+{
+   "numItems":3,
+   "objects":[
+	  {
+		 "object":{
+			"properties":{
+			   "cmis:lastModificationDate":{
+				  "cardinality":"single",
+				  "type":"datetime",
+				  "displayName":"CMIS Last Modification Date Property",
+				  "value":1298396347156,
+				  "queryName":"cmis:lastModificationDate",
+				  "localName":"cmis:lastModificationDate",
+				  "id":"cmis:lastModificationDate"
+			   },
+			   "cmis:contentStreamFileName":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Content Stream File Name Property",
+				  "value":"data.txt",
+				  "queryName":"cmis:contentStreamFileName",
+				  "localName":"cmis:contentStreamFileName",
+				  "id":"cmis:contentStreamFileName"
+			   },
+			   "PickListProp":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"Sample Pick List Property",
+				  "value":"blue",
+				  "queryName":"PickListProp",
+				  "localName":"PickListProp",
+				  "id":"PickListProp"
+			   },
+			   "cmis:baseTypeId":{
+				  "cardinality":"single",
+				  "type":"id",
+				  "displayName":"CMIS Base Type Id Property",
+				  "value":"cmis:document",
+				  "queryName":"cmis:baseTypeId",
+				  "localName":"cmis:baseTypeId",
+				  "id":"cmis:baseTypeId"
+			   },
+			   "cmis:isImmutable":{
+				  "cardinality":"single",
+				  "type":"boolean",
+				  "displayName":"CMIS Is Immutable Property",
+				  "value":false,
+				  "queryName":"cmis:isImmutable",
+				  "localName":"cmis:isImmutable",
+				  "id":"cmis:isImmutable"
+			   },
+			   "cmis:objectId":{
+				  "cardinality":"single",
+				  "type":"id",
+				  "displayName":"CMIS Object Id Property",
+				  "value":"114",
+				  "queryName":"cmis:objectId",
+				  "localName":"cmis:objectId",
+				  "id":"cmis:objectId"
+			   },
+			   "cmis:createdBy":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Created By Property",
+				  "value":"florian",
+				  "queryName":"cmis:createdBy",
+				  "localName":"cmis:createdBy",
+				  "id":"cmis:createdBy"
+			   },
+			   "cmis:lastModifiedBy":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Last Modified By Property",
+				  "value":"florian",
+				  "queryName":"cmis:lastModifiedBy",
+				  "localName":"cmis:lastModifiedBy",
+				  "id":"cmis:lastModifiedBy"
+			   },
+			   "cmis:changeToken":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Change Token Property",
+				  "value":"1298396347156",
+				  "queryName":"cmis:changeToken",
+				  "localName":"cmis:changeToken",
+				  "id":"cmis:changeToken"
+			   },
+			   "cmis:creationDate":{
+				  "cardinality":"single",
+				  "type":"datetime",
+				  "displayName":"CMIS Creation Date Property",
+				  "value":1298396347156,
+				  "queryName":"cmis:creationDate",
+				  "localName":"cmis:creationDate",
+				  "id":"cmis:creationDate"
+			   },
+			   "StringProp":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"Sample String Property",
+				  "value":"My Doc StringProperty 6",
+				  "queryName":"StringProp",
+				  "localName":"StringProp",
+				  "id":"StringProp"
+			   },
+			   "cmis:contentStreamMimeType":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Content Stream Mime Type Property",
+				  "value":"text\/plain",
+				  "queryName":"cmis:contentStreamMimeType",
+				  "localName":"cmis:contentStreamMimeType",
+				  "id":"cmis:contentStreamMimeType"
+			   },
+			   "cmis:name":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Name Property",
+				  "value":"My_Document-1-0",
+				  "queryName":"cmis:name",
+				  "localName":"cmis:name",
+				  "id":"cmis:name"
+			   },
+			   "cmis:objectTypeId":{
+				  "cardinality":"single",
+				  "type":"id",
+				  "displayName":"CMIS Object Type Id Property",
+				  "value":"ComplexType",
+				  "queryName":"cmis:objectTypeId",
+				  "localName":"cmis:objectTypeId",
+				  "id":"cmis:objectTypeId"
+			   },
+			   "cmis:contentStreamLength":{
+				  "cardinality":"single",
+				  "type":"integer",
+				  "displayName":"CMIS Content Stream Length Property",
+				  "value":32768,
+				  "queryName":"cmis:contentStreamLength",
+				  "localName":"cmis:contentStreamLength",
+				  "id":"cmis:contentStreamLength"
+			   }
+			}
+		 }
+	  },
+	  {
+		 "object":{
+			"properties":{
+			   "cmis:lastModificationDate":{
+				  "cardinality":"single",
+				  "type":"datetime",
+				  "displayName":"CMIS Last Modification Date Property",
+				  "value":1298396347156,
+				  "queryName":"cmis:lastModificationDate",
+				  "localName":"cmis:lastModificationDate",
+				  "id":"cmis:lastModificationDate"
+			   },
+			   "cmis:contentStreamFileName":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Content Stream File Name Property",
+				  "value":"data.txt",
+				  "queryName":"cmis:contentStreamFileName",
+				  "localName":"cmis:contentStreamFileName",
+				  "id":"cmis:contentStreamFileName"
+			   },
+			   "PickListProp":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"Sample Pick List Property",
+				  "value":"blue",
+				  "queryName":"PickListProp",
+				  "localName":"PickListProp",
+				  "id":"PickListProp"
+			   },
+			   "cmis:baseTypeId":{
+				  "cardinality":"single",
+				  "type":"id",
+				  "displayName":"CMIS Base Type Id Property",
+				  "value":"cmis:document",
+				  "queryName":"cmis:baseTypeId",
+				  "localName":"cmis:baseTypeId",
+				  "id":"cmis:baseTypeId"
+			   },
+			   "cmis:isImmutable":{
+				  "cardinality":"single",
+				  "type":"boolean",
+				  "displayName":"CMIS Is Immutable Property",
+				  "value":false,
+				  "queryName":"cmis:isImmutable",
+				  "localName":"cmis:isImmutable",
+				  "id":"cmis:isImmutable"
+			   },
+			   "cmis:objectId":{
+				  "cardinality":"single",
+				  "type":"id",
+				  "displayName":"CMIS Object Id Property",
+				  "value":"115",
+				  "queryName":"cmis:objectId",
+				  "localName":"cmis:objectId",
+				  "id":"cmis:objectId"
+			   },
+			   "cmis:createdBy":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Created By Property",
+				  "value":"jens",
+				  "queryName":"cmis:createdBy",
+				  "localName":"cmis:createdBy",
+				  "id":"cmis:createdBy"
+			   },
+			   "cmis:lastModifiedBy":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Last Modified By Property",
+				  "value":"jens",
+				  "queryName":"cmis:lastModifiedBy",
+				  "localName":"cmis:lastModifiedBy",
+				  "id":"cmis:lastModifiedBy"
+			   },
+			   "cmis:changeToken":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Change Token Property",
+				  "value":"1298396347156",
+				  "queryName":"cmis:changeToken",
+				  "localName":"cmis:changeToken",
+				  "id":"cmis:changeToken"
+			   },
+			   "cmis:creationDate":{
+				  "cardinality":"single",
+				  "type":"datetime",
+				  "displayName":"CMIS Creation Date Property",
+				  "value":1298396347156,
+				  "queryName":"cmis:creationDate",
+				  "localName":"cmis:creationDate",
+				  "id":"cmis:creationDate"
+			   },
+			   "StringProp":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"Sample String Property",
+				  "value":"My Doc StringProperty 7",
+				  "queryName":"StringProp",
+				  "localName":"StringProp",
+				  "id":"StringProp"
+			   },
+			   "cmis:contentStreamMimeType":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Content Stream Mime Type Property",
+				  "value":"text\/plain",
+				  "queryName":"cmis:contentStreamMimeType",
+				  "localName":"cmis:contentStreamMimeType",
+				  "id":"cmis:contentStreamMimeType"
+			   },
+			   "cmis:name":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Name Property",
+				  "value":"My_Document-1-1",
+				  "queryName":"cmis:name",
+				  "localName":"cmis:name",
+				  "id":"cmis:name"
+			   },
+			   "cmis:objectTypeId":{
+				  "cardinality":"single",
+				  "type":"id",
+				  "displayName":"CMIS Object Type Id Property",
+				  "value":"ComplexType",
+				  "queryName":"cmis:objectTypeId",
+				  "localName":"cmis:objectTypeId",
+				  "id":"cmis:objectTypeId"
+			   },
+			   "cmis:contentStreamLength":{
+				  "cardinality":"single",
+				  "type":"integer",
+				  "displayName":"CMIS Content Stream Length Property",
+				  "value":32768,
+				  "queryName":"cmis:contentStreamLength",
+				  "localName":"cmis:contentStreamLength",
+				  "id":"cmis:contentStreamLength"
+			   }
+			}
+		 }
+	  },
+	  {
+		 "object":{
+			"properties":{
+			   "cmis:lastModificationDate":{
+				  "cardinality":"single",
+				  "type":"datetime",
+				  "displayName":"CMIS Last Modification Date Property",
+				  "value":1298396347171,
+				  "queryName":"cmis:lastModificationDate",
+				  "localName":"cmis:lastModificationDate",
+				  "id":"cmis:lastModificationDate"
+			   },
+			   "cmis:contentStreamFileName":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Content Stream File Name Property",
+				  "value":"data.txt",
+				  "queryName":"cmis:contentStreamFileName",
+				  "localName":"cmis:contentStreamFileName",
+				  "id":"cmis:contentStreamFileName"
+			   },
+			   "PickListProp":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"Sample Pick List Property",
+				  "value":"blue",
+				  "queryName":"PickListProp",
+				  "localName":"PickListProp",
+				  "id":"PickListProp"
+			   },
+			   "cmis:baseTypeId":{
+				  "cardinality":"single",
+				  "type":"id",
+				  "displayName":"CMIS Base Type Id Property",
+				  "value":"cmis:document",
+				  "queryName":"cmis:baseTypeId",
+				  "localName":"cmis:baseTypeId",
+				  "id":"cmis:baseTypeId"
+			   },
+			   "cmis:isImmutable":{
+				  "cardinality":"single",
+				  "type":"boolean",
+				  "displayName":"CMIS Is Immutable Property",
+				  "value":false,
+				  "queryName":"cmis:isImmutable",
+				  "localName":"cmis:isImmutable",
+				  "id":"cmis:isImmutable"
+			   },
+			   "cmis:objectId":{
+				  "cardinality":"single",
+				  "type":"id",
+				  "displayName":"CMIS Object Id Property",
+				  "value":"116",
+				  "queryName":"cmis:objectId",
+				  "localName":"cmis:objectId",
+				  "id":"cmis:objectId"
+			   },
+			   "cmis:createdBy":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Created By Property",
+				  "value":"greg",
+				  "queryName":"cmis:createdBy",
+				  "localName":"cmis:createdBy",
+				  "id":"cmis:createdBy"
+			   },
+			   "cmis:lastModifiedBy":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Last Modified By Property",
+				  "value":"greg",
+				  "queryName":"cmis:lastModifiedBy",
+				  "localName":"cmis:lastModifiedBy",
+				  "id":"cmis:lastModifiedBy"
+			   },
+			   "cmis:changeToken":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Change Token Property",
+				  "value":"1298396347171",
+				  "queryName":"cmis:changeToken",
+				  "localName":"cmis:changeToken",
+				  "id":"cmis:changeToken"
+			   },
+			   "cmis:creationDate":{
+				  "cardinality":"single",
+				  "type":"datetime",
+				  "displayName":"CMIS Creation Date Property",
+				  "value":1298396347171,
+				  "queryName":"cmis:creationDate",
+				  "localName":"cmis:creationDate",
+				  "id":"cmis:creationDate"
+			   },
+			   "StringProp":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"Sample String Property",
+				  "value":"My Doc StringProperty 8",
+				  "queryName":"StringProp",
+				  "localName":"StringProp",
+				  "id":"StringProp"
+			   },
+			   "cmis:contentStreamMimeType":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Content Stream Mime Type Property",
+				  "value":"text\/plain",
+				  "queryName":"cmis:contentStreamMimeType",
+				  "localName":"cmis:contentStreamMimeType",
+				  "id":"cmis:contentStreamMimeType"
+			   },
+			   "cmis:name":{
+				  "cardinality":"single",
+				  "type":"string",
+				  "displayName":"CMIS Name Property",
+				  "value":"My_Document-1-2",
+				  "queryName":"cmis:name",
+				  "localName":"cmis:name",
+				  "id":"cmis:name"
+			   },
+			   "cmis:objectTypeId":{
+				  "cardinality":"single",
+				  "type":"id",
+				  "displayName":"CMIS Object Type Id Property",
+				  "value":"ComplexType",
+				  "queryName":"cmis:objectTypeId",
+				  "localName":"cmis:objectTypeId",
+				  "id":"cmis:objectTypeId"
+			   },
+			   "cmis:contentStreamLength":{
+				  "cardinality":"single",
+				  "type":"integer",
+				  "displayName":"CMIS Content Stream Length Property",
+				  "value":32768,
+				  "queryName":"cmis:contentStreamLength",
+				  "localName":"cmis:contentStreamLength",
+				  "id":"cmis:contentStreamLength"
+			   }
+			}
+		 }
+	  }
+   ],
+   "hasMoreItems":false
+}

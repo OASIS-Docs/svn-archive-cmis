@@ -1,0 +1,41 @@
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: xxxx
+
+
+{
+	"A1":{
+		"repositoryUrl":"http:\/\/repo.org:8080\/cmis\/browser\/A1",
+		"productName":"OpenCMIS InMemory-Server",
+		"repositoryName":"InMemory Repository",
+		"capabilities":{
+			"capabilityChanges":"properties",
+			"capabilityPWCUpdatable":true,
+			"capabilityMultifiling":true,
+			"capabilityAllVersionsSearchable":false,
+			"capabilityUnfiling":true,
+			"capabilityJoin":"none",
+			"capabilityGetDescendants":true,
+			"capabilityVersionSpecificFiling":false,
+			"capabilityGetFolderTree":true,
+			"capabilityACL":"none",
+			"capabilityRenditions":"none",
+			"capabilityQuery":"metadataonly",
+			"capabilityContentStreamUpdatability":"pwconly",
+			"capabilityPWCSearchable":false
+		},
+		"rootFolderId":"100",
+		"rootFolderUrl":"http:\/\/repo.org:8080\/cmis\/browser\/A1\/root",
+		"latestChangeLogToken":null,
+		"thinClientURI":null,
+		"changesIncomplete":true,
+		"repositoryId":"A1",
+		"productVersion":"0.1",
+		"cmisVersionSupported":"1.0",
+		"aclCapabilities":null,
+		"principalIdAnonymous":"anonymous",
+		"repositoryDescription":"InMemory Test Repository",
+		"vendorName":"OpenCMIS",
+		"principalIdAnyone":"anyone"
+	}
+}

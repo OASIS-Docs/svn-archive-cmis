@@ -13,7 +13,7 @@ However, when an application connects to a CMIS service endpoint, the same endpo
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Repository}
 
-The repository itself is described by the CMIS “Get Repository Information” service. The service output is fully described in section \cmisserviceref{getRepositoryInfo}.
+The repository itself is described by the CMIS "Get Repository Information" service. The service output is fully described in section \cmisserviceref{getRepositoryInfo}.
 
 
 \subsubsection{Optional Capabilities}
@@ -162,7 +162,7 @@ The \cmisservicelink{getRepositoryInfo} service MUST also return implementation 
 
 Repositories MAY provide information about additional features that are supported by the repository but that are outside the CMIS specification. This information is returned by the \cmisservicelink{getRepositoryInfo} service.
 
-Clients that don’t understand this information SHOULD ignore it.
+Clients that don't understand this information SHOULD ignore it.
 
 The repository MUST provide a unique id for each feature. This id SHOULD take the form of a URN. The repository MAY also provide a version label as well as a human-readable common name and description for each feature.
 
@@ -596,7 +596,7 @@ Note: When a document is versioned, each version of the document is a separate d
 \subsubsection{Content Stream}
 \label{dm:contentstream}
 
-A content stream is a binary stream. Its maximum length is repository specific.  Each content stream has a MIME Media Type, as defined by RFC2045 and RFC2046.  A content stream's attributes are represented as properties of the content stream's containing document object. There is no MIME type specific attribute or name directly associated with the content stream outside of the document object. 
+A content stream is a binary stream. Its maximum length is repository specific.  Each content stream has a MIME Media Type, as defined by \hyperref[intro:rfc2045]{[RFC2045]} and \hyperref[intro:rfc2046]{[RFC2046]}.  A content stream's attributes are represented as properties of the content stream's containing document object. There is no MIME type specific attribute or name directly associated with the content stream outside of the document object. 
 
 CMIS provides basic CRUD\footnote{Create, Read, Update and Delete} services for content stream, using the id of a content stream's containing document object for identification. A content stream also has a contentStreamId which is used for access to the stream. The \cmisservicelink{setContentStream} service either creates a new content stream for a document object or replaces an existing content stream. The \cmisservicelink{getContentStream} service retrieves a content stream. The \cmisservicelink{deleteContentStream} service deletes a content stream from a document object. In addition, the \cmisservicelink{createDocument} and \cmisservicelink{checkIn} services MAY also take a content stream as an optional input. A content stream MUST be specified if required by the object-type definition. These are the only services that operate on content stream. The \cmisservicelink{getObject} and \cmisservicelink{query} services, for example, do not return a content stream. 
 
@@ -725,6 +725,12 @@ Notes:
 \cmisattributevalue{includedInSupertypeQuery}{<repository-specific>}
 
 \cmisattributevalue{fulltextIndexed}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.create}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.update}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.delete}{<repository-specific>}
 
 \cmisattributevalue{versionable}{<repository-specific>}
 
@@ -1208,6 +1214,12 @@ Notes:
 
 \cmisattributevalue{fulltextIndexed}{<repository-specific>}
 
+\cmisattributevalue{typeMutability.create}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.update}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.delete}{<repository-specific>}
+
 
 \paragraph{Property Definitions}
 
@@ -1489,6 +1501,16 @@ Notes:
 
 \cmisattributevalue{fulltextIndexed}{<repository-specific>}
 
+\cmisattributevalue{typeMutability.create}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.update}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.delete}{<repository-specific>}
+
+\cmisattributevalue{allowedSourceTypes}{<repository-specific>}
+
+\cmisattributevalue{allowedTargetTypes}{<repository-specific>}
+
 
 \paragraph{Property Definitions}
 
@@ -1720,6 +1742,12 @@ Notes:
 
 \cmisattributevalue{fulltextIndexed}{<repository-specific>}
 
+\cmisattributevalue{typeMutability.create}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.update}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.delete}{<repository-specific>}
+
 
 \paragraph{Property Definitions}
 
@@ -1889,7 +1917,7 @@ A secondary type defines a set of properties that can be dynamically added to an
 
 Secondary types can be simple markers without properties. Or they can contain technical information about an object. For example, a repository might analyse the content of a document, detects a photo and adds a secondary type that adds EXIF data to the document. Applications might want to attach temporary data to an object such the state of the object in a workflow. Secondary types may also change the behaviour of the repository. 
 
-The CMIS specification does not define the semantics of secondary types with the exception of … (retentions, holds, tags). CMIS only provides a way to add and remove additional properties.
+The CMIS specification does not define the semantics of secondary types with the exception of ... (retentions, holds, tags) \todo{TODO}. CMIS only provides a way to add and remove additional properties.
 
 If a repository does not support secondary types, the secondary type base object-type SHOULD NOT be returned by a \cmisservicelink{getTypeChildren} service call.
 
@@ -1907,7 +1935,7 @@ If an object is fileable, versionable or controllable is determined by its prima
 \subsubsection{Secondary Type Application}
 
 \begin{sloppypar}
-Secondary types can be applied at creation time by populating the multi-value property \texttt{cmis:secondaryObjectTypeIds} with the ids of the secondary types. All properties defined by these types can be set as well.
+Secondary types can be applied at creation time by populating the multi-value property \texttt{cmis:secondaryObjectTypeIds} with the ids of the secondary types. All properties defined by these secondary types can be set as well.
 \end{sloppypar}
 
 Secondary types can be added and removed later by changing the \texttt{cmis:secondaryObjectTypeIds} property, either through the \cmisservicelink{updateProperties} service or the \cmisservicelink{checkIn} service. Adding the id of a secondary type to this multi value property adds the secondary type. Removing the id of a secondary type from this multi value property removes the type and all associated properties and values.
