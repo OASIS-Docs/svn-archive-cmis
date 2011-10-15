@@ -180,9 +180,9 @@ The entities managed by CMIS are modeled as typed \emph{objects}. There are four
 \begin{itemize}
 	\item A \emph{document object} represents a standalone information asset. Document objects are the elementary entities managed by a CMIS repository.
 	\item A \emph{folder object} represents a logical container for a collection of "file-able" objects, which include \emph{folder objects}, \emph{document objects} and \emph{policy objects}. Folder objects are used to organize file-able objects. Whether or not an object is file-able is specified in its object-type definition.
-	\item A \emph{relationship object} represents an instance of directional relationship between two objects. The support for relationship objects is optional, and may be discovered via the \cmisservicelink{getTypeChildren} service.
+	\item A \emph{relationship object} represents an instance of directional relationship between two objects. The support for relationship objects is optional, and may be discovered via the \cmisservicelink{getTypeChildren} service. \todo{Ryan:  I looked at the link and it isn't explained.  How is this discoverable?}
 	\item A \emph{policy object} represents an administrative policy, which may be "applied" to one or more "controllablePolicy" objects. Whether or not an object is controllable is specified in its object-type definition. The support for policy objects is optional, and may be discovered via the \cmisservicelink{getTypeChildren} service.
-\end{itemize}
+\end{itemize} \todo{Ryan:  I looked at the link and it isn't explained.  How is this discoverable?}
 
 Additional object-types MAY be defined in a repository as subtypes of these base types. CMIS services are provided for the discovery of object-types that are defined in a repository. Furthermore, object-type management services are provided to create, modify and delete object-types if that is supported by the repository.
 
