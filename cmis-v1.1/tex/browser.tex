@@ -888,9 +888,9 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 	\item \nameref{browser:control:changetoken}
 \end{itemize*}
 }
-{\textit{empty}}
-{}
-{204 No Content}
+{JSON representation of the object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{200 OK}
 
 
 \cmisbrowserPOST{addObjectToFolder}
@@ -995,7 +995,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 
 
 \cmisbrowserGET{getObjectRelationships}
-{versions}
+{relationships}
 {
 \begin{itemize*}
 	\item includeSubRelationshipTypes

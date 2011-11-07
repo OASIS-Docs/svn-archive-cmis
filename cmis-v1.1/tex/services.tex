@@ -2412,7 +2412,7 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 			\item A repository MAY attempt to delete child- and descendant-objects of the specified folder in any order. 
 			\item Any child- or descendant-object that the repository cannot delete MUST persist in a valid state in the CMIS domain model. 
 			\item This is not atomic.
-			\item owever, if \texttt{deletesinglefiled} is chosen and some objects fail to delete, then single-filed objects are either deleted or kept, never just unfiled. This is so that a user can call this command again to recover from the error by using the same tree.
+			\item However, if \texttt{deletesinglefiled} is chosen and some objects fail to delete, then single-filed objects are either deleted or kept, never just unfiled. This is so that a user can call this command again to recover from the error by using the same tree.
 		\end{itemize}
 	\end{cmisservicedescription}
 
