@@ -240,12 +240,12 @@ Content-Length: xxxx
 \end{lstlisting}
 
 
-If the query parameter \texttt{suppress\_response\_codes=true} is set, the repository MUST always return the HTTP status code 200.
+If the query parameter \texttt{suppressResponseCodes=true} is set, the repository MUST always return the HTTP status code 200.
 
 Example: 
 
 \begin{lstlisting}
-GET /cmis/repository/123/myFolder?foo=bar&maxItems=20&suppress_response_codes=true HTTP/1.1
+GET /cmis/repository/123/myFolder?foo=bar&maxItems=20&suppressResponseCodes=true HTTP/1.1
 Host: www.example.com
 User-Agent: Mozilla/5.0
 
@@ -410,7 +410,7 @@ The service URL has no selector.
 \end{itemize*}
 }
 {JSON representation of the documents that have been checked out in the repository}
-{http://docs.oasis-open.org/ns/cmis/browser/201103/objectInFolderList}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/objectList}
 
 
 \cmisbrowserPOST{createDocument}
@@ -514,16 +514,15 @@ The service URL has no selector.
 {contentChanges}
 {
 \begin{itemize*}
-	\item q
+	\item changeLogToken
+	\item includeProperties
+	\item includePolicyIds
+	\item includeACL
 	\item maxItems
-	\item skipCount
-	\item includeAllowableActions
-	\item includeRelationships
-	\item renditionFilter
 \end{itemize*}
 }
 {JSON representation of the changed objects}
-{http://docs.oasis-open.org/ns/cmis/browser/201103/objectInFolderList}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/contentChanges}
 
 
 \cmisbrowserPOST{createType}
@@ -561,7 +560,7 @@ The service URL has no selector.
 }
 {\textit{empty}}
 {}
-{204}
+{200 OK}
 
 
 \cmisbrowserGET{}
@@ -816,14 +815,11 @@ The selector can be omitted since \cmisservicelink{getContentStream} only works 
 	\item \nameref{browser:control:singlevalueproperties}
 	\item \nameref{browser:control:multivalueproperties}
 	\item \nameref{browser:control:changetoken}
-	\item \nameref{browser:control:content}
 \end{itemize*}
 }
 {JSON representation of the updated object}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/object}
 {200 OK, if the object has been updated\newline 201 Created, if a new version has been created}
-
-If a 'file' control is included in the form, the content stream of the object MAY be updated with the content of the file in the same operation. 
 
 
 \cmisbrowserPOST{moveObject}
@@ -848,7 +844,7 @@ If a 'file' control is included in the form, the content stream of the object MA
 }
 {\textit{empty}}
 {}
-{204 No Content}
+{200 OK}
 
 
 \cmisbrowserPOST{deleteTree}
@@ -860,11 +856,11 @@ If a 'file' control is included in the form, the content stream of the object MA
 	\item \nameref{browser:control:continueonfailure}
 \end{itemize*}
 }
-{\textit{empty}}
+{\textit{empty} if successfull. A list of Ids otherwise.}
 {}
-{204 No Content}
+{200 OK}
 
-When the operation fails, meaning that some objects in the tree are not deleted, an instance of type \path{http://docs.oasis-open.org/ns/cmis/browser/201103/ids} containing a list of ids of the objects not deleted and the status code 200 SHALL be returned.
+When the operation fails, meaning that some objects in the tree are not deleted, an instance of type \path{http://docs.oasis-open.org/ns/cmis/browser/201103/ids} containing a list of ids of the objects not deleted SHALL be returned.
 
 
 \cmisbrowserPOST{setContentStream}
@@ -931,7 +927,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {\textit{none}}
 {\textit{empty}}
 {}
-{204 No Content}
+{200 OK}
 
 
 \cmisbrowserPOST{checkIn}
@@ -1006,8 +1002,18 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 	\item includeAllowableActions
 \end{itemize*}
 }
-{JSON representation of the relationships of the specified object}
-{http://docs.oasis-open.org/ns/cmis/browser/201103/objectInFolderList}
+{JSON representations of the relationships of the specified object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/objectList}
+
+\cmisbrowserGET{getAppliedPolicies}
+{policies}
+{
+\begin{itemize*}
+	\item filter
+\end{itemize*}
+}
+{JSON representations of the policies applied to the specified object}
+{<array>http://docs.oasis-open.org/ns/cmis/browser/201103/object}
 
 
 \cmisbrowserPOST{applyPolicy}
