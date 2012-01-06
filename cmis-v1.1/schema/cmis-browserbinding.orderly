@@ -130,6 +130,7 @@ object {
     ref "http://docs.oasis-open.org/ns/cmis/browser/201103/properties"          properties?;
     ref "http://docs.oasis-open.org/ns/cmis/browser/201103/allowableActions"    allowableActions?;
     array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/object" }    relationships?;
+    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/changeEvent"         changeEventInfo?;
     ref "http://docs.oasis-open.org/ns/cmis/browser/201103/acl"                 acl?;
     boolean                                                                     exactACL?;
     array { string }                                                            policyIds?;
@@ -137,22 +138,20 @@ object {
 }*;
 
 
-object { 
+map { // property id -> property
     id "http://docs.oasis-open.org/ns/cmis/browser/201103/properties";
-    map { // property id -> property
-        string => 
-            union {
-                ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyString";
-                ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyBoolean";
-                ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDecimal";
-                ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyInteger";
-                ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDateTime";
-                ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyUri";
-                ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyId";
-                ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyHtml"
-            } property;  
-        } properties;
- }*;
+    string => 
+        union {
+            ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyString";
+            ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyBoolean";
+            ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDecimal";
+            ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyInteger";
+            ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDateTime";
+            ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyUri";
+            ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyId";
+            ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyHtml"
+        } property;  
+};
 
 
 object { 
@@ -472,6 +471,7 @@ object {
     boolean inherited?;
     boolean required;
     boolean queryable;
+    boolean orderable;
     boolean openChoice?;
 }*;
 

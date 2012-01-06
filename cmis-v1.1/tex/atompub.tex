@@ -1233,10 +1233,11 @@ The the removed or newly created \nameref{atom:documententry} or \nameref{atom:p
 	\item \cmisservicelink{createPolicy}
 \end{cmisatompubitems}
 
-If the Atom Entry POSTed has a valid \texttt{cmis:objectId} property, \cmisservicelink{removeObjectFromFolder} will be performed. If the Atom Entry POSTed has no \texttt{cmis:objectId} property, the value of the \texttt{cmis:objectTypeId} property decides if \cmisservicelink{createDocument} or \cmisservicelink{createPolicy} will be performed. In all other cases (invalid object id, the object does not exist, the object is not in that folder, the object type id is invalid, the base type is neither \texttt{cmis:document} nor \texttt{cmis:policy}, etc.) the appropriate HTTP status code MUST be returned.
+If the Atom Entry POSTed has a valid \texttt{cmis:objectId} property, \cmisservicelink{removeObjectFromFolder} will be performed. If the Atom Entry POSTed has no \texttt{cmis:objectId} property, the value of the \texttt{cmis:objectTypeId} property decides if \cmisservicelink{createDocument} or \cmisservicelink{createPolicy} will be performed. In all other cases (invalid object id, the object does not exist, the object is not in that folder, the object type id is invalid, the base type is neither \texttt{cmis:document} nor \texttt{cmis:policy}, etc.) the appropriate HTTP status code MUST be returned. See also  \ref{atom:folderchildrencollection}~\nameref{atom:folderchildrencollection}. 
 
 \begin{cmisatompubitems}{Arguments}
 	\item removeFrom
+	\item versioningState
 \end{cmisatompubitems}
 
 \begin{cmisatompubitems}{Accept}

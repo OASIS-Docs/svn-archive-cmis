@@ -248,7 +248,7 @@ The string MUST NOT contain:
 \paragraph{Id Property}
 \label{dm:idproperty}
 
-An id property holds a system-generated, read-only identifier, such as an object id, an object-type id, etc. (The id property-type is NOT defined by xsd:id.) The lexical representation of an id is an opaque string. As such, an id cannot be assumed to be interpretable syntactically or assumed to be to be collate-able with other ids, and can only be used in its entirety as a single atomic value. When used in a query predicate, an id can only participate in an "equal" or a "not equal" comparison with a string literal or with another id. 
+An id property holds a system-generated, read-only identifier, such as an object id, an object-type id, etc. (The id property-type is NOT defined by xsd:id.) The lexical representation of an id is an opaque string. As such, an id cannot be assumed to be interpretable syntactically or assumed to be collate-able with other ids, and can only be used in its entirety as a single atomic value. When used in a query predicate, an id can only participate in an "equal" or a "not equal" comparison with a string literal or with another id. 
 
 While all CMIS identities share the same property-type, they do not necessarily share the same address space. Unless explicitly specified, id properties NEED NOT maintain a referential integrity constraint. Therefore, storing the id of one object in another object NEED NOT constrain the behavior of either object. A repository MAY, however, support referential constraint underneath CMIS if the effect on CMIS services remains consistent with an allowable behavior of the CMIS model. For example, a repository MAY return an exception when a CMIS service call violates an underlying referential constraint maintained by the repository. In that case, an error message SHOULD be returned to the application to describe the cause of exception and suggest a remedial action. The content of such messages is outside the scope of CMIS.
 
@@ -535,20 +535,35 @@ The following object attributes MUST only apply to property type definitions who
 \begin{cmisattribute}{minValue}{Integer}
 The minimum value allowed for this property.
 
-If an application tries to set the value of this property to a value lower than minValue, the repository MUST throw a constraint exception.
+If an application tries to set the value of this property to a value lower than minValue, the repository MUST throw a \cmisexceptionlink{constraint} exception.
 \end{cmisattribute}
 
 \begin{cmisattribute}{maxValue}{Integer}
 The maximum value allowed for this property.
 
-If an application tries to set the value of this property to a value higher than maxValue, the repository MUST throw a constraint exception.
+If an application tries to set the value of this property to a value higher than maxValue, the repository MUST throw a \cmisexceptionlink{constraint} exception.
 \end{cmisattribute}
 
 
 \paragraph{Attributes specific to DateTime Object-Type Property Definitions}
-\label{dm:decimalpropertydefinition}
+\label{dm:datepropertydefinition}
 
 The following object attributes MUST only apply to property type definitions whose propertyType is "DateTime", in addition to the common attributes specified above.  A repository MAY provide additional guidance on what values can be accepted.  If the following attributes are not present the repository behavior is undefined and it MAY throw an exception if a runtime constraint is encountered.
+
+\begin{cmisattribute}{resolution}{Enum}
+This is the resolution supported for values of this property. Valid values for this attribute are:
+\begin{description}
+	\item[Year] Year resolution is persisted. Date and time portion of the value should be ignored.
+	\item[Date] Date resolution is persisted. Time portion of the value should be ignored.
+	\item[Time] Time resolution is persisted.
+\end{description}
+\end{cmisattribute}
+
+
+\paragraph{Attributes specific to Decmial Object-Type Property Definitions}
+\label{dm:decimalpropertydefinition}
+
+The following Object attributes MUST only apply to Property-Type definitions whose propertyType is “Decimal”, in addition to the common attributes specified above.  A repository MAY provide additional guidance on what values can be accepted.  If the following attributes are not present the repository behavior is undefined and it MAY throw an exception if a runtime constraint is encountered.
 
 \begin{cmisattribute}{precision}{Enum}
 This is the precision in bits supported for values of this property. Valid values for this attribute are:
@@ -561,13 +576,25 @@ This is the precision in bits supported for values of this property. Valid value
 \begin{cmisattribute}{minValue}{Decimal}
 The minimum value allowed for this property.
 
-If an application tries to set the value of this property to a value lower than minValue, the repository MUST throw a constraint exception.
+If an application tries to set the value of this property to a value lower than minValue, the repository MUST throw a \cmisexceptionlink{constraint} exception.
 \end{cmisattribute}
 
 \begin{cmisattribute}{maxValue}{Decimal}
 The maximum value allowed for this property.
 
-If an application tries to set the value of this property to a value higher than maxValue, the repository MUST throw a constraint exception.
+If an application tries to set the value of this property to a value higher than maxValue, the repository MUST throw a \cmisexceptionlink{constraint} exception.
+\end{cmisattribute}
+
+
+\paragraph{Attributes specific to String Object-Type Property Definitions}
+\label{dm:integerpropertydefinition}
+
+The following Object attributes MUST only apply to property type definitions whose propertyType is “String”, in addition to the common attributes specified above. A repository MAY provide additional guidance on what values can be accepted.  If the following attributes are not present the repository behavior is undefined and it MAY throw an exception if a runtime constraint is encountered.
+
+\begin{cmisattribute}{maxLength}{Integer}
+The maximum length (in characters) allowed for a value of this property.
+
+If an application attempts to set the value of this property to a string larger than the specified maximum length, the repository MUST throw a \cmisexceptionlink{constraint} exception.  
 \end{cmisattribute}
 
 
@@ -1096,7 +1123,7 @@ A \emph{file-able} object is one that MAY be "filed" into a folder. That is, it 
 \begin{description}
 	\item[cmis:folder] MUST be file-able
 	\item[cmis:document] MUST be file-able
-	\item[cmis:relationship] MUST NOY be file-able
+	\item[cmis:relationship] MUST NOT be file-able
 	\item[cmis:policy] MAY be file-able
 \end{description}
 
@@ -2064,7 +2091,12 @@ When an object-type is updated the following rules MUST be obeyed:
 		\item Choices MAY be added or removed if 'open choice' is TRUE.
 		\item Choices MUST NOT be removed if 'open choice' is FALSE.
 	\end{itemize*}
-	\item Validation constraints (min/max length, min/max value, etc.) on existing properties MUST NOT be relaxed. They MAY be further restricted. For example, an integer minimum constraint value of 100 for an integer MAY be changed to 90 but not to 110.
+	\item Validation constraints (min/max length, min/max value, etc.) on existing properties MAY be relaxed but they MUST NOT be further restricted. For example, an integer property value who originally had a minimum constraint of 100 and a maximum constraint of 1000 could change as follows:
+	\begin{itemize*}
+		\item A new minimum could be changed to 50 but could not be changed to 150. 
+		\item A new maximum could be changed to 1100 but could not be changed to 900.  
+	\end{itemize*}
+	This ensures that the new constraints will not leave any existing data out of the permitted constraint range. 
 	\item An existing property type's data type and cardinality MUST NOT be changed.  For example, an Integer property type MUST NOT be changed to a String. 
 \end{itemize}
 

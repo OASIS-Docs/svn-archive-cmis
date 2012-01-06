@@ -346,6 +346,28 @@ object {
 \end{lstlisting}
 
 
+\subsection{Bases}
+
+The specifier "base" is used to define the base schema element of the element. All properties are inherited from the base element. For exmple:
+
+\begin{lstlisting}[language=Orderly]
+object {
+    id "http://example.com/person";
+    string firstname;
+    string lastname;
+} person;
+
+object {
+    id "http://example.com/employee";
+    base "http://example.com/person";
+    integer employee_number;
+} employee;
+
+// The schema element "http://example.com/employee" consists of 
+// the properties "firstname", "lastname" and "employee_number".
+\end{lstlisting}
+
+
 \subsection{More Complex Examples}
 
 A number with a range, enumerated possible values, and a default value:
@@ -425,6 +447,8 @@ definition_prefix
     'object' '{' named_entries '}' optional_additional_marker   
     'union'  '{' unnamed_entries '}'
     'map' '{' map_key '=>' unnamed_entries '}' optional_optional_marker
+    'ref' ref_string
+    'base' ref_string
 
 string_prefix
     'string' optional_range
@@ -439,6 +463,9 @@ definition_suffix
 
 map_key
      string_prefix string_suffix
+
+ref_string
+     '"' json_string '"'
 
 csv_property_names
     property_name "," csv_property_names

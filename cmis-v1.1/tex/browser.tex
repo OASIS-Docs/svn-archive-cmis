@@ -9,7 +9,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Overview}
 
-The CMIS Browser Binding is designed to allow developers build browser based applications that use CMIS content. It is based on technologies that developers who build such applications already understand, including HTML, HTML Forms, JavaScript and JSON. Importantly, it does not require a JavaScript library, but rather takes advantage of capabilities already built into modern browsers. 
+The CMIS Browser Binding is based upon JSON (Java Script Object Notation, \hyperref[intro:rfc4627]{[RFC4627]}) and patterns used in Web applications. This binding is specifically designed to support applications running in a web browser but is not restricted to those. It is based on technologies that developers who build such applications already understand, including HTML, HTML Forms, JavaScript and JSON (Java Script Object Notation). Importantly, it does not require a JavaScript library, but rather takes advantage of capabilities already built into modern browsers. 
 
 While this binding is optimized for use in browser applications; it can also be useful as a simpler HTTP based binding in other application models. 
 
@@ -22,14 +22,14 @@ While this binding is optimized for use in browser applications; it can also be 
 
 \subsection{Protocol}
 
-HTTP SHALL be used as the protocol for service requests. HTTP GET SHALL be used for reading content and HTTP POST SHALL be used for creating, updating and deleting content. Using just those two HTTP verbs makes it possible to develop applications that rely on built-in browser capabilities (e.g. HTML Forms) and typical server configurations. 
+HTTP MUST be used as the protocol for service requests. HTTP GET MUST be used for reading content and HTTP POST MUST be used for creating, updating and deleting content. Using just those two HTTP verbs makes it possible to develop applications that rely on built-in browser capabilities (e.g. HTML Forms) and typical server configurations. 
 
 The use of HTTPS is RECOMMENDED for repositories that contain non-public data.
 
 
 \subsection{Data Representation}
 
-Browser applications are typically written in JavaScript. A popular lightweight data representation format amongst JavaScript developers is JavaScript Object Notation (JSON) as described in \hyperref[intro:rfc4627]{[RFC4627]}. JSON SHALL be used to represent the various CMIS objects described by the data model.
+Browser applications are typically written in JavaScript. A popular lightweight data representation format amongst JavaScript developers is JavaScript Object Notation (JSON) as described in \hyperref[intro:rfc4627]{[RFC4627]}. JSON MUST be used to represent the various CMIS objects described by the data model.
 
 
 \subsection{Schema}
@@ -63,12 +63,12 @@ The URLs used by the Browser Binding are meant to be predictable in order to sim
 
 \subsection{Multipart Forms}
 
-Browser applications also typically use HTTP multipart forms as described in \hyperref[intro:rfc2388]{[RFC2388]} to create and update content. This is especially useful for updating file content with the addition of the FILE attribute in \hyperref[intro:rfc1867]{[RFC1867]}. In this binding, HTTP POST of multipart/form-data SHALL be used to update content streams.
+Browser applications also typically use HTTP multipart forms as described in \hyperref[intro:rfc2388]{[RFC2388]} to create and update content. This is especially useful for updating file content with the addition of the FILE attribute in \hyperref[intro:rfc1867]{[RFC1867]}. In this binding, HTTP POST of multipart/form-data MUST be used to update content streams.
 
 
 \subsection{Properties in a "value not set" state}
 
-The JSON value "null" SHALL be used by the server when returning values that have not been set.
+The JSON value "null" MUST be used by the server when returning values that have not been set.
 
 
 \subsection{Client Token}
@@ -80,7 +80,7 @@ The JSONP (JSON with Padding) pattern allows a client to fetch JSON content from
 
 This binding introduces a parameter called \texttt{clientToken} to allow CMIS clients to use this pattern. 
 
-The \texttt{clientToken} MAY be included by clients on read operations defined by this protocol that answer a JSON object. The server SHALL respond to valid read requests containing this token by answering the token, followed by an open parenthesis, followed by the JSON object returned, followed by a close parenthesis. If the parameter is included in a request, the server SHALL validate that its value is not empty but the server SHALL NOT do any additional validation of the token, such as, for example, assuring it conforms to JavaScript function naming conventions. If the parameter value is empty, or if the parameter is used on a service for which it is not allowed, then the \cmisexceptionlink{invalidArgument} exception SHALL be used to signal the error.
+The \texttt{clientToken} MAY be included by clients on read operations defined by this protocol that answer a JSON object. The server MUST respond to valid read requests containing this token by answering the token, followed by an open parenthesis, followed by the JSON object returned, followed by a close parenthesis. If the parameter is included in a request, the server MUST validate that its value is not empty but the server MUST NOT do any additional validation of the token, such as, for example, assuring it conforms to JavaScript function naming conventions. If the parameter value is empty, or if the parameter is used on a service for which it is not allowed, then the \cmisexceptionlink{invalidArgument} exception MUST be used to signal the error.
 
 
 \subsection{Authentication}
@@ -192,7 +192,7 @@ Message receivers SHOULD always check the message attributes \texttt{origin} and
 
 \subsection{Error Handling and Return Codes}
 
-HTTP status codes SHALL be used to indicate success or failure of an operation. Please see the HTTP specification for more information on the HTTP status codes. These are provided as guidance from the HTTP specification. If any conflict arises, the HTTP specification is authoritative.
+HTTP status codes MUST be used to indicate success or failure of an operation. Please see the HTTP specification for more information on the HTTP status codes. These are provided as guidance from the HTTP specification. If any conflict arises, the HTTP specification is authoritative.
 
 \begin{tabular}{ll}
 	\textbf{CMIS Services Exception} & \textbf{HTTP Status Code}\\
@@ -213,7 +213,7 @@ HTTP status codes SHALL be used to indicate success or failure of an operation. 
 
 \hfill\\
 
-This binding also introduces an object to return additional information about the response. CMIS repositories SHOULD include this object in responses. When present, the object SHALL include the following JSON properties.
+This binding also introduces an object to return additional information about the response. CMIS repositories SHOULD include this object in responses. When present, the object MUST include the following JSON properties.
 
 
 \begin{description}
@@ -344,7 +344,7 @@ All operations that retrun the HTTP status code 201 SHOULD also return a HTTP Lo
 \cmisbrowserGET{getRepositories}
 {}
 {\textit{none}}
-{JSON representation of the list of repositories}
+{JSON representation of the repository infos of all repositories}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/repositories}
 
 The service URL has no selector.
@@ -355,8 +355,8 @@ The service URL has no selector.
 \cmisbrowserGET{getRepositoryInfo}
 {repositoryInfo}
 {\textit{none}}
-{JSON representation of the specified repository}
-{http://docs.oasis-open.org/ns/cmis/browser/201103/repositoryInfo}
+{JSON representation of the repository info of the specified repository}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/repositories}
 
 
 \cmisbrowserGET{getTypeChildren}
@@ -860,7 +860,7 @@ The selector can be omitted since \cmisservicelink{getContentStream} only works 
 {}
 {200 OK}
 
-When the operation fails, meaning that some objects in the tree are not deleted, an instance of type \path{http://docs.oasis-open.org/ns/cmis/browser/201103/ids} containing a list of ids of the objects not deleted SHALL be returned.
+When the operation fails, meaning that some objects in the tree are not deleted, an instance of type \path{http://docs.oasis-open.org/ns/cmis/browser/201103/ids} containing a list of ids of the objects not deleted MUST be returned.
 
 
 \cmisbrowserPOST{setContentStream}
