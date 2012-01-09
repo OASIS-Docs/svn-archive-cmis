@@ -358,6 +358,14 @@ object {
 ####################################################################################################
 
 object {
+    id "http://docs.oasis-open.org/ns/cmis/browser/201103/objectList";
+    array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/object" } objects;
+    boolean hasMoreItems?;
+    integer numItems?;
+}*;
+
+
+object {
     id "http://docs.oasis-open.org/ns/cmis/browser/201103/objectInFolder";
     ref "http://docs.oasis-open.org/ns/cmis/browser/201103/object" object;
     string pathSegment?;
@@ -405,7 +413,7 @@ object {
     string queryName?;
     string description?;
     string baseId[ "cmis:document", "cmis:folder", "cmis:relationship", "cmis:policy" ];
-    string parentId?;
+    string parentId?; // MUST NOT be set for base types but MUST be set for all other types
     boolean creatable;
     boolean fileable;
     boolean queryable;

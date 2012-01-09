@@ -609,7 +609,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 \end{itemize*}
 }
 {JSON representation of the descendants of the specified folder}
-{http://docs.oasis-open.org/ns/cmis/browser/201103/objectContainer}
+{<Array>http://docs.oasis-open.org/ns/cmis/browser/201103/objectContainer}
 
 
 \cmisbrowserGET{getFolderTree}
@@ -625,7 +625,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 \end{itemize*}
 }
 {JSON representation of the folder tree of the specified folder}
-{http://docs.oasis-open.org/ns/cmis/browser/201103/objectContainer}
+{<Array>http://docs.oasis-open.org/ns/cmis/browser/201103/objectContainer}
 
 
 \cmisbrowserGET{getFolderParent}
@@ -651,7 +651,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 \end{itemize*}
 }
 {JSON representation of the folders that are the parents of the specified object}
-{http://docs.oasis-open.org/ns/cmis/browser/201103/objectParentList}
+{<Array>http://docs.oasis-open.org/ns/cmis/browser/201103/objectParentList}
 
 
 \cmisbrowserGET{getCheckedOutDocs}
@@ -667,7 +667,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 \end{itemize*}
 }
 {JSON representation of the documents that have been checked out in this folder}
-{http://docs.oasis-open.org/ns/cmis/browser/201103/objectInFolderList}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/objectList}
 
 
 \cmisbrowserPOST{createDocument}
@@ -738,6 +738,12 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 {http://docs.oasis-open.org/ns/cmis/browser/201103/object}
 {201 Created}
 
+
+\cmisbrowserGET{getAllowableActions}
+{allowableActions}
+{\textit{none}}
+{JSON representation of the allowable actions of the specified object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/allowableActions}
 
 \cmisbrowserGET{getObject}
 {object}
