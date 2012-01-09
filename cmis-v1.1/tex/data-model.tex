@@ -12,6 +12,7 @@ However, when an application connects to a CMIS service endpoint, the same endpo
 %% Repository
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Repository}
+\label{dm:repository}
 
 The repository itself is described by the CMIS "Get Repository Information" service. The service output is fully described in section \cmisserviceref{getRepositoryInfo}.
 
@@ -131,9 +132,25 @@ Commercial ECM repositories vary in their designs. Moreover, some repositories a
 \item[Type Capabilities] \hfill \\
 \begin{description}
 	\item[capabilityNewTypeSettableAttributes]  \hfill \\
-	Indicates which object-type attributes can be set by a client when a new object-type is created.
+	Indicates which object-type attributes can be set by a client when a new object-type is created. This capibility is a set of booleans; one for each of the following attributes:
+	\begin{itemize*}
+		\item id
+		\item localName
+		\item localNamespace
+		\item displayName
+		\item queryName
+		\item description
+		\item creatable
+		\item fileable
+		\item queryable
+		\item fulltextIndexed
+		\item includedInSupertypeQuery
+		\item controllablePolicy
+		\item controllableACL
+	\end{itemize*}
+	The repository MUST set  the object-type attributes that cannot be set by a client or are not set by a client.
 	\item[capabilityCreatablePropertyTypes]
-	Lists all property data types that can be used by a client to create or update an object-type definition.
+	A list of all property data types that can be used by a client to create or update an object-type definition. See section \ref{dm:property}~\nameref{dm:property}.
 \end{description} 
 
 \item[ACL Capabilities] \hfill \\

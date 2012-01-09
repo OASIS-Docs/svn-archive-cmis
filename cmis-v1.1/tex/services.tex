@@ -218,7 +218,7 @@ Used to retrieve the ACLs for the object(s) described in the service response.
 
 \begin{cmisdescription}{Output Parameter for each object}
 \begin{description}
-	\item[<Array> ACLs] The list of access control entries of the ACL for the object.
+	\item[<Array> ACEs] The list of access control entries of the ACL for the object.
 \end{description}
 \end{cmisdescription}
 
@@ -292,7 +292,7 @@ The following set of properties SHOULD be supported by the repository if optiona
 
 \begin{cmisdescription}{Optional Input Parameter}
 \begin{description}
-	\item[String \texttt{orderBy}] A comma-separated list of query names and the ascending modifier "ASC" or the descending modifier "DESC" for each query name.
+	\item[String \texttt{orderBy}] A comma-separated list of query names and an optional ascending modifier "ASC" or descending modifier "DESC" for each query name. If the modifier is not stated, "ASC" is assumed.
 \end{description}
 \end{cmisdescription}
 

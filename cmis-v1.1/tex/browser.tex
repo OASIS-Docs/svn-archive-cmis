@@ -11,7 +11,7 @@
 
 The CMIS Browser Binding is based upon JSON (Java Script Object Notation, \hyperref[intro:rfc4627]{[RFC4627]}) and patterns used in Web applications. This binding is specifically designed to support applications running in a web browser but is not restricted to those. It is based on technologies that developers who build such applications already understand, including HTML, HTML Forms, JavaScript and JSON (Java Script Object Notation). Importantly, it does not require a JavaScript library, but rather takes advantage of capabilities already built into modern browsers. 
 
-While this binding is optimized for use in browser applications; it can also be useful as a simpler HTTP based binding in other application models. 
+While this binding is optimized for use in browser applications, it can also be useful as a simpler HTTP based binding in other application models. 
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -34,7 +34,7 @@ Browser applications are typically written in JavaScript. A popular lightweight 
 
 \subsection{Schema}
 
-In order to make the the definition of the CMIS elements more precise and concise, and also allow implementations to validate CMIS JSON instances at run-time, this specification provides a formal definition of the CMIS elements.
+In order to make the definition of the CMIS elements more precise and concise, and also allow implementations to validate CMIS JSON instances at run-time, this specification provides a formal definition of the CMIS elements.
 
 Since there is not yet a JSON schema language approved by a standards body, this specification uses a schema language called Orderly that is introduced by Lloyd Hilaiel on \url{http://orderly-json.org/}. Since the definition of Orderly on \url{http://orderly-json.org/} may proceed independently of this specification, and because we may need to extend Orderly to define some elements of CMIS, we provide a description of Orderly in appendix \ref{orderly}~\nameref{orderly} of this document. 
 
@@ -43,16 +43,16 @@ Since there is not yet a JSON schema language approved by a standards body, this
 
 JSON only defines a few types, including Object, String, Number, Boolean, Null and Arrays. Since not all the types used in the CMIS schema have direct JSON equivalents, some explanation of mapping is necessary.
 
-\begin{tabular}{p{2in}l}
+\begin{tabular}{p{2in}p{4.1in}}
 	\textbf{CMIS} & \textbf{JSON}\\
-	String & string\\
+	string & string\\
 	boolean & boolean\\
-	Decimal & number\\
-	Integer & number\\
-	Datetime & number (milliseconds since 1970/01/01, UTC)\\
-	Uri & string\\
-	Id & string\\
-	Html & string\\
+	decimal & number\\
+	integer & number\\
+	datetime & number (Dates are represented in milliseconds from 1970/01/01 00:00:00 UTC with a day containing 86,400,000 milliseconds. Negative numbers represent dates before 1970/01/01 00:00:00 UTC.)\\
+	uri & string\\
+	id & string\\
+	html & string\\
 \end{tabular}
 
 
@@ -137,7 +137,7 @@ GET /cmis/repository/123/root?objectId=id1&cmisselector=object&
 \end{lstlisting}
 
 
-POST requests MUST contain a control "cmistimestamp" and a control "cmishash". The "cmistimestamp" control value is the current time in milliseconds since 1970/01/01, UTC. The "cmishash" control value is the SHA-256 hash of:
+POST requests MUST contain a control "cmistimestamp" and a control "cmishash". The "cmistimestamp" control value is the current time in milliseconds since 1970/01/01 00:00:00 UTC. The "cmishash" control value is the SHA-256 hash of:
 \begin{verbatim}
 [hash token] + ':' + [session token] + ':' + [timestamp] + ':' +
   lowercase([cmisaction])
@@ -273,7 +273,7 @@ Content-Length: xxxx
 
 The document returned by the Service URL provides the repository information for all available repositories. How the client will get the Service URL is repository specific.   
 
-In addition to the repository information described by the CMIS 1.1 specification, the document answered by the Service URL MUST contain two additional properties:
+The Service URL MUST return the repository infos of all available repositories (see section \ref{dm:repository}~\nameref{dm:repository}). Each repository info MUST contain two additional properties:
 
 \begin{itemize}
 	\item The \nameref{browser:repositoryurl} (repository info property: \texttt{repositoryUrl}) 
