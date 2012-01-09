@@ -1,0 +1,448 @@
+HTTP/1.1 200
+Content-Type: multipart/related;start="<rootpart*62b37862-8a2a-4a0e-952f-c532227b52db@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:62b37862-8a2a-4a0e-952f-c532227b52db";start-info="text/xml"
+Server: Apache-Chemistry-OpenCMIS/?
+
+--uuid:62b37862-8a2a-4a0e-952f-c532227b52db
+Content-Id: <rootpart*62b37862-8a2a-4a0e-952f-c532227b52db@example.jaxws.sun.com>
+Content-Type: application/xop+xml;charset=utf-8;type="text/xml"
+Content-Transfer-Encoding: binary
+
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+    <S:Header>
+        <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
+            <Timestamp xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+                <Created>2012-01-09T20:04:29Z</Created>
+                <Expires>2012-01-10T20:04:29Z</Expires>
+            </Timestamp>
+        </Security>
+    </S:Header>
+    <S:Body>
+        <ns2:getTypeChildrenResponse xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:types>
+                <ns2:types xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmisTypeDocumentDefinitionType">
+                    <id>DocumentLevel1</id>
+                    <localName>DocumentLevel1</localName>
+                    <localNamespace>local</localNamespace>
+                    <displayName>Document type with inherited properties, Level 2</displayName>
+                    <queryName>DocumentLevel1</queryName>
+                    <description>Description of Document type with inherited properties, Level 2 Type</description>
+                    <baseId>cmis:document</baseId>
+                    <parentId>DocumentTopLevel</parentId>
+                    <creatable>true</creatable>
+                    <fileable>true</fileable>
+                    <queryable>false</queryable>
+                    <fulltextIndexed>false</fulltextIndexed>
+                    <includedInSupertypeQuery>true</includedInSupertypeQuery>
+                    <controllablePolicy>false</controllablePolicy>
+                    <controllableACL>true</controllableACL>
+                    <propertyIntegerDefinition>
+                        <id>cmis:contentStreamLength</id>
+                        <localName>cmis:contentStreamLength</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Content Stream Length Property</displayName>
+                        <queryName>cmis:contentStreamLength</queryName>
+                        <description>This is a CMIS Content Stream Length Property property.</description>
+                        <propertyType>integer</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyIntegerDefinition>
+                    <propertyIdDefinition>
+                        <id>cmis:objectTypeId</id>
+                        <localName>cmis:objectTypeId</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Object Type Id Property</displayName>
+                        <queryName>cmis:objectTypeId</queryName>
+                        <description>This is a CMIS Object Type Id Property property.</description>
+                        <propertyType>id</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>oncreate</updatability>
+                        <inherited>true</inherited>
+                        <required>true</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyIdDefinition>
+                    <propertyStringDefinition>
+                        <id>cmis:versionSeriesCheckedOutBy</id>
+                        <localName>cmis:versionSeriesCheckedOutBy</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Version Series Checked Out By Property</displayName>
+                        <queryName>cmis:versionSeriesCheckedOutBy</queryName>
+                        <description>This is a CMIS Version Series Checked Out By Property property.</description>
+                        <propertyType>string</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyStringDefinition>
+                    <propertyIdDefinition>
+                        <id>cmis:versionSeriesCheckedOutId</id>
+                        <localName>cmis:versionSeriesCheckedOutId</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Version Series Checked Out Id Property</displayName>
+                        <queryName>cmis:versionSeriesCheckedOutId</queryName>
+                        <description>This is a CMIS Version Series Checked Out Id Property property.</description>
+                        <propertyType>id</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyIdDefinition>
+                    <propertyIdDefinition>
+                        <id>cmis:versionSeriesId</id>
+                        <localName>cmis:versionSeriesId</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Version Series Id Property</displayName>
+                        <queryName>cmis:versionSeriesId</queryName>
+                        <description>This is a CMIS Version Series Id Property property.</description>
+                        <propertyType>id</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyIdDefinition>
+                    <propertyStringDefinition>
+                        <id>StringPropLevel1</id>
+                        <localName>StringPropLevel1</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>String Property Level 1</displayName>
+                        <queryName>StringPropLevel1</queryName>
+                        <description>This is a String Property Level 1 property.</description>
+                        <propertyType>string</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readwrite</updatability>
+                        <inherited>false</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyStringDefinition>
+                    <propertyBooleanDefinition>
+                        <id>cmis:isLatestVersion</id>
+                        <localName>cmis:isLatestVersion</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Is Latest Version Property</displayName>
+                        <queryName>cmis:isLatestVersion</queryName>
+                        <description>This is a CMIS Is Latest Version Property property.</description>
+                        <propertyType>boolean</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyBooleanDefinition>
+                    <propertyStringDefinition>
+                        <id>cmis:versionLabel</id>
+                        <localName>cmis:versionLabel</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Version Label Property</displayName>
+                        <queryName>cmis:versionLabel</queryName>
+                        <description>This is a CMIS Version Label Property property.</description>
+                        <propertyType>string</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyStringDefinition>
+                    <propertyBooleanDefinition>
+                        <id>cmis:isVersionSeriesCheckedOut</id>
+                        <localName>cmis:isVersionSeriesCheckedOut</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Is Version Series Checked Out Property</displayName>
+                        <queryName>cmis:isVersionSeriesCheckedOut</queryName>
+                        <description>This is a CMIS Is Version Series Checked Out Property property.</description>
+                        <propertyType>boolean</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyBooleanDefinition>
+                    <propertyStringDefinition>
+                        <id>cmis:lastModifiedBy</id>
+                        <localName>cmis:lastModifiedBy</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Last Modified By Property</displayName>
+                        <queryName>cmis:lastModifiedBy</queryName>
+                        <description>This is a CMIS Last Modified By Property property.</description>
+                        <propertyType>string</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyStringDefinition>
+                    <propertyStringDefinition>
+                        <id>cmis:createdBy</id>
+                        <localName>cmis:createdBy</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Created By Property</displayName>
+                        <queryName>cmis:createdBy</queryName>
+                        <description>This is a CMIS Created By Property property.</description>
+                        <propertyType>string</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyStringDefinition>
+                    <propertyBooleanDefinition>
+                        <id>cmis:isLatestMajorVersion</id>
+                        <localName>cmis:isLatestMajorVersion</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Is Latest Major Version Property</displayName>
+                        <queryName>cmis:isLatestMajorVersion</queryName>
+                        <description>This is a CMIS Is Latest Major Version Property property.</description>
+                        <propertyType>boolean</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyBooleanDefinition>
+                    <propertyIdDefinition>
+                        <id>cmis:contentStreamId</id>
+                        <localName>cmis:contentStreamId</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Stream Id Property</displayName>
+                        <queryName>cmis:contentStreamId</queryName>
+                        <description>This is a CMIS Stream Id Property property.</description>
+                        <propertyType>id</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyIdDefinition>
+                    <propertyStringDefinition>
+                        <id>cmis:name</id>
+                        <localName>cmis:name</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Name Property</displayName>
+                        <queryName>cmis:name</queryName>
+                        <description>This is a CMIS Name Property property.</description>
+                        <propertyType>string</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readwrite</updatability>
+                        <inherited>true</inherited>
+                        <required>true</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyStringDefinition>
+                    <propertyStringDefinition>
+                        <id>cmis:contentStreamMimeType</id>
+                        <localName>cmis:contentStreamMimeType</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Content Stream Mime Type Property</displayName>
+                        <queryName>cmis:contentStreamMimeType</queryName>
+                        <description>This is a CMIS Content Stream Mime Type Property property.</description>
+                        <propertyType>string</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyStringDefinition>
+                    <propertyDateTimeDefinition>
+                        <id>cmis:creationDate</id>
+                        <localName>cmis:creationDate</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Creation Date Property</displayName>
+                        <queryName>cmis:creationDate</queryName>
+                        <description>This is a CMIS Creation Date Property property.</description>
+                        <propertyType>datetime</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyDateTimeDefinition>
+                    <propertyStringDefinition>
+                        <id>cmis:changeToken</id>
+                        <localName>cmis:changeToken</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Change Token Property</displayName>
+                        <queryName>cmis:changeToken</queryName>
+                        <description>This is a CMIS Change Token Property property.</description>
+                        <propertyType>string</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyStringDefinition>
+                    <propertyStringDefinition>
+                        <id>StringPropTopLevel</id>
+                        <localName>StringPropTopLevel</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>Sample String Property</displayName>
+                        <queryName>StringPropTopLevel</queryName>
+                        <description>This is a Sample String Property property.</description>
+                        <propertyType>string</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readwrite</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyStringDefinition>
+                    <propertyStringDefinition>
+                        <id>cmis:checkinComment</id>
+                        <localName>cmis:checkinComment</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Checkin Comment Property</displayName>
+                        <queryName>cmis:checkinComment</queryName>
+                        <description>This is a CMIS Checkin Comment Property property.</description>
+                        <propertyType>string</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyStringDefinition>
+                    <propertyIdDefinition>
+                        <id>cmis:objectId</id>
+                        <localName>cmis:objectId</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Object Id Property</displayName>
+                        <queryName>cmis:objectId</queryName>
+                        <description>This is a CMIS Object Id Property property.</description>
+                        <propertyType>id</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyIdDefinition>
+                    <propertyBooleanDefinition>
+                        <id>cmis:isMajorVersion</id>
+                        <localName>cmis:isMajorVersion</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Is Major Version Property</displayName>
+                        <queryName>cmis:isMajorVersion</queryName>
+                        <description>This is a CMIS Is Major Version Property property.</description>
+                        <propertyType>boolean</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyBooleanDefinition>
+                    <propertyBooleanDefinition>
+                        <id>cmis:isImmutable</id>
+                        <localName>cmis:isImmutable</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Is Immutable Property</displayName>
+                        <queryName>cmis:isImmutable</queryName>
+                        <description>This is a CMIS Is Immutable Property property.</description>
+                        <propertyType>boolean</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyBooleanDefinition>
+                    <propertyIdDefinition>
+                        <id>cmis:baseTypeId</id>
+                        <localName>cmis:baseTypeId</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Base Type Id Property</displayName>
+                        <queryName>cmis:baseTypeId</queryName>
+                        <description>This is a CMIS Base Type Id Property property.</description>
+                        <propertyType>id</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyIdDefinition>
+                    <propertyDateTimeDefinition>
+                        <id>cmis:lastModificationDate</id>
+                        <localName>cmis:lastModificationDate</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Last Modification Date Property</displayName>
+                        <queryName>cmis:lastModificationDate</queryName>
+                        <description>This is a CMIS Last Modification Date Property property.</description>
+                        <propertyType>datetime</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyDateTimeDefinition>
+                    <propertyStringDefinition>
+                        <id>cmis:contentStreamFileName</id>
+                        <localName>cmis:contentStreamFileName</localName>
+                        <localNamespace>local</localNamespace>
+                        <displayName>CMIS Content Stream File Name Property</displayName>
+                        <queryName>cmis:contentStreamFileName</queryName>
+                        <description>This is a CMIS Content Stream File Name Property property.</description>
+                        <propertyType>string</propertyType>
+                        <cardinality>single</cardinality>
+                        <updatability>readonly</updatability>
+                        <inherited>true</inherited>
+                        <required>false</required>
+                        <queryable>true</queryable>
+                        <orderable>true</orderable>
+                        <openChoice>false</openChoice>
+                    </propertyStringDefinition>
+                    <versionable>false</versionable>
+                    <contentStreamAllowed>allowed</contentStreamAllowed>
+                </ns2:types>
+                <ns2:hasMoreItems>true</ns2:hasMoreItems>
+                <ns2:numItems>1</ns2:numItems>
+            </ns2:types>
+        </ns2:getTypeChildrenResponse>
+    </S:Body>
+</S:Envelope>
+--uuid:62b37862-8a2a-4a0e-952f-c532227b52db--

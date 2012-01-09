@@ -1,0 +1,1069 @@
+HTTP/1.1 200
+Content-Type: multipart/related;start="<rootpart*e4353008-a034-4b0c-8e08-715935897579@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:e4353008-a034-4b0c-8e08-715935897579";start-info="text/xml"
+Server: Apache-Chemistry-OpenCMIS/?
+
+--uuid:e4353008-a034-4b0c-8e08-715935897579
+Content-Id: <rootpart*e4353008-a034-4b0c-8e08-715935897579@example.jaxws.sun.com>
+Content-Type: application/xop+xml;charset=utf-8;type="text/xml"
+Content-Transfer-Encoding: binary
+
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+    <S:Header>
+        <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
+            <Timestamp xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+                <Created>2012-01-09T20:04:29Z</Created>
+                <Expires>2012-01-10T20:04:29Z</Expires>
+            </Timestamp>
+        </Security>
+    </S:Header>
+    <S:Body>
+        <ns2:getDescendantsResponse xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:objects>
+                <ns2:objectInFolder>
+                    <ns2:object>
+                        <properties>
+                            <propertyInteger queryName="cmis:contentStreamLength" displayName="CMIS Content Stream Length Property" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
+                                <value>33723</value>
+                            </propertyInteger>
+                            <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                                <value>ComplexType</value>
+                            </propertyId>
+                            <propertyString queryName="cmis:versionSeriesCheckedOutBy" displayName="CMIS Version Series Checked Out By Property" localName="cmis:versionSeriesCheckedOutBy" propertyDefinitionId="cmis:versionSeriesCheckedOutBy"/>
+                            <propertyHtml queryName="HtmlProp" displayName="Sample Html Property" localName="HtmlProp" propertyDefinitionId="HtmlProp"/>
+                            <propertyId queryName="cmis:versionSeriesCheckedOutId" displayName="CMIS Version Series Checked Out Id Property" localName="cmis:versionSeriesCheckedOutId" propertyDefinitionId="cmis:versionSeriesCheckedOutId"/>
+                            <propertyId queryName="IdProp" displayName="Sample Id Property" localName="IdProp" propertyDefinitionId="IdProp"/>
+                            <propertyUri queryName="UriProp" displayName="Sample Uri Property" localName="UriProp" propertyDefinitionId="UriProp"/>
+                            <propertyDateTime queryName="DateTimePropMV" displayName="Sample DateTime multi-value Property" localName="DateTimePropMV" propertyDefinitionId="DateTimePropMV"/>
+                            <propertyId queryName="cmis:versionSeriesId" displayName="CMIS Version Series Id Property" localName="cmis:versionSeriesId" propertyDefinitionId="cmis:versionSeriesId"/>
+                            <propertyDecimal queryName="DecimalProp" displayName="Sample Decimal Property" localName="DecimalProp" propertyDefinitionId="DecimalProp"/>
+                            <propertyUri queryName="UriPropMV" displayName="Sample Uri multi-value Property" localName="UriPropMV" propertyDefinitionId="UriPropMV"/>
+                            <propertyBoolean queryName="cmis:isLatestVersion" displayName="CMIS Is Latest Version Property" localName="cmis:isLatestVersion" propertyDefinitionId="cmis:isLatestVersion">
+                                <value>true</value>
+                            </propertyBoolean>
+                            <propertyString queryName="cmis:versionLabel" displayName="CMIS Version Label Property" localName="cmis:versionLabel" propertyDefinitionId="cmis:versionLabel"/>
+                            <propertyBoolean queryName="BooleanProp" displayName="Sample Boolean Property" localName="BooleanProp" propertyDefinitionId="BooleanProp"/>
+                            <propertyBoolean queryName="cmis:isVersionSeriesCheckedOut" displayName="CMIS Is Version Series Checked Out Property" localName="cmis:isVersionSeriesCheckedOut" propertyDefinitionId="cmis:isVersionSeriesCheckedOut">
+                                <value>false</value>
+                            </propertyBoolean>
+                            <propertyString queryName="cmis:lastModifiedBy" displayName="CMIS Last Modified By Property" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                                <value>unknown</value>
+                            </propertyString>
+                            <propertyString queryName="cmis:createdBy" displayName="CMIS Created By Property" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                                <value>unknown</value>
+                            </propertyString>
+                            <propertyId queryName="IdPropMV" displayName="Sample Id Html multi-value Property" localName="IdPropMV" propertyDefinitionId="IdPropMV"/>
+                            <propertyString queryName="PickListProp" displayName="Sample Pick List Property" localName="PickListProp" propertyDefinitionId="PickListProp">
+                                <value>blue</value>
+                            </propertyString>
+                            <propertyHtml queryName="HtmlPropMV" displayName="Sample Html multi-value Property" localName="HtmlPropMV" propertyDefinitionId="HtmlPropMV"/>
+                            <propertyInteger queryName="IntProp" displayName="Sample Int Property" localName="IntProp" propertyDefinitionId="IntProp"/>
+                            <propertyBoolean queryName="cmis:isLatestMajorVersion" displayName="CMIS Is Latest Major Version Property" localName="cmis:isLatestMajorVersion" propertyDefinitionId="cmis:isLatestMajorVersion">
+                                <value>true</value>
+                            </propertyBoolean>
+                            <propertyString queryName="cmis:contentStreamId" displayName="CMIS Stream Id Property" localName="cmis:contentStreamId" propertyDefinitionId="cmis:contentStreamId"/>
+                            <propertyString queryName="cmis:name" displayName="CMIS Name Property" localName="cmis:name" propertyDefinitionId="cmis:name">
+                                <value>My_Document-1-0</value>
+                            </propertyString>
+                            <propertyString queryName="cmis:contentStreamMimeType" displayName="CMIS Content Stream Mime Type Property" localName="cmis:contentStreamMimeType" propertyDefinitionId="cmis:contentStreamMimeType">
+                                <value>text/plain</value>
+                            </propertyString>
+                            <propertyString queryName="StringProp" displayName="Sample String Property" localName="StringProp" propertyDefinitionId="StringProp">
+                                <value>My Doc StringProperty 6</value>
+                            </propertyString>
+                            <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                                <value>2012-01-09T20:03:24.874Z</value>
+                            </propertyDateTime>
+                            <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                                <value>1326139404874</value>
+                            </propertyString>
+                            <propertyDecimal queryName="DecimalPropMV" displayName="Sample Decimal multi-value Property" localName="DecimalPropMV" propertyDefinitionId="DecimalPropMV"/>
+                            <propertyDateTime queryName="DateTimeProp" displayName="Sample DateTime Property" localName="DateTimeProp" propertyDefinitionId="DateTimeProp"/>
+                            <propertyBoolean queryName="BooleanPropMV" displayName="Sample Boolean multi-value Property" localName="BooleanPropMV" propertyDefinitionId="BooleanPropMV"/>
+                            <propertyString queryName="cmis:checkinComment" displayName="CMIS Checkin Comment Property" localName="cmis:checkinComment" propertyDefinitionId="cmis:checkinComment"/>
+                            <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                                <value>114</value>
+                            </propertyId>
+                            <propertyBoolean queryName="cmis:isImmutable" displayName="CMIS Is Immutable Property" localName="cmis:isImmutable" propertyDefinitionId="cmis:isImmutable">
+                                <value>false</value>
+                            </propertyBoolean>
+                            <propertyBoolean queryName="cmis:isMajorVersion" displayName="CMIS Is Major Version Property" localName="cmis:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
+                                <value>true</value>
+                            </propertyBoolean>
+                            <propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                                <value>cmis:document</value>
+                            </propertyId>
+                            <propertyInteger queryName="IntPropMV" displayName="Sample Int multi-value Property" localName="IntPropMV" propertyDefinitionId="IntPropMV"/>
+                            <propertyString queryName="cmis:contentStreamFileName" displayName="CMIS Content Stream File Name Property" localName="cmis:contentStreamFileName" propertyDefinitionId="cmis:contentStreamFileName">
+                                <value>data.txt</value>
+                            </propertyString>
+                            <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                                <value>2012-01-09T20:03:24.874Z</value>
+                            </propertyDateTime>
+                        </properties>
+                    </ns2:object>
+                    <ns2:pathSegment>My_Document-1-0</ns2:pathSegment>
+                </ns2:objectInFolder>
+            </ns2:objects>
+            <ns2:objects>
+                <ns2:objectInFolder>
+                    <ns2:object>
+                        <properties>
+                            <propertyInteger queryName="cmis:contentStreamLength" displayName="CMIS Content Stream Length Property" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
+                                <value>33636</value>
+                            </propertyInteger>
+                            <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                                <value>ComplexType</value>
+                            </propertyId>
+                            <propertyString queryName="cmis:versionSeriesCheckedOutBy" displayName="CMIS Version Series Checked Out By Property" localName="cmis:versionSeriesCheckedOutBy" propertyDefinitionId="cmis:versionSeriesCheckedOutBy"/>
+                            <propertyHtml queryName="HtmlProp" displayName="Sample Html Property" localName="HtmlProp" propertyDefinitionId="HtmlProp"/>
+                            <propertyId queryName="cmis:versionSeriesCheckedOutId" displayName="CMIS Version Series Checked Out Id Property" localName="cmis:versionSeriesCheckedOutId" propertyDefinitionId="cmis:versionSeriesCheckedOutId"/>
+                            <propertyId queryName="IdProp" displayName="Sample Id Property" localName="IdProp" propertyDefinitionId="IdProp"/>
+                            <propertyUri queryName="UriProp" displayName="Sample Uri Property" localName="UriProp" propertyDefinitionId="UriProp"/>
+                            <propertyDateTime queryName="DateTimePropMV" displayName="Sample DateTime multi-value Property" localName="DateTimePropMV" propertyDefinitionId="DateTimePropMV"/>
+                            <propertyId queryName="cmis:versionSeriesId" displayName="CMIS Version Series Id Property" localName="cmis:versionSeriesId" propertyDefinitionId="cmis:versionSeriesId"/>
+                            <propertyDecimal queryName="DecimalProp" displayName="Sample Decimal Property" localName="DecimalProp" propertyDefinitionId="DecimalProp"/>
+                            <propertyUri queryName="UriPropMV" displayName="Sample Uri multi-value Property" localName="UriPropMV" propertyDefinitionId="UriPropMV"/>
+                            <propertyBoolean queryName="cmis:isLatestVersion" displayName="CMIS Is Latest Version Property" localName="cmis:isLatestVersion" propertyDefinitionId="cmis:isLatestVersion">
+                                <value>true</value>
+                            </propertyBoolean>
+                            <propertyString queryName="cmis:versionLabel" displayName="CMIS Version Label Property" localName="cmis:versionLabel" propertyDefinitionId="cmis:versionLabel"/>
+                            <propertyBoolean queryName="BooleanProp" displayName="Sample Boolean Property" localName="BooleanProp" propertyDefinitionId="BooleanProp"/>
+                            <propertyBoolean queryName="cmis:isVersionSeriesCheckedOut" displayName="CMIS Is Version Series Checked Out Property" localName="cmis:isVersionSeriesCheckedOut" propertyDefinitionId="cmis:isVersionSeriesCheckedOut">
+                                <value>false</value>
+                            </propertyBoolean>
+                            <propertyString queryName="cmis:lastModifiedBy" displayName="CMIS Last Modified By Property" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                                <value>unknown</value>
+                            </propertyString>
+                            <propertyString queryName="cmis:createdBy" displayName="CMIS Created By Property" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                                <value>unknown</value>
+                            </propertyString>
+                            <propertyId queryName="IdPropMV" displayName="Sample Id Html multi-value Property" localName="IdPropMV" propertyDefinitionId="IdPropMV"/>
+                            <propertyString queryName="PickListProp" displayName="Sample Pick List Property" localName="PickListProp" propertyDefinitionId="PickListProp">
+                                <value>blue</value>
+                            </propertyString>
+                            <propertyHtml queryName="HtmlPropMV" displayName="Sample Html multi-value Property" localName="HtmlPropMV" propertyDefinitionId="HtmlPropMV"/>
+                            <propertyInteger queryName="IntProp" displayName="Sample Int Property" localName="IntProp" propertyDefinitionId="IntProp"/>
+                            <propertyBoolean queryName="cmis:isLatestMajorVersion" displayName="CMIS Is Latest Major Version Property" localName="cmis:isLatestMajorVersion" propertyDefinitionId="cmis:isLatestMajorVersion">
+                                <value>true</value>
+                            </propertyBoolean>
+                            <propertyString queryName="cmis:contentStreamId" displayName="CMIS Stream Id Property" localName="cmis:contentStreamId" propertyDefinitionId="cmis:contentStreamId"/>
+                            <propertyString queryName="cmis:name" displayName="CMIS Name Property" localName="cmis:name" propertyDefinitionId="cmis:name">
+                                <value>My_Document-1-1</value>
+                            </propertyString>
+                            <propertyString queryName="cmis:contentStreamMimeType" displayName="CMIS Content Stream Mime Type Property" localName="cmis:contentStreamMimeType" propertyDefinitionId="cmis:contentStreamMimeType">
+                                <value>text/plain</value>
+                            </propertyString>
+                            <propertyString queryName="StringProp" displayName="Sample String Property" localName="StringProp" propertyDefinitionId="StringProp">
+                                <value>My Doc StringProperty 7</value>
+                            </propertyString>
+                            <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                                <value>2012-01-09T20:03:24.932Z</value>
+                            </propertyDateTime>
+                            <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                                <value>1326139404932</value>
+                            </propertyString>
+                            <propertyDecimal queryName="DecimalPropMV" displayName="Sample Decimal multi-value Property" localName="DecimalPropMV" propertyDefinitionId="DecimalPropMV"/>
+                            <propertyDateTime queryName="DateTimeProp" displayName="Sample DateTime Property" localName="DateTimeProp" propertyDefinitionId="DateTimeProp"/>
+                            <propertyBoolean queryName="BooleanPropMV" displayName="Sample Boolean multi-value Property" localName="BooleanPropMV" propertyDefinitionId="BooleanPropMV"/>
+                            <propertyString queryName="cmis:checkinComment" displayName="CMIS Checkin Comment Property" localName="cmis:checkinComment" propertyDefinitionId="cmis:checkinComment"/>
+                            <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                                <value>115</value>
+                            </propertyId>
+                            <propertyBoolean queryName="cmis:isImmutable" displayName="CMIS Is Immutable Property" localName="cmis:isImmutable" propertyDefinitionId="cmis:isImmutable">
+                                <value>false</value>
+                            </propertyBoolean>
+                            <propertyBoolean queryName="cmis:isMajorVersion" displayName="CMIS Is Major Version Property" localName="cmis:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
+                                <value>true</value>
+                            </propertyBoolean>
+                            <propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                                <value>cmis:document</value>
+                            </propertyId>
+                            <propertyInteger queryName="IntPropMV" displayName="Sample Int multi-value Property" localName="IntPropMV" propertyDefinitionId="IntPropMV"/>
+                            <propertyString queryName="cmis:contentStreamFileName" displayName="CMIS Content Stream File Name Property" localName="cmis:contentStreamFileName" propertyDefinitionId="cmis:contentStreamFileName">
+                                <value>data.txt</value>
+                            </propertyString>
+                            <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                                <value>2012-01-09T20:03:24.932Z</value>
+                            </propertyDateTime>
+                        </properties>
+                    </ns2:object>
+                    <ns2:pathSegment>My_Document-1-1</ns2:pathSegment>
+                </ns2:objectInFolder>
+            </ns2:objects>
+            <ns2:objects>
+                <ns2:objectInFolder>
+                    <ns2:object>
+                        <properties>
+                            <propertyInteger queryName="cmis:contentStreamLength" displayName="CMIS Content Stream Length Property" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
+                                <value>33800</value>
+                            </propertyInteger>
+                            <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                                <value>ComplexType</value>
+                            </propertyId>
+                            <propertyString queryName="cmis:versionSeriesCheckedOutBy" displayName="CMIS Version Series Checked Out By Property" localName="cmis:versionSeriesCheckedOutBy" propertyDefinitionId="cmis:versionSeriesCheckedOutBy"/>
+                            <propertyHtml queryName="HtmlProp" displayName="Sample Html Property" localName="HtmlProp" propertyDefinitionId="HtmlProp"/>
+                            <propertyId queryName="cmis:versionSeriesCheckedOutId" displayName="CMIS Version Series Checked Out Id Property" localName="cmis:versionSeriesCheckedOutId" propertyDefinitionId="cmis:versionSeriesCheckedOutId"/>
+                            <propertyId queryName="IdProp" displayName="Sample Id Property" localName="IdProp" propertyDefinitionId="IdProp"/>
+                            <propertyUri queryName="UriProp" displayName="Sample Uri Property" localName="UriProp" propertyDefinitionId="UriProp"/>
+                            <propertyDateTime queryName="DateTimePropMV" displayName="Sample DateTime multi-value Property" localName="DateTimePropMV" propertyDefinitionId="DateTimePropMV"/>
+                            <propertyId queryName="cmis:versionSeriesId" displayName="CMIS Version Series Id Property" localName="cmis:versionSeriesId" propertyDefinitionId="cmis:versionSeriesId"/>
+                            <propertyDecimal queryName="DecimalProp" displayName="Sample Decimal Property" localName="DecimalProp" propertyDefinitionId="DecimalProp"/>
+                            <propertyUri queryName="UriPropMV" displayName="Sample Uri multi-value Property" localName="UriPropMV" propertyDefinitionId="UriPropMV"/>
+                            <propertyBoolean queryName="cmis:isLatestVersion" displayName="CMIS Is Latest Version Property" localName="cmis:isLatestVersion" propertyDefinitionId="cmis:isLatestVersion">
+                                <value>true</value>
+                            </propertyBoolean>
+                            <propertyString queryName="cmis:versionLabel" displayName="CMIS Version Label Property" localName="cmis:versionLabel" propertyDefinitionId="cmis:versionLabel"/>
+                            <propertyBoolean queryName="BooleanProp" displayName="Sample Boolean Property" localName="BooleanProp" propertyDefinitionId="BooleanProp"/>
+                            <propertyBoolean queryName="cmis:isVersionSeriesCheckedOut" displayName="CMIS Is Version Series Checked Out Property" localName="cmis:isVersionSeriesCheckedOut" propertyDefinitionId="cmis:isVersionSeriesCheckedOut">
+                                <value>false</value>
+                            </propertyBoolean>
+                            <propertyString queryName="cmis:lastModifiedBy" displayName="CMIS Last Modified By Property" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                                <value>unknown</value>
+                            </propertyString>
+                            <propertyString queryName="cmis:createdBy" displayName="CMIS Created By Property" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                                <value>unknown</value>
+                            </propertyString>
+                            <propertyId queryName="IdPropMV" displayName="Sample Id Html multi-value Property" localName="IdPropMV" propertyDefinitionId="IdPropMV"/>
+                            <propertyString queryName="PickListProp" displayName="Sample Pick List Property" localName="PickListProp" propertyDefinitionId="PickListProp">
+                                <value>blue</value>
+                            </propertyString>
+                            <propertyHtml queryName="HtmlPropMV" displayName="Sample Html multi-value Property" localName="HtmlPropMV" propertyDefinitionId="HtmlPropMV"/>
+                            <propertyInteger queryName="IntProp" displayName="Sample Int Property" localName="IntProp" propertyDefinitionId="IntProp"/>
+                            <propertyBoolean queryName="cmis:isLatestMajorVersion" displayName="CMIS Is Latest Major Version Property" localName="cmis:isLatestMajorVersion" propertyDefinitionId="cmis:isLatestMajorVersion">
+                                <value>true</value>
+                            </propertyBoolean>
+                            <propertyString queryName="cmis:contentStreamId" displayName="CMIS Stream Id Property" localName="cmis:contentStreamId" propertyDefinitionId="cmis:contentStreamId"/>
+                            <propertyString queryName="cmis:name" displayName="CMIS Name Property" localName="cmis:name" propertyDefinitionId="cmis:name">
+                                <value>My_Document-1-2</value>
+                            </propertyString>
+                            <propertyString queryName="cmis:contentStreamMimeType" displayName="CMIS Content Stream Mime Type Property" localName="cmis:contentStreamMimeType" propertyDefinitionId="cmis:contentStreamMimeType">
+                                <value>text/plain</value>
+                            </propertyString>
+                            <propertyString queryName="StringProp" displayName="Sample String Property" localName="StringProp" propertyDefinitionId="StringProp">
+                                <value>My Doc StringProperty 8</value>
+                            </propertyString>
+                            <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                                <value>2012-01-09T20:03:24.990Z</value>
+                            </propertyDateTime>
+                            <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                                <value>1326139404990</value>
+                            </propertyString>
+                            <propertyDecimal queryName="DecimalPropMV" displayName="Sample Decimal multi-value Property" localName="DecimalPropMV" propertyDefinitionId="DecimalPropMV"/>
+                            <propertyDateTime queryName="DateTimeProp" displayName="Sample DateTime Property" localName="DateTimeProp" propertyDefinitionId="DateTimeProp"/>
+                            <propertyBoolean queryName="BooleanPropMV" displayName="Sample Boolean multi-value Property" localName="BooleanPropMV" propertyDefinitionId="BooleanPropMV"/>
+                            <propertyString queryName="cmis:checkinComment" displayName="CMIS Checkin Comment Property" localName="cmis:checkinComment" propertyDefinitionId="cmis:checkinComment"/>
+                            <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                                <value>116</value>
+                            </propertyId>
+                            <propertyBoolean queryName="cmis:isImmutable" displayName="CMIS Is Immutable Property" localName="cmis:isImmutable" propertyDefinitionId="cmis:isImmutable">
+                                <value>false</value>
+                            </propertyBoolean>
+                            <propertyBoolean queryName="cmis:isMajorVersion" displayName="CMIS Is Major Version Property" localName="cmis:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
+                                <value>true</value>
+                            </propertyBoolean>
+                            <propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                                <value>cmis:document</value>
+                            </propertyId>
+                            <propertyInteger queryName="IntPropMV" displayName="Sample Int multi-value Property" localName="IntPropMV" propertyDefinitionId="IntPropMV"/>
+                            <propertyString queryName="cmis:contentStreamFileName" displayName="CMIS Content Stream File Name Property" localName="cmis:contentStreamFileName" propertyDefinitionId="cmis:contentStreamFileName">
+                                <value>data.txt</value>
+                            </propertyString>
+                            <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                                <value>2012-01-09T20:03:24.990Z</value>
+                            </propertyDateTime>
+                        </properties>
+                    </ns2:object>
+                    <ns2:pathSegment>My_Document-1-2</ns2:pathSegment>
+                </ns2:objectInFolder>
+            </ns2:objects>
+            <ns2:objects>
+                <ns2:objectInFolder>
+                    <ns2:object>
+                        <properties>
+                            <propertyId queryName="cmis:allowedChildObjectTypeIds" displayName="CMIS Allowed Childe Object Type Ids Property" localName="cmis:allowedChildObjectTypeIds" propertyDefinitionId="cmis:allowedChildObjectTypeIds">
+                                <value>*</value>
+                            </propertyId>
+                            <propertyString queryName="cmis:path" displayName="CMIS Path Property" localName="cmis:path" propertyDefinitionId="cmis:path">
+                                <value>/My_Folder-0-0/My_Folder-1-0</value>
+                            </propertyString>
+                            <propertyString queryName="cmis:lastModifiedBy" displayName="CMIS Last Modified By Property" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                                <value>unknown</value>
+                            </propertyString>
+                            <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                                <value>cmis:folder</value>
+                            </propertyId>
+                            <propertyString queryName="cmis:createdBy" displayName="CMIS Created By Property" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                                <value>unknown</value>
+                            </propertyString>
+                            <propertyString queryName="cmis:name" displayName="CMIS Name Property" localName="cmis:name" propertyDefinitionId="cmis:name">
+                                <value>My_Folder-1-0</value>
+                            </propertyString>
+                            <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                                <value>102</value>
+                            </propertyId>
+                            <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                                <value>2012-01-09T20:03:24.170Z</value>
+                            </propertyDateTime>
+                            <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                                <value>1326139404170</value>
+                            </propertyString>
+                            <propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                                <value>cmis:folder</value>
+                            </propertyId>
+                            <propertyId queryName="cmis:parentId" displayName="CMIS Parent Id Property" localName="cmis:parentId" propertyDefinitionId="cmis:parentId">
+                                <value>101</value>
+                            </propertyId>
+                            <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                                <value>2012-01-09T20:03:24.170Z</value>
+                            </propertyDateTime>
+                        </properties>
+                    </ns2:object>
+                    <ns2:pathSegment>My_Folder-1-0</ns2:pathSegment>
+                </ns2:objectInFolder>
+                <ns2:children>
+                    <ns2:objectInFolder>
+                        <ns2:object>
+                            <properties>
+                                <propertyInteger queryName="cmis:contentStreamLength" displayName="CMIS Content Stream Length Property" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
+                                    <value>34449</value>
+                                </propertyInteger>
+                                <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                                    <value>ComplexType</value>
+                                </propertyId>
+                                <propertyString queryName="cmis:versionSeriesCheckedOutBy" displayName="CMIS Version Series Checked Out By Property" localName="cmis:versionSeriesCheckedOutBy" propertyDefinitionId="cmis:versionSeriesCheckedOutBy"/>
+                                <propertyHtml queryName="HtmlProp" displayName="Sample Html Property" localName="HtmlProp" propertyDefinitionId="HtmlProp"/>
+                                <propertyId queryName="cmis:versionSeriesCheckedOutId" displayName="CMIS Version Series Checked Out Id Property" localName="cmis:versionSeriesCheckedOutId" propertyDefinitionId="cmis:versionSeriesCheckedOutId"/>
+                                <propertyId queryName="IdProp" displayName="Sample Id Property" localName="IdProp" propertyDefinitionId="IdProp"/>
+                                <propertyUri queryName="UriProp" displayName="Sample Uri Property" localName="UriProp" propertyDefinitionId="UriProp"/>
+                                <propertyDateTime queryName="DateTimePropMV" displayName="Sample DateTime multi-value Property" localName="DateTimePropMV" propertyDefinitionId="DateTimePropMV"/>
+                                <propertyId queryName="cmis:versionSeriesId" displayName="CMIS Version Series Id Property" localName="cmis:versionSeriesId" propertyDefinitionId="cmis:versionSeriesId"/>
+                                <propertyDecimal queryName="DecimalProp" displayName="Sample Decimal Property" localName="DecimalProp" propertyDefinitionId="DecimalProp"/>
+                                <propertyUri queryName="UriPropMV" displayName="Sample Uri multi-value Property" localName="UriPropMV" propertyDefinitionId="UriPropMV"/>
+                                <propertyBoolean queryName="cmis:isLatestVersion" displayName="CMIS Is Latest Version Property" localName="cmis:isLatestVersion" propertyDefinitionId="cmis:isLatestVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:versionLabel" displayName="CMIS Version Label Property" localName="cmis:versionLabel" propertyDefinitionId="cmis:versionLabel"/>
+                                <propertyBoolean queryName="BooleanProp" displayName="Sample Boolean Property" localName="BooleanProp" propertyDefinitionId="BooleanProp"/>
+                                <propertyBoolean queryName="cmis:isVersionSeriesCheckedOut" displayName="CMIS Is Version Series Checked Out Property" localName="cmis:isVersionSeriesCheckedOut" propertyDefinitionId="cmis:isVersionSeriesCheckedOut">
+                                    <value>false</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:lastModifiedBy" displayName="CMIS Last Modified By Property" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:createdBy" displayName="CMIS Created By Property" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyId queryName="IdPropMV" displayName="Sample Id Html multi-value Property" localName="IdPropMV" propertyDefinitionId="IdPropMV"/>
+                                <propertyString queryName="PickListProp" displayName="Sample Pick List Property" localName="PickListProp" propertyDefinitionId="PickListProp">
+                                    <value>blue</value>
+                                </propertyString>
+                                <propertyHtml queryName="HtmlPropMV" displayName="Sample Html multi-value Property" localName="HtmlPropMV" propertyDefinitionId="HtmlPropMV"/>
+                                <propertyInteger queryName="IntProp" displayName="Sample Int Property" localName="IntProp" propertyDefinitionId="IntProp"/>
+                                <propertyBoolean queryName="cmis:isLatestMajorVersion" displayName="CMIS Is Latest Major Version Property" localName="cmis:isLatestMajorVersion" propertyDefinitionId="cmis:isLatestMajorVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:contentStreamId" displayName="CMIS Stream Id Property" localName="cmis:contentStreamId" propertyDefinitionId="cmis:contentStreamId"/>
+                                <propertyString queryName="cmis:name" displayName="CMIS Name Property" localName="cmis:name" propertyDefinitionId="cmis:name">
+                                    <value>My_Document-2-0</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:contentStreamMimeType" displayName="CMIS Content Stream Mime Type Property" localName="cmis:contentStreamMimeType" propertyDefinitionId="cmis:contentStreamMimeType">
+                                    <value>text/plain</value>
+                                </propertyString>
+                                <propertyString queryName="StringProp" displayName="Sample String Property" localName="StringProp" propertyDefinitionId="StringProp">
+                                    <value>My Doc StringProperty 0</value>
+                                </propertyString>
+                                <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                                    <value>2012-01-09T20:03:24.439Z</value>
+                                </propertyDateTime>
+                                <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                                    <value>1326139404439</value>
+                                </propertyString>
+                                <propertyDecimal queryName="DecimalPropMV" displayName="Sample Decimal multi-value Property" localName="DecimalPropMV" propertyDefinitionId="DecimalPropMV"/>
+                                <propertyDateTime queryName="DateTimeProp" displayName="Sample DateTime Property" localName="DateTimeProp" propertyDefinitionId="DateTimeProp"/>
+                                <propertyBoolean queryName="BooleanPropMV" displayName="Sample Boolean multi-value Property" localName="BooleanPropMV" propertyDefinitionId="BooleanPropMV"/>
+                                <propertyString queryName="cmis:checkinComment" displayName="CMIS Checkin Comment Property" localName="cmis:checkinComment" propertyDefinitionId="cmis:checkinComment"/>
+                                <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                                    <value>105</value>
+                                </propertyId>
+                                <propertyBoolean queryName="cmis:isImmutable" displayName="CMIS Is Immutable Property" localName="cmis:isImmutable" propertyDefinitionId="cmis:isImmutable">
+                                    <value>false</value>
+                                </propertyBoolean>
+                                <propertyBoolean queryName="cmis:isMajorVersion" displayName="CMIS Is Major Version Property" localName="cmis:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                                    <value>cmis:document</value>
+                                </propertyId>
+                                <propertyInteger queryName="IntPropMV" displayName="Sample Int multi-value Property" localName="IntPropMV" propertyDefinitionId="IntPropMV"/>
+                                <propertyString queryName="cmis:contentStreamFileName" displayName="CMIS Content Stream File Name Property" localName="cmis:contentStreamFileName" propertyDefinitionId="cmis:contentStreamFileName">
+                                    <value>data.txt</value>
+                                </propertyString>
+                                <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                                    <value>2012-01-09T20:03:24.439Z</value>
+                                </propertyDateTime>
+                            </properties>
+                        </ns2:object>
+                        <ns2:pathSegment>My_Document-2-0</ns2:pathSegment>
+                    </ns2:objectInFolder>
+                </ns2:children>
+                <ns2:children>
+                    <ns2:objectInFolder>
+                        <ns2:object>
+                            <properties>
+                                <propertyInteger queryName="cmis:contentStreamLength" displayName="CMIS Content Stream Length Property" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
+                                    <value>33644</value>
+                                </propertyInteger>
+                                <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                                    <value>ComplexType</value>
+                                </propertyId>
+                                <propertyString queryName="cmis:versionSeriesCheckedOutBy" displayName="CMIS Version Series Checked Out By Property" localName="cmis:versionSeriesCheckedOutBy" propertyDefinitionId="cmis:versionSeriesCheckedOutBy"/>
+                                <propertyHtml queryName="HtmlProp" displayName="Sample Html Property" localName="HtmlProp" propertyDefinitionId="HtmlProp"/>
+                                <propertyId queryName="cmis:versionSeriesCheckedOutId" displayName="CMIS Version Series Checked Out Id Property" localName="cmis:versionSeriesCheckedOutId" propertyDefinitionId="cmis:versionSeriesCheckedOutId"/>
+                                <propertyId queryName="IdProp" displayName="Sample Id Property" localName="IdProp" propertyDefinitionId="IdProp"/>
+                                <propertyUri queryName="UriProp" displayName="Sample Uri Property" localName="UriProp" propertyDefinitionId="UriProp"/>
+                                <propertyDateTime queryName="DateTimePropMV" displayName="Sample DateTime multi-value Property" localName="DateTimePropMV" propertyDefinitionId="DateTimePropMV"/>
+                                <propertyId queryName="cmis:versionSeriesId" displayName="CMIS Version Series Id Property" localName="cmis:versionSeriesId" propertyDefinitionId="cmis:versionSeriesId"/>
+                                <propertyDecimal queryName="DecimalProp" displayName="Sample Decimal Property" localName="DecimalProp" propertyDefinitionId="DecimalProp"/>
+                                <propertyUri queryName="UriPropMV" displayName="Sample Uri multi-value Property" localName="UriPropMV" propertyDefinitionId="UriPropMV"/>
+                                <propertyBoolean queryName="cmis:isLatestVersion" displayName="CMIS Is Latest Version Property" localName="cmis:isLatestVersion" propertyDefinitionId="cmis:isLatestVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:versionLabel" displayName="CMIS Version Label Property" localName="cmis:versionLabel" propertyDefinitionId="cmis:versionLabel"/>
+                                <propertyBoolean queryName="BooleanProp" displayName="Sample Boolean Property" localName="BooleanProp" propertyDefinitionId="BooleanProp"/>
+                                <propertyBoolean queryName="cmis:isVersionSeriesCheckedOut" displayName="CMIS Is Version Series Checked Out Property" localName="cmis:isVersionSeriesCheckedOut" propertyDefinitionId="cmis:isVersionSeriesCheckedOut">
+                                    <value>false</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:lastModifiedBy" displayName="CMIS Last Modified By Property" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:createdBy" displayName="CMIS Created By Property" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyId queryName="IdPropMV" displayName="Sample Id Html multi-value Property" localName="IdPropMV" propertyDefinitionId="IdPropMV"/>
+                                <propertyString queryName="PickListProp" displayName="Sample Pick List Property" localName="PickListProp" propertyDefinitionId="PickListProp">
+                                    <value>blue</value>
+                                </propertyString>
+                                <propertyHtml queryName="HtmlPropMV" displayName="Sample Html multi-value Property" localName="HtmlPropMV" propertyDefinitionId="HtmlPropMV"/>
+                                <propertyInteger queryName="IntProp" displayName="Sample Int Property" localName="IntProp" propertyDefinitionId="IntProp"/>
+                                <propertyBoolean queryName="cmis:isLatestMajorVersion" displayName="CMIS Is Latest Major Version Property" localName="cmis:isLatestMajorVersion" propertyDefinitionId="cmis:isLatestMajorVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:contentStreamId" displayName="CMIS Stream Id Property" localName="cmis:contentStreamId" propertyDefinitionId="cmis:contentStreamId"/>
+                                <propertyString queryName="cmis:name" displayName="CMIS Name Property" localName="cmis:name" propertyDefinitionId="cmis:name">
+                                    <value>My_Document-2-1</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:contentStreamMimeType" displayName="CMIS Content Stream Mime Type Property" localName="cmis:contentStreamMimeType" propertyDefinitionId="cmis:contentStreamMimeType">
+                                    <value>text/plain</value>
+                                </propertyString>
+                                <propertyString queryName="StringProp" displayName="Sample String Property" localName="StringProp" propertyDefinitionId="StringProp">
+                                    <value>My Doc StringProperty 1</value>
+                                </propertyString>
+                                <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                                    <value>2012-01-09T20:03:24.558Z</value>
+                                </propertyDateTime>
+                                <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                                    <value>1326139404558</value>
+                                </propertyString>
+                                <propertyDecimal queryName="DecimalPropMV" displayName="Sample Decimal multi-value Property" localName="DecimalPropMV" propertyDefinitionId="DecimalPropMV"/>
+                                <propertyDateTime queryName="DateTimeProp" displayName="Sample DateTime Property" localName="DateTimeProp" propertyDefinitionId="DateTimeProp"/>
+                                <propertyBoolean queryName="BooleanPropMV" displayName="Sample Boolean multi-value Property" localName="BooleanPropMV" propertyDefinitionId="BooleanPropMV"/>
+                                <propertyString queryName="cmis:checkinComment" displayName="CMIS Checkin Comment Property" localName="cmis:checkinComment" propertyDefinitionId="cmis:checkinComment"/>
+                                <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                                    <value>106</value>
+                                </propertyId>
+                                <propertyBoolean queryName="cmis:isImmutable" displayName="CMIS Is Immutable Property" localName="cmis:isImmutable" propertyDefinitionId="cmis:isImmutable">
+                                    <value>false</value>
+                                </propertyBoolean>
+                                <propertyBoolean queryName="cmis:isMajorVersion" displayName="CMIS Is Major Version Property" localName="cmis:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                                    <value>cmis:document</value>
+                                </propertyId>
+                                <propertyInteger queryName="IntPropMV" displayName="Sample Int multi-value Property" localName="IntPropMV" propertyDefinitionId="IntPropMV"/>
+                                <propertyString queryName="cmis:contentStreamFileName" displayName="CMIS Content Stream File Name Property" localName="cmis:contentStreamFileName" propertyDefinitionId="cmis:contentStreamFileName">
+                                    <value>data.txt</value>
+                                </propertyString>
+                                <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                                    <value>2012-01-09T20:03:24.558Z</value>
+                                </propertyDateTime>
+                            </properties>
+                        </ns2:object>
+                        <ns2:pathSegment>My_Document-2-1</ns2:pathSegment>
+                    </ns2:objectInFolder>
+                </ns2:children>
+                <ns2:children>
+                    <ns2:objectInFolder>
+                        <ns2:object>
+                            <properties>
+                                <propertyInteger queryName="cmis:contentStreamLength" displayName="CMIS Content Stream Length Property" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
+                                    <value>34037</value>
+                                </propertyInteger>
+                                <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                                    <value>ComplexType</value>
+                                </propertyId>
+                                <propertyString queryName="cmis:versionSeriesCheckedOutBy" displayName="CMIS Version Series Checked Out By Property" localName="cmis:versionSeriesCheckedOutBy" propertyDefinitionId="cmis:versionSeriesCheckedOutBy"/>
+                                <propertyHtml queryName="HtmlProp" displayName="Sample Html Property" localName="HtmlProp" propertyDefinitionId="HtmlProp"/>
+                                <propertyId queryName="cmis:versionSeriesCheckedOutId" displayName="CMIS Version Series Checked Out Id Property" localName="cmis:versionSeriesCheckedOutId" propertyDefinitionId="cmis:versionSeriesCheckedOutId"/>
+                                <propertyId queryName="IdProp" displayName="Sample Id Property" localName="IdProp" propertyDefinitionId="IdProp"/>
+                                <propertyUri queryName="UriProp" displayName="Sample Uri Property" localName="UriProp" propertyDefinitionId="UriProp"/>
+                                <propertyDateTime queryName="DateTimePropMV" displayName="Sample DateTime multi-value Property" localName="DateTimePropMV" propertyDefinitionId="DateTimePropMV"/>
+                                <propertyId queryName="cmis:versionSeriesId" displayName="CMIS Version Series Id Property" localName="cmis:versionSeriesId" propertyDefinitionId="cmis:versionSeriesId"/>
+                                <propertyDecimal queryName="DecimalProp" displayName="Sample Decimal Property" localName="DecimalProp" propertyDefinitionId="DecimalProp"/>
+                                <propertyUri queryName="UriPropMV" displayName="Sample Uri multi-value Property" localName="UriPropMV" propertyDefinitionId="UriPropMV"/>
+                                <propertyBoolean queryName="cmis:isLatestVersion" displayName="CMIS Is Latest Version Property" localName="cmis:isLatestVersion" propertyDefinitionId="cmis:isLatestVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:versionLabel" displayName="CMIS Version Label Property" localName="cmis:versionLabel" propertyDefinitionId="cmis:versionLabel"/>
+                                <propertyBoolean queryName="BooleanProp" displayName="Sample Boolean Property" localName="BooleanProp" propertyDefinitionId="BooleanProp"/>
+                                <propertyBoolean queryName="cmis:isVersionSeriesCheckedOut" displayName="CMIS Is Version Series Checked Out Property" localName="cmis:isVersionSeriesCheckedOut" propertyDefinitionId="cmis:isVersionSeriesCheckedOut">
+                                    <value>false</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:lastModifiedBy" displayName="CMIS Last Modified By Property" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:createdBy" displayName="CMIS Created By Property" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyId queryName="IdPropMV" displayName="Sample Id Html multi-value Property" localName="IdPropMV" propertyDefinitionId="IdPropMV"/>
+                                <propertyString queryName="PickListProp" displayName="Sample Pick List Property" localName="PickListProp" propertyDefinitionId="PickListProp">
+                                    <value>blue</value>
+                                </propertyString>
+                                <propertyHtml queryName="HtmlPropMV" displayName="Sample Html multi-value Property" localName="HtmlPropMV" propertyDefinitionId="HtmlPropMV"/>
+                                <propertyInteger queryName="IntProp" displayName="Sample Int Property" localName="IntProp" propertyDefinitionId="IntProp"/>
+                                <propertyBoolean queryName="cmis:isLatestMajorVersion" displayName="CMIS Is Latest Major Version Property" localName="cmis:isLatestMajorVersion" propertyDefinitionId="cmis:isLatestMajorVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:contentStreamId" displayName="CMIS Stream Id Property" localName="cmis:contentStreamId" propertyDefinitionId="cmis:contentStreamId"/>
+                                <propertyString queryName="cmis:name" displayName="CMIS Name Property" localName="cmis:name" propertyDefinitionId="cmis:name">
+                                    <value>My_Document-2-2</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:contentStreamMimeType" displayName="CMIS Content Stream Mime Type Property" localName="cmis:contentStreamMimeType" propertyDefinitionId="cmis:contentStreamMimeType">
+                                    <value>text/plain</value>
+                                </propertyString>
+                                <propertyString queryName="StringProp" displayName="Sample String Property" localName="StringProp" propertyDefinitionId="StringProp">
+                                    <value>My Doc StringProperty 2</value>
+                                </propertyString>
+                                <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                                    <value>2012-01-09T20:03:24.620Z</value>
+                                </propertyDateTime>
+                                <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                                    <value>1326139404620</value>
+                                </propertyString>
+                                <propertyDecimal queryName="DecimalPropMV" displayName="Sample Decimal multi-value Property" localName="DecimalPropMV" propertyDefinitionId="DecimalPropMV"/>
+                                <propertyDateTime queryName="DateTimeProp" displayName="Sample DateTime Property" localName="DateTimeProp" propertyDefinitionId="DateTimeProp"/>
+                                <propertyBoolean queryName="BooleanPropMV" displayName="Sample Boolean multi-value Property" localName="BooleanPropMV" propertyDefinitionId="BooleanPropMV"/>
+                                <propertyString queryName="cmis:checkinComment" displayName="CMIS Checkin Comment Property" localName="cmis:checkinComment" propertyDefinitionId="cmis:checkinComment"/>
+                                <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                                    <value>107</value>
+                                </propertyId>
+                                <propertyBoolean queryName="cmis:isImmutable" displayName="CMIS Is Immutable Property" localName="cmis:isImmutable" propertyDefinitionId="cmis:isImmutable">
+                                    <value>false</value>
+                                </propertyBoolean>
+                                <propertyBoolean queryName="cmis:isMajorVersion" displayName="CMIS Is Major Version Property" localName="cmis:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                                    <value>cmis:document</value>
+                                </propertyId>
+                                <propertyInteger queryName="IntPropMV" displayName="Sample Int multi-value Property" localName="IntPropMV" propertyDefinitionId="IntPropMV"/>
+                                <propertyString queryName="cmis:contentStreamFileName" displayName="CMIS Content Stream File Name Property" localName="cmis:contentStreamFileName" propertyDefinitionId="cmis:contentStreamFileName">
+                                    <value>data.txt</value>
+                                </propertyString>
+                                <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                                    <value>2012-01-09T20:03:24.620Z</value>
+                                </propertyDateTime>
+                            </properties>
+                        </ns2:object>
+                        <ns2:pathSegment>My_Document-2-2</ns2:pathSegment>
+                    </ns2:objectInFolder>
+                </ns2:children>
+                <ns2:children>
+                    <ns2:objectInFolder>
+                        <ns2:object>
+                            <properties>
+                                <propertyId queryName="cmis:allowedChildObjectTypeIds" displayName="CMIS Allowed Childe Object Type Ids Property" localName="cmis:allowedChildObjectTypeIds" propertyDefinitionId="cmis:allowedChildObjectTypeIds">
+                                    <value>*</value>
+                                </propertyId>
+                                <propertyString queryName="cmis:path" displayName="CMIS Path Property" localName="cmis:path" propertyDefinitionId="cmis:path">
+                                    <value>/My_Folder-0-0/My_Folder-1-0/My_Folder-2-0</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:lastModifiedBy" displayName="CMIS Last Modified By Property" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                                    <value>cmis:folder</value>
+                                </propertyId>
+                                <propertyString queryName="cmis:createdBy" displayName="CMIS Created By Property" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:name" displayName="CMIS Name Property" localName="cmis:name" propertyDefinitionId="cmis:name">
+                                    <value>My_Folder-2-0</value>
+                                </propertyString>
+                                <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                                    <value>103</value>
+                                </propertyId>
+                                <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                                    <value>2012-01-09T20:03:24.170Z</value>
+                                </propertyDateTime>
+                                <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                                    <value>1326139404170</value>
+                                </propertyString>
+                                <propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                                    <value>cmis:folder</value>
+                                </propertyId>
+                                <propertyId queryName="cmis:parentId" displayName="CMIS Parent Id Property" localName="cmis:parentId" propertyDefinitionId="cmis:parentId">
+                                    <value>102</value>
+                                </propertyId>
+                                <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                                    <value>2012-01-09T20:03:24.170Z</value>
+                                </propertyDateTime>
+                            </properties>
+                        </ns2:object>
+                        <ns2:pathSegment>My_Folder-2-0</ns2:pathSegment>
+                    </ns2:objectInFolder>
+                </ns2:children>
+                <ns2:children>
+                    <ns2:objectInFolder>
+                        <ns2:object>
+                            <properties>
+                                <propertyId queryName="cmis:allowedChildObjectTypeIds" displayName="CMIS Allowed Childe Object Type Ids Property" localName="cmis:allowedChildObjectTypeIds" propertyDefinitionId="cmis:allowedChildObjectTypeIds">
+                                    <value>*</value>
+                                </propertyId>
+                                <propertyString queryName="cmis:path" displayName="CMIS Path Property" localName="cmis:path" propertyDefinitionId="cmis:path">
+                                    <value>/My_Folder-0-0/My_Folder-1-0/My_Folder-2-1</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:lastModifiedBy" displayName="CMIS Last Modified By Property" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                                    <value>cmis:folder</value>
+                                </propertyId>
+                                <propertyString queryName="cmis:createdBy" displayName="CMIS Created By Property" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:name" displayName="CMIS Name Property" localName="cmis:name" propertyDefinitionId="cmis:name">
+                                    <value>My_Folder-2-1</value>
+                                </propertyString>
+                                <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                                    <value>104</value>
+                                </propertyId>
+                                <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                                    <value>2012-01-09T20:03:24.170Z</value>
+                                </propertyDateTime>
+                                <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                                    <value>1326139404170</value>
+                                </propertyString>
+                                <propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                                    <value>cmis:folder</value>
+                                </propertyId>
+                                <propertyId queryName="cmis:parentId" displayName="CMIS Parent Id Property" localName="cmis:parentId" propertyDefinitionId="cmis:parentId">
+                                    <value>102</value>
+                                </propertyId>
+                                <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                                    <value>2012-01-09T20:03:24.170Z</value>
+                                </propertyDateTime>
+                            </properties>
+                        </ns2:object>
+                        <ns2:pathSegment>My_Folder-2-1</ns2:pathSegment>
+                    </ns2:objectInFolder>
+                </ns2:children>
+            </ns2:objects>
+            <ns2:objects>
+                <ns2:objectInFolder>
+                    <ns2:object>
+                        <properties>
+                            <propertyId queryName="cmis:allowedChildObjectTypeIds" displayName="CMIS Allowed Childe Object Type Ids Property" localName="cmis:allowedChildObjectTypeIds" propertyDefinitionId="cmis:allowedChildObjectTypeIds">
+                                <value>*</value>
+                            </propertyId>
+                            <propertyString queryName="cmis:path" displayName="CMIS Path Property" localName="cmis:path" propertyDefinitionId="cmis:path">
+                                <value>/My_Folder-0-0/My_Folder-1-1</value>
+                            </propertyString>
+                            <propertyString queryName="cmis:lastModifiedBy" displayName="CMIS Last Modified By Property" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                                <value>unknown</value>
+                            </propertyString>
+                            <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                                <value>cmis:folder</value>
+                            </propertyId>
+                            <propertyString queryName="cmis:createdBy" displayName="CMIS Created By Property" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                                <value>unknown</value>
+                            </propertyString>
+                            <propertyString queryName="cmis:name" displayName="CMIS Name Property" localName="cmis:name" propertyDefinitionId="cmis:name">
+                                <value>My_Folder-1-1</value>
+                            </propertyString>
+                            <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                                <value>108</value>
+                            </propertyId>
+                            <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                                <value>2012-01-09T20:03:24.620Z</value>
+                            </propertyDateTime>
+                            <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                                <value>1326139404620</value>
+                            </propertyString>
+                            <propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                                <value>cmis:folder</value>
+                            </propertyId>
+                            <propertyId queryName="cmis:parentId" displayName="CMIS Parent Id Property" localName="cmis:parentId" propertyDefinitionId="cmis:parentId">
+                                <value>101</value>
+                            </propertyId>
+                            <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                                <value>2012-01-09T20:03:24.620Z</value>
+                            </propertyDateTime>
+                        </properties>
+                    </ns2:object>
+                    <ns2:pathSegment>My_Folder-1-1</ns2:pathSegment>
+                </ns2:objectInFolder>
+                <ns2:children>
+                    <ns2:objectInFolder>
+                        <ns2:object>
+                            <properties>
+                                <propertyInteger queryName="cmis:contentStreamLength" displayName="CMIS Content Stream Length Property" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
+                                    <value>33611</value>
+                                </propertyInteger>
+                                <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                                    <value>ComplexType</value>
+                                </propertyId>
+                                <propertyString queryName="cmis:versionSeriesCheckedOutBy" displayName="CMIS Version Series Checked Out By Property" localName="cmis:versionSeriesCheckedOutBy" propertyDefinitionId="cmis:versionSeriesCheckedOutBy"/>
+                                <propertyHtml queryName="HtmlProp" displayName="Sample Html Property" localName="HtmlProp" propertyDefinitionId="HtmlProp"/>
+                                <propertyId queryName="cmis:versionSeriesCheckedOutId" displayName="CMIS Version Series Checked Out Id Property" localName="cmis:versionSeriesCheckedOutId" propertyDefinitionId="cmis:versionSeriesCheckedOutId"/>
+                                <propertyId queryName="IdProp" displayName="Sample Id Property" localName="IdProp" propertyDefinitionId="IdProp"/>
+                                <propertyUri queryName="UriProp" displayName="Sample Uri Property" localName="UriProp" propertyDefinitionId="UriProp"/>
+                                <propertyDateTime queryName="DateTimePropMV" displayName="Sample DateTime multi-value Property" localName="DateTimePropMV" propertyDefinitionId="DateTimePropMV"/>
+                                <propertyId queryName="cmis:versionSeriesId" displayName="CMIS Version Series Id Property" localName="cmis:versionSeriesId" propertyDefinitionId="cmis:versionSeriesId"/>
+                                <propertyDecimal queryName="DecimalProp" displayName="Sample Decimal Property" localName="DecimalProp" propertyDefinitionId="DecimalProp"/>
+                                <propertyUri queryName="UriPropMV" displayName="Sample Uri multi-value Property" localName="UriPropMV" propertyDefinitionId="UriPropMV"/>
+                                <propertyBoolean queryName="cmis:isLatestVersion" displayName="CMIS Is Latest Version Property" localName="cmis:isLatestVersion" propertyDefinitionId="cmis:isLatestVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:versionLabel" displayName="CMIS Version Label Property" localName="cmis:versionLabel" propertyDefinitionId="cmis:versionLabel"/>
+                                <propertyBoolean queryName="BooleanProp" displayName="Sample Boolean Property" localName="BooleanProp" propertyDefinitionId="BooleanProp"/>
+                                <propertyBoolean queryName="cmis:isVersionSeriesCheckedOut" displayName="CMIS Is Version Series Checked Out Property" localName="cmis:isVersionSeriesCheckedOut" propertyDefinitionId="cmis:isVersionSeriesCheckedOut">
+                                    <value>false</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:lastModifiedBy" displayName="CMIS Last Modified By Property" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:createdBy" displayName="CMIS Created By Property" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyId queryName="IdPropMV" displayName="Sample Id Html multi-value Property" localName="IdPropMV" propertyDefinitionId="IdPropMV"/>
+                                <propertyString queryName="PickListProp" displayName="Sample Pick List Property" localName="PickListProp" propertyDefinitionId="PickListProp">
+                                    <value>blue</value>
+                                </propertyString>
+                                <propertyHtml queryName="HtmlPropMV" displayName="Sample Html multi-value Property" localName="HtmlPropMV" propertyDefinitionId="HtmlPropMV"/>
+                                <propertyInteger queryName="IntProp" displayName="Sample Int Property" localName="IntProp" propertyDefinitionId="IntProp"/>
+                                <propertyBoolean queryName="cmis:isLatestMajorVersion" displayName="CMIS Is Latest Major Version Property" localName="cmis:isLatestMajorVersion" propertyDefinitionId="cmis:isLatestMajorVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:contentStreamId" displayName="CMIS Stream Id Property" localName="cmis:contentStreamId" propertyDefinitionId="cmis:contentStreamId"/>
+                                <propertyString queryName="cmis:name" displayName="CMIS Name Property" localName="cmis:name" propertyDefinitionId="cmis:name">
+                                    <value>My_Document-2-0</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:contentStreamMimeType" displayName="CMIS Content Stream Mime Type Property" localName="cmis:contentStreamMimeType" propertyDefinitionId="cmis:contentStreamMimeType">
+                                    <value>text/plain</value>
+                                </propertyString>
+                                <propertyString queryName="StringProp" displayName="Sample String Property" localName="StringProp" propertyDefinitionId="StringProp">
+                                    <value>My Doc StringProperty 3</value>
+                                </propertyString>
+                                <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                                    <value>2012-01-09T20:03:24.691Z</value>
+                                </propertyDateTime>
+                                <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                                    <value>1326139404691</value>
+                                </propertyString>
+                                <propertyDecimal queryName="DecimalPropMV" displayName="Sample Decimal multi-value Property" localName="DecimalPropMV" propertyDefinitionId="DecimalPropMV"/>
+                                <propertyDateTime queryName="DateTimeProp" displayName="Sample DateTime Property" localName="DateTimeProp" propertyDefinitionId="DateTimeProp"/>
+                                <propertyBoolean queryName="BooleanPropMV" displayName="Sample Boolean multi-value Property" localName="BooleanPropMV" propertyDefinitionId="BooleanPropMV"/>
+                                <propertyString queryName="cmis:checkinComment" displayName="CMIS Checkin Comment Property" localName="cmis:checkinComment" propertyDefinitionId="cmis:checkinComment"/>
+                                <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                                    <value>111</value>
+                                </propertyId>
+                                <propertyBoolean queryName="cmis:isImmutable" displayName="CMIS Is Immutable Property" localName="cmis:isImmutable" propertyDefinitionId="cmis:isImmutable">
+                                    <value>false</value>
+                                </propertyBoolean>
+                                <propertyBoolean queryName="cmis:isMajorVersion" displayName="CMIS Is Major Version Property" localName="cmis:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                                    <value>cmis:document</value>
+                                </propertyId>
+                                <propertyInteger queryName="IntPropMV" displayName="Sample Int multi-value Property" localName="IntPropMV" propertyDefinitionId="IntPropMV"/>
+                                <propertyString queryName="cmis:contentStreamFileName" displayName="CMIS Content Stream File Name Property" localName="cmis:contentStreamFileName" propertyDefinitionId="cmis:contentStreamFileName">
+                                    <value>data.txt</value>
+                                </propertyString>
+                                <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                                    <value>2012-01-09T20:03:24.691Z</value>
+                                </propertyDateTime>
+                            </properties>
+                        </ns2:object>
+                        <ns2:pathSegment>My_Document-2-0</ns2:pathSegment>
+                    </ns2:objectInFolder>
+                </ns2:children>
+                <ns2:children>
+                    <ns2:objectInFolder>
+                        <ns2:object>
+                            <properties>
+                                <propertyInteger queryName="cmis:contentStreamLength" displayName="CMIS Content Stream Length Property" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
+                                    <value>33770</value>
+                                </propertyInteger>
+                                <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                                    <value>ComplexType</value>
+                                </propertyId>
+                                <propertyString queryName="cmis:versionSeriesCheckedOutBy" displayName="CMIS Version Series Checked Out By Property" localName="cmis:versionSeriesCheckedOutBy" propertyDefinitionId="cmis:versionSeriesCheckedOutBy"/>
+                                <propertyHtml queryName="HtmlProp" displayName="Sample Html Property" localName="HtmlProp" propertyDefinitionId="HtmlProp"/>
+                                <propertyId queryName="cmis:versionSeriesCheckedOutId" displayName="CMIS Version Series Checked Out Id Property" localName="cmis:versionSeriesCheckedOutId" propertyDefinitionId="cmis:versionSeriesCheckedOutId"/>
+                                <propertyId queryName="IdProp" displayName="Sample Id Property" localName="IdProp" propertyDefinitionId="IdProp"/>
+                                <propertyUri queryName="UriProp" displayName="Sample Uri Property" localName="UriProp" propertyDefinitionId="UriProp"/>
+                                <propertyDateTime queryName="DateTimePropMV" displayName="Sample DateTime multi-value Property" localName="DateTimePropMV" propertyDefinitionId="DateTimePropMV"/>
+                                <propertyId queryName="cmis:versionSeriesId" displayName="CMIS Version Series Id Property" localName="cmis:versionSeriesId" propertyDefinitionId="cmis:versionSeriesId"/>
+                                <propertyDecimal queryName="DecimalProp" displayName="Sample Decimal Property" localName="DecimalProp" propertyDefinitionId="DecimalProp"/>
+                                <propertyUri queryName="UriPropMV" displayName="Sample Uri multi-value Property" localName="UriPropMV" propertyDefinitionId="UriPropMV"/>
+                                <propertyBoolean queryName="cmis:isLatestVersion" displayName="CMIS Is Latest Version Property" localName="cmis:isLatestVersion" propertyDefinitionId="cmis:isLatestVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:versionLabel" displayName="CMIS Version Label Property" localName="cmis:versionLabel" propertyDefinitionId="cmis:versionLabel"/>
+                                <propertyBoolean queryName="BooleanProp" displayName="Sample Boolean Property" localName="BooleanProp" propertyDefinitionId="BooleanProp"/>
+                                <propertyBoolean queryName="cmis:isVersionSeriesCheckedOut" displayName="CMIS Is Version Series Checked Out Property" localName="cmis:isVersionSeriesCheckedOut" propertyDefinitionId="cmis:isVersionSeriesCheckedOut">
+                                    <value>false</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:lastModifiedBy" displayName="CMIS Last Modified By Property" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:createdBy" displayName="CMIS Created By Property" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyId queryName="IdPropMV" displayName="Sample Id Html multi-value Property" localName="IdPropMV" propertyDefinitionId="IdPropMV"/>
+                                <propertyString queryName="PickListProp" displayName="Sample Pick List Property" localName="PickListProp" propertyDefinitionId="PickListProp">
+                                    <value>blue</value>
+                                </propertyString>
+                                <propertyHtml queryName="HtmlPropMV" displayName="Sample Html multi-value Property" localName="HtmlPropMV" propertyDefinitionId="HtmlPropMV"/>
+                                <propertyInteger queryName="IntProp" displayName="Sample Int Property" localName="IntProp" propertyDefinitionId="IntProp"/>
+                                <propertyBoolean queryName="cmis:isLatestMajorVersion" displayName="CMIS Is Latest Major Version Property" localName="cmis:isLatestMajorVersion" propertyDefinitionId="cmis:isLatestMajorVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:contentStreamId" displayName="CMIS Stream Id Property" localName="cmis:contentStreamId" propertyDefinitionId="cmis:contentStreamId"/>
+                                <propertyString queryName="cmis:name" displayName="CMIS Name Property" localName="cmis:name" propertyDefinitionId="cmis:name">
+                                    <value>My_Document-2-1</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:contentStreamMimeType" displayName="CMIS Content Stream Mime Type Property" localName="cmis:contentStreamMimeType" propertyDefinitionId="cmis:contentStreamMimeType">
+                                    <value>text/plain</value>
+                                </propertyString>
+                                <propertyString queryName="StringProp" displayName="Sample String Property" localName="StringProp" propertyDefinitionId="StringProp">
+                                    <value>My Doc StringProperty 4</value>
+                                </propertyString>
+                                <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                                    <value>2012-01-09T20:03:24.761Z</value>
+                                </propertyDateTime>
+                                <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                                    <value>1326139404761</value>
+                                </propertyString>
+                                <propertyDecimal queryName="DecimalPropMV" displayName="Sample Decimal multi-value Property" localName="DecimalPropMV" propertyDefinitionId="DecimalPropMV"/>
+                                <propertyDateTime queryName="DateTimeProp" displayName="Sample DateTime Property" localName="DateTimeProp" propertyDefinitionId="DateTimeProp"/>
+                                <propertyBoolean queryName="BooleanPropMV" displayName="Sample Boolean multi-value Property" localName="BooleanPropMV" propertyDefinitionId="BooleanPropMV"/>
+                                <propertyString queryName="cmis:checkinComment" displayName="CMIS Checkin Comment Property" localName="cmis:checkinComment" propertyDefinitionId="cmis:checkinComment"/>
+                                <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                                    <value>112</value>
+                                </propertyId>
+                                <propertyBoolean queryName="cmis:isImmutable" displayName="CMIS Is Immutable Property" localName="cmis:isImmutable" propertyDefinitionId="cmis:isImmutable">
+                                    <value>false</value>
+                                </propertyBoolean>
+                                <propertyBoolean queryName="cmis:isMajorVersion" displayName="CMIS Is Major Version Property" localName="cmis:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                                    <value>cmis:document</value>
+                                </propertyId>
+                                <propertyInteger queryName="IntPropMV" displayName="Sample Int multi-value Property" localName="IntPropMV" propertyDefinitionId="IntPropMV"/>
+                                <propertyString queryName="cmis:contentStreamFileName" displayName="CMIS Content Stream File Name Property" localName="cmis:contentStreamFileName" propertyDefinitionId="cmis:contentStreamFileName">
+                                    <value>data.txt</value>
+                                </propertyString>
+                                <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                                    <value>2012-01-09T20:03:24.761Z</value>
+                                </propertyDateTime>
+                            </properties>
+                        </ns2:object>
+                        <ns2:pathSegment>My_Document-2-1</ns2:pathSegment>
+                    </ns2:objectInFolder>
+                </ns2:children>
+                <ns2:children>
+                    <ns2:objectInFolder>
+                        <ns2:object>
+                            <properties>
+                                <propertyInteger queryName="cmis:contentStreamLength" displayName="CMIS Content Stream Length Property" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
+                                    <value>33929</value>
+                                </propertyInteger>
+                                <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                                    <value>ComplexType</value>
+                                </propertyId>
+                                <propertyString queryName="cmis:versionSeriesCheckedOutBy" displayName="CMIS Version Series Checked Out By Property" localName="cmis:versionSeriesCheckedOutBy" propertyDefinitionId="cmis:versionSeriesCheckedOutBy"/>
+                                <propertyHtml queryName="HtmlProp" displayName="Sample Html Property" localName="HtmlProp" propertyDefinitionId="HtmlProp"/>
+                                <propertyId queryName="cmis:versionSeriesCheckedOutId" displayName="CMIS Version Series Checked Out Id Property" localName="cmis:versionSeriesCheckedOutId" propertyDefinitionId="cmis:versionSeriesCheckedOutId"/>
+                                <propertyId queryName="IdProp" displayName="Sample Id Property" localName="IdProp" propertyDefinitionId="IdProp"/>
+                                <propertyUri queryName="UriProp" displayName="Sample Uri Property" localName="UriProp" propertyDefinitionId="UriProp"/>
+                                <propertyDateTime queryName="DateTimePropMV" displayName="Sample DateTime multi-value Property" localName="DateTimePropMV" propertyDefinitionId="DateTimePropMV"/>
+                                <propertyId queryName="cmis:versionSeriesId" displayName="CMIS Version Series Id Property" localName="cmis:versionSeriesId" propertyDefinitionId="cmis:versionSeriesId"/>
+                                <propertyDecimal queryName="DecimalProp" displayName="Sample Decimal Property" localName="DecimalProp" propertyDefinitionId="DecimalProp"/>
+                                <propertyUri queryName="UriPropMV" displayName="Sample Uri multi-value Property" localName="UriPropMV" propertyDefinitionId="UriPropMV"/>
+                                <propertyBoolean queryName="cmis:isLatestVersion" displayName="CMIS Is Latest Version Property" localName="cmis:isLatestVersion" propertyDefinitionId="cmis:isLatestVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:versionLabel" displayName="CMIS Version Label Property" localName="cmis:versionLabel" propertyDefinitionId="cmis:versionLabel"/>
+                                <propertyBoolean queryName="BooleanProp" displayName="Sample Boolean Property" localName="BooleanProp" propertyDefinitionId="BooleanProp"/>
+                                <propertyBoolean queryName="cmis:isVersionSeriesCheckedOut" displayName="CMIS Is Version Series Checked Out Property" localName="cmis:isVersionSeriesCheckedOut" propertyDefinitionId="cmis:isVersionSeriesCheckedOut">
+                                    <value>false</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:lastModifiedBy" displayName="CMIS Last Modified By Property" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:createdBy" displayName="CMIS Created By Property" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyId queryName="IdPropMV" displayName="Sample Id Html multi-value Property" localName="IdPropMV" propertyDefinitionId="IdPropMV"/>
+                                <propertyString queryName="PickListProp" displayName="Sample Pick List Property" localName="PickListProp" propertyDefinitionId="PickListProp">
+                                    <value>blue</value>
+                                </propertyString>
+                                <propertyHtml queryName="HtmlPropMV" displayName="Sample Html multi-value Property" localName="HtmlPropMV" propertyDefinitionId="HtmlPropMV"/>
+                                <propertyInteger queryName="IntProp" displayName="Sample Int Property" localName="IntProp" propertyDefinitionId="IntProp"/>
+                                <propertyBoolean queryName="cmis:isLatestMajorVersion" displayName="CMIS Is Latest Major Version Property" localName="cmis:isLatestMajorVersion" propertyDefinitionId="cmis:isLatestMajorVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyString queryName="cmis:contentStreamId" displayName="CMIS Stream Id Property" localName="cmis:contentStreamId" propertyDefinitionId="cmis:contentStreamId"/>
+                                <propertyString queryName="cmis:name" displayName="CMIS Name Property" localName="cmis:name" propertyDefinitionId="cmis:name">
+                                    <value>My_Document-2-2</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:contentStreamMimeType" displayName="CMIS Content Stream Mime Type Property" localName="cmis:contentStreamMimeType" propertyDefinitionId="cmis:contentStreamMimeType">
+                                    <value>text/plain</value>
+                                </propertyString>
+                                <propertyString queryName="StringProp" displayName="Sample String Property" localName="StringProp" propertyDefinitionId="StringProp">
+                                    <value>My Doc StringProperty 5</value>
+                                </propertyString>
+                                <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                                    <value>2012-01-09T20:03:24.812Z</value>
+                                </propertyDateTime>
+                                <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                                    <value>1326139404812</value>
+                                </propertyString>
+                                <propertyDecimal queryName="DecimalPropMV" displayName="Sample Decimal multi-value Property" localName="DecimalPropMV" propertyDefinitionId="DecimalPropMV"/>
+                                <propertyDateTime queryName="DateTimeProp" displayName="Sample DateTime Property" localName="DateTimeProp" propertyDefinitionId="DateTimeProp"/>
+                                <propertyBoolean queryName="BooleanPropMV" displayName="Sample Boolean multi-value Property" localName="BooleanPropMV" propertyDefinitionId="BooleanPropMV"/>
+                                <propertyString queryName="cmis:checkinComment" displayName="CMIS Checkin Comment Property" localName="cmis:checkinComment" propertyDefinitionId="cmis:checkinComment"/>
+                                <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                                    <value>113</value>
+                                </propertyId>
+                                <propertyBoolean queryName="cmis:isImmutable" displayName="CMIS Is Immutable Property" localName="cmis:isImmutable" propertyDefinitionId="cmis:isImmutable">
+                                    <value>false</value>
+                                </propertyBoolean>
+                                <propertyBoolean queryName="cmis:isMajorVersion" displayName="CMIS Is Major Version Property" localName="cmis:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
+                                    <value>true</value>
+                                </propertyBoolean>
+                                <propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                                    <value>cmis:document</value>
+                                </propertyId>
+                                <propertyInteger queryName="IntPropMV" displayName="Sample Int multi-value Property" localName="IntPropMV" propertyDefinitionId="IntPropMV"/>
+                                <propertyString queryName="cmis:contentStreamFileName" displayName="CMIS Content Stream File Name Property" localName="cmis:contentStreamFileName" propertyDefinitionId="cmis:contentStreamFileName">
+                                    <value>data.txt</value>
+                                </propertyString>
+                                <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                                    <value>2012-01-09T20:03:24.812Z</value>
+                                </propertyDateTime>
+                            </properties>
+                        </ns2:object>
+                        <ns2:pathSegment>My_Document-2-2</ns2:pathSegment>
+                    </ns2:objectInFolder>
+                </ns2:children>
+                <ns2:children>
+                    <ns2:objectInFolder>
+                        <ns2:object>
+                            <properties>
+                                <propertyId queryName="cmis:allowedChildObjectTypeIds" displayName="CMIS Allowed Childe Object Type Ids Property" localName="cmis:allowedChildObjectTypeIds" propertyDefinitionId="cmis:allowedChildObjectTypeIds">
+                                    <value>*</value>
+                                </propertyId>
+                                <propertyString queryName="cmis:path" displayName="CMIS Path Property" localName="cmis:path" propertyDefinitionId="cmis:path">
+                                    <value>/My_Folder-0-0/My_Folder-1-1/My_Folder-2-0</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:lastModifiedBy" displayName="CMIS Last Modified By Property" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                                    <value>cmis:folder</value>
+                                </propertyId>
+                                <propertyString queryName="cmis:createdBy" displayName="CMIS Created By Property" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:name" displayName="CMIS Name Property" localName="cmis:name" propertyDefinitionId="cmis:name">
+                                    <value>My_Folder-2-0</value>
+                                </propertyString>
+                                <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                                    <value>109</value>
+                                </propertyId>
+                                <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                                    <value>2012-01-09T20:03:24.621Z</value>
+                                </propertyDateTime>
+                                <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                                    <value>1326139404621</value>
+                                </propertyString>
+                                <propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                                    <value>cmis:folder</value>
+                                </propertyId>
+                                <propertyId queryName="cmis:parentId" displayName="CMIS Parent Id Property" localName="cmis:parentId" propertyDefinitionId="cmis:parentId">
+                                    <value>108</value>
+                                </propertyId>
+                                <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                                    <value>2012-01-09T20:03:24.621Z</value>
+                                </propertyDateTime>
+                            </properties>
+                        </ns2:object>
+                        <ns2:pathSegment>My_Folder-2-0</ns2:pathSegment>
+                    </ns2:objectInFolder>
+                </ns2:children>
+                <ns2:children>
+                    <ns2:objectInFolder>
+                        <ns2:object>
+                            <properties>
+                                <propertyId queryName="cmis:allowedChildObjectTypeIds" displayName="CMIS Allowed Childe Object Type Ids Property" localName="cmis:allowedChildObjectTypeIds" propertyDefinitionId="cmis:allowedChildObjectTypeIds">
+                                    <value>*</value>
+                                </propertyId>
+                                <propertyString queryName="cmis:path" displayName="CMIS Path Property" localName="cmis:path" propertyDefinitionId="cmis:path">
+                                    <value>/My_Folder-0-0/My_Folder-1-1/My_Folder-2-1</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:lastModifiedBy" displayName="CMIS Last Modified By Property" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                                    <value>cmis:folder</value>
+                                </propertyId>
+                                <propertyString queryName="cmis:createdBy" displayName="CMIS Created By Property" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                                    <value>unknown</value>
+                                </propertyString>
+                                <propertyString queryName="cmis:name" displayName="CMIS Name Property" localName="cmis:name" propertyDefinitionId="cmis:name">
+                                    <value>My_Folder-2-1</value>
+                                </propertyString>
+                                <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                                    <value>110</value>
+                                </propertyId>
+                                <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                                    <value>2012-01-09T20:03:24.621Z</value>
+                                </propertyDateTime>
+                                <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                                    <value>1326139404621</value>
+                                </propertyString>
+                                <propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                                    <value>cmis:folder</value>
+                                </propertyId>
+                                <propertyId queryName="cmis:parentId" displayName="CMIS Parent Id Property" localName="cmis:parentId" propertyDefinitionId="cmis:parentId">
+                                    <value>108</value>
+                                </propertyId>
+                                <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                                    <value>2012-01-09T20:03:24.621Z</value>
+                                </propertyDateTime>
+                            </properties>
+                        </ns2:object>
+                        <ns2:pathSegment>My_Folder-2-1</ns2:pathSegment>
+                    </ns2:objectInFolder>
+                </ns2:children>
+            </ns2:objects>
+        </ns2:getDescendantsResponse>
+    </S:Body>
+</S:Envelope>
+--uuid:e4353008-a034-4b0c-8e08-715935897579--
