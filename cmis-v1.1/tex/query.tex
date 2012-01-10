@@ -32,7 +32,7 @@ Additionally, an object-type definition's \texttt{includedInSupertypeQuery} spec
 
 Thus the virtual table for an object-type includes a row not only for each object of that type, but all objects of any of that object-types' descendant types for which the \texttt{includedInSupertypeQuery} attribute is TRUE. 
 
-But since the virtual table will include only columns for properties defined in the object-type underlying the virtual table, a row that is a query result representing an object of a descendant type can only include those columns for properties defined on the object-type underlying the virtual table. 
+But since the virtual table will include only columns for properties defined in the object-type underlying the virtual table, a row that is a query result representing an object of a descendant type may only include those columns for properties defined on the object-type underlying the virtual table. 
 
 \todo{add diagram}
 
@@ -45,7 +45,7 @@ Secondary type properties can be specified in SELECT, WHERE and ORDER BY clauses
 
 In order to distinguish secondary type properties from primary type properties, they have to be prefixed with the query name of the secondary type. The full pattern is:
 
-\texttt{[<primary type query name OR alias>.]<secondary type query name>.<property query name>}
+\texttt{[<primaryTypeQueryName OR alias>.]<secondaryTypeQueryName>.<propertyQueryName>}
 
 \begin{cmisdescription}{Example}
 \begin{lstlisting}[language=SQL]
@@ -78,8 +78,8 @@ This query languages is based on a subset of the SQL-92 grammar. CMIS-specific l
 
 The basic structure of a CMIS query is a SQL statement that MUST include the following clauses:
 \begin{description}
-	\item[SELECT {[}virtual columns list{]}] This clause identifies the set of virtual columns that will be included in the query results for each row.
-	\item[FROM {[}virtual table names{]}] This clause identifies which virtual table(s) the query will run against.
+	\item[SELECT {[}virtual columns list{]}] This clause identifies the set of virtual columns that will be included in the query results for each row and optionally their aliases.
+	\item[FROM {[}virtual table names{]}] This clause identifies which virtual table(s) the query will run against. Aliases for the object-types are allowed in the BNF grammar.
 \end{description}
 
 Additionally, a CMIS query MAY include the following clauses: 
@@ -274,7 +274,7 @@ These are non-terminals defined for multi-valued properties whereas SQL-92's <co
 
 
 %%%
-\subparagraph{<Quantified comparison predicate>}
+\subparagraph*{Quantified comparison predicate}
 
 The SQL-92 production rule for <quantified comparison predicate> is extended to accept a multi-valued property in place of a <table subquery>.   This operation is restricted to equality tests only.
 
@@ -295,9 +295,7 @@ WHERE  ( 100000 = ANY Y.DAMAGE_ESTIMATES ) AND X.RISK.BAND > 3
 
 
 %%%
-\subparagraph{IN/ANY Predicate}
-
-\textbf{BNF grammar structure:} <Quantified in predicate>\\
+\subparagraph*{IN/ANY Predicate}
 
 CMIS-SQL exposes a new IN predicate defined for a multi-valued property. It is modeled after the SQL-92 IN predicate, but since the entire predicate is different semantically, it has its own production rule in the BNF grammar below. 
 
@@ -319,7 +317,7 @@ WHERE	 (MAKE = 'buick' ) OR
 \begin{lstlisting}[language=SQL]
 SELECT cmis:objectId, cmis:name, ANIMAL.SPECIES
 FROM   cmis:document
-WHERE  ANY ANIMAL.SPECIES IN ("dog", "cat")
+WHERE  ANY ANIMAL.SPECIES IN ('dog', 'cat')
 \end{lstlisting}
 (Note: ANIMAL is a secondary type and ANIMAL.SPECIES is a multi-valued String property.)
 \end{cmisdescription}
@@ -331,7 +329,7 @@ WHERE  ANY ANIMAL.SPECIES IN ("dog", "cat")
 \textbf{BNF grammar structure:} CONTAINS ( [ <qualifier> ,] ' <text search expression> ' )\\
 
 \begin{cmisdescription}{Usage}
-This is a predicate function that encapsulates the full-text search capability that MAY be provided by a repository. (See previous section.)
+This is a predicate function that encapsulates the full-text search capability that MAY be provided by a repository. See the optional capability attribute \texttt{capabilityQuery}.
 \end{cmisdescription}
 
 \begin{cmisdescription}{Inputs}

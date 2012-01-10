@@ -245,7 +245,7 @@ Value: #2
 
 \newcommand{\cmisbrowserGET}[5]
 {
-\subsubsection{Selector "#2"}
+\ifthenelse{\isempty{#2}}{}{\subsubsection{Selector "#2"}}
 
 \begin{tabular}{p{1.7in}p{4.7in}}
 	\textbf{Service:} & \cmisservicelink{#1}\\[0.05in]

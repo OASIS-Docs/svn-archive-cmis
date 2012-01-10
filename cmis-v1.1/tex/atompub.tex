@@ -159,19 +159,21 @@ The following listing defines the HTTP status codes that repositories MUST retur
 
 \begin{tabular}{ll}
 	\textbf{CMIS Services Exception} & \textbf{HTTP Status Code}\\
+	\textit{General Exceptions} &\\
 	\cmisexceptionlink{invalidArgument} & 400\\
+	\cmisexceptionlink{notSupported} & 405\\
 	\cmisexceptionlink{objectNotFound} & 404\\
 	\cmisexceptionlink{permissionDenied} & 403\\
-	\cmisexceptionlink{notSupported} & 405\\
 	\cmisexceptionlink{runtime} & 500\\
+	\textit{Specific Exceptions} &\\
 	\cmisexceptionlink{constraint} & 409\\
-	\cmisexceptionlink{filterNotValid} & 400\\
-	\cmisexceptionlink{streamNotSupported} & 403\\
-	\cmisexceptionlink{storage} & 500\\
 	\cmisexceptionlink{contentAlreadyExists} & 409\\
-	\cmisexceptionlink{versioning} & 409\\
-	\cmisexceptionlink{updateConflict} & 409\\
+	\cmisexceptionlink{filterNotValid} & 400\\
 	\cmisexceptionlink{nameConstraintViolation} & 409\\
+	\cmisexceptionlink{storage} & 500\\
+	\cmisexceptionlink{streamNotSupported} & 403\\
+	\cmisexceptionlink{updateConflict} & 409\\
+	\cmisexceptionlink{versioning} & 409\\
 \end{tabular}
 
 
@@ -599,7 +601,7 @@ For all Atom resources used in this specification, the following MUST be followe
 Any feed MUST be a valid Atom Feed document and conform to the guidelines below for CMIS objects:
 
 \begin{itemize}
-	\item \texttt{atom:updated} SHOULD be the latest time the folder or its contents was updated. If unknown by the underlying repository, it MUSTbe the current time.
+	\item \texttt{atom:updated} SHOULD be the latest time the folder or its contents was updated. If unknown by the underlying repository, it MUST be the current time.
 	\item \texttt{atom:author/atom:name} MUST be the CMIS property cmis:createdBy .
 	\item \texttt{atom:title} MUST be the CMIS property cmis:name .
 	\item The \texttt{atom:link} with relation self MUST be generated to return the URI of the feed.  If paging or any other mechanism is used to filter, sort, or change the representation of the feed, the URI MUST point back a resource with the same representation.
@@ -622,7 +624,7 @@ Any feed MUST be a valid Atom Feed document and conform to the guidelines below 
 
 If on the root type, all fields are repository specific.
 
-Ordering of entries in a feed is repository-specific if the \texttt{orderBy} argument is not specified. If the\texttt{orderBy} argument is specified, the order of the entries in the feed SHOULD conform to the ordering specified by the \texttt{orderBy} argument. If a repository only supports a certian number of \texttt{orderBy} properties, it SHOULD ignore all additional properties.
+Ordering of entries in a feed is repository-specific if the \texttt{orderBy} argument is not specified. If the \texttt{orderBy} argument is specified, the order of the entries in the feed SHOULD conform to the ordering specified by the \texttt{orderBy} argument. If a repository only supports a certain number of \texttt{orderBy} properties, it SHOULD ignore all additional properties.
 
 
 \subsection{Entries}
@@ -1077,7 +1079,7 @@ For any HTTP verb not specified on a resource, each implementation MAY chose to 
 \subsection{Root Folder Collection}
 \label{atom:rootfoldercollection}
 
-This is collection provides access to the children of the root folder. Please see section \ref{atom:folderchildrencollection}~\nameref{atom:folderchildrencollection}.
+This collection provides access to the children of the root folder. Please see section \ref{atom:folderchildrencollection}~\nameref{atom:folderchildrencollection}.
 
 
 %%
@@ -1225,7 +1227,7 @@ If this is called with an existing object, the object will be removed from all f
 
 If this is called with an entry that doesn't have an object id, a new, unfiled object will be created.
 
-The the removed or newly created \nameref{atom:documententry} or \nameref{atom:policyentry}  MUST be returned.
+The removed or newly created \nameref{atom:documententry} or \nameref{atom:policyentry}  MUST be returned.
 
 \begin{cmisatompubitems}{CMIS Services}
 	\item \cmisservicelink{removeObjectFromFolder}
@@ -1493,7 +1495,7 @@ This collection managed folder children.
 
 
 \begin{cmisdescription}{POSTing an Atom Entry document with CMIS markup}
-If the Atom entry has a CMIS property \texttt{cmis:objectId} that is valid for the repository, the object (document or policy) will be added to the folder.  
+If the Atom entry has a CMIS property \texttt{cmis:objectId} that is valid for the repository, the object (document, folder, or policy) will be added to the folder.  
 
 When an object is added to the folder, in repositories that do not support multi-filing it will be removed from the previous folder and the operation treated as move.  If the repository supports multiple folders, it will be added to the new folder.  
 If the optional argument sourceFolderId is specified, then the object will be removed from the folder specified.
@@ -1956,8 +1958,8 @@ Types are nested using the CMIS hierarchy extension. Please see section \ref{ato
 \begin{cmisatompubdescs}{Link Relations}
 	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[via] Points to the type definition whose descendents represent this feed.  This link is not present if no parent type is specified.
-	\item[down] Points to the children feed for the same type.
 	\item[up] Points to the parent type definition. If this is a descendants feed for a base object type, this link is not present.
+	\item[down] Points to the children feed for the same type.
 \end{cmisatompubdescs}
 
 \begin{cmisatompubitems}{The following CMIS Atom extension element MAY be included inside the Atom feed}

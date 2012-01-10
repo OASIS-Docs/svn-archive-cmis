@@ -75,16 +75,12 @@ This section describes the input parameter and output pattern for those services
 All services that allow for the retrieval of properties for CMIS objects have a "property filter" as an optional parameter, which allows the caller to specify a subset of properties for objects that MUST be returned by the repository in the output of the operation.
 \end{cmisdescription}
 
-\begin{cmisdescription}{Note}
-This filter is a list of property query names and NOT a list of property ids. The query names of secondary type properties MUST follow this pattern: \texttt{<secondaryTypeQueryName>.<propertyQueryName>}
-\end{cmisdescription}
-
 \begin{cmisdescription}{Optional Input Parameter}
 \begin{description}
-	\item[String \texttt{filter}] Value indicating which properties for objects MUST be returned. Values are:
+	\item[String \texttt{filter}] Value indicating which properties for objects MUST be returned. This filter is a list of property query names and NOT a list of property ids. The query names of secondary type properties MUST follow the pattern \texttt{<secondaryTypeQueryName>.<propertyQueryName>}.\newline Example: \texttt{cmis:name,amount,worflow.stage}\newline\newline Valid values are:
 	\begin{description}
 		\item[Not set] The set of properties to be returned MUST be determined by the repository.
-		\item[A comma-delimited list of property definition Query Names] The properties listed MUST be returned.
+		\item[A comma-delimited list of property definition queryNames] The properties listed MUST be returned.
 		\item["*"] All properties MUST be returned for all objects.
 	\end{description}
 \end{description}
@@ -95,10 +91,6 @@ If a property is requested by a filter, a property element MUST be returned for 
 \begin{sloppypar}
 Unkown query names or query names that are not defined for the object-type SHOULD be ignored. For example, if \cmisservicelink{getChildren} is called with a filter that contains the property \texttt{cmis:contentStreamMimeType}, it SHOULD return all non-document objects without this property and SHOULD NOT return an error.
 \end{sloppypar}
-
-\begin{cmisdescription}{Example}
-	\texttt{cmis:name,amount,worflow.stage}
-\end{cmisdescription}
 
 
 \paragraph{Relationships}
@@ -331,10 +323,10 @@ The "Cause" field indicates the circumstances under which a repository SHOULD re
 \begin{description}
 	\item[invalidArgument]\phantomsection\label{dm:exception:invalidArgument}\hfill\\
 		Cause: One or more of the input parameters to the service method is missing or invalid.
-	\item[objectNotFound]\phantomsection\label{dm:exception:objectNotFound}\hfill\\
-		Cause: The service call has specified an object, an object-type or a repository that does not exist.
 	\item[notSupported]\phantomsection\label{dm:exception:notSupported}\hfill\\
 		Cause: The service method invoked requires an optional capability not supported by the repository.
+	\item[objectNotFound]\phantomsection\label{dm:exception:objectNotFound}\hfill\\
+		Cause: The service call has specified an object, an object-type or a repository that does not exist.
 	\item[permissionDenied]\phantomsection\label{dm:exception:permissionDenied}\hfill\\
 		Cause: The caller of the service method does not have sufficient permissions to perform the operation.
 	\item[runtime]\phantomsection\label{dm:exception:runtime}\hfill\\
@@ -406,7 +398,7 @@ The Repository Services are used to discover information about the repository, i
 		\end{cmisserviceinout}
 
 		\begin{cmisserviceinout}{String}{repositoryName}
-			A display name for the Repository.
+			A display name for the repository.
 		\end{cmisserviceinout}
 
 	\end{cmisserviceoutputs}
@@ -777,6 +769,7 @@ Indicates whether changes are available for base types in the repository.  Valid
 		\begin{itemize}
 			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
 			\item \cmisexceptionlink{invalidArgument} If the specified parent type does not exist or the specified parent type cannot be used as the parent type.
+			\item \cmisexceptionlink{constraint} If the type definition violates repository specifc rules.
 		\end{itemize}
 	\end{cmisserviceexpections}
 
@@ -841,6 +834,7 @@ Indicates whether changes are available for base types in the repository.  Valid
 		\begin{itemize}
 			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
 			\item \cmisexceptionlink{constraint} If the rules listed in section \ref{dm:typemutability}~\nameref{dm:typemutability} are not obeyed.
+			\item \cmisexceptionlink{constraint} If the property definitions violate repository specifc rules.
 		\end{itemize}
 	\end{cmisserviceexpections}
 
@@ -1644,15 +1638,15 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 		\begin{cmisserviceoptional}
 
 			\begin{cmisserviceinout}{<Array> Id}{policies}
-				A list of policy ids that MUST be applied to the newly-created document object. 
+				A list of policy ids that MUST be applied to the newly-created folder object. 
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{<Array> ACE}{addACEs}
-				A list of ACEs that MUST be added to the newly-created document object, either using the ACL from folderId if specified, or being applied if no folderId is specified. 
+				A list of ACEs that MUST be added to the newly-created folder object, either using the ACL from folderId if specified, or being applied if no folderId is specified. 
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{<Array> ACE}{removeACEs}
-				A list of ACEs that MUST be removed from the newly-created document object, either using the ACL from folderId if specified, or being ignored if no folderId is specified.
+				A list of ACEs that MUST be removed from the newly-created folder object, either using the ACL from folderId if specified, or being ignored if no folderId is specified.
 			\end{cmisserviceinout}
 
 		\end{cmisserviceoptional}
@@ -1711,15 +1705,15 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 		\begin{cmisserviceoptional}
 
 			\begin{cmisserviceinout}{<Array> Id}{policies}
-				A list of policy ids that MUST be applied to the newly-created document object. 
+				A list of policy ids that MUST be applied to the newly-created relationship object. 
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{<Array> ACE}{addACEs}
-				A list of ACEs that MUST be added to the newly-created document object, either using the ACL from folderId if specified, or being applied if no folderId is specified. 
+				A list of ACEs that MUST be added to the newly-created relationship object, either using the ACL from folderId if specified, or being applied if no folderId is specified. 
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{<Array> ACE}{removeACEs}
-				A list of ACEs that MUST be removed from the newly-created document object, either using the ACL from folderId if specified, or being ignored if no folderId is specified.
+				A list of ACEs that MUST be removed from the newly-created relationship object, either using the ACL from folderId if specified, or being ignored if no folderId is specified.
 			\end{cmisserviceinout}
 
 		\end{cmisserviceoptional}
@@ -2003,7 +1997,7 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 	\begin{cmisserviceexpections}
 		\begin{itemize}
 			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
-			\item \cmisexceptionlink{filterNotValid} If the property or rendition filter input parameter is not valid.
+			\item \cmisexceptionlink{filterNotValid} If the property filter input parameter is not valid.
 		\end{itemize}
 	\end{cmisserviceexpections}
 
@@ -2620,7 +2614,7 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 \pagebreak[4]
 \subsection{Multi-filing Services}
 
-The Multi-filing services are supported only if the repository supports the multifiling or unfiling optional capabilities. The Multi-filing Services are used to file/un-file objects into/from folders.
+The Multi-filing services are supported only if the repository supports the multifiling or unfiling optional capabilities (\texttt{capabilityMultifiling}). The Multi-filing Services are used to file/un-file objects into/from folders.
 
 This service is NOT used to create or delete objects in the repository.
 
@@ -3073,7 +3067,7 @@ The Versioning services are used to navigate or update a document version series
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{<contentStream>}{contentStream}
-				The content stream that MUST be stored forthe checked-in document object. The method of passing the contentStream to the server and the encoding mechanism will be specified by each specific binding.  MUST be required if the type requires it.
+				The content stream that MUST be stored for the checked-in document object. The method of passing the contentStream to the server and the encoding mechanism will be specified by each specific binding.  MUST be required if the type requires it.
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{String}{checkinComment}
@@ -3085,11 +3079,11 @@ The Versioning services are used to navigate or update a document version series
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{<Array> ACE}{addACEs}
-				A list of ACEs that MUST be added to the newly-created document object, either using the ACL from folderId if specified, or being applied if no folderId is specified. 
+				A list of ACEs that MUST be added to the newly-created document object. 
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{<Array> ACE}{removeACEs}
-				A list of ACEs that MUST be removed from the newly-created document object, either using the ACL from folderId if specified, or being ignored if no folderId is specified.
+				A list of ACEs that MUST be removed from the newly-created document object.
 			\end{cmisserviceinout}
 
 		\end{cmisserviceoptional}
@@ -3123,7 +3117,7 @@ The Versioning services are used to navigate or update a document version series
 \begin{cmisservice}{getObjectOfLatestVersion}
 
 	\begin{cmisservicedescription}{Description}
-		Get a the latest document object in the version series.  
+		Get the latest document object in the version series.  
 	\end{cmisservicedescription}
 
 	%%% input
@@ -3269,7 +3263,7 @@ The Versioning services are used to navigate or update a document version series
 	\begin{cmisserviceexpections}
 		\begin{itemize}
 			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
-			\item \cmisexceptionlink{filterNotValid} If the property or rendition filter input parameter is not valid.
+			\item \cmisexceptionlink{filterNotValid} If the property filter input parameter is not valid.
 			\item \cmisexceptionlink{objectNotFound} If the input parameter major is TRUE and the version series contains no major versions.
 		\end{itemize}
 	\end{cmisserviceexpections}
@@ -3334,7 +3328,7 @@ The Versioning services are used to navigate or update a document version series
 	\begin{cmisserviceexpections}
 		\begin{itemize}
 			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
-			\item \cmisexceptionlink{filterNotValid} If the property or rendition filter input parameter is not valid.
+			\item \cmisexceptionlink{filterNotValid} If the property filter input parameter is not valid.
 		\end{itemize}
 	\end{cmisserviceexpections}
 

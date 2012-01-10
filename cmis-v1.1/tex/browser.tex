@@ -9,9 +9,9 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Overview}
 
-The CMIS Browser Binding is based upon JSON (Java Script Object Notation, \hyperref[intro:rfc4627]{[RFC4627]}) and patterns used in Web applications. This binding is specifically designed to support applications running in a web browser but is not restricted to those. It is based on technologies that developers who build such applications already understand, including HTML, HTML Forms, JavaScript and JSON (Java Script Object Notation). Importantly, it does not require a JavaScript library, but rather takes advantage of capabilities already built into modern browsers. 
+The CMIS Browser Binding is based upon JSON (Java Script Object Notation, \hyperref[intro:rfc4627]{[RFC4627]}) and patterns used in Web applications. This binding is specifically designed to support applications running in a web browser but is not restricted to them. It is based on technologies that developers who build such applications already understand, including HTML, HTML Forms, JavaScript and JSON (Java Script Object Notation). Importantly, it does not require a JavaScript library, but rather takes advantage of capabilities already built into modern browsers. 
 
-While this binding is optimized for use in browser applications, it can also be useful as a simpler HTTP based binding in other application models. 
+While this binding is optimized for use in browser applications, it can also serve as an easy to use binding in other application models. 
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -34,22 +34,22 @@ Browser applications are typically written in JavaScript. A popular lightweight 
 
 \subsection{Schema}
 
-In order to make the definition of the CMIS elements more precise and concise, and also allow implementations to validate CMIS JSON instances at run-time, this specification provides a formal definition of the CMIS elements.
+This specification provides a formal definition of the CMIS JSON elements. The formal definition is short and precise and allows implementations to validate CMIS JSON at runtime. 
 
 Since there is not yet a JSON schema language approved by a standards body, this specification uses a schema language called Orderly that is introduced by Lloyd Hilaiel on \url{http://orderly-json.org/}. Since the definition of Orderly on \url{http://orderly-json.org/} may proceed independently of this specification, and because we may need to extend Orderly to define some elements of CMIS, we provide a description of Orderly in appendix \ref{orderly}~\nameref{orderly} of this document. 
 
 
 \subsection{Mapping Schema Elements to JSON}
 
-JSON only defines a few types, including Object, String, Number, Boolean, Null and Arrays. Since not all the types used in the CMIS schema have direct JSON equivalents, some explanation of mapping is necessary.
+JSON only defines a few types, including Object, String, Number, Boolean, Null and Array. Not all types used in the CMIS schema have direct JSON equivalents. The following table describes the mapping between CMIS and JSON types. 
 
-\begin{tabular}{p{2in}p{4.1in}}
+\begin{tabular}{p{1.3in}p{4.8in}}
 	\textbf{CMIS} & \textbf{JSON}\\
 	string & string\\
 	boolean & boolean\\
 	decimal & number\\
 	integer & number\\
-	datetime & number (Dates are represented in milliseconds from 1970/01/01 00:00:00 UTC with a day containing 86,400,000 milliseconds. Negative numbers represent dates before 1970/01/01 00:00:00 UTC.)\\
+	datetime & number\newline (Dates are represented in milliseconds from 1970/01/01 00:00:00 UTC with a day containing 86,400,000 milliseconds. Negative numbers represent dates before 1970/01/01 00:00:00 UTC.)\\
 	uri & string\\
 	id & string\\
 	html & string\\
@@ -58,12 +58,12 @@ JSON only defines a few types, including Object, String, Number, Boolean, Null a
 
 \subsection{URL Patterns}
 
-The URLs used by the Browser Binding are meant to be predictable in order to simplify client development. The URL patterns allow objects to be referenced both by object ID and by path. Section \ref{browser:urls}~\nameref{browser:urls} provides the details of how clients can construct these URLs.
+The URLs used by the Browser Binding are meant to be predictable in order to simplify client development. The URL patterns allow objects to be referenced by either object ID or path. Section \ref{browser:urls}~\nameref{browser:urls} provides the details of how clients can construct these URLs.
 
 
 \subsection{Multipart Forms}
 
-Browser applications also typically use HTTP multipart forms as described in \hyperref[intro:rfc2388]{[RFC2388]} to create and update content. This is especially useful for updating file content with the addition of the FILE attribute in \hyperref[intro:rfc1867]{[RFC1867]}. In this binding, HTTP POST of multipart/form-data MUST be used to update content streams.
+Browser applications typically use HTTP multipart forms as described in \hyperref[intro:rfc2388]{[RFC2388]} to create and update content. This is especially useful for updating file content with the addition of the FILE attribute in \hyperref[intro:rfc1867]{[RFC1867]}. In this binding, HTTP POST of multipart/form-data MUST be used to update content streams.
 
 
 \subsection{Properties in a "value not set" state}
@@ -76,7 +76,7 @@ The JSON value "null" MUST be used by the server when returning values that have
 
 \todo{rename to callback?}
 
-The JSONP (JSON with Padding) pattern allows a client to fetch JSON content from a server, wrapped in a client provided token. For example, this pattern allows JSON content fetched by using the \texttt{src} attribute in JavaScript to be passed directly to a JavaScript function in an HTML page. This allows the handling of content from multiple servers which otherwise would be rejected by the browser following the "same origin policy".
+Modern browsers restrict a JavaScript function from making HTTP calls to servers other than the one on which the function originated. This set of restrictions is called the "same-origin policy" (see \hyperref[intro:sameoriginpolicy]{[SameOriginPolicy]}). A CMIS client web application and the CMIS repositories it uses may often be deployed to different servers. This specification allows JavaScript clients to access repositories on other servers, within the constraints of the same-origin policy, by using the JSON with Padding (JSONP) pattern.
 
 This binding introduces a parameter called \texttt{clientToken} to allow CMIS clients to use this pattern. 
 
@@ -87,7 +87,7 @@ The \texttt{clientToken} MAY be included by clients on read operations defined b
 
 This specification RECOMMENDS the authentication mechanisms described in the following sections. Repositories MAY provide more, other or no authentication mechanisms.
 
-Furthermore, this specification RECOMMENDS the use of HTTP over TLS  (see \hyperref[intro:rfc2818]{[RFC2818]}) to protect credentials and data.
+Furthermore, this specification RECOMMENDS the use of HTTPS  (see \hyperref[intro:rfc2818]{[RFC2818]}) to protect credentials and data.
 
 
 \subsubsection{Basic Authentication for Non-Browser Clients}
@@ -196,20 +196,23 @@ HTTP status codes MUST be used to indicate success or failure of an operation. P
 
 \begin{tabular}{ll}
 	\textbf{CMIS Services Exception} & \textbf{HTTP Status Code}\\
+	\textit{General Exceptions} &\\
 	\cmisexceptionlink{invalidArgument} & 400\\
+	\cmisexceptionlink{notSupported} & 405\\
 	\cmisexceptionlink{objectNotFound} & 404\\
 	\cmisexceptionlink{permissionDenied} & 403\\
-	\cmisexceptionlink{notSupported} & 405\\
 	\cmisexceptionlink{runtime} & 500\\
+	\textit{Specific Exceptions} &\\
 	\cmisexceptionlink{constraint} & 409\\
-	\cmisexceptionlink{filterNotValid} & 400\\
-	\cmisexceptionlink{streamNotSupported} & 403\\
-	\cmisexceptionlink{storage} & 500\\
 	\cmisexceptionlink{contentAlreadyExists} & 409\\
-	\cmisexceptionlink{versioning} & 409\\
-	\cmisexceptionlink{updateConflict} & 409\\
+	\cmisexceptionlink{filterNotValid} & 400\\
 	\cmisexceptionlink{nameConstraintViolation} & 409\\
+	\cmisexceptionlink{storage} & 500\\
+	\cmisexceptionlink{streamNotSupported} & 403\\
+	\cmisexceptionlink{updateConflict} & 409\\
+	\cmisexceptionlink{versioning} & 409\\
 \end{tabular}
+
 
 \hfill\\
 
@@ -290,10 +293,11 @@ The Repository URL provides access to data that is independent of the folder hie
 \subsection{Root URL}
 \label{browser:rooturl}
 
-The Root URL is used to build Object URL’s.  It can be obtained using the \cmisservicelink{getRepositories} or \cmisservicelink{getRepositoryInfo} services.
+The Root URL is used to build Object URLs (see section \ref{browser:objecturls}~\nameref{browser:objecturls}).  It can be obtained using the \cmisservicelink{getRepositories} or \cmisservicelink{getRepositoryInfo} services.
 
 
 \subsection{Object URLs}
+\label{browser:objecturls}
 
 An object is either identified by a parameter "objectId" added to the \nameref{browser:rooturl} or by a path that is appended to the \nameref{browser:rooturl}. If the parameter "objectId" is set, it takes precedence over the path.
 
@@ -325,18 +329,20 @@ Examples:
 Read operations use HTTP GET.  The particular data that is returned by a read operation is determined by the query parameter "cmisselector".
 
 If the "cmisselector" parameter is absent, the following default values are used: 
-\begin{itemize*}
-	\item For document objects: \texttt{content} 
-	\item For folder objects: \texttt{children}
-	\item For relationship objects: \texttt{object}
-	\item For policies objects: \texttt{object}
-\end{itemize*}
+
+\begin{tabular}{p{1.3in}p{4.8in}}
+	\textbf{Base Type} & \textbf{cmisselector}\\
+	cmis:document & \texttt{content}\\
+	cmis:folder & \texttt{children}\\
+	cmis:relationship & \texttt{object}\\
+	cmis:policy & \texttt{object}
+\end{tabular}
 
 The value of the "cmisselector" parameter is case insensitive.
 
 All operations that create, modify or delete objects or change the state of the repository in any way use HTTP POST. Since this binding is optimized for use in browser applications, the format of the transferred data is aligned to the capabilities of HTML forms and described in this specification in HTML terms. See section \ref{browser:htmlforms}~\nameref{browser:htmlforms} for a description of how HTML forms are used for CMIS services.
 
-All operations that retrun the HTTP status code 201 SHOULD also return a HTTP Location header.
+All operations that return the HTTP status code 201 SHOULD also return a HTTP Location header.
 
 
 \subsection{Service URL}
@@ -1076,7 +1082,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 
 As described in section \ref{browser:services}~\nameref{browser:services} HTML forms are used to create, update and delete CMIS content.   
 
-The form submission method (HTML form attribute "method") MUST be "POST". The encoding type (HTML form attribute "enctype") MUST be either \texttt{application/x-www-form-urlencoded} or \texttt{multipart/form-data} if no content stream is attached to the form. The encoding type MUST be \texttt{multipart/form-data} if a content stream is attached to the form data.
+The form submission method (HTML form attribute "method") MUST be "POST". If a content stream is not attached to the form, the encoding type (HTML form attribute "enctype") MUST be either \texttt{application/x-www-form-urlencoded} or \texttt{multipart/form-data}. If a content stream is attached, the encoding type MUST be \texttt{multipart/form-data}.
 
 The names of the controls within the form are defined by the patterns in the following sections. All control names are case-insensitive as defined by the HTML specification. Control names MUST be unique within a form. If the control value of an optional parameter is set to an empty string ("") the default value MUST be used.
 
@@ -1204,7 +1210,8 @@ Example:
 \paragraph{Single-value Properties}
 \label{browser:control:singlevalueproperties}
 
-A single-value property is made up of a pair of a \texttt{propertyId} control and a \texttt{propertyValue} control with the same \texttt{<propIndex>}. To unset the property, the \texttt{propertyValue} control MUST NOT be present.   
+A single-value property is made up of a pair of a \texttt{propertyId} control and a \texttt{propertyValue} control with the same \texttt{<propIndex>}. To unset the property, the client must submit form data in which the \texttt{propertyId} MUST be present 
+and the \texttt{propertyValue} control MUST NOT be present. 
 
 \texttt{<propIndex>} does not imply any order.
 
@@ -1266,7 +1273,7 @@ Example:
 \paragraph{Adding Access Control Entries (ACEs)}
 \label{browser:control:addaces}
 
-In order to add an ACE to a CMIS object, a control named \texttt{addACEPrincipal} is used with an \texttt{<addACEIndex>}, with zero or more \texttt{addACEPermission} controls, each with the same \texttt{<addACEIndex>} and another subindex, \texttt{<permIndex>}. 
+In order to add an ACE to a CMIS object, a client passes a control named \texttt{addACEPrincipal} along with a set of corresponding \texttt{addACEPermission} controls. An index value \texttt{<addACEIndex>} links the principal with its permissions, and a second index \texttt{<permIndex>} differentiates the permissions. 
 
 \texttt{<addACEIndex>} and \texttt{<permIndex>} don't imply any order.
 
@@ -1295,7 +1302,7 @@ Example:
 \paragraph{Removing Access Control Entries (ACEs)}
 \label{browser:control:removeaces}
 
-In order to remove an ACE to a CMIS object, a control named \texttt{removeACEPrincipal} is used with an \texttt{<removeACEIndex>}, with zero or more \texttt{removeACEPermission} controls, each with the same \texttt{<removeACEIndex>} and another subindex, \texttt{<permIndex>}. 
+In order to remove an ACE to a CMIS object, a client passes a control named \texttt{removeACEPrincipal} along with a set of corresponding \texttt{removeACEPermission} controls. An index value \texttt{<removeACEIndex>} links the principal with its permissions, and a second index \texttt{<permIndex>} differentiates the permissions. 
 
 \texttt{<removeACEIndex>} and \texttt{<permIndex>} don't imply any order.
 
@@ -1546,7 +1553,7 @@ To make it possible for a browser client to access the JSON content answered fro
 
 To make this work, the CMIS repository MUST keep the core result details (the status code, object id and error message) of a completed request and make those details available to the client in a later request.
 
-In order to correlate the result of a CMIS request with the later call to retrieve the result of that request, the client needs to generate a unique string and include this in the submitted HTML form in a form control with the name "cmistransaction".   The mechanism to generate the value for this form control is a client decision and the only requirement on this mechanism is that it should be generated in a way that makes it unique enough that the client can retrieve the intended result, within a relatively short period of time (within about one hour). For example, one approach would generate the value by concatenating the number of milliseconds since 1970/01/01, UTC,  with a random number and the name of the cmis object.
+In order to correlate the result of a CMIS request with the later call to retrieve the result of that request, the client needs to generate a unique string and include this in the submitted HTML form in a form control with the name "cmistransaction".   The mechanism to generate the value for this form control is a client decision and the only requirement on this mechanism is that it should be generated in a way that makes it unique enough that the client can retrieve the intended result, within a relatively short period of time (within about one hour). For example, one approach would generate the value by concatenating the number of milliseconds since 1970/01/01 00:00:00 UTC,  with a random number and the name of the cmis object.
 
 Example:
 
@@ -1620,7 +1627,7 @@ The use of transaction ids can make CMIS stateful since the server has to rememb
 
 \subparagraph{State on Server}
 
-Result details are non-permanent data and don't need to be persisted. A simple in-memory store would be sufficient.  
+Result details are non-permanent data and don't need to be persisted. The repository might store the state in-memory or in shared session state.
 
 When a repository receives a "lastResult" request it should check the IP address of the client and the expiration time of the result details before it replies. This ensures that the data is not being retrieved by a malicious client, and that the requested data is relevant.
 
@@ -1651,7 +1658,7 @@ Repository information is retrieved using an HTTP GET of the service document UR
 
 The content of a CMIS folder is obtained using an HTTP GET of an object URL for the folder.  The response is a JSON object which contains properties such as \texttt{hasMoreItems}, \texttt{numItems}, as well as an array of JSON objects each of which describes a child object, such as a \texttt{cmis:folder} or a \texttt{cmis:document}.
 
-There is no selector provided in this example, which means it falls back to the default selector for a folder: \texttt{children}
+There is no selector provided in this example, which means it falls back to the default selector for a folder \texttt{children}.
 
 \cmisjsonhttp{Example server response}{children-response.txt}
 

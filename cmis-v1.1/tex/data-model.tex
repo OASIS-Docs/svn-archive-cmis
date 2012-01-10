@@ -52,7 +52,7 @@ Commercial ECM repositories vary in their designs. Moreover, some repositories a
 	\begin{description}
 		\item[none] The content stream may never be updated.
 		\item[anytime] The content stream may be updated any time.
-		\item[pwconly] The content stream may be updated only when checked out. The abbreviation PWC is described in section \ref{dm:versioning}~\nameref{dm:versioning}.
+		\item[pwconly] The content stream may be updated only when checked out. Private Working Copy (PWC) is described in section \ref{dm:versioning}~\nameref{dm:versioning}.
 	\end{description} 
 	See section \ref{dm:contentstream}~\nameref{dm:contentstream}.
  
@@ -73,7 +73,8 @@ Commercial ECM repositories vary in their designs. Moreover, some repositories a
 	\begin{description}
 		\item[none] The repository does not expose renditions at all.
 		\item[read] Renditions are provided by the repository and readable by the client.
-	\end{description} 
+	\end{description}
+	See section \ref{dm:renditions}~\nameref{dm:renditions}.
 \end{description} 
 
 \item[Filing Capabilities] \hfill
@@ -106,7 +107,7 @@ Commercial ECM repositories vary in their designs. Moreover, some repositories a
 	See section \ref{dm:versioning}~\nameref{dm:versioning}.
 \end{description} 
 
-\item[Query Capabilities] \hfill \\
+\item[Query Capabilities] \hfill
 \begin{description}
 	\item[capabilityQuery] \hfill \\
 	Indicates the types of queries that the repository has the ability to fulfill. Query support levels are:
@@ -129,7 +130,7 @@ Commercial ECM repositories vary in their designs. Moreover, some repositories a
 	See section \ref{dm:query}~\nameref{dm:query}.
 \end{description} 
 
-\item[Type Capabilities] \hfill \\
+\item[Type Capabilities] \hfill
 \begin{description}
 	\item[capabilityNewTypeSettableAttributes]  \hfill \\
 	Indicates which object-type attributes can be set by a client when a new object-type is created. This capibility is a set of booleans; one for each of the following attributes:
@@ -150,10 +151,10 @@ Commercial ECM repositories vary in their designs. Moreover, some repositories a
 	\end{itemize*}
 	The repository MUST set  the object-type attributes that cannot be set by a client or are not set by a client.
 	\item[capabilityCreatablePropertyTypes]
-	A list of all property data types that can be used by a client to create or update an object-type definition. See section \ref{dm:property}~\nameref{dm:property}.
+	A list of all property data types that can be used by a client to create or update an object-type definition. See sections \ref{dm:property}~\nameref{dm:property} and \ref{dm:typemutabilityconstraints}~\nameref{dm:typemutabilityconstraints}.
 \end{description} 
 
-\item[ACL Capabilities] \hfill \\
+\item[ACL Capabilities] \hfill
 \begin{description}
 	\item[capabilityACL] \hfill \\
 	Indicates the level of support for ACLs by the repository.
@@ -192,7 +193,7 @@ Furthermore, each feature MAY supply an arbitrary number of key-value pairs.  Th
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Object}
 
-The entities managed by CMIS are modeled as typed \emph{objects}. There are four base types of objects: \emph{document objects}, \emph{folder objects}, \emph{relationship objects}, and \emph{policy objects}.
+The entities managed by CMIS are modeled as typed \emph{objects}. There are four primary base types of objects: \emph{document objects}, \emph{folder objects}, \emph{relationship objects}, and \emph{policy objects}. 
 
 \begin{itemize}
 	\item A \emph{document object} represents a standalone information asset. Document objects are the elementary entities managed by a CMIS repository.
@@ -207,7 +208,7 @@ Every CMIS object has an opaque and immutable \emph{object id}, which is assigne
 
 Every CMIS object has a set of named, but not explicitly ordered, \emph{properties}. (However, a repository SHOULD always return object properties in a consistent order.) Within an object, each property is uniquely identified by its property definition id. The object properties are defined by the object-type.
 
-In addition to the primary object-type, zero or more secondary object-types can be applied to an object. A secondary type consists of zero or more property definitions. That is, applying a secondary type to an object adds the properties defined by this type to the object. Removing a secondary type removes the properties. The support for secondary types is optional, and may be discovered via the \cmisservicelink{getTypeChildren} service.
+In addition to the primary object-type, zero or more secondary object-types can be applied to an object. A secondary type consists of zero or more property definitions. That is, applying a secondary type to an object adds the properties defined by this type to the object. Removing a secondary type removes the properties. The support for secondary types is optional, and may be discovered via the \cmisservicelink{getTypeChildren} service. See section \ref{dm:secondarytypes}~\nameref{dm:secondarytypes}.
 
 In addition, a document object MAY have a \emph{content stream}, which may be used to hold a raw digital asset such as an image or a word-processing document. A repository MUST specify, in each object-type definition, whether document objects of that type MAY, MUST, or MUST NOT have a content stream. A document MAY also have one or more \emph{renditions} associated with it. A rendition can be a thumbnail or an alternate representation of the content stream.
 
@@ -396,7 +397,7 @@ If this attribute is FALSE, no instances of \texttt{Invoice} will be returned ev
 \end{cmisattribute}
 
 \begin{cmisattribute}{typeMutability.create}{Boolean}
-Indicates whether new child types may be created from with this type as the parent. 
+Indicates whether new child types may be created with this type as the parent. 
 \end{cmisattribute}
 
 \begin{cmisattribute}{typeMutability.update}{Boolean}
@@ -423,7 +424,7 @@ Property types are defined in section \ref{dm:property}~\nameref{dm:property}.
 All \emph{object-type property definitions} MUST contain the following \emph{attributes}. Optional attributes MUST be defined but MAY have "not set" values.
 
 \begin{cmisattribute}{id}{Id}
-This opaque attribute uniquely identifies the property in the repository.  If two object-types each contain property definitions with the same iId, those property definitions are the same. 
+This opaque attribute uniquely identifies the property in the repository.  If two object-types each contain property definitions with the same id, those property definitions are the same. 
 \end{cmisattribute}
 
 \begin{cmisattribute}{localName}{String (optional)}
@@ -494,7 +495,7 @@ This attribute MUST have a value of FALSE if the object-type's attribute for "qu
 \end{cmisattribute}
 
 \begin{cmisattribute}{orderable}{Boolean}
-Indicates whether the property can appear in the ORDER BY clause of a CMIS query statement or an ORDERBY parameter. 
+Indicates whether the property can appear in the ORDER BY clause of a CMIS query statement or an \texttt{orderBy} parameter of \cmisservicelink{getChildren} or \cmisservicelink{getCheckedOutDocs}. 
 
 This property MUST be FALSE for any property whose cardinality is "multi".
 \end{cmisattribute}
@@ -508,7 +509,9 @@ If the cardinatity of the property definition is "single" and the "openChoice" a
 
 If the cardinatity of the property definition is "multi" and the "openChoice" attribute is FALSE, then the property value MUST be zero, one or more than one of the values listed in this attribute. 
 
-If the cardinatity of the property definition is "multi" and the "openChoice" attribute is TRUE, then the property value MAY be zero, one, or more than one of the values listed in this attribute. If this attribute is "not set", then any valid value for this property based on its type may be used. 
+If the cardinatity of the property definition is "multi" and the "openChoice" attribute is TRUE, then the property value MAY be zero, one, or more than one of the values listed in this attribute.
+
+If this attribute is "not set", then any valid value for this property based on its type may be used. 
 
 Each choice includes a displayName and a value.  The displayName is used for presentation purpose.  The value will be stored in the property when selected.  
 
@@ -627,7 +630,7 @@ Depending on its object-type definition, a document object may be:
 \begin{description}
 	\item[Version-able] Can be acted upon via the Versioning Services (for example: \cmisservicelink{checkOut}, \cmisservicelink{checkIn}). 
 	\item[File-able] Can be filed in zero, one, or more than one folder via the Multi-filing Services. 
-	\item[Query-able] Can be located via the Discovery Services (for exmape: \cmisservicelink{query}).
+	\item[Query-able] Can be located via the Discovery Services (for example: \cmisservicelink{query}).
 	\item[Controllable-Policy] Can have policies applied to it. (See section \ref{dm:policyobject}~\nameref{dm:policyobject}.)
 	\item[Controllable-ACL] Can have an ACL applied to it. (See section \ref{dm:accesscontrol}~\nameref{dm:accesscontrol}.)
 \end{description}
@@ -698,7 +701,7 @@ If specified, then the rendition can also be accessed as a document object in th
 
 \paragraph{Rendition Kind}
 
-A rendition may be categorized via its kind. The repository is responsible for assigning kinds to renditions, including custom kinds.  A rendition kind does not necessarily identify a singler rendition for a given object.
+A rendition may be categorized via its kind. The repository is responsible for assigning kinds to renditions, including custom kinds.  A rendition kind does not necessarily identify a single rendition for a given object.
 
 CMIS defines the following kind:
 \begin{description}
@@ -805,8 +808,8 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Updatability}{SHOULD be readwrite or whencheckedout}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 \end{cmisproperty}
 
 \begin{cmisproperty}{cmis:objectId}{Id of the object.}
@@ -818,7 +821,7 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
 \end{cmisproperty}
 
@@ -831,7 +834,7 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
 \end{cmisproperty}
 
@@ -844,7 +847,7 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
 \end{cmisproperty}
 
@@ -934,8 +937,8 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Updatability}{readonly}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
 \end{cmisproperty}
 
@@ -947,8 +950,8 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Updatability}{readonly}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it. Version property values are repository-specific when a document is defined as non-versionable.}
 \end{cmisproperty}
 
@@ -960,8 +963,8 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Updatability}{readonly}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it. Version property values are repository-specific when a document is defined as non-versionable.}
 \end{cmisproperty}
 
@@ -973,8 +976,8 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Updatability}{readonly}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it. Version property values are repository-specific when a document is defined as non-versionable.}
 \end{cmisproperty}
 
@@ -987,7 +990,7 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it. Version property values are repository-specific when a document is defined as non-versionable.}
 \end{cmisproperty}
 
@@ -1000,7 +1003,7 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it. Version property values are repository-specific when a document is defined as non-versionable.}
 \end{cmisproperty}
 
@@ -1013,7 +1016,7 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it. Version property values are repository-specific when a document is defined as non-versionable.}
 \end{cmisproperty}
 
@@ -1026,7 +1029,7 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it. Version property values are repository-specific when a document is defined as non-versionable.}
 \end{cmisproperty}
 
@@ -1038,8 +1041,8 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Updatability}{readonly}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository SHOULD return this property with a non-empty value if the document is checked out and the property filter does not exclude it. The repository MUST return "not set" if the document is not checked out. Version property values are repository-specific when a document is defined as non-versionable.}
 \end{cmisproperty}
 
@@ -1051,8 +1054,8 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Updatability}{readonly}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository SHOULD return this property with a non-empty value if the document is checked out, the PWC is visible to the current user and the property filter does not exclude it. If the PWC is not visible to the current user, the repository SHOULD return "not set". The repository MUST return "not set" if the document is not checked out. Version property values are repository-specific when a document is defined as non-versionable.}
 \end{cmisproperty}
 
@@ -1064,8 +1067,8 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Updatability}{readonly}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{Version property values are repository-specific when a document is defined as non-versionable.}
 \end{cmisproperty}
 
@@ -1077,8 +1080,8 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Updatability}{readonly}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the document has a content stream and the property filter does not exclude it. If the document has no content stream, the repository MUST return "not set".}
 \end{cmisproperty}
 
@@ -1090,8 +1093,8 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Updatability}{readonly}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the document has a content stream and the property filter does not exclude it. If the document has no content stream, the repository MUST return "not set".}
 \end{cmisproperty}
 
@@ -1103,8 +1106,8 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Updatability}{readonly}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the document has a content stream and the property filter does not exclude it. If the document has no content stream, the repository MUST return "not set".}
 \end{cmisproperty}
 
@@ -1116,8 +1119,8 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Updatability}{readonly}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{If the document has no content stream, the repository MUST return "not set".}
 \end{cmisproperty}
 
@@ -1289,8 +1292,8 @@ The folder base object-type MUST have the following property definitions, and MA
 	\cmispropertydetail{Updatability}{SHOULD be readwrite  or whencheckedout}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 \end{cmisproperty}
 
 \begin{cmisproperty}{cmis:objectId}{Id of the object.}
@@ -1302,7 +1305,7 @@ The folder base object-type MUST have the following property definitions, and MA
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
 \end{cmisproperty}
 
@@ -1315,7 +1318,7 @@ The folder base object-type MUST have the following property definitions, and MA
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
 \end{cmisproperty}
 
@@ -1328,7 +1331,7 @@ The folder base object-type MUST have the following property definitions, and MA
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
 \end{cmisproperty}
 
@@ -1418,7 +1421,7 @@ The folder base object-type MUST have the following property definitions, and MA
 	\cmispropertydetail{Updatability}{readonly}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
 	\cmispropertydetail{Orderable}{FALSE}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
 \end{cmisproperty}
@@ -1431,8 +1434,8 @@ The folder base object-type MUST have the following property definitions, and MA
 	\cmispropertydetail{Updatability}{readonly}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
 \end{cmisproperty}
 
@@ -1580,8 +1583,8 @@ The relationship base object-type MUST have the following property definitions, 
 	\cmispropertydetail{Updatability}{SHOULD be readwrite  or whencheckedout}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 \end{cmisproperty}
 
 \begin{cmisproperty}{cmis:objectId}{Id of the object.}
@@ -1593,7 +1596,7 @@ The relationship base object-type MUST have the following property definitions, 
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
 \end{cmisproperty}
 
@@ -1606,7 +1609,7 @@ The relationship base object-type MUST have the following property definitions, 
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
 \end{cmisproperty}
 
@@ -1619,7 +1622,7 @@ The relationship base object-type MUST have the following property definitions, 
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
 \end{cmisproperty}
 
@@ -1709,8 +1712,8 @@ The relationship base object-type MUST have the following property definitions, 
 	\cmispropertydetail{Updatability}{readonly}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
 \end{cmisproperty}
 
@@ -1722,8 +1725,8 @@ The relationship base object-type MUST have the following property definitions, 
 	\cmispropertydetail{Updatability}{readonly}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
 \end{cmisproperty}
 
@@ -1817,8 +1820,8 @@ The policy base object-type MUST have the following property definitions, and MA
 	\cmispropertydetail{Updatability}{SHOULD be readwrite or whencheckedout}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 \end{cmisproperty}
 
 \begin{cmisproperty}{cmis:objectId}{Id of the object.}
@@ -1830,7 +1833,7 @@ The policy base object-type MUST have the following property definitions, and MA
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
 \end{cmisproperty}
 
@@ -1843,7 +1846,7 @@ The policy base object-type MUST have the following property definitions, and MA
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
 \end{cmisproperty}
 
@@ -1856,7 +1859,7 @@ The policy base object-type MUST have the following property definitions, and MA
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
 	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
 \end{cmisproperty}
 
@@ -1946,8 +1949,8 @@ The policy base object-type MUST have the following property definitions, and MA
 	\cmispropertydetail{Updatability}{readonly}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
-	\cmispropertydetail{Queryable}{MAY be TRUE}
-	\cmispropertydetail{Orderable}{MAY be TRUE}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
 \end{cmisproperty}
 
 
@@ -1973,7 +1976,7 @@ When a secondary type is applied, the object provides the properties that are de
 A repository MAY not allow applying or removing certain secondary object-types to certain objects based on rules that are not determined in this specification. The repository SHOULD return a \cmisexceptionlink{constraint} error if such an operation is not allowed.
 Secondary object-types CANNOT be used as primary object-types. That is, when an object is created, its object-type has to be either one of the other base types or an object-type that is derived from the other base types. Hence, a secondary object-type MUST NOT be creatable.
 
-If an object is fileable, versionable or controllable is determined by its primary object-type. 
+Whether an object is fileable, versionable or controllable is determined by its primary object-type. 
 
 
 \subsubsection{Secondary Type Application}
@@ -2063,18 +2066,19 @@ A repository MAY support the creation, modification and deletion of primary and 
 
 Each object-type definition SHOULD include a set of flags that indicate if the object-type can be used as a parent type or if the object-type can be modified or deleted. Please see section \ref{dm:commontypeattributes}~\nameref{dm:commontypeattributes} for details.
 
-These flags are not to be interpreted as the rights for the current user. These are the rights that would apply to an administrator user or a user that has sufficient rights to modify metadata. For example, a non-administrator would see that a object-type is extendable (create = TRUE) even though they would not be allowed to actually perform the operation.  If a user tries to create, modify or delete a type definition and does not have the required permissions, the repository MUST return a \cmisexceptionlink{permissionDenied} error.
+These flags are not to be interpreted as the rights for the current user. These are the rights that would apply to an administrator user or a user that has sufficient rights to modify metadata. For example, a non-administrator would see that an object-type is extendable (the type mutability capabilities create flag is set to TRUE) even though they would not be allowed to actually perform the operation.  If a user tries to create, modify or delete a type definition and does not have the required permissions, the repository MUST return a \cmisexceptionlink{permissionDenied} error.
 
 A repository MAY also place additional restrictions on these operations where necessary. These restrictions are repository specific.  
 
 
 \subsubsection{General Constraints on Metadata Changes}
+\label{dm:typemutabilityconstraints}
 
 \begin{sloppypar}
 The optional capabilities \texttt{capabilityNewTypeSettableAttributes} and \texttt{capabilityCreatablePropertyTypes} SHOULD indicate which object-type attributes can be set by a client and which properties data types can be used to create or extend an object-type.
 \end{sloppypar}
 
-Note, that the client CANNOT define if a new object-type can be used as a parent type, or can be updated or deleted. How the repository determines a given object-type's mutability capabilities is repository specific.
+Note, that the client CANNOT define wether a new object-type can be used as a parent type, or can be updated or deleted. How the repository determines a given object-type's mutability capabilities is repository specific.
 
 When an object-type is created the client MUST suggest a type id for the new object-type. The repository may do the following with this suggested value:
 \begin{itemize}
@@ -2165,7 +2169,7 @@ Repositories MAY extend this set with repository-specific permissions.
 
 Whether a repository supports ACLs at all, may be discovered via \texttt{capabilityACL} attribute returned by the \cmisservicelink{getRepositoryInfo} service (see section \ref{dm:optionalcapabilities}~\nameref{dm:optionalcapabilities}). If the value of the \texttt{capabilityACL} attribute is \texttt{none}, ACLs are not supported by the repository.
 
-If the value of the \texttt{capabilityACL} attribute is \texttt{discover} or \texttt{manage}, additional information about the repositories permission model and how ACL modifications are handled are provided by the \cmisservicelink{getRepositoryInfo} service:
+If the value of the \texttt{capabilityACL} attribute is \texttt{discover} or \texttt{manage}, additional information about the repository's permission model and how ACL modifications are handled are provided by the \cmisservicelink{getRepositoryInfo} service:
 \begin{description}
 	\item[<Set> Enum propagation] specifies how non-direct ACEs can be handled by the repository using the following values (see section \cmisserviceref{applyACL}):
 	\begin{description}
@@ -2700,13 +2704,15 @@ Note: Changes made via the Versioning Services that affect the values of these p
 
 \subsubsection{Document Creation and Initial Versioning State}
 
-A repository MAY create new document objects in a "Private Working Copy" state when they are created via the \cmisservicelink{createDocument} or \cmisservicelink{createDocumentFromSource} services. This state is logically equivalent to having a version series that contains exactly one object (the PWC) and 0 other documents. 
+When calling the \cmisservicelink{createDocument} service or the \cmisservicelink{createDocumentFromSource} service, a \texttt{versioningState} parameter can be used to specify what the versioing state of the newly-created object MUST be.
+
+A repository MAY create new document objects in a "Private Working Copy" state. This state is logically equivalent to having a version series that contains exactly one object (the PWC) and 0 other documents. 
 
 The repository MAY also create new document objects in a "major version" state. This state is logically equivalent to having a version series that contains exactly one major version and 0 other documents.
 
 The repository MAY also create new document objects in a "non-major version" state. This state is logically equivalent to having a version series that contains exactly one non-major version and 0 other documents.
 
-If the repository does not support versioning the repository MUST ignore the value of the versioningState parameter.
+If the repository does not support versioning the repository MUST ignore the value of the \texttt{versioningState} parameter.
 
 
 \subsubsection{Version Specific/Independent membership in Folders}
@@ -2747,7 +2753,7 @@ Repositories MUST indicate whether they support querying for non-latest-versions
  
 If "capabilityAllVersionsSearchable" is TRUE then the repository MUST include in the query results ANY document object in the version series that matches the query criteria. (Subject to other query constraints such as security.)
 
-Additionally, repositories MAY include Private Working Copy objects in results in results to the \cmisservicelink{query} service. 
+Additionally, repositories MAY include Private Working Copy objects in results to the \cmisservicelink{query} service. 
 Repositories MUST indicate whether they support querying for Private Working Copy objects via the "capabilityPWCSearchable" optional capability flag. 
 
 If "capabilityPWCSearchable" is TRUE then the repository MUST include in the query results ANY Private Working Copy Document objects that matches the query criteria. (Subject to other query constraints such as security.)
