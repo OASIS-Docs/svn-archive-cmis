@@ -1,0 +1,36 @@
+HTTP/1.1 200
+Content-Type: application/json;charset=UTF-8
+Server: Apache-Chemistry-OpenCMIS/?
+Cache-Control: private, max-age=0
+
+{
+    "canGetACL":false,
+    "canGetObjectRelationships":false,
+    "canGetContentStream":false,
+    "canCheckIn":false,
+    "canApplyACL":false,
+    "canRemoveObjectFromFolder":false,
+    "canMoveObject":true,
+    "canDeleteContentStream":false,
+    "canGetProperties":true,
+    "canGetAllVersions":false,
+    "canApplyPolicy":false,
+    "canGetObjectParents":false,
+    "canSetContentStream":false,
+    "canCreateRelationship":false,
+    "canGetFolderTree":true,
+    "canCheckOut":false,
+    "canCreateDocument":true,
+    "canCancelCheckOut":false,
+    "canAddObjectToFolder":false,
+    "canRemovePolicy":false,
+    "canDeleteObject":false,
+    "canGetDescendants":true,
+    "canGetFolderParent":false,
+    "canGetAppliedPolicies":false,
+    "canDeleteTree":false,
+    "canUpdateProperties":false,
+    "canGetRenditions":false,
+    "canCreateFolder":true,
+    "canGetChildren":true
+}
