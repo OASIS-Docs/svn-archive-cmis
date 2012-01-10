@@ -10,8 +10,8 @@ Cache-Control: private, max-age=0
     </atom:author>
     <atom:id>http://chemistry.apache.org/RG9jdW1lbnRUb3BMZXZlbA==</atom:id>
     <atom:title>Document type with properties, Level 1</atom:title>
-    <app:edited>2012-01-09T20:04:26Z</app:edited>
-    <atom:updated>2012-01-09T20:04:26Z</atom:updated>
+    <app:edited>2012-01-10T21:20:33Z</app:edited>
+    <atom:updated>2012-01-10T21:20:33Z</atom:updated>
     <cmisra:numItems>1</cmisra:numItems>
     <atom:link rel="service" href="http://localhost:8080/inmemory/atom/A1?repositoryId=A1" type="application/atomsvc+xml"/>
     <atom:link rel="self" href="http://localhost:8080/inmemory/atom/A1/types?typeId=DocumentTopLevel&amp;includePropertyDefinitions=true" type="application/atom+xml;type=entry" cmisra:id="DocumentTopLevel"/>
@@ -29,8 +29,8 @@ Cache-Control: private, max-age=0
         </atom:author>
         <atom:id>http://chemistry.apache.org/RG9jdW1lbnRMZXZlbDE=</atom:id>
         <atom:title>Document type with inherited properties, Level 2</atom:title>
-        <app:edited>2012-01-09T20:04:26Z</app:edited>
-        <atom:updated>2012-01-09T20:04:26Z</atom:updated>
+        <app:edited>2012-01-10T21:20:33Z</app:edited>
+        <atom:updated>2012-01-10T21:20:33Z</atom:updated>
         <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xsi:type="cmis:cmisTypeDocumentDefinitionType">
             <cmis:id>DocumentLevel1</cmis:id>
             <cmis:localName>DocumentLevel1</cmis:localName>
