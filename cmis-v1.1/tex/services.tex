@@ -3279,7 +3279,7 @@ The Versioning services are used to navigate or update a document version series
 	\end{cmisservicedescription}
 
 	\begin{cmisservicedescription}{Notes}
-		The result set for this operation MUST include the Private Working Copy, subject to caller's access privileges.
+		If a Private Working Copy exists for the version series and the caller has permissions to access it, then it MUST be returned as the first object in the result list.
 	\end{cmisservicedescription}
 
 	%%% input

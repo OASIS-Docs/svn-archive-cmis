@@ -233,9 +233,9 @@ Every property is typed. The property-type defines the data type of the data val
 \begin{description}
 	\item[string] (xsd:string) 
 	\item[boolean](xsd:boolean) 
-	\item[decimal] (see section \ref{dm:integerpropertydefinition}~\nameref{dm:integerpropertydefinition} for attributes specific to Decimal object-type property definitions.) 
+	\item[decimal] (see section \ref{dm:decimalpropertydefinition}~\nameref{dm:decimalpropertydefinition} for attributes specific to Decimal object-type property definitions.) 
 	\item[integer] (xsd:integer) 
-	\item[datetime] (xsd:dateTime and see section \ref{dm:decimalpropertydefinition}~\nameref{dm:decimalpropertydefinition} for attributes specific to DateTime object-type property definitions.) 
+	\item[datetime] (xsd:dateTime and see section \ref{dm:datetimepropertydefinition}~\nameref{dm:datetimepropertydefinition} for attributes specific to DateTime object-type property definitions.) 
 	\item[uri] (xsd:anyURI)
 \end{description}
 \hfill \\
@@ -607,7 +607,7 @@ If an application tries to set the value of this property to a value higher than
 
 
 \paragraph{Attributes specific to String Object-Type Property Definitions}
-\label{dm:integerpropertydefinition}
+\label{dm:stringpropertydefinition}
 
 The following Object attributes MUST only apply to property type definitions whose propertyType is “String”, in addition to the common attributes specified above. A repository MAY provide additional guidance on what values can be accepted.  If the following attributes are not present the repository behavior is undefined and it MAY throw an exception if a runtime constraint is encountered.
 
@@ -1561,7 +1561,7 @@ Notes:
 
 \paragraph{Property Definitions}
 
-The relationship base object-type MUST have the following property definitions, and MAY include additional property definitions. Any attributes not specified for the property definition are repository specific. For all property definitions on base types, the query name MUST be the same as the property id. The repository MUST have the following property definitions on the folder object-type:\\
+The relationship base object-type MUST have the following property definitions, and MAY include additional property definitions. Any attributes not specified for the property definition are repository specific. For all property definitions on base types, the query name MUST be the same as the property id. The repository MUST have the following property definitions on the relationship object-type:\\
 
 \begin{cmisproperty}{cmis:name}{Name of the object.}
 	\cmispropertydetail{Property Type}{String}
@@ -1798,7 +1798,7 @@ Notes:
 
 \paragraph{Property Definitions}
 
-The policy base object-type MUST have the following property definitions, and MAY include additional property definitions. Any attributes not specified for the property definition are repository specific. For all property definitions on base types, the query name MUST be the same as the property id. The repository MUST have the following property definitions on the folder object-type:\\
+The policy base object-type MUST have the following property definitions, and MAY include additional property definitions. Any attributes not specified for the property definition are repository specific. For all property definitions on base types, the query name MUST be the same as the property id. The repository MUST have the following property definitions on the policy object-type:\\
 
 \begin{cmisproperty}{cmis:name}{Name of the object.}
 	\cmispropertydetail{Property Type}{String}
@@ -2591,7 +2591,8 @@ The effects of invoking the \cmisservicelink{checkOut} service MUST be as follow
 	\item A new document object, referred to herein as the \emph{Private Working Copy (PWC)}, is created. The object id of this new document object MUST be unique and MUST NOT be equal to the id of the object on which the \cmisservicelink{checkOut} service was invoked.
 	\item The PWC NEED NOT be visible to users who have permissions to view other document objects in the version series. 
 	\item The value of the \texttt{cmis:isPrivateWorkingCopy} property MUST be TRUE.
-	\item Until it is checked in (using the \cmisservicelink{checkIn} service), the PWC MUST NOT be considered the latest major version in the version series. That is, the value of the \texttt{cmis:isLatestMajorVersion} property MUST be FALSE.
+	\item The PWC is NOT be considered a version in the version series but inherits the version series id from the document it was created from.
+	\item Therefore, until it is checked in (using the \cmisservicelink{checkIn} service), the PWC MUST NOT be considered the latest or latest major version in the version series. That is, the values of the \texttt{cmis:isLatestVersion} and \texttt{cmis:isLatestMajorVersion} properties MUST be FALSE.
 	\item The property values for the PWC SHOULD be identical to the properties of the document object on which the \cmisservicelink{checkOut} service was invoked. Certain properties may be different.  Properties such as \texttt{cmis:creationDate} most likely will be different. The content stream of the PWC MAY be identical to the content stream of the document object on which the \cmisservicelink{checkOut} service was invoked, or MAY be "not set". 
 \end{itemize}
 
@@ -2607,7 +2608,7 @@ After a successful \cmisservicelink{checkOut} operation is completed, and until 
 
 \paragraph{Updates to the Private Working Copy}
 
-If the repository supports the optional "PWCUpdatable" capability, then the repository MUST allow authorized users to modify the PWC object using the object services (e.g.\ \cmisservicelink{updateProperties}). 
+If the repository supports the optional "PWCUpdatable" capability, then the repository MUST allow authorized users to modify the PWC object using the object services (e.g.\ \cmisservicelink{updateProperties} and \cmisservicelink{setContentStream}). 
 
 If the repository does NOT support the "PWCUpdatable" capability, then the PWC object can only be modified as part of the \cmisservicelink{checkIn} service call. 
 
@@ -2638,9 +2639,9 @@ The effects of the \cmisservicelink{checkIn} service MUST be as follows for succ
 \begin{itemize}
 	\item The PWC object MUST be updated as specified by the inputs to the \cmisservicelink{checkIn} service. (Note that for repositories that do NOT support the "PWCUpdatable" property, this is the only way to update the PWC object.)
 	\item The document object resulting from the \cmisservicelink{checkIn} service MUST be considered the latest version in the version series.
-	\item If the inputs to the checkIn service specified that the PWC MUST be a "major version", then the PWC MUST be considered the latest major version in the version series. 
+	\item If the inputs to the checkIn service specified that the PWC MUST be a "major version", then the newly created version MUST be considered the latest major version in the version series. 
 	\item If the check-in returns a new \texttt{cmis:objectId}, then the PWC object MUST disappear if the \cmisservicelink{checkIn}  call was successful and the new checked in version will use the new specified id.
-	\item For all documents in the Version Series:
+	\item For all documents in the version series:
 	\begin{itemize}
 		\item The value of the \texttt{cmis:isVersionSeriesCheckedOut} property MUST be FALSE.
 		\item The value of the \texttt{cmis:versionSeriesCheckedOutBy} property MUST be "not set". 
@@ -2704,7 +2705,9 @@ Note: Changes made via the Versioning Services that affect the values of these p
 
 \subsubsection{Document Creation and Initial Versioning State}
 
+\begin{sloppypar}
 When calling the \cmisservicelink{createDocument} service or the \cmisservicelink{createDocumentFromSource} service, a \texttt{versioningState} parameter can be used to specify what the versioing state of the newly-created object MUST be.
+\end{sloppypar}
 
 A repository MAY create new document objects in a "Private Working Copy" state. This state is logically equivalent to having a version series that contains exactly one object (the PWC) and 0 other documents. 
 
@@ -2825,7 +2828,363 @@ Repositories MUST indicate whether they include properties for "updated" change 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Retentions and Holds 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Retentions and Holds }
+\subsection{Retentions and Holds}
 \label{dm:renditionsandholds}
 
-\todo{TODO}
+Retentions and Holds can be used to protected documents from being deleted or modified. A retention usually describes a period of time where the document must not be deleted, while a Hold just marks the document as protected as long as the Hold is applied to a document. Retentions and Holds can be applied to documents by applying predefined secondary types for Retentions and Holds. CMIS 1.1 specifies secondary types for:
+
+\begin{itemize}
+	\item Repository Managed Retentions
+	\item Client Managed Retentions (with a subtype for Destruction Retentions)
+	\item Holds
+\end{itemize}
+ 
+If a repository does not support one or all of the predefined types for Retention and Hold management, the corresponding secondary type MUST NOT be returned by a getTypeChildren service call.
+ 
+All secondary types for retention and hold management SHOULD be applyable to objects derived from the \texttt{cmis:document} base type. Applying such types to other CMIS objects and its behavior is repository specific. A repository MUST throw a \cmisexceptionlink{constraint} exception if the application is not supported.
+ 
+Retentions and Holds are applied to document versions. How this affects the version series is repository specfic.
+
+
+\subsubsection{Repository Managed Retentions}
+
+Repository Managed Retentions are used in scenarios where the repository is responsible to calculate the concrete expiration date for a document. As a first step a records manager usually creates a file plan in the repository and assigns rules which are used to calculate the retention period for a specific entry in the file plan. Creating a file plan is out-of-scope for CMIS 1.1. It has to be done using the native (user) interfaces of the repository. In order to enable a client to classify documents according to this file plan, the repository exposes the file plan as a secondary type hierarchy. The CMIS client can now apply one of the exposed file plan categories to a document. This process is called classification:
+
+
+\todo{diagram}
+
+Support for Repository Managed Retentions is optional. A repository that does not support Repository Managed Retentions will not expose a file plan via the secondary type hierarchy. Repositories that support Repository Managed Retentions MUST expose the categories of the file plan as a subtype of the CMIS defined secondary type \texttt{cmis:rm:repMgtRetention}. The secondary type \texttt{cmis:rm:repMgtRetention} does not require any properties. A repository MAY add repository specific properties. A secondary type hierarchy for Repository Managed Retentions could look like this (white boxes are CMIS defined types, orange boxes are repository specific):
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=1\textwidth]{repmgtretention.pdf}
+\caption{Repository Managed Retentions Types}
+\end{figure}
+
+The usage of Repository Managed Retentions allows to support advanced scenarios where the retention period is not fixed at creation time, but managed more dynamically (e.g. depending on certain property changes like "3 years after setting status to released"). The capabilities what kind of rules are supported and how they are enforced varies widely between repository implementations. Some may do this automatically, some may require manually triggered batch runs, require an approval or workflow for certain actions etc. This model has minimal requirements for the application but can use much of the functionality that a repository provides.
+
+This specification only defines the classification process, that is applying a Repository Managed Retention to a document. Creation and managing the rules and how rules are mapped to file plan categories is out-of-scope and repository specific. Restrictions that certain Repository Managed Retentions can be applied to a subset of objects are also repository specific.
+
+Wether a user is allowed to apply a Repository Managed Retention is repository specific. In case the user has no permission to do so, a \cmisexceptionlink{permissionDenied} exception MUST be thrown. In case of others constraints, a \cmisexceptionlink{constraint} exception MUST be thrown.
+
+
+\paragraph {Repository Managed Retentions Type}
+
+\subparagraph{Attribute Values}
+
+The Repository Managed Retentions object-type MUST have the following attribute values.
+
+\cmisattributevalue{id}{cmis:rm:repMgtRetention}
+
+\cmisattributevalue{localName}{<repository-specific>}
+
+\cmisattributevalue{localNamespace}{<repository-specific>}
+
+\cmisattributevalue{queryName}{cmis:rm:repMgtRetention}
+
+\cmisattributevalue{displayName}{<repository-specific>}
+
+\cmisattributevalue{baseId}{cmis:secondaryType}
+
+\cmisattributevalue{parentId}{cmis:secondaryType}
+
+\cmisattributevalue{description}{<repository-specific>}
+
+\cmisattributevalue{creatable}{FLASE}
+
+\cmisattributevalue{fileable}{FALSE}
+
+\cmisattributevalue{queryable}{SHOULD be TRUE}
+
+\cmisattributevalue{controllablePolicy}{FALSE}
+
+\cmisattributevalue{controllableACL}{FALSE}
+
+\cmisattributevalue{includedInSupertypeQuery}{<repository-specific>}
+
+\cmisattributevalue{fulltextIndexed}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.create}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.update}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.delete}{<repository-specific>}
+
+
+\subparagraph{Property Definitions}
+
+This type has no properties defined by this specification. A repository MAY add repository specific property definitions. 
+
+
+\subsubsection{Client Managed Retentions}
+
+Client Managed Retentions are used in scenarios where the CMIS client is responsible to calculate the concrete expiration date for a document. This usually required when documents are related to other objects (like a Business Object in an ERP system) and the documents must get the same retention period than the object where they are related to. In this case a CMIS client can apply a retention period to a document using the Client Managed Retentions type.
+
+\begin{sloppypar}
+If a repository supports Client Managed Retentions, it exposes the secondary type \texttt{cmis:rm:clientMgtRetention} via the secondary type hierarchy. The CMIS defined secondary type \texttt{cmis:rm:clientMgtRetention} defines two properties:
+\end{sloppypar}
+\begin{description}
+	\item[cmis:rm:expirationDate] contains the date until the document must be preserved.
+	\item[cmis:rm:startOfRetention] contains the date from which the retention time was calculated (for documentation purposes only).
+\end{description}
+
+A repository may define its own secondary types for Client Managed Retentions with additional properties. Those types MUST be derived from the type \texttt{cmis:rm:clientMgtRetention}.
+
+\begin{sloppypar}
+Repositories that support automatic destruction of documents after the retention period has ended, can expose the type \texttt{cmis:rm:destructionRetention} which is derived from \texttt{cmis:rm:clientMgtRetention}. This type provides an additional property that defines the date when the document has to be deleted:
+\end{sloppypar}
+\begin{description}
+	\item[cmis:rm:destructionDate] contains the date when the document has to be deleted.
+\end{description}
+
+A document which has \texttt{cmis:rm:destructionRetention} applied SHOULD be deleted automatically if the retention period ended and no hold is applied.
+
+A repository MAY define its own Destruction Retention. A repository specific Destruction Retention MUST be derived from the type \texttt{cmis:rm:destructionRetention}.
+
+The repository MAY round up the dates used for expiration and destruction dates according to its internal capabilities.
+A secondary type hierarchy for Client Managed Retentions could look like this (white boxes are CMIS defined types, orange boxes are repository specific):
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=1\textwidth]{clientmgtretention.pdf}
+\caption{Client Managed Retentions Types}
+\end{figure}
+
+
+\paragraph{Semantics and Rules to be Checked for the Expiration Date Property}
+
+The property \texttt{cmis:rm:expirationDate} either contains a concrete date or (if not known yet) is in the state not-set. In the first case ("specific expiration date"), the affected object MUST NOT be deletable until the specified date (including the specified date). That does NOT imply that the object is being automatically deleted by the storage system.
+In the second case (expiration date not-set), the affected object MUST NOT be deletable at all.
+If a new expiration date is applied to an object, the following rules MUST be obeyed:
+
+\textbf{Assignment rule:}
+
+\begin{enumerate}
+	\item A specific expiration date MUST NOT be removable replaced by a expiration date not-set. The reverse is allowed, i.e. it MUST be possible to set a specific expiration date as long as the expiration date is not set.
+	\item Moreover, a new expiration date SHALL only be applicable if the expiration date does not lie in the past. Only an expiration date with a current or a future date MUST be assignable to an object.
+\end{enumerate}
+
+\textbf{Prolongation rule:}
+
+\begin{enumerate}
+	\item In case an object has already an expiration date assigned, the repository SHALL check whether the new expiration date is equal or greater than the one already assigned. The repository must prevent a client from shortening the retention time.
+	\item Finally, once a Client Managed Retention has been set (with a specific expiration date or expiration date not-set) the Client Managed Retention MUST NOT be removable, even if the expiration date is expired.
+A violation of any aspect of these rules MUST result in a constraint exception. A prolongation of an expiration date MUST succeed regardless of whether the previous expiration date is expired or not.
+\end{enumerate}
+
+Wether a user is allowed to apply a Client Managed Retention or Destruction Retention is repository specific. In case the user has no permission to do so, a \cmisexceptionlink{permissionDenied} exception MUST be thrown. In case of others constraints, a \cmisexceptionlink{constraint} exception MUST be thrown.
+
+
+\paragraph{Client Managed Retentions Type}
+
+\subparagraph{Attribute Values}
+
+The Client Managed Retentions object-type MUST have the following attribute values.
+
+\cmisattributevalue{id}{cmis:rm:clientMgtRetention}
+
+\cmisattributevalue{localName}{<repository-specific>}
+
+\cmisattributevalue{localNamespace}{<repository-specific>}
+
+\cmisattributevalue{queryName}{cmis:rm:clientMgtRetention}
+
+\cmisattributevalue{displayName}{<repository-specific>}
+
+\cmisattributevalue{baseId}{cmis:secondaryType}
+
+\cmisattributevalue{parentId}{cmis:secondaryType}
+
+\cmisattributevalue{description}{<repository-specific>}
+
+\cmisattributevalue{creatable}{FLASE}
+
+\cmisattributevalue{fileable}{FALSE}
+
+\cmisattributevalue{queryable}{SHOULD be TRUE}
+
+\cmisattributevalue{controllablePolicy}{FALSE}
+
+\cmisattributevalue{controllableACL}{FALSE}
+
+\cmisattributevalue{includedInSupertypeQuery}{<repository-specific>}
+
+\cmisattributevalue{fulltextIndexed}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.create}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.update}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.delete}{<repository-specific>}
+
+
+\subparagraph{Property Definitions}
+
+The Client Managed Retentions object-type MUST have the following property definitions, and MAY include additional property definitions. Any attributes not specified for the property definition are repository specific. The repository MUST have the following property definitions on the Client Managed Retentions object-type:\\
+
+\begin{cmisproperty}{cmis:rm:expirationDate}{Expiration date.}
+	\cmispropertydetail{Property Type}{DateTime}
+	\cmispropertydetail{Inherited}{FALSE}
+	\cmispropertydetail{Required}{FALSE}
+	\cmispropertydetail{Cardinality}{single}
+	\cmispropertydetail{Updatability}{readwrite}
+	\cmispropertydetail{Choices}{Not Applicable}
+	\cmispropertydetail{Open Choice}{Not Applicable}
+	\cmispropertydetail{Queryable}{SHOULD be TRUE}
+	\cmispropertydetail{Orderable}{<repository-specific>}
+\end{cmisproperty}
+
+\begin{cmisproperty}{cmis:rm:startOfRetention}{Start of retention.}
+	\cmispropertydetail{Property Type}{DateTime}
+	\cmispropertydetail{Inherited}{FALSE}
+	\cmispropertydetail{Required}{FALSE}
+	\cmispropertydetail{Cardinality}{single}
+	\cmispropertydetail{Updatability}{SHOULD be readwrite}
+	\cmispropertydetail{Choices}{Not Applicable}
+	\cmispropertydetail{Open Choice}{Not Applicable}
+	\cmispropertydetail{Queryable}{<repository-specific>}
+	\cmispropertydetail{Orderable}{<repository-specific>}
+\end{cmisproperty}
+
+
+\paragraph {Destruction Retentions Type}
+
+\subparagraph{Attribute Values}
+
+The Destruction Retentions object-type MUST have the following attribute values.
+
+\cmisattributevalue{id}{cmis:rm:destructionRetention}
+
+\cmisattributevalue{localName}{<repository-specific>}
+
+\cmisattributevalue{localNamespace}{<repository-specific>}
+
+\cmisattributevalue{queryName}{cmis:rm:destructionRetention}
+
+\cmisattributevalue{displayName}{<repository-specific>}
+
+\cmisattributevalue{baseId}{cmis:secondaryType}
+
+\cmisattributevalue{parentId}{cmis:rm:clientMgtRetention}
+
+\cmisattributevalue{description}{<repository-specific>}
+
+\cmisattributevalue{creatable}{FLASE}
+
+\cmisattributevalue{fileable}{FALSE}
+
+\cmisattributevalue{queryable}{SHOULD be TRUE}
+
+\cmisattributevalue{controllablePolicy}{FALSE}
+
+\cmisattributevalue{controllableACL}{FALSE}
+
+\cmisattributevalue{includedInSupertypeQuery}{<repository-specific>}
+
+\cmisattributevalue{fulltextIndexed}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.create}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.update}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.delete}{<repository-specific>}
+
+
+\subparagraph{Property Definitions}
+
+The Destruction Retentions object-type MUST have the following property definitions, inherits all property defintions from \texttt{cmis:rm:clientMgtRetention}, and MAY include additional property definitions. Any attributes not specified for the property definition are repository specific. The repository MUST have the following property definitions on the Destruction Retentions object-type:\\
+
+\begin{cmisproperty}{cmis:rm:destructionDate}{Destruction date.}
+	\cmispropertydetail{Property Type}{DateTime}
+	\cmispropertydetail{Inherited}{FALSE}
+	\cmispropertydetail{Required}{FALSE}
+	\cmispropertydetail{Cardinality}{single}
+	\cmispropertydetail{Updatability}{readwrite}
+	\cmispropertydetail{Choices}{Not Applicable}
+	\cmispropertydetail{Open Choice}{Not Applicable}
+	\cmispropertydetail{Queryable}{<repository-specific>}
+	\cmispropertydetail{Orderable}{<repository-specific>}
+\end{cmisproperty}
+
+
+\subsubsection{Holds}
+
+A "hold" assures that a document can be restored to the state it was in when the hold has been applied (usually by protecting the document from being deleted or modified). Support for other objects than documents is repository specific.
+
+If a repository supports holds, it exposes the secondary type \texttt{cmis:rm:hold}. This type defines the multi-valued property 
+\texttt{cmis:rm:holdIds} which contains a list of identifiers for the affected litigations or audits.
+
+As long as the property \texttt{cmis:rm:holdIds} does not contain any value, the document is not protected by a hold. To protect a document, this property must contain at least one value. The hold type CANNOT be removed from an object if the property \texttt{cmis:rm:holdIds} contains values.
+
+A repository MAY define its own secondary types for holds with additional properties. Those types MUST be derived from \texttt{cmis:rm:hold}.
+
+A secondary type hierarchy for holds could look like this (white boxes are CMIS defined types, orange boxes are repository specific):
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=1\textwidth]{hold.pdf}
+\caption{Hold Types}
+\end{figure}
+
+Wether a user is allowed to apply a hold is repository-specific. If the user has no permission to do so, a \cmisexceptionlink{permissionDenied} exception MUST be thrown. In case of others constraints, a \cmisexceptionlink{constraint} exception MUST be thrown.
+
+
+\paragraph {Hold Type Definition}
+
+
+\subparagraph{Attribute Values}
+
+The Hold object-type MUST have the following attribute values.
+
+\cmisattributevalue{id}{cmis:rm:hold}
+
+\cmisattributevalue{localName}{<repository-specific>}
+
+\cmisattributevalue{localNamespace}{<repository-specific>}
+
+\cmisattributevalue{queryName}{cmis:rm:hold}
+
+\cmisattributevalue{displayName}{<repository-specific>}
+
+\cmisattributevalue{baseId}{cmis:secondaryType}
+
+\cmisattributevalue{parentId}{cmis:secondaryType}
+
+\cmisattributevalue{description}{<repository-specific>}
+
+\cmisattributevalue{creatable}{FLASE}
+
+\cmisattributevalue{fileable}{FALSE}
+
+\cmisattributevalue{queryable}{SHOULD be TRUE}
+
+\cmisattributevalue{controllablePolicy}{FALSE}
+
+\cmisattributevalue{controllableACL}{FALSE}
+
+\cmisattributevalue{includedInSupertypeQuery}{<repository-specific>}
+
+\cmisattributevalue{fulltextIndexed}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.create}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.update}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.delete}{<repository-specific>}
+
+
+\subparagraph{Property Definitions}
+
+The hold object-type MUST have the following property definitions, and MAY include additional property definitions. Any attributes not specified for the property definition are repository specific. The repository MUST have the following property definitions on the hold object-type:\\
+
+\begin{cmisproperty}{cmis:rm:holdIds}{Hold Identifiers.}
+	\cmispropertydetail{Property Type}{String}
+	\cmispropertydetail{Inherited}{FALSE}
+	\cmispropertydetail{Required}{FALSE}
+	\cmispropertydetail{Cardinality}{multi}
+	\cmispropertydetail{Updatability}{SHOULD be readwrite}
+	\cmispropertydetail{Choices}{Not Applicable}
+	\cmispropertydetail{Open Choice}{Not Applicable}
+	\cmispropertydetail{Queryable}{SHOULD be TRUE}
+	\cmispropertydetail{Orderable}{FALSE}
+\end{cmisproperty}
