@@ -254,23 +254,23 @@
 	<message name="getTypeDefinitionResponse">
 		<part name="parameters" element="cmism:getTypeDefinitionResponse" />
 	</message>
-	<message name="createTypeDefinitionRequest">
-		<part name="parameters" element="cmism:createTypeDefinition" />
+	<message name="createTypeRequest">
+		<part name="parameters" element="cmism:createType" />
 	</message>
-	<message name="createTypeDefinitionResponse">
-		<part name="parameters" element="cmism:createTypeDefinitionResponse" />
+	<message name="createTypeResponse">
+		<part name="parameters" element="cmism:createTypeResponse" />
 	</message>
-	<message name="updateTypeDefinitionRequest">
-		<part name="parameters" element="cmism:updateTypeDefinition" />
+	<message name="updateTypeRequest">
+		<part name="parameters" element="cmism:updateType" />
 	</message>
-	<message name="updateTypeDefinitionResponse">
-		<part name="parameters" element="cmism:updateTypeDefinitionResponse" />
+	<message name="updateTypeResponse">
+		<part name="parameters" element="cmism:updateTypeResponse" />
 	</message>
-	<message name="deleteTypeDefinitionRequest">
-		<part name="parameters" element="cmism:deleteTypeDefinition" />
+	<message name="deleteTypeRequest">
+		<part name="parameters" element="cmism:deleteType" />
 	</message>
-	<message name="deleteTypeDefinitionResponse">
-		<part name="parameters" element="cmism:deleteTypeDefinitionResponse" />
+	<message name="deleteTypeResponse">
+		<part name="parameters" element="cmism:deleteTypeResponse" />
 	</message>
 
 	<message name="checkOutRequest">
@@ -512,19 +512,19 @@
 			<output message="cmisw:getTypeDefinitionResponse" />
 			<fault message="cmisw:cmisException" name="cmisException" />
 		</operation>
-	 	<operation name="createTypeDefinition">
-			<input message="cmisw:createTypeDefinitionRequest" />
-			<output message="cmisw:createTypeDefinitionResponse" />
+	 	<operation name="createType">
+			<input message="cmisw:createTypeRequest" />
+			<output message="cmisw:createTypeResponse" />
 			<fault message="cmisw:cmisException" name="cmisException" />
 		</operation>
-	 	<operation name="updateTypeDefinition">
-			<input message="cmisw:updateTypeDefinitionRequest" />
-			<output message="cmisw:updateTypeDefinitionResponse" />
+	 	<operation name="updateType">
+			<input message="cmisw:updateTypeRequest" />
+			<output message="cmisw:updateTypeResponse" />
 			<fault message="cmisw:cmisException" name="cmisException" />
 		</operation>
-	 	<operation name="deleteTypeDefinition">
-			<input message="cmisw:deleteTypeDefinitionRequest" />
-			<output message="cmisw:deleteTypeDefinitionResponse" />
+	 	<operation name="deleteType">
+			<input message="cmisw:deleteTypeRequest" />
+			<output message="cmisw:deleteTypeResponse" />
 			<fault message="cmisw:cmisException" name="cmisException" />
 		</operation>
 	</portType>
@@ -1033,8 +1033,8 @@
 				<soap:fault name="cmisException" use="literal" />
 			</fault>
 		</operation>
-		<operation name="createTypeDefinition">
-			<soap:operation soapAction="createTypeDefinition" />
+		<operation name="createType">
+			<soap:operation soapAction="createType" />
 			<input>
 				<soap:body use="literal" />
 			</input>
@@ -1045,8 +1045,8 @@
 				<soap:fault name="cmisException" use="literal" />
 			</fault>
 		</operation>
-		<operation name="updateTypeDefinition">
-			<soap:operation soapAction="updateTypeDefinition" />
+		<operation name="updateType">
+			<soap:operation soapAction="updateType" />
 			<input>
 				<soap:body use="literal" />
 			</input>
@@ -1057,8 +1057,8 @@
 				<soap:fault name="cmisException" use="literal" />
 			</fault>
 		</operation>
-		<operation name="deleteTypeDefinition">
-			<soap:operation soapAction="deleteTypeDefinition" />
+		<operation name="deleteType">
+			<soap:operation soapAction="deleteType" />
 			<input>
 				<soap:body use="literal" />
 			</input>

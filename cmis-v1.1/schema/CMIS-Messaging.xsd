@@ -342,8 +342,8 @@
 		</xs:complexType>
 	</xs:element>
 	
-	<!-- createTypeDefinition Operation -->
-	<xs:element name="createTypeDefinition">
+	<!-- createType Operation -->
+	<xs:element name="createType">
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element name="repositoryId" type="xs:string" minOccurs="1" maxOccurs="1" />
@@ -362,7 +362,7 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<xs:element name="createTypeDefinitionResponse">
+	<xs:element name="createTypeResponse">
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element name="type" type="cmis:cmisTypeDefinitionType"
@@ -371,8 +371,8 @@
 		</xs:complexType>
 	</xs:element>
 
-	<!-- updateTypeDefinition Operation -->
-	<xs:element name="updateTypeDefinition">
+	<!-- updateType Operation -->
+	<xs:element name="updateType">
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element name="repositoryId" type="xs:string"
@@ -393,7 +393,7 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<xs:element name="updateTypeDefinitionResponse">
+	<xs:element name="updateTypeResponse">
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element name="type" type="cmis:cmisTypeDefinitionType"
@@ -402,8 +402,8 @@
 		</xs:complexType>
 	</xs:element>
 
-	<!-- deleteTypeDefinition Operation -->
-	<xs:element name="deleteTypeDefinition">
+	<!-- deleteType Operation -->
+	<xs:element name="deleteType">
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element name="repositoryId" type="xs:string" minOccurs="1" maxOccurs="1" />
@@ -421,7 +421,7 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<xs:element name="deleteTypeDefinitionResponse">
+	<xs:element name="deleteTypeResponse">
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element name="extension" type="cmism:cmisExtensionType"
