@@ -1,9 +1,9 @@
 HTTP/1.1 200
-Content-Type: multipart/related;start="<rootpart*9e3b8631-83ec-493f-b80e-21b82acb9ee5@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:9e3b8631-83ec-493f-b80e-21b82acb9ee5";start-info="text/xml"
+Content-Type: multipart/related;start="<rootpart*2518d705-7ed4-48af-bd6f-661a0d80a7dd@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:2518d705-7ed4-48af-bd6f-661a0d80a7dd";start-info="text/xml"
 Server: Apache-Chemistry-OpenCMIS/?
 
---uuid:9e3b8631-83ec-493f-b80e-21b82acb9ee5
-Content-Id: <rootpart*9e3b8631-83ec-493f-b80e-21b82acb9ee5@example.jaxws.sun.com>
+--uuid:2518d705-7ed4-48af-bd6f-661a0d80a7dd
+Content-Id: <rootpart*2518d705-7ed4-48af-bd6f-661a0d80a7dd@example.jaxws.sun.com>
 Content-Type: application/xop+xml;charset=utf-8;type="text/xml"
 Content-Transfer-Encoding: binary
 
@@ -12,8 +12,8 @@ Content-Transfer-Encoding: binary
     <S:Header>
         <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
             <Timestamp xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
-                <Created>2012-01-09T20:04:32Z</Created>
-                <Expires>2012-01-10T20:04:32Z</Expires>
+                <Created>2012-01-24T12:54:25Z</Created>
+                <Expires>2012-01-25T12:54:25Z</Expires>
             </Timestamp>
         </Security>
     </S:Header>
@@ -41,13 +41,13 @@ Content-Transfer-Encoding: binary
                         <value>text/plain</value>
                     </propertyString>
                     <propertyId queryName="cmis:versionSeriesId" displayName="CMIS Version Series Id Property" localName="cmis:versionSeriesId" propertyDefinitionId="cmis:versionSeriesId">
-                        <value>144</value>
+                        <value>157</value>
                     </propertyId>
                     <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                        <value>2012-01-09T20:04:32.773Z</value>
+                        <value>2012-01-24T12:54:25.834Z</value>
                     </propertyDateTime>
                     <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                        <value>1326139472773</value>
+                        <value>1327409665834</value>
                     </propertyString>
                     <propertyString queryName="cmis:versionLabel" displayName="CMIS Version Label Property" localName="cmis:versionLabel" propertyDefinitionId="cmis:versionLabel">
                         <value>V 3.0</value>
@@ -68,7 +68,7 @@ Content-Transfer-Encoding: binary
                         <value>final version in series</value>
                     </propertyString>
                     <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
-                        <value>147</value>
+                        <value>160</value>
                     </propertyId>
                     <propertyBoolean queryName="cmis:isMajorVersion" displayName="CMIS Is Major Version Property" localName="cmis:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
                         <value>true</value>
@@ -83,11 +83,11 @@ Content-Transfer-Encoding: binary
                         <value>data.txt</value>
                     </propertyString>
                     <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                        <value>2012-01-09T20:04:32.773Z</value>
+                        <value>2012-01-24T12:54:25.834Z</value>
                     </propertyDateTime>
                 </properties>
                 <exampleExtension:exampleExtension xmlns:exampleExtension="http://apache.org/opencmis/inmemory" xmlns="http://apache.org/opencmis/inmemory">
-                    <objectId xmlns:ns0="http://apache.org/opencmis/inmemory" ns0:type="VersionableType">147</objectId>
+                    <objectId xmlns:ns0="http://apache.org/opencmis/inmemory" ns0:type="VersionableType">160</objectId>
                     <name>VersionedDocument</name>
                 </exampleExtension:exampleExtension>
             </ns2:objects>
@@ -113,13 +113,13 @@ Content-Transfer-Encoding: binary
                         <value>text/plain</value>
                     </propertyString>
                     <propertyId queryName="cmis:versionSeriesId" displayName="CMIS Version Series Id Property" localName="cmis:versionSeriesId" propertyDefinitionId="cmis:versionSeriesId">
-                        <value>144</value>
+                        <value>157</value>
                     </propertyId>
                     <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                        <value>2012-01-09T20:04:32.745Z</value>
+                        <value>2012-01-24T12:54:25.804Z</value>
                     </propertyDateTime>
                     <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                        <value>1326139472745</value>
+                        <value>1327409665804</value>
                     </propertyString>
                     <propertyString queryName="cmis:versionLabel" displayName="CMIS Version Label Property" localName="cmis:versionLabel" propertyDefinitionId="cmis:versionLabel">
                         <value>V 2.1</value>
@@ -140,7 +140,7 @@ Content-Transfer-Encoding: binary
                         <value>Checkin V2.1</value>
                     </propertyString>
                     <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
-                        <value>146</value>
+                        <value>159</value>
                     </propertyId>
                     <propertyBoolean queryName="cmis:isMajorVersion" displayName="CMIS Is Major Version Property" localName="cmis:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
                         <value>false</value>
@@ -155,11 +155,11 @@ Content-Transfer-Encoding: binary
                         <value>data.txt</value>
                     </propertyString>
                     <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                        <value>2012-01-09T20:04:32.745Z</value>
+                        <value>2012-01-24T12:54:25.804Z</value>
                     </propertyDateTime>
                 </properties>
                 <exampleExtension:exampleExtension xmlns:exampleExtension="http://apache.org/opencmis/inmemory" xmlns="http://apache.org/opencmis/inmemory">
-                    <objectId xmlns:ns0="http://apache.org/opencmis/inmemory" ns0:type="VersionableType">146</objectId>
+                    <objectId xmlns:ns0="http://apache.org/opencmis/inmemory" ns0:type="VersionableType">159</objectId>
                     <name>VersionedDocument</name>
                 </exampleExtension:exampleExtension>
             </ns2:objects>
@@ -185,13 +185,13 @@ Content-Transfer-Encoding: binary
                         <value>text/plain</value>
                     </propertyString>
                     <propertyId queryName="cmis:versionSeriesId" displayName="CMIS Version Series Id Property" localName="cmis:versionSeriesId" propertyDefinitionId="cmis:versionSeriesId">
-                        <value>144</value>
+                        <value>157</value>
                     </propertyId>
                     <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                        <value>2012-01-09T20:04:32.714Z</value>
+                        <value>2012-01-24T12:54:25.774Z</value>
                     </propertyDateTime>
                     <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                        <value>1326139472714</value>
+                        <value>1327409665774</value>
                     </propertyString>
                     <propertyString queryName="cmis:versionLabel" displayName="CMIS Version Label Property" localName="cmis:versionLabel" propertyDefinitionId="cmis:versionLabel">
                         <value>V 2.0</value>
@@ -212,7 +212,7 @@ Content-Transfer-Encoding: binary
                         <value>Checkin V2.0</value>
                     </propertyString>
                     <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
-                        <value>145</value>
+                        <value>158</value>
                     </propertyId>
                     <propertyBoolean queryName="cmis:isMajorVersion" displayName="CMIS Is Major Version Property" localName="cmis:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
                         <value>true</value>
@@ -227,11 +227,11 @@ Content-Transfer-Encoding: binary
                         <value>data.txt</value>
                     </propertyString>
                     <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                        <value>2012-01-09T20:04:32.714Z</value>
+                        <value>2012-01-24T12:54:25.774Z</value>
                     </propertyDateTime>
                 </properties>
                 <exampleExtension:exampleExtension xmlns:exampleExtension="http://apache.org/opencmis/inmemory" xmlns="http://apache.org/opencmis/inmemory">
-                    <objectId xmlns:ns0="http://apache.org/opencmis/inmemory" ns0:type="VersionableType">145</objectId>
+                    <objectId xmlns:ns0="http://apache.org/opencmis/inmemory" ns0:type="VersionableType">158</objectId>
                     <name>VersionedDocument</name>
                 </exampleExtension:exampleExtension>
             </ns2:objects>
@@ -257,13 +257,13 @@ Content-Transfer-Encoding: binary
                         <value>text/plain</value>
                     </propertyString>
                     <propertyId queryName="cmis:versionSeriesId" displayName="CMIS Version Series Id Property" localName="cmis:versionSeriesId" propertyDefinitionId="cmis:versionSeriesId">
-                        <value>144</value>
+                        <value>157</value>
                     </propertyId>
                     <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                        <value>2012-01-09T20:04:32.137Z</value>
+                        <value>2012-01-24T12:54:24.822Z</value>
                     </propertyDateTime>
                     <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                        <value>1326139472137</value>
+                        <value>1327409664822</value>
                     </propertyString>
                     <propertyString queryName="cmis:versionLabel" displayName="CMIS Version Label Property" localName="cmis:versionLabel" propertyDefinitionId="cmis:versionLabel">
                         <value>V 1.0</value>
@@ -282,7 +282,7 @@ Content-Transfer-Encoding: binary
                     </propertyString>
                     <propertyString queryName="cmis:checkinComment" displayName="CMIS Checkin Comment Property" localName="cmis:checkinComment" propertyDefinitionId="cmis:checkinComment"/>
                     <propertyId queryName="cmis:objectId" displayName="CMIS Object Id Property" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
-                        <value>143</value>
+                        <value>156</value>
                     </propertyId>
                     <propertyBoolean queryName="cmis:isMajorVersion" displayName="CMIS Is Major Version Property" localName="cmis:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
                         <value>true</value>
@@ -297,15 +297,15 @@ Content-Transfer-Encoding: binary
                         <value>data.txt</value>
                     </propertyString>
                     <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                        <value>2012-01-09T20:04:32.137Z</value>
+                        <value>2012-01-24T12:54:24.822Z</value>
                     </propertyDateTime>
                 </properties>
                 <exampleExtension:exampleExtension xmlns:exampleExtension="http://apache.org/opencmis/inmemory" xmlns="http://apache.org/opencmis/inmemory">
-                    <objectId xmlns:ns0="http://apache.org/opencmis/inmemory" ns0:type="VersionableType">143</objectId>
+                    <objectId xmlns:ns0="http://apache.org/opencmis/inmemory" ns0:type="VersionableType">156</objectId>
                     <name>VersionedDocument</name>
                 </exampleExtension:exampleExtension>
             </ns2:objects>
         </ns2:getAllVersionsResponse>
     </S:Body>
 </S:Envelope>
---uuid:9e3b8631-83ec-493f-b80e-21b82acb9ee5--
+--uuid:2518d705-7ed4-48af-bd6f-661a0d80a7dd--

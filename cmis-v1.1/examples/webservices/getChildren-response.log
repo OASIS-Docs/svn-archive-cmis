@@ -1,9 +1,9 @@
 HTTP/1.1 200
-Content-Type: multipart/related;start="<rootpart*3ae81f4d-4eaf-4eef-8b77-e73ce6df01f8@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:3ae81f4d-4eaf-4eef-8b77-e73ce6df01f8";start-info="text/xml"
+Content-Type: multipart/related;start="<rootpart*6da822c9-0441-4691-a48d-1a523f0143d5@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:6da822c9-0441-4691-a48d-1a523f0143d5";start-info="text/xml"
 Server: Apache-Chemistry-OpenCMIS/?
 
---uuid:3ae81f4d-4eaf-4eef-8b77-e73ce6df01f8
-Content-Id: <rootpart*3ae81f4d-4eaf-4eef-8b77-e73ce6df01f8@example.jaxws.sun.com>
+--uuid:6da822c9-0441-4691-a48d-1a523f0143d5
+Content-Id: <rootpart*6da822c9-0441-4691-a48d-1a523f0143d5@example.jaxws.sun.com>
 Content-Type: application/xop+xml;charset=utf-8;type="text/xml"
 Content-Transfer-Encoding: binary
 
@@ -12,8 +12,8 @@ Content-Transfer-Encoding: binary
     <S:Header>
         <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
             <Timestamp xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
-                <Created>2012-01-10T21:21:20Z</Created>
-                <Expires>2012-01-11T21:21:20Z</Expires>
+                <Created>2012-01-24T12:54:21Z</Created>
+                <Expires>2012-01-25T12:54:21Z</Expires>
             </Timestamp>
         </Security>
     </S:Header>
@@ -24,7 +24,7 @@ Content-Transfer-Encoding: binary
                     <ns2:object>
                         <properties>
                             <propertyInteger queryName="cmis:contentStreamLength" displayName="CMIS Content Stream Length Property" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
-                                <value>33854</value>
+                                <value>33837</value>
                             </propertyInteger>
                             <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
                                 <value>ComplexType</value>
@@ -72,10 +72,10 @@ Content-Transfer-Encoding: binary
                                 <value>My Doc StringProperty 6</value>
                             </propertyString>
                             <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                                <value>2012-01-10T21:20:01.263Z</value>
+                                <value>2012-01-24T12:52:07.765Z</value>
                             </propertyDateTime>
                             <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                                <value>1326230401263</value>
+                                <value>1327409527765</value>
                             </propertyString>
                             <propertyDecimal queryName="DecimalPropMV" displayName="Sample Decimal multi-value Property" localName="DecimalPropMV" propertyDefinitionId="DecimalPropMV"/>
                             <propertyDateTime queryName="DateTimeProp" displayName="Sample DateTime Property" localName="DateTimeProp" propertyDefinitionId="DateTimeProp"/>
@@ -98,7 +98,7 @@ Content-Transfer-Encoding: binary
                                 <value>data.txt</value>
                             </propertyString>
                             <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                                <value>2012-01-10T21:20:01.263Z</value>
+                                <value>2012-01-24T12:52:07.765Z</value>
                             </propertyDateTime>
                         </properties>
                     </ns2:object>
@@ -108,7 +108,7 @@ Content-Transfer-Encoding: binary
                     <ns2:object>
                         <properties>
                             <propertyInteger queryName="cmis:contentStreamLength" displayName="CMIS Content Stream Length Property" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
-                                <value>34272</value>
+                                <value>33805</value>
                             </propertyInteger>
                             <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
                                 <value>ComplexType</value>
@@ -156,10 +156,10 @@ Content-Transfer-Encoding: binary
                                 <value>My Doc StringProperty 7</value>
                             </propertyString>
                             <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                                <value>2012-01-10T21:20:01.341Z</value>
+                                <value>2012-01-24T12:52:07.824Z</value>
                             </propertyDateTime>
                             <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                                <value>1326230401341</value>
+                                <value>1327409527824</value>
                             </propertyString>
                             <propertyDecimal queryName="DecimalPropMV" displayName="Sample Decimal multi-value Property" localName="DecimalPropMV" propertyDefinitionId="DecimalPropMV"/>
                             <propertyDateTime queryName="DateTimeProp" displayName="Sample DateTime Property" localName="DateTimeProp" propertyDefinitionId="DateTimeProp"/>
@@ -182,7 +182,7 @@ Content-Transfer-Encoding: binary
                                 <value>data.txt</value>
                             </propertyString>
                             <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                                <value>2012-01-10T21:20:01.341Z</value>
+                                <value>2012-01-24T12:52:07.824Z</value>
                             </propertyDateTime>
                         </properties>
                     </ns2:object>
@@ -192,7 +192,7 @@ Content-Transfer-Encoding: binary
                     <ns2:object>
                         <properties>
                             <propertyInteger queryName="cmis:contentStreamLength" displayName="CMIS Content Stream Length Property" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
-                                <value>33724</value>
+                                <value>34111</value>
                             </propertyInteger>
                             <propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
                                 <value>ComplexType</value>
@@ -240,10 +240,10 @@ Content-Transfer-Encoding: binary
                                 <value>My Doc StringProperty 8</value>
                             </propertyString>
                             <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                                <value>2012-01-10T21:20:01.434Z</value>
+                                <value>2012-01-24T12:52:07.882Z</value>
                             </propertyDateTime>
                             <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                                <value>1326230401434</value>
+                                <value>1327409527882</value>
                             </propertyString>
                             <propertyDecimal queryName="DecimalPropMV" displayName="Sample Decimal multi-value Property" localName="DecimalPropMV" propertyDefinitionId="DecimalPropMV"/>
                             <propertyDateTime queryName="DateTimeProp" displayName="Sample DateTime Property" localName="DateTimeProp" propertyDefinitionId="DateTimeProp"/>
@@ -266,7 +266,7 @@ Content-Transfer-Encoding: binary
                                 <value>data.txt</value>
                             </propertyString>
                             <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                                <value>2012-01-10T21:20:01.434Z</value>
+                                <value>2012-01-24T12:52:07.882Z</value>
                             </propertyDateTime>
                         </properties>
                     </ns2:object>
@@ -297,10 +297,10 @@ Content-Transfer-Encoding: binary
                                 <value>102</value>
                             </propertyId>
                             <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                                <value>2012-01-10T21:19:59.703Z</value>
+                                <value>2012-01-24T12:52:07.039Z</value>
                             </propertyDateTime>
                             <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                                <value>1326230399703</value>
+                                <value>1327409527039</value>
                             </propertyString>
                             <propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
                                 <value>cmis:folder</value>
@@ -309,7 +309,7 @@ Content-Transfer-Encoding: binary
                                 <value>101</value>
                             </propertyId>
                             <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                                <value>2012-01-10T21:19:59.703Z</value>
+                                <value>2012-01-24T12:52:07.039Z</value>
                             </propertyDateTime>
                         </properties>
                     </ns2:object>
@@ -340,10 +340,10 @@ Content-Transfer-Encoding: binary
                                 <value>108</value>
                             </propertyId>
                             <propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                                <value>2012-01-10T21:20:00.873Z</value>
+                                <value>2012-01-24T12:52:07.503Z</value>
                             </propertyDateTime>
                             <propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                                <value>1326230400873</value>
+                                <value>1327409527503</value>
                             </propertyString>
                             <propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
                                 <value>cmis:folder</value>
@@ -352,7 +352,7 @@ Content-Transfer-Encoding: binary
                                 <value>101</value>
                             </propertyId>
                             <propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                                <value>2012-01-10T21:20:00.873Z</value>
+                                <value>2012-01-24T12:52:07.503Z</value>
                             </propertyDateTime>
                         </properties>
                     </ns2:object>
@@ -364,4 +364,4 @@ Content-Transfer-Encoding: binary
         </ns2:getChildrenResponse>
     </S:Body>
 </S:Envelope>
---uuid:3ae81f4d-4eaf-4eef-8b77-e73ce6df01f8--
+--uuid:6da822c9-0441-4691-a48d-1a523f0143d5--
