@@ -7,7 +7,7 @@ Cache-Control: private, max-age=0
     "A1":{
         "principalIdAnyone":"anyone",
         "principalIdAnonymous":"anonymous",
-        "repositoryDescription":"Apache Chemistry OpenCMIS InMemory Repository (Version: null)",
+        "repositoryDescription":"Apache Chemistry OpenCMIS InMemory Repository (Version: ?)",
         "vendorName":"Apache Chemistry",
         "aclCapabilities":{
             "permissionMapping":[
@@ -234,7 +234,7 @@ Cache-Control: private, max-age=0
             "supportedPermissions":"basic"
         },
         "cmisVersionSupported":"1.0",
-        "productVersion":null,
+        "productVersion":"?",
         "repositoryId":"A1",
         "changesIncomplete":true,
         "thinClientURI":"",
@@ -259,6 +259,9 @@ Cache-Control: private, max-age=0
         },
         "repositoryName":"Apache Chemistry OpenCMIS InMemory Repository",
         "repositoryUrl":"http:\/\/de05189:8080\/inmemory\/browser\/A1",
+        "changesOnType":[
+            
+        ],
         "productName":"OpenCMIS InMemory-Server"
     }
 }

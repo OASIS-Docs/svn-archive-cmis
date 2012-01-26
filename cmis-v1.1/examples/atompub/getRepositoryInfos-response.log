@@ -36,9 +36,10 @@ Cache-Control: private, max-age=0
         <cmisra:repositoryInfo xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
             <cmis:repositoryId>A1</cmis:repositoryId>
             <cmis:repositoryName>Apache Chemistry OpenCMIS InMemory Repository</cmis:repositoryName>
-            <cmis:repositoryDescription>Apache Chemistry OpenCMIS InMemory Repository (Version: null)</cmis:repositoryDescription>
+            <cmis:repositoryDescription>Apache Chemistry OpenCMIS InMemory Repository (Version: ?)</cmis:repositoryDescription>
             <cmis:vendorName>Apache Chemistry</cmis:vendorName>
             <cmis:productName>OpenCMIS InMemory-Server</cmis:productName>
+            <cmis:productVersion>?</cmis:productVersion>
             <cmis:rootFolderId>100</cmis:rootFolderId>
             <cmis:latestChangeLogToken>0</cmis:latestChangeLogToken>
             <cmis:capabilities>

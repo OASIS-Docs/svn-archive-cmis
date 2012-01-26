@@ -10,8 +10,8 @@ Cache-Control: private, max-age=0
     </atom:author>
     <atom:id>http://chemistry.apache.org/MTAx</atom:id>
     <atom:title>My_Folder-0-0</atom:title>
-    <app:edited>2012-01-24T12:52:07Z</app:edited>
-    <atom:updated>2012-01-24T12:52:07Z</atom:updated>
+    <app:edited>2012-01-26T10:13:10Z</app:edited>
+    <atom:updated>2012-01-26T10:13:10Z</atom:updated>
     <cmisra:numItems>5</cmisra:numItems>
     <atom:link rel="service" href="http://de05189:8080/inmemory/atom/A1?repositoryId=A1" type="application/atomsvc+xml"/>
     <atom:link rel="self" href="http://de05189:8080/inmemory/atom/A1/children?id=101" type="application/atom+xml;type=entry"/>
@@ -31,15 +31,15 @@ Cache-Control: private, max-age=0
             <atom:name>unknown</atom:name>
         </atom:author>
         <atom:id>http://chemistry.apache.org/MTE0</atom:id>
-        <atom:published>2012-01-24T12:52:07Z</atom:published>
+        <atom:published>2012-01-26T10:13:11Z</atom:published>
         <atom:title>My_Document-1-0</atom:title>
-        <app:edited>2012-01-24T12:52:07Z</app:edited>
-        <atom:updated>2012-01-24T12:52:07Z</atom:updated>
+        <app:edited>2012-01-26T10:13:11Z</app:edited>
+        <atom:updated>2012-01-26T10:13:11Z</atom:updated>
         <atom:content src="http://de05189:8080/inmemory/atom/A1/content/data.txt?id=114" type="text/plain"/>
         <cmisra:object xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
             <cmis:properties>
                 <cmis:propertyInteger queryName="cmis:contentStreamLength" displayName="CMIS Content Stream Length Property" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
-                    <cmis:value>33837</cmis:value>
+                    <cmis:value>34063</cmis:value>
                 </cmis:propertyInteger>
                 <cmis:propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
                     <cmis:value>ComplexType</cmis:value>
@@ -87,10 +87,10 @@ Cache-Control: private, max-age=0
                     <cmis:value>My Doc StringProperty 6</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                    <cmis:value>2012-01-24T12:52:07.765Z</cmis:value>
+                    <cmis:value>2012-01-26T10:13:11.436Z</cmis:value>
                 </cmis:propertyDateTime>
                 <cmis:propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                    <cmis:value>1327409527765</cmis:value>
+                    <cmis:value>1327572791436</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyDecimal queryName="DecimalPropMV" displayName="Sample Decimal multi-value Property" localName="DecimalPropMV" propertyDefinitionId="DecimalPropMV"/>
                 <cmis:propertyDateTime queryName="DateTimeProp" displayName="Sample DateTime Property" localName="DateTimeProp" propertyDefinitionId="DateTimeProp"/>
@@ -113,7 +113,7 @@ Cache-Control: private, max-age=0
                     <cmis:value>data.txt</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                    <cmis:value>2012-01-24T12:52:07.765Z</cmis:value>
+                    <cmis:value>2012-01-26T10:13:11.436Z</cmis:value>
                 </cmis:propertyDateTime>
             </cmis:properties>
         </cmisra:object>
@@ -133,15 +133,15 @@ Cache-Control: private, max-age=0
             <atom:name>unknown</atom:name>
         </atom:author>
         <atom:id>http://chemistry.apache.org/MTE1</atom:id>
-        <atom:published>2012-01-24T12:52:07Z</atom:published>
+        <atom:published>2012-01-26T10:13:11Z</atom:published>
         <atom:title>My_Document-1-1</atom:title>
-        <app:edited>2012-01-24T12:52:07Z</app:edited>
-        <atom:updated>2012-01-24T12:52:07Z</atom:updated>
+        <app:edited>2012-01-26T10:13:11Z</app:edited>
+        <atom:updated>2012-01-26T10:13:11Z</atom:updated>
         <atom:content src="http://de05189:8080/inmemory/atom/A1/content/data.txt?id=115" type="text/plain"/>
         <cmisra:object xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
             <cmis:properties>
                 <cmis:propertyInteger queryName="cmis:contentStreamLength" displayName="CMIS Content Stream Length Property" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
-                    <cmis:value>33805</cmis:value>
+                    <cmis:value>34145</cmis:value>
                 </cmis:propertyInteger>
                 <cmis:propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
                     <cmis:value>ComplexType</cmis:value>
@@ -189,10 +189,10 @@ Cache-Control: private, max-age=0
                     <cmis:value>My Doc StringProperty 7</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                    <cmis:value>2012-01-24T12:52:07.824Z</cmis:value>
+                    <cmis:value>2012-01-26T10:13:11.498Z</cmis:value>
                 </cmis:propertyDateTime>
                 <cmis:propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                    <cmis:value>1327409527824</cmis:value>
+                    <cmis:value>1327572791498</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyDecimal queryName="DecimalPropMV" displayName="Sample Decimal multi-value Property" localName="DecimalPropMV" propertyDefinitionId="DecimalPropMV"/>
                 <cmis:propertyDateTime queryName="DateTimeProp" displayName="Sample DateTime Property" localName="DateTimeProp" propertyDefinitionId="DateTimeProp"/>
@@ -215,7 +215,7 @@ Cache-Control: private, max-age=0
                     <cmis:value>data.txt</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                    <cmis:value>2012-01-24T12:52:07.824Z</cmis:value>
+                    <cmis:value>2012-01-26T10:13:11.498Z</cmis:value>
                 </cmis:propertyDateTime>
             </cmis:properties>
         </cmisra:object>
@@ -235,15 +235,15 @@ Cache-Control: private, max-age=0
             <atom:name>unknown</atom:name>
         </atom:author>
         <atom:id>http://chemistry.apache.org/MTE2</atom:id>
-        <atom:published>2012-01-24T12:52:07Z</atom:published>
+        <atom:published>2012-01-26T10:13:11Z</atom:published>
         <atom:title>My_Document-1-2</atom:title>
-        <app:edited>2012-01-24T12:52:07Z</app:edited>
-        <atom:updated>2012-01-24T12:52:07Z</atom:updated>
+        <app:edited>2012-01-26T10:13:11Z</app:edited>
+        <atom:updated>2012-01-26T10:13:11Z</atom:updated>
         <atom:content src="http://de05189:8080/inmemory/atom/A1/content/data.txt?id=116" type="text/plain"/>
         <cmisra:object xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
             <cmis:properties>
                 <cmis:propertyInteger queryName="cmis:contentStreamLength" displayName="CMIS Content Stream Length Property" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
-                    <cmis:value>34111</cmis:value>
+                    <cmis:value>34115</cmis:value>
                 </cmis:propertyInteger>
                 <cmis:propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
                     <cmis:value>ComplexType</cmis:value>
@@ -291,10 +291,10 @@ Cache-Control: private, max-age=0
                     <cmis:value>My Doc StringProperty 8</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                    <cmis:value>2012-01-24T12:52:07.882Z</cmis:value>
+                    <cmis:value>2012-01-26T10:13:11.560Z</cmis:value>
                 </cmis:propertyDateTime>
                 <cmis:propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                    <cmis:value>1327409527882</cmis:value>
+                    <cmis:value>1327572791560</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyDecimal queryName="DecimalPropMV" displayName="Sample Decimal multi-value Property" localName="DecimalPropMV" propertyDefinitionId="DecimalPropMV"/>
                 <cmis:propertyDateTime queryName="DateTimeProp" displayName="Sample DateTime Property" localName="DateTimeProp" propertyDefinitionId="DateTimeProp"/>
@@ -317,7 +317,7 @@ Cache-Control: private, max-age=0
                     <cmis:value>data.txt</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                    <cmis:value>2012-01-24T12:52:07.882Z</cmis:value>
+                    <cmis:value>2012-01-26T10:13:11.560Z</cmis:value>
                 </cmis:propertyDateTime>
             </cmis:properties>
         </cmisra:object>
@@ -337,10 +337,10 @@ Cache-Control: private, max-age=0
             <atom:name>unknown</atom:name>
         </atom:author>
         <atom:id>http://chemistry.apache.org/MTAy</atom:id>
-        <atom:published>2012-01-24T12:52:07Z</atom:published>
+        <atom:published>2012-01-26T10:13:10Z</atom:published>
         <atom:title>My_Folder-1-0</atom:title>
-        <app:edited>2012-01-24T12:52:07Z</app:edited>
-        <atom:updated>2012-01-24T12:52:07Z</atom:updated>
+        <app:edited>2012-01-26T10:13:10Z</app:edited>
+        <atom:updated>2012-01-26T10:13:10Z</atom:updated>
         <cmisra:object xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
             <cmis:properties>
                 <cmis:propertyId queryName="cmis:allowedChildObjectTypeIds" displayName="CMIS Allowed Childe Object Type Ids Property" localName="cmis:allowedChildObjectTypeIds" propertyDefinitionId="cmis:allowedChildObjectTypeIds">
@@ -365,10 +365,10 @@ Cache-Control: private, max-age=0
                     <cmis:value>102</cmis:value>
                 </cmis:propertyId>
                 <cmis:propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                    <cmis:value>2012-01-24T12:52:07.039Z</cmis:value>
+                    <cmis:value>2012-01-26T10:13:10.663Z</cmis:value>
                 </cmis:propertyDateTime>
                 <cmis:propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                    <cmis:value>1327409527039</cmis:value>
+                    <cmis:value>1327572790663</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
                     <cmis:value>cmis:folder</cmis:value>
@@ -377,7 +377,7 @@ Cache-Control: private, max-age=0
                     <cmis:value>101</cmis:value>
                 </cmis:propertyId>
                 <cmis:propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                    <cmis:value>2012-01-24T12:52:07.039Z</cmis:value>
+                    <cmis:value>2012-01-26T10:13:10.663Z</cmis:value>
                 </cmis:propertyDateTime>
             </cmis:properties>
         </cmisra:object>
@@ -399,10 +399,10 @@ Cache-Control: private, max-age=0
             <atom:name>unknown</atom:name>
         </atom:author>
         <atom:id>http://chemistry.apache.org/MTA4</atom:id>
-        <atom:published>2012-01-24T12:52:07Z</atom:published>
+        <atom:published>2012-01-26T10:13:11Z</atom:published>
         <atom:title>My_Folder-1-1</atom:title>
-        <app:edited>2012-01-24T12:52:07Z</app:edited>
-        <atom:updated>2012-01-24T12:52:07Z</atom:updated>
+        <app:edited>2012-01-26T10:13:11Z</app:edited>
+        <atom:updated>2012-01-26T10:13:11Z</atom:updated>
         <cmisra:object xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
             <cmis:properties>
                 <cmis:propertyId queryName="cmis:allowedChildObjectTypeIds" displayName="CMIS Allowed Childe Object Type Ids Property" localName="cmis:allowedChildObjectTypeIds" propertyDefinitionId="cmis:allowedChildObjectTypeIds">
@@ -427,10 +427,10 @@ Cache-Control: private, max-age=0
                     <cmis:value>108</cmis:value>
                 </cmis:propertyId>
                 <cmis:propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                    <cmis:value>2012-01-24T12:52:07.503Z</cmis:value>
+                    <cmis:value>2012-01-26T10:13:11.155Z</cmis:value>
                 </cmis:propertyDateTime>
                 <cmis:propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                    <cmis:value>1327409527503</cmis:value>
+                    <cmis:value>1327572791155</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyId queryName="cmis:baseTypeId" displayName="CMIS Base Type Id Property" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
                     <cmis:value>cmis:folder</cmis:value>
@@ -439,7 +439,7 @@ Cache-Control: private, max-age=0
                     <cmis:value>101</cmis:value>
                 </cmis:propertyId>
                 <cmis:propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                    <cmis:value>2012-01-24T12:52:07.503Z</cmis:value>
+                    <cmis:value>2012-01-26T10:13:11.155Z</cmis:value>
                 </cmis:propertyDateTime>
             </cmis:properties>
         </cmisra:object>

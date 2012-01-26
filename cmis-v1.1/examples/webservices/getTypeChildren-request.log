@@ -1,5 +1,5 @@
 POST /inmemory/services/RepositoryService HTTP/1.1
-Content-type: multipart/related;start="<rootpart*ade1540c-27f9-4c94-8e30-de50a1fef004@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:ade1540c-27f9-4c94-8e30-de50a1fef004";start-info="text/xml"
+Content-type: multipart/related;start="<rootpart*0c3ba7c5-5975-42bb-ad98-96236da92b52@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:0c3ba7c5-5975-42bb-ad98-96236da92b52";start-info="text/xml"
 X-cmis-client: Apache Chemistry OpenCMIS/?
 Authorization: Basic YWRtaW46YWRtaW4=
 Soapaction: "getTypeChildren"
@@ -7,10 +7,10 @@ Accept: text/xml, multipart/related, text/html, image/gif, image/jpeg, *; q=.2, 
 User-agent: JAX-WS RI 2.1.7-b01-
 Host: de05189:8080
 Connection: keep-alive
-Content-length: 1394
+Content-length: 1354
 
---uuid:ade1540c-27f9-4c94-8e30-de50a1fef004
-Content-Id: <rootpart*ade1540c-27f9-4c94-8e30-de50a1fef004@example.jaxws.sun.com>
+--uuid:0c3ba7c5-5975-42bb-ad98-96236da92b52
+Content-Id: <rootpart*0c3ba7c5-5975-42bb-ad98-96236da92b52@example.jaxws.sun.com>
 Content-Type: application/xop+xml;charset=utf-8;type="text/xml"
 Content-Transfer-Encoding: binary
 
@@ -19,23 +19,23 @@ Content-Transfer-Encoding: binary
     <S:Header>
         <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
             <Timestamp xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
-                <Created>2012-01-24T12:54:21Z</Created>
-                <Expires>2012-01-25T12:54:21Z</Expires>
+                <Created>2012-01-26T10:13:34Z</Created>
+                <Expires>2012-01-27T10:13:34Z</Expires>
             </Timestamp>
             <UsernameToken>
                 <Username>admin</Username>
                 <Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">admin</Password>
-                <Created xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">2012-01-24T12:54:21Z</Created>
+                <Created xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">2012-01-26T10:13:34Z</Created>
             </UsernameToken>
         </Security>
     </S:Header>
     <S:Body>
-        <ns2:getTypeChildren xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
-            <ns2:repositoryId>A1</ns2:repositoryId>
-            <ns2:typeId>DocumentTopLevel</ns2:typeId>
-            <ns2:includePropertyDefinitions>true</ns2:includePropertyDefinitions>
-            <ns2:skipCount>0</ns2:skipCount>
-        </ns2:getTypeChildren>
+        <getTypeChildren xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
+            <repositoryId>A1</repositoryId>
+            <typeId>DocumentTopLevel</typeId>
+            <includePropertyDefinitions>true</includePropertyDefinitions>
+            <skipCount>0</skipCount>
+        </getTypeChildren>
     </S:Body>
 </S:Envelope>
---uuid:ade1540c-27f9-4c94-8e30-de50a1fef004--
+--uuid:0c3ba7c5-5975-42bb-ad98-96236da92b52--

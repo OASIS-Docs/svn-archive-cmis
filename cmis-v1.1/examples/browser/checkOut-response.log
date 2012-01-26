@@ -1,11 +1,12 @@
 HTTP/1.1 201
+Location: http://de05189:8080/inmemory/browser/A1/content?id=153
 Content-Type: application/json;charset=UTF-8
 Server: Apache-Chemistry-OpenCMIS/?
 Cache-Control: private, max-age=0
 
 {
     "exampleExtension":{
-        "objectId":"162",
+        "objectId":"153",
         "name":"VersionedDocument"
     },
     "renditions":[
@@ -16,7 +17,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:isLatestMajorVersion",
             "localName":"cmis:isLatestMajorVersion",
             "queryName":"cmis:isLatestMajorVersion",
-            "value":true,
+            "value":false,
             "type":"boolean",
             "displayName":"CMIS Is Latest Major Version Property",
             "cardinality":"single"
@@ -52,7 +53,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:versionSeriesCheckedOutBy",
             "localName":"cmis:versionSeriesCheckedOutBy",
             "queryName":"cmis:versionSeriesCheckedOutBy",
-            "value":null,
+            "value":"admin",
             "type":"string",
             "displayName":"CMIS Version Series Checked Out By Property",
             "cardinality":"single"
@@ -61,7 +62,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:versionSeriesCheckedOutId",
             "localName":"cmis:versionSeriesCheckedOutId",
             "queryName":"cmis:versionSeriesCheckedOutId",
-            "value":null,
+            "value":"153",
             "type":"id",
             "displayName":"CMIS Version Series Checked Out Id Property",
             "cardinality":"single"
@@ -97,7 +98,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:versionSeriesId",
             "localName":"cmis:versionSeriesId",
             "queryName":"cmis:versionSeriesId",
-            "value":"163",
+            "value":"150",
             "type":"id",
             "displayName":"CMIS Version Series Id Property",
             "cardinality":"single"
@@ -106,7 +107,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:creationDate",
             "localName":"cmis:creationDate",
             "queryName":"cmis:creationDate",
-            "value":1327409666412,
+            "value":1327572817950,
             "type":"datetime",
             "displayName":"CMIS Creation Date Property",
             "cardinality":"single"
@@ -115,7 +116,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:changeToken",
             "localName":"cmis:changeToken",
             "queryName":"cmis:changeToken",
-            "value":"1327409666412",
+            "value":"1327572817950",
             "type":"string",
             "displayName":"CMIS Change Token Property",
             "cardinality":"single"
@@ -124,7 +125,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:isLatestVersion",
             "localName":"cmis:isLatestVersion",
             "queryName":"cmis:isLatestVersion",
-            "value":true,
+            "value":false,
             "type":"boolean",
             "displayName":"CMIS Is Latest Version Property",
             "cardinality":"single"
@@ -133,7 +134,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:versionLabel",
             "localName":"cmis:versionLabel",
             "queryName":"cmis:versionLabel",
-            "value":"V 1.0",
+            "value":"V 2.2",
             "type":"string",
             "displayName":"CMIS Version Label Property",
             "cardinality":"single"
@@ -142,7 +143,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:isVersionSeriesCheckedOut",
             "localName":"cmis:isVersionSeriesCheckedOut",
             "queryName":"cmis:isVersionSeriesCheckedOut",
-            "value":false,
+            "value":true,
             "type":"boolean",
             "displayName":"CMIS Is Version Series Checked Out Property",
             "cardinality":"single"
@@ -178,7 +179,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:objectId",
             "localName":"cmis:objectId",
             "queryName":"cmis:objectId",
-            "value":"162",
+            "value":"153",
             "type":"id",
             "displayName":"CMIS Object Id Property",
             "cardinality":"single"
@@ -196,7 +197,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:isMajorVersion",
             "localName":"cmis:isMajorVersion",
             "queryName":"cmis:isMajorVersion",
-            "value":true,
+            "value":false,
             "type":"boolean",
             "displayName":"CMIS Is Major Version Property",
             "cardinality":"single"
@@ -214,7 +215,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:lastModificationDate",
             "localName":"cmis:lastModificationDate",
             "queryName":"cmis:lastModificationDate",
-            "value":1327409666412,
+            "value":1327572817950,
             "type":"datetime",
             "displayName":"CMIS Last Modification Date Property",
             "cardinality":"single"

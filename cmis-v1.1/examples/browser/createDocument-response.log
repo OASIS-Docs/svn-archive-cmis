@@ -5,7 +5,7 @@ Cache-Control: private, max-age=0
 
 {
     "exampleExtension":{
-        "objectId":"161",
+        "objectId":"148",
         "name":"SampleDocument"
     },
     "renditions":[
@@ -97,7 +97,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:creationDate",
             "localName":"cmis:creationDate",
             "queryName":"cmis:creationDate",
-            "value":1327409666339,
+            "value":1327572817794,
             "type":"datetime",
             "displayName":"CMIS Creation Date Property",
             "cardinality":"single"
@@ -115,7 +115,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:changeToken",
             "localName":"cmis:changeToken",
             "queryName":"cmis:changeToken",
-            "value":"1327409666339",
+            "value":"1327572817794",
             "type":"string",
             "displayName":"CMIS Change Token Property",
             "cardinality":"single"
@@ -178,7 +178,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:objectId",
             "localName":"cmis:objectId",
             "queryName":"cmis:objectId",
-            "value":"161",
+            "value":"148",
             "type":"id",
             "displayName":"CMIS Object Id Property",
             "cardinality":"single"
@@ -223,7 +223,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:lastModificationDate",
             "localName":"cmis:lastModificationDate",
             "queryName":"cmis:lastModificationDate",
-            "value":1327409666339,
+            "value":1327572817794,
             "type":"datetime",
             "displayName":"CMIS Last Modification Date Property",
             "cardinality":"single"
