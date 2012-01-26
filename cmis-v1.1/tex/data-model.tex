@@ -149,7 +149,8 @@ Commercial ECM repositories vary in their designs. Moreover, some repositories a
 		\item controllablePolicy
 		\item controllableACL
 	\end{itemize*}
-	The repository MUST set  the object-type attributes that cannot be set by a client or are not set by a client.
+	The repository MUST set  the object-type attributes that cannot be set by a client or are not set by a client.\\
+	See section \ref{dm:typemutability}~\nameref{dm:typemutability}.
 	\item[capabilityCreatablePropertyTypes]
 	A list of all property data types that can be used by a client to create or update an object-type definition. See sections \ref{dm:property}~\nameref{dm:property} and \ref{dm:typemutabilityconstraints}~\nameref{dm:typemutabilityconstraints}.
 \end{description} 
@@ -198,9 +199,9 @@ The entities managed by CMIS are modeled as typed \emph{objects}. There are four
 \begin{itemize}
 	\item A \emph{document object} represents a standalone information asset. Document objects are the elementary entities managed by a CMIS repository.
 	\item A \emph{folder object} represents a logical container for a collection of "file-able" objects, which include \emph{folder objects}, \emph{document objects} and \emph{policy objects}. Folder objects are used to organize file-able objects. Whether or not an object is file-able is specified in its object-type definition.
-	\item A \emph{relationship object} represents an instance of directional relationship between two objects. The support for relationship objects is optional, and may be discovered via the \cmisservicelink{getTypeChildren} service. \todo{Ryan:  I looked at the link and it isn't explained.  How is this discoverable?}
+	\item A \emph{relationship object} represents an instance of directional relationship between two objects. The support for relationship objects is optional, and may be discovered via the \cmisservicelink{getTypeChildren} service. \todo{Ryan:  I looked at the link and it isn't explained.  How is this discoverable?  Ryan Response Jan 25:  I believe this is discoverable in that a relationship must be expressed by a content type and the content type must be returned from the getTypeChildren service.}
 	\item A \emph{policy object} represents an administrative policy, which may be "applied" to one or more "controllablePolicy" objects. Whether or not an object is controllable is specified in its object-type definition. The support for policy objects is optional, and may be discovered via the \cmisservicelink{getTypeChildren} service.
-\end{itemize} \todo{Ryan:  I looked at the link and it isn't explained.  How is this discoverable?}
+\end{itemize} \todo{Ryan:  I looked at the link and it isn't explained.  How is this discoverable?  Ryan Response Jan 25:  Same as above - this is actually explained in the last sentence of the first paragraph of the Policy Object section.  Perhaps we should link there?  Same comment for the previous todo item}
 
 Additional object-types MAY be defined in a repository as subtypes of these base types. CMIS services are provided for the discovery of object-types that are defined in a repository. Furthermore, object-type management services are provided to create, modify and delete object-types if that is supported by the repository.
 
@@ -476,7 +477,7 @@ Values:
 Indicates whether the property definition is inherited from the parent type when TRUE or it is explicitly defined for this object-type when FALSE.
 \end{cmisattribute}
 
-\todo{Revisit}
+\todo{Revisit - Please add an issue to track this - the note isn't clear (or just clarify)}
 \begin{cmisattribute}{required}{Boolean}
 This attribute is only applicable to non-sytem properties, i.e.\ properties whose value is provided by the application. 
 
@@ -1737,9 +1738,9 @@ The relationship base object-type MUST have the following property definitions, 
 \subsection{Policy Object}
 \label{dm:policyobject}
 
-A policy object represents an administrative policy that can be enforced by a repository. CMIS 1.1 does not specify what kinds of administrative policies that are specifically supported, nor attempts to model administrative policy of any particular kind. Only a base object-type is specified for policy objects. Each policy object holds the text of an administrative policy as a repository-specific string, which is opaque to CMIS and which may be used to support policies of various kinds. A repository may create subtypes of this base type to support different kinds of administrative policies more specifically. If a repository does not support policy objects, the policy base object-type SHOULD NOT be returned by a \cmisservicelink{getTypeChildren} service call. This is an extension point for repositories that want to expose other capabilities via CMIS that are not supported directly in CMIS 1.1.
+A policy object represents an administrative policy that can be enforced by a repository. CMIS does not specify what kinds of administrative policies that are specifically supported, nor attempts to model administrative policy of any particular kind. Only a base object-type is specified for policy objects. Each policy object holds the text of an administrative policy as a repository-specific string, which is opaque to CMIS and which may be used to support policies of various kinds. A repository may create subtypes of this base type to support different kinds of administrative policies more specifically. If a repository does not support policy objects, the policy base object-type SHOULD NOT be returned by a \cmisservicelink{getTypeChildren} service call. This is an extension point for repositories that want to expose other capabilities via CMIS that are not supported directly in CMIS.
 
-Aside from allowing an application to create and maintain policy objects, CMIS allows an application to "apply" a policy to an object, and to remove an applied policy from an object. An object to which a policy may be applied is called a controllable object. A policy MAY be applied to multiple controllable objects. Conversely, a repository MAY allow multiple policies applied to a controllable object. (A repository may, for example, impose constraints such as only one policy of each kind can be applied to an object.) Whether or not an object is controllable is specified by the object's type definition. Applying a policy to an object is to place the object under the control of that policy (while the object may also be under the control of other policies at the same time), and removing an applied policy from one of its controlled objects is to remove the corresponding control from that object. This control may change the state of the object, may impose certain constraints on service calls operating on this object, or may cause certain management actions to take place. The effect of this control, when this effect takes place, and how this control interacts with other controls, are repository-specific. Only directly/explicitly applied policies are covered by CMIS 1.1. Indirectly applying policy to an object, e.g. through inheritance, is outside the scope of CMIS 1.1.
+Aside from allowing an application to create and maintain policy objects, CMIS allows an application to "apply" a policy to an object, and to remove an applied policy from an object. An object to which a policy may be applied is called a controllable object. A policy MAY be applied to multiple controllable objects. Conversely, a repository MAY allow multiple policies applied to a controllable object. (A repository may, for example, impose constraints such as only one policy of each kind can be applied to an object.) Whether or not an object is controllable is specified by the object's type definition. Applying a policy to an object is to place the object under the control of that policy (while the object may also be under the control of other policies at the same time), and removing an applied policy from one of its controlled objects is to remove the corresponding control from that object. This control may change the state of the object, may impose certain constraints on service calls operating on this object, or may cause certain management actions to take place. The effect of this control, when this effect takes place, and how this control interacts with other controls, are repository-specific. Only directly/explicitly applied policies are covered by CMIS. Indirectly applying policy to an object, e.g. through inheritance, is outside the scope of CMIS.
 
 A policy object does not have a content stream and is not versionable. It may be fileable, queryable or controllable. Policy objects are handled using the basic CRUD services for objects. If a policy is updated, the change may alter the corresponding control on objects that the policy is currently applied to. If a controlled object is deleted, all the policies applied to that object, if there are any, are removed from that object. A policy object that is currently applied to one or more controllable objects CAN NOT be deleted. That is, there is an implicit referential constraint from a controlled object to its controlling policy object(s). Besides the basic CRUD services, the \cmisservicelink{applyPolicy} and the \cmisservicelink{removePolicy} services may be used to apply a policy object to a controllable object and respectively to remove an applied policy from one of its controlled objects. In addition, the \cmisservicelink{getAppliedPolicies} service may be used to obtain the policy objects that are currently applied to a controllable object.
 
@@ -1964,7 +1965,7 @@ A secondary type defines a set of properties that can be dynamically added to an
 
 Secondary types can be simple markers without properties. Or they can contain technical information about an object. For example, a repository might analyse the content of a document, detects a photo and adds a secondary type that adds EXIF data to the document. Applications might want to attach temporary data to an object such the state of the object in a workflow. Secondary types may also change the behaviour of the repository. 
 
-The CMIS specification does not define the semantics of secondary types with the exception of ... (retentions, holds, tags) \todo{TODO}. CMIS only provides a way to add and remove additional properties.
+The CMIS specification does not define the semantics of secondary types with the exception of ... (retentions, holds, tags) \todo{TODO}. CMIS only provides a way to add and remove additional properties on an object.  Additionally CMIS provides an optional ability to create, update and remove secondary types.
 
 If a repository does not support secondary types, the secondary type base object-type SHOULD NOT be returned by a \cmisservicelink{getTypeChildren} service call.
 
@@ -1992,7 +1993,7 @@ A repository MUST return a \cmisexceptionlink{constraint} error if a secondary t
 Adding a secondary type and providing values for the associated properties of this secondary type MAY be done in the same call.
 
 
-\todo{needs more discussion}
+\todo{needs more discussion - Ryan Response jan 25 - please elaborate on what needs more discussion or just file an issue.}
 
 
 
@@ -2078,7 +2079,7 @@ A repository MAY also place additional restrictions on these operations where ne
 The optional capabilities \texttt{capabilityNewTypeSettableAttributes} and \texttt{capabilityCreatablePropertyTypes} SHOULD indicate which object-type attributes can be set by a client and which properties data types can be used to create or extend an object-type.
 \end{sloppypar}
 
-Note, that the client CANNOT define wether a new object-type can be used as a parent type, or can be updated or deleted. How the repository determines a given object-type's mutability capabilities is repository specific.
+Note, that the client CANNOT define whether a new object-type can be used as a parent type, or can be updated or deleted. How the repository determines a given object-type's mutability capabilities is repository specific.
 
 When an object-type is created the client MUST suggest a type id for the new object-type. The repository may do the following with this suggested value:
 \begin{itemize}
@@ -2831,7 +2832,7 @@ Repositories MUST indicate whether they include properties for "updated" change 
 \subsection{Retentions and Holds}
 \label{dm:renditionsandholds}
 
-Retentions and Holds can be used to protected documents from being deleted or modified. A retention usually describes a period of time where the document must not be deleted, while a Hold just marks the document as protected as long as the Hold is applied to a document. Retentions and Holds can be applied to documents by applying predefined secondary types for Retentions and Holds. CMIS 1.1 specifies secondary types for:
+Retentions and Holds can be used to protect documents from being deleted or modified. A Retention usually describes a period of time where the document must not be deleted, while a Hold just marks the document as protected as long as the Hold is applied to a document. Retentions and Holds can be applied to documents by applying predefined secondary types for Retentions and Holds. CMIS specifies secondary types for:
 
 \begin{itemize}
 	\item Repository Managed Retentions
@@ -2839,16 +2840,16 @@ Retentions and Holds can be used to protected documents from being deleted or mo
 	\item Holds
 \end{itemize}
  
-If a repository does not support one or all of the predefined types for Retention and Hold management, the corresponding secondary type MUST NOT be returned by a getTypeChildren service call.
+If a repository does not support one of the predefined types for Retention and Hold management, the corresponding secondary type MUST NOT be returned by a getTypeChildren service call.
  
-All secondary types for retention and hold management SHOULD be applyable to objects derived from the \texttt{cmis:document} base type. Applying such types to other CMIS objects and its behavior is repository specific. A repository MUST throw a \cmisexceptionlink{constraint} exception if the application is not supported.
+All secondary types for retention and hold management SHOULD be able to be applied to objects derived from the \texttt{cmis:document} base type. Applying such types to other CMIS objects and its behavior is repository specific. A repository MUST throw a \cmisexceptionlink{constraint} exception if the application is not supported.
  
 Retentions and Holds are applied to document versions. How this affects the version series is repository specfic.
 
 
 \subsubsection{Repository Managed Retentions}
 
-Repository Managed Retentions are used in scenarios where the repository is responsible to calculate the concrete expiration date for a document. As a first step a records manager usually creates a file plan in the repository and assigns rules which are used to calculate the retention period for a specific entry in the file plan. Creating a file plan is out-of-scope for CMIS 1.1. It has to be done using the native (user) interfaces of the repository. In order to enable a client to classify documents according to this file plan, the repository exposes the file plan as a secondary type hierarchy. The CMIS client can now apply one of the exposed file plan categories to a document. This process is called classification:
+Repository Managed Retentions are used in scenarios where the repository is responsible to calculate the concrete expiration date for a document. As a first step a records manager usually creates a file plan in the repository and assigns rules which are used to calculate the retention period for a specific entry in the file plan. Creating a file plan is out-of-scope for CMIS. It has to be done using the native (user) interfaces of the repository. In order to enable a client to classify documents according to this file plan, the repository exposes the file plan as a secondary type hierarchy. The CMIS client can now apply one of the exposed file plan categories to a document. This process is called classification:
 
 
 \todo{diagram}
@@ -2865,7 +2866,7 @@ The usage of Repository Managed Retentions allows to support advanced scenarios 
 
 This specification only defines the classification process, that is applying a Repository Managed Retention to a document. Creation and managing the rules and how rules are mapped to file plan categories is out-of-scope and repository specific. Restrictions that certain Repository Managed Retentions can be applied to a subset of objects are also repository specific.
 
-Wether a user is allowed to apply a Repository Managed Retention is repository specific. In case the user has no permission to do so, a \cmisexceptionlink{permissionDenied} exception MUST be thrown. In case of others constraints, a \cmisexceptionlink{constraint} exception MUST be thrown.
+Whether a user is allowed to apply a Repository Managed Retention is repository specific. If the user has no permission to do so, a \cmisexceptionlink{permissionDenied} exception MUST be thrown. In case of others constraints, a \cmisexceptionlink{constraint} exception MUST be thrown.
 
 
 \paragraph {Repository Managed Retentions Type}
@@ -2972,7 +2973,7 @@ If a new expiration date is applied to an object, the following rules MUST be ob
 A violation of any aspect of these rules MUST result in a constraint exception. A prolongation of an expiration date MUST succeed regardless of whether the previous expiration date is expired or not.
 \end{enumerate}
 
-Wether a user is allowed to apply a Client Managed Retention or Destruction Retention is repository specific. In case the user has no permission to do so, a \cmisexceptionlink{permissionDenied} exception MUST be thrown. In case of others constraints, a \cmisexceptionlink{constraint} exception MUST be thrown.
+Whether a user is allowed to apply a Client Managed Retention or Destruction Retention is repository specific. If the user has no permission to do so, a \cmisexceptionlink{permissionDenied} exception MUST be thrown. In case of others constraints, a \cmisexceptionlink{constraint} exception MUST be thrown.
 
 
 \paragraph{Client Managed Retentions Type}
@@ -3126,7 +3127,7 @@ A secondary type hierarchy for holds could look like this (white boxes are CMIS 
 \caption{Hold Types}
 \end{figure}
 
-Wether a user is allowed to apply a hold is repository-specific. If the user has no permission to do so, a \cmisexceptionlink{permissionDenied} exception MUST be thrown. In case of others constraints, a \cmisexceptionlink{constraint} exception MUST be thrown.
+Whether a user is allowed to apply a hold is repository-specific. If the user has no permission to do so, a \cmisexceptionlink{permissionDenied} exception MUST be thrown. In case of others constraints, a \cmisexceptionlink{constraint} exception MUST be thrown.
 
 
 \paragraph {Hold Type Definition}
