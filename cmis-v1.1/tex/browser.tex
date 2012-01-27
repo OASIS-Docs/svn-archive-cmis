@@ -71,16 +71,14 @@ Browser applications typically use HTTP multipart forms as described in \hyperre
 The JSON value "null" MUST be used by the server when returning values that have not been set.
 
 
-\subsection{Client Token}
-\label{browser:clienttoken}
-
-\todo{rename to callback?}
+\subsection{Callback}
+\label{browser:callback}
 
 Modern browsers restrict a JavaScript function from making HTTP calls to servers other than the one on which the function originated. This set of restrictions is called the "same-origin policy" (see \hyperref[intro:sameoriginpolicy]{[SameOriginPolicy]}). A CMIS client web application and the CMIS repositories it uses may often be deployed to different servers. This specification allows JavaScript clients to access repositories on other servers, within the constraints of the same-origin policy, by using the JSON with Padding (JSONP) pattern.
 
-This binding introduces a parameter called \texttt{clientToken} to allow CMIS clients to use this pattern. 
+This binding introduces a parameter called \texttt{callback} to allow CMIS clients to use this pattern. 
 
-The \texttt{clientToken} MAY be included by clients on read operations defined by this protocol that answer a JSON object. The server MUST respond to valid read requests containing this token by answering the token, followed by an open parenthesis, followed by the JSON object returned, followed by a close parenthesis. If the parameter is included in a request, the server MUST validate that its value is not empty but the server MUST NOT do any additional validation of the token, such as, for example, assuring it conforms to JavaScript function naming conventions. If the parameter value is empty, or if the parameter is used on a service for which it is not allowed, then the \cmisexceptionlink{invalidArgument} exception MUST be used to signal the error.
+The \texttt{callback} MAY be included by clients on read operations defined by this protocol that answer a JSON object. The server MUST respond to valid read requests containing this token by answering the token, followed by an open parenthesis, followed by the JSON object returned, followed by a close parenthesis. If the parameter is included in a request, the server MUST validate that its value is not empty but the server MUST NOT do any additional validation of the token, such as, for example, assuring it conforms to JavaScript function naming conventions. If the parameter value is empty, or if the parameter is used on a service for which it is not allowed, then the \cmisexceptionlink{invalidArgument} exception MUST be used to signal the error.
 
 
 \subsection{Authentication}
@@ -378,6 +376,8 @@ The service URL has no selector.
 {JSON representation of the types that are immediate children of the specified typeId, or the base types if no typeId is provided}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/typeList}
 
+\cmisexample{browser/getTypeChildren}
+
 
 \cmisbrowserGET{getTypeDescendants}
 {typeDescendants}
@@ -527,8 +527,8 @@ The service URL has no selector.
 	\item maxItems
 \end{itemize*}
 }
-{JSON representation of the changed objects}
-{http://docs.oasis-open.org/ns/cmis/browser/201103/contentChanges}
+{JSON representation of the changed objects. The list object SHOULD contain the next change log token.}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/objectList}
 
 
 \cmisbrowserPOST{createType}
@@ -601,6 +601,8 @@ The service URL has no selector.
 
 The selector can be omitted since \cmisservicelink{getChildren} only works on folders and the selector "children" is the default selector for folders.
 
+\cmisexample{browser/getChildren}
+
 
 \cmisbrowserGET{getDescendants}
 {descendants}
@@ -616,6 +618,8 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 }
 {JSON representation of the descendants of the specified folder}
 {<Array>http://docs.oasis-open.org/ns/cmis/browser/201103/objectContainer}
+
+\cmisexample{browser/getDecendants}
 
 
 \cmisbrowserGET{getFolderTree}
@@ -751,6 +755,8 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 {JSON representation of the allowable actions of the specified object}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/allowableActions}
 
+\cmisexample{browser/getAllowableActions}
+
 \cmisbrowserGET{getObject}
 {object}
 {
@@ -765,6 +771,8 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 }
 {JSON representation of the specified object}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+
+\cmisexample{browser/getObject}
 
 
 \cmisbrowserGET{getProperties}
@@ -972,6 +980,12 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 	\item renditionFilter
 	\item includeACL
 	\item includeAllowableActions
+	\item returnVersion
+	\begin{itemize*}
+		\item If no value is present or the value is 'this', \cmisservicelink{getObject} MUST be called. 
+		\item If the value is 'latest' \cmisservicelink{getObjectOfLatestVersion} MUST be called with the parameter \texttt{major} set to FALSE.
+		\item If the value is 'latestmajor' \cmisservicelink{getObjectOfLatestVersion} MUST be called with the parameter \texttt{major} set to TRUE.
+	\end{itemize*}
 \end{itemize*}
 }
 {JSON representation of the specified object}
@@ -984,6 +998,12 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 \begin{itemize*}
 	\item major
 	\item filter
+	\item returnVersion
+	\begin{itemize*}
+		\item If no value is present or the value is 'this', \cmisservicelink{getProperties} MUST be called. 
+		\item If the value is 'latest' \cmisservicelink{getPropertiesOfLatestVersion} MUST be called with the parameter \texttt{major} set to FALSE.
+		\item If the value is 'latestmajor' \cmisservicelink{getPropertiesOfLatestVersion} MUST be called with the parameter \texttt{major} set to TRUE.
+	\end{itemize*}
 \end{itemize*}
 }
 {JSON representation of the properties of the specified object}
@@ -999,7 +1019,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 \end{itemize*}
 }
 {JSON representation of all the versions in the Version Series}
-{http://docs.oasis-open.org/ns/cmis/browser/201103/objectInFolderList}
+{<array>http://docs.oasis-open.org/ns/cmis/browser/201103/object}
 
 
 \cmisbrowserGET{getObjectRelationships}
@@ -1481,7 +1501,7 @@ A CMIS query can be constructed using a control named \texttt{statement} and set
 
 \subparagraph{Statement}
 
-\cmisbrowsercontrol{statement}{CMIS query statement}
+\cmisbrowsercontrol{q}{CMIS query statement}
 
 
 \subparagraph{Search all versions}
@@ -1599,7 +1619,7 @@ When the client submits the HTML form, it can include a form control with the na
 
 Soon thereafter, the client could retrieve the results of the form post by making a request like this
 
-\path{http://localhost:8080/opencmis/browser/A1?cmisselector=lastResult&clientToken=showNewDocumentId&cmistransaction=1296216073275-4312331-document}
+\path{http://localhost:8080/opencmis/browser/A1?cmisselector=lastResult&callback=showNewDocumentId&cmistransaction=1296216073275-4312331-document}
 
 and then, the repository would answer a JSON object that contains the result details, like
 
@@ -1647,25 +1667,9 @@ Since the browser takes care of the cookie expiration and cookies can only be se
 \label{browser:examples}
 
 
-\subparagraph{Getting Repository Info}
-
-Repository information is retrieved using an HTTP GET of the service document URL. The response is a JSON object containing properties each of which describes a single CMIS repository as a nested JSON object.
-
-\cmisjsonhttp{Example server response}{repositories-response.txt}
-
-
-\subparagraph{Getting Folder Children}
-
-The content of a CMIS folder is obtained using an HTTP GET of an object URL for the folder.  The response is a JSON object which contains properties such as \texttt{hasMoreItems}, \texttt{numItems}, as well as an array of JSON objects each of which describes a child object, such as a \texttt{cmis:folder} or a \texttt{cmis:document}.
-
-There is no selector provided in this example, which means it falls back to the default selector for a folder \texttt{children}.
-
-\cmisjsonhttp{Example server response}{children-response.txt}
-
-
 \subparagraph{Client Token Example}
 
-As described in dection \ref{browser:clienttoken}, a client token can be passed into a CMIS read service request to simplify the handling of the returned JSON object. Here is an example of how that can be used in a \cmisservicelink{getRepositories} request.
+As described in dection \ref{browser:callback}, a client token can be passed into a CMIS read service request to simplify the handling of the returned JSON object. Here is an example of how that can be used in a \cmisservicelink{getRepositories} request.
 
 Suppose an HTTP GET of 
 
@@ -1686,9 +1690,9 @@ answered a JSON response like this:
 
 Note that the contents of the response are abbreviated for brevity. 
 
-Adding the \texttt{clientToken} parameter to the request like this 
+Adding the \texttt{callback} parameter to the request like this 
 
-\texttt{http://www.example.com/cmis/getRepositories?clientToken=showRepositoryInfo}
+\texttt{http://www.example.com/cmis/getRepositories?callback=showRepositoryInfo}
 
 would result in this response:
 
@@ -1730,5 +1734,5 @@ Skip Count:
 </form>
 \end{lstlisting}
 
+\cmisexample{browser/doQuery}
 
-\cmisjsonhttp{Example server response}{query-response.txt}

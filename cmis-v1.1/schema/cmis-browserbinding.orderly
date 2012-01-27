@@ -362,6 +362,7 @@ object {
     array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/object" } objects;
     boolean hasMoreItems?;
     integer numItems?;
+    string changeLogToken?;
 }*;
 
 
@@ -399,7 +400,13 @@ object {
     array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/objectParent" } parents?;
 }*;
 
- 
+
+object {
+    id "http://docs.oasis-open.org/ns/cmis/browser/201103/ids";
+    array { string } ids;
+};
+
+
 ####################################################################################################
 # Type Definitions
 ####################################################################################################

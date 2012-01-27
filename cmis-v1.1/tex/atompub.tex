@@ -217,7 +217,7 @@ Starting tag: & \texttt{atom:feed} or \texttt{atom:entry}\\
 Type Parameters: & type - the semantics of the type parameter MUST be the same as the media type parameter for Atom documents.
 \end{cmisatompubmedia}
 
-This allows clients to differentiate between repositories that require Atom media type with CMIS extensions ( \texttt{application/cmisatom+xml}) for creation and repositories that allow generic Atom media type without CMIS extensions ( \texttt{application/atom+xml}). 
+This allows clients to differentiate between repositories that require Atom media type with CMIS extensions (\texttt{application/cmisatom+xml}) for creation and repositories that allow generic Atom media type without CMIS extensions (\texttt{application/atom+xml}). 
 
 This is only used for CMIS repositories to advertise what media types are accepted for adding to a collection (e.g., creating resources in a collection).  As such CMIS does not require specifying whether an Atom feed has CMIS markup.  It is included to be consistent with the Atom media type.
 
@@ -259,11 +259,11 @@ Starting tag: & \texttt{atom:feed}\\
 
 This document is an Atom feed (\texttt{application/atom+xml;type=feed}) with CMIS markup to nest a hierarchy.
 
-Please see section 3.5.2.1 Hierarchical Atom Entries \todo{correct reference} for more information.
+Please see section \ref{atom:hierarchicalatomentries}~\nameref{atom:hierarchicalatomentries}.
 
 \cmisatompubxml{Example}{cmistree.xml}
 
-Note: This media type is used on links with relation down (see section 3.4.3.2 Hierarchy Navigation Internet Draft Link Relations  \todo{correct reference} ).  When the individual resources are returned by the CMIS repository they will use the Atom media type (\texttt{application/atom+xml})
+Note: This media type is used on links with relation \texttt{down} (see section \ref{atom:hierarchynavigationlink}~\nameref{atom:hierarchynavigationlink}).  When the individual resources are returned by the CMIS repository they will use the Atom media type (\texttt{application/atom+xml})
 
 
 \subsection{CMIS ACL}
@@ -466,6 +466,7 @@ Please see \url{http://www.iana.org/assignments/link-relations/link-relations.xh
 
 
 \subsubsection{Hierarchy Navigation Internet Draft Link Relations}
+\label{atom:hierarchynavigationlink}
 
 CMIS leverages the following link relations:
 
@@ -1136,9 +1137,12 @@ Please see \hyperref[intro:rfc5023]{[RFC5023]} Section 5.3.
 
 Upon submission (creation) of a query document, a response must be returned with a Location header representing the feed for that query.  If the query cannot be performed and an Atom feed returned, the repository MUST return the appropriate HTTP status code.  In addition, the server SHOULD return the feed directly.  If the server does so, the server SHOULD also return the Content-Location header. 
 
-\cmisatompubhttp{Example client request}{query-request.txt}
+%\cmisatompubhttp{Example client request}{query-request.txt}
 
-\cmisatompubhttp{Example server response}{query-response.txt}
+%\cmisatompubhttp{Example server response}{query-response.txt}
+
+\cmisexample{atompub/doQuery}
+
 
 %%
 \subsection{Checked Out Collection}
@@ -1210,9 +1214,12 @@ When an Atom Entry is POSTed to this collection, the document will be checked ou
 	\item \texttt{Content-Location}
 \end{cmisatompubitems}
 
-\cmisatompubhttp{Example client request}{checkout-request.txt}
 
-\cmisatompubhttp{Example server response}{checkout-response.txt}
+\cmisexample{atompub/checkOut}
+
+%\cmisatompubhttp{Example client request}{checkout-request.txt}
+
+%\cmisatompubhttp{Example server response}{checkout-response.txt}
 
 
 %%
@@ -1309,6 +1316,9 @@ This feed contains a set of Atom entries for each child type definition.
 \begin{cmisatompubitems}{Success Status Codes}
 	\item 200 OK
 \end{cmisatompubitems}
+
+
+\cmisexample{atompub/getTypeChildren}
 
 
 \subsubsection{HTTP POST}
@@ -1482,6 +1492,8 @@ This collection managed folder children.
 	\item 200 OK
 \end{cmisatompubitems}
 
+\cmisexample{atompub/getChildren}
+
 
 \subsubsection{HTTP POST}
 
@@ -1553,13 +1565,15 @@ If specified \cmisservicelink{moveObject} will be performed. If not specified, \
 	\item \texttt{Location}
 \end{cmisatompubitems}
 
-\cmisatompubhttp{Example client request -  moveObject}{children-move-request.txt}
+%\cmisatompubhttp{Example client request -  moveObject}{children-move-request.txt}
 
-\cmisatompubhttp{Example server response -  moveObject}{children-move-response.txt}
+%\cmisatompubhttp{Example server response -  moveObject}{children-move-response.txt}
 
-\cmisatompubhttp{Example client request -  createDocument}{children-create-request.txt}
+%\cmisatompubhttp{Example client request -  createDocument}{children-create-request.txt}
 
-\cmisatompubhttp{Example server response -  createDocument}{children-create-response.txt}
+%\cmisatompubhttp{Example server response -  createDocument}{children-create-response.txt}
+
+\cmisexample{atompub/createDocument}
 
 
 \subsubsection{HTTP DELETE}
@@ -1786,8 +1800,8 @@ If a repository does not support \texttt{capabilityGetDescendants}, then these r
 \begin{cmisatompubdescs}{Link Relations}
 	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[via] Points to the Atom entry of the folder generating this collection.
-	\item[up] Points to the Atom entry document for this folder's parent. If the root folder, this link relation MUST not be included.\\ Media Type: \texttt{application/atom+xml;type=entry}
-	\item[down] Points to the Atom feed document representing the children feed for this same folder.\\ Media Type: \texttt{application/atom+xml;type=entry}\\Since this is the descendants, the descendants link SHOULD NOT be included. 
+	\item[up] Points to the Atom entry document for this folder's parent. If the root folder, this link relation MUST NOT be included.\\ Media Type: \texttt{application/atom+xml;type=entry}
+	\item[down] Points to the Atom feed document representing the children feed for this same folder.\\ Media Type: \texttt{application/atom+xml;type=feed}\\Since this is the descendants, the descendants link SHOULD NOT be included. 
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/foldertree] Points to the folder tree for this folder.
 \end{cmisatompubdescs}
 
@@ -1805,7 +1819,9 @@ If a repository does not support \texttt{capabilityGetDescendants}, then these r
 	\item 200 OK
 \end{cmisatompubitems}
 
-\cmisatompubhttp{Example server response}{descendants-response.txt}
+%\cmisatompubhttp{Example server response}{descendants-response.txt}
+
+\cmisexample{atompub/getDescendants}
 
 
 \subsubsection{HTTP DELETE}
@@ -1843,7 +1859,7 @@ This is a hierarchical feed comprising all the folders under a specified folder.
 	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[via] Points to the Atom entry of the folder generating this collection.
 	\item[up] Points to the Atom entry document for this folder's parent. If the root folder, this link relation MUST not be included.\\ Media Type: \texttt{application/atom+xml;type=entry}
-	\item[down] Points to the Atom feed document representing the children feed for this same folder.\\ Media Type: \texttt{application/atom+xml;type=entry}
+	\item[down] Points to the Atom feed document representing the children feed for this same folder.\\ Media Type: \texttt{application/atom+xml;type=feed}
 	\item[down] Points to the descendants feed of the same folder. If a repository does not support capabilityGetDescendants, then this link SHOULD NOT be included.\\ Media Type: \texttt{application/cmistree+xml}
 \end{cmisatompubdescs}
 
@@ -2116,7 +2132,9 @@ This returns the document.
 	\item 200 OK
 \end{cmisatompubitems}
 
-\cmisatompubhttp{Example server response}{documententry-response.txt}
+%\cmisatompubhttp{Example server response}{documententry-response.txt}
+
+\cmisexample{atompub/getObject}
 
 
 \subsubsection{HTTP PUT}
@@ -2156,6 +2174,8 @@ This removes the document.
 \begin{cmisatompubitems}{Success Status Codes}
 	\item 204 No Content
 \end{cmisatompubitems}
+
+\cmisexample{atompub/deleteObject}
 
 
 %%
@@ -2240,6 +2260,8 @@ This does a replacement of the Atom entry with the Atom entry document specified
 	\item \texttt{Location}
 \end{cmisatompubitems}
 
+\cmisexample{atompub/checkIn}
+
 
 \subsubsection{HTTP DELETE}
 
@@ -2286,7 +2308,7 @@ This is a CMIS Folder instance.
 	\item[self] Points to an URI that returns the Atom entry for this folder.  Please see Atom for more information.
 	\item[edit] Points to an URI that accepts PUT of Atom entry.  Please see AtomPub for more information.
 	\item[down] Points to the feed document representing the children feed for this same folder.\\ Media Type: \texttt{application/atom+xml;type=feed}
-	\item[down] Points to the descendants feed of the same folder.\\ Media Type: \texttt{o	application/cmistree+xml}	
+	\item[down] Points to the descendants feed of the same folder.\\ Media Type: \texttt{application/cmistree+xml}	
 	\item[up] Points Atom entry of the parent. If the root folder, this link will not be present.
 	\item[describedby] Points to the type definition as an Atom entry for the type of this folder.
 	\item[alternate] This is used to identify the renditions available for the specified object.  Please see section \ref{atom:renditions}~\nameref{atom:renditions}.
@@ -2332,6 +2354,9 @@ This does a replacement of the Atom entry with the Atom entry document specified
 \begin{cmisatompubitems}{Headers returned}
 	\item \texttt{Location}
 \end{cmisatompubitems}
+
+
+\cmisexample{atompub/updateProperties}
 
 
 \subsubsection{HTTP DELETE}
@@ -2610,6 +2635,8 @@ This returns the CMIS AllowableActions for a specified object.
 	\item 200 OK
 \end{cmisatompubitems}
 
+\cmisexample{atompub/getAllowableActions}
+
 
 %%
 \subsection{ACL Resource}
@@ -2637,7 +2664,9 @@ This returns the CMIS ACL for a specified object.  The client will follow the li
 	\item 200 OK
 \end{cmisatompubitems}
 
-\cmisatompubhttp{Example server response}{acl-response.txt}
+%\cmisatompubhttp{Example server response}{acl-response.txt}
+
+\cmisexample{atompub/getAcl}
 
 
 \subsubsection{HTTP PUT}

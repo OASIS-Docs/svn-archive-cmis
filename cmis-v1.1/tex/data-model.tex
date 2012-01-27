@@ -199,9 +199,9 @@ The entities managed by CMIS are modeled as typed \emph{objects}. There are four
 \begin{itemize}
 	\item A \emph{document object} represents a standalone information asset. Document objects are the elementary entities managed by a CMIS repository.
 	\item A \emph{folder object} represents a logical container for a collection of "file-able" objects, which include \emph{folder objects}, \emph{document objects} and \emph{policy objects}. Folder objects are used to organize file-able objects. Whether or not an object is file-able is specified in its object-type definition.
-	\item A \emph{relationship object} represents an instance of directional relationship between two objects. The support for relationship objects is optional, and may be discovered via the \cmisservicelink{getTypeChildren} service. \todo{Ryan:  I looked at the link and it isn't explained.  How is this discoverable?  Ryan Response Jan 25:  I believe this is discoverable in that a relationship must be expressed by a content type and the content type must be returned from the getTypeChildren service.}
-	\item A \emph{policy object} represents an administrative policy, which may be "applied" to one or more "controllablePolicy" objects. Whether or not an object is controllable is specified in its object-type definition. The support for policy objects is optional, and may be discovered via the \cmisservicelink{getTypeChildren} service.
-\end{itemize} \todo{Ryan:  I looked at the link and it isn't explained.  How is this discoverable?  Ryan Response Jan 25:  Same as above - this is actually explained in the last sentence of the first paragraph of the Policy Object section.  Perhaps we should link there?  Same comment for the previous todo item}
+	\item A \emph{relationship object} represents an instance of directional relationship between two objects. The support for relationship objects is optional. The \cmisservicelink{getTypeChildren} service when asked for the base object-types MUST return the base relationship object-type if the repository supports relationships.
+	\item A \emph{policy object} represents an administrative policy, which may be "applied" to one or more "controllablePolicy" objects. Whether or not an object is controllable is specified in its object-type definition. The support for policy objects is optional. The \cmisservicelink{getTypeChildren} service when asked for the base object-types MUST return the base policy object-type if the repository supports policies.
+\end{itemize} 
 
 Additional object-types MAY be defined in a repository as subtypes of these base types. CMIS services are provided for the discovery of object-types that are defined in a repository. Furthermore, object-type management services are provided to create, modify and delete object-types if that is supported by the repository.
 
@@ -477,7 +477,6 @@ Values:
 Indicates whether the property definition is inherited from the parent type when TRUE or it is explicitly defined for this object-type when FALSE.
 \end{cmisattribute}
 
-\todo{Revisit - Please add an issue to track this - the note isn't clear (or just clarify)}
 \begin{cmisattribute}{required}{Boolean}
 This attribute is only applicable to non-sytem properties, i.e.\ properties whose value is provided by the application. 
 
@@ -567,7 +566,7 @@ If an application tries to set the value of this property to a value higher than
 
 
 \paragraph{Attributes specific to DateTime Object-Type Property Definitions}
-\label{dm:datepropertydefinition}
+\label{dm:datetimepropertydefinition}
 
 The following object attributes MUST only apply to property type definitions whose propertyType is "DateTime", in addition to the common attributes specified above.  A repository MAY provide additional guidance on what values can be accepted.  If the following attributes are not present the repository behavior is undefined and it MAY throw an exception if a runtime constraint is encountered.
 
@@ -1965,7 +1964,7 @@ A secondary type defines a set of properties that can be dynamically added to an
 
 Secondary types can be simple markers without properties. Or they can contain technical information about an object. For example, a repository might analyse the content of a document, detects a photo and adds a secondary type that adds EXIF data to the document. Applications might want to attach temporary data to an object such the state of the object in a workflow. Secondary types may also change the behaviour of the repository. 
 
-The CMIS specification does not define the semantics of secondary types with the exception of ... (retentions, holds, tags) \todo{TODO}. CMIS only provides a way to add and remove additional properties on an object.  Additionally CMIS provides an optional ability to create, update and remove secondary types.
+The CMIS specification does not define the semantics of secondary types with the exception of ... (retentions, holds, tags) \todo{TODO}. CMIS only provides a way to add and remove additional properties on an object.  Additionally, CMIS provides an optional ability to create, update and remove secondary types.
 
 If a repository does not support secondary types, the secondary type base object-type SHOULD NOT be returned by a \cmisservicelink{getTypeChildren} service call.
 
@@ -1991,18 +1990,6 @@ Secondary types can be added and removed later by changing the \texttt{cmis:seco
 A repository MUST return a \cmisexceptionlink{constraint} error if a secondary type cannot be added or removed. 
 
 Adding a secondary type and providing values for the associated properties of this secondary type MAY be done in the same call.
-
-
-\todo{needs more discussion - Ryan Response jan 25 - please elaborate on what needs more discussion or just file an issue.}
-
-
-
-% not creatable, not filable, not controllable
-% property definitions, base type has no properties
-% apply/remove at any time, repo specific
-% add type at object creation
-% behavior repo specific
-% query
 
 
 \subsubsection{Secondary Object-Type Definition}
