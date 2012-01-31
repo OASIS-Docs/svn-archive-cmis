@@ -165,12 +165,16 @@
 
 
 % PDF setup
+\definecolor{oasis1}{RGB}{85,38,129}
+\definecolor{oasis2}{RGB}{227,175,27}
+
 \hypersetup{
 pdfauthor = {OASIS Content Management Interoperability Services (CMIS) TC},
 pdftitle = {Content Management Interoperability Services (CMIS) Version 1.1},
 pdfsubject = {Content Management Interoperability Services (CMIS) Version 1.1},
 pdfkeywords = {CMIS},
-colorlinks = {true}}
+colorlinks = {true},
+urlcolor = oasis1}
 
 % page setup
 \setlength{\headheight}{16pt}
@@ -180,9 +184,6 @@ colorlinks = {true}}
 
 % headers setup
 \ifpdf
-\definecolor{oasis1}{RGB}{85,38,129}
-\definecolor{oasis2}{RGB}{227,175,27}
-
 \titleformat{\chapter}[display]{\color{oasis1}\normalfont\huge\bfseries}{\color{oasis1}\chaptertitlename\ \thechapter}{20pt}{\Huge}
 \titleformat{\section}{\color{oasis1}\normalfont\Large\bfseries}{\color{oasis1}\thesection}{1em}{}
 \titleformat{\subsection}{\color{oasis1}\normalfont\large\bfseries}{\color{oasis1}\thesubsection}{1em}{}

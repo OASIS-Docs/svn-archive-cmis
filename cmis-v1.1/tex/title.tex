@@ -2,38 +2,41 @@
 
 \pagestyle{empty}
 
-\noindent
-\includegraphics[height=0.3in]{oasis.png}
-\includegraphics[height=0.3in]{cmis.png}\\\\
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr}
+	\includegraphics[height=0.55in]{oasis.png} & \includegraphics[height=0.55in]{cmis.png}\\
+	\hline
+\end{tabular*}
+
 
 \noindent
 \textbf{\color{oasis1}\LARGE Content Management Interoperability Services (CMIS)\\Version 1.1}\\\\
 \textbf{\color{oasis1}\Large Working Draft \cmisworkingdraft}\\\\
-\textnormal{\Large \cmisworkingdraftdate}\\\\
+\textnormal{\color{oasis1}\Large \cmisworkingdraftdate}\\\\
 
 
-\textbf{This version:}\\
+\textbf{\color{oasis1}This version:}\\
 \url{http://tools.oasis-open.org/version-control/svn/cmis/trunk/cmis-v1.1/tex/cmis11-draft.pdf}\\
 
-\textbf{Previous version:}\\
+\textbf{\color{oasis1}Previous version:}\\
+\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/cmis-spec-v1.0.doc} (Authoritative)\\
 \url{http://docs.oasis-open.org/cmis/CMIS/v1.0/cmis-spec-v1.0.html}\\
 \url{http://docs.oasis-open.org/cmis/CMIS/v1.0/cmis-spec-v1.0.pdf}\\
-\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/cmis-spec-v1.0.doc} (Authoritative)\\
 
-\textbf{Latest version:}\\
+
+\textbf{\color{oasis1}Latest version:}\\
 \url{http://tools.oasis-open.org/version-control/svn/cmis/trunk/cmis-v1.1/tex/cmis11-draft.pdf}\\
 
 
 \noindent
-\textbf{Technical Committee:}\\
+\textbf{\color{oasis1}Technical Committee:}\\
 OASIS Content Management Interoperability Services (CMIS) TC\\
 
 \noindent
-\textbf{Chair:}\\
+\textbf{\color{oasis1}Chair:}\\
 David Choy\\
 
 \noindent
-\textbf{Editors:}\\
+\textbf{\color{oasis1}Editors:}\\
 Florian Müller, SAP\\
 Ryan McVeigh, Zia Consulting\\
 Jens Hübel, Open Text\\\\
@@ -41,29 +44,31 @@ Jens Hübel, Open Text\\\\
 \newpage
 
 \noindent
-\textbf{Additional artifacts:}\\
+\textbf{\color{oasis1}Additional artifacts:}\\
 This prose specification is one component of a Work Product which also includes:
-\begin{itemize*}
+\begin{itemize}
 	\item XML schemas, WSDL and Orderly schema:\\
 	\url{http://tools.oasis-open.org/version-control/svn/cmis/trunk/cmis-v1.1/schema/}
 	\item XML and JSON examples:\\
 	\url{http://tools.oasis-open.org/version-control/svn/cmis/trunk/cmis-v1.1/examples/}
-\end{itemize*}
+\end{itemize}
 
 \hfill\\
 
 \noindent
-\textbf{Related work:}\\
+\textbf{\color{oasis1}Related work:}\\
 This specification is related to:
-\begin{itemize*}
-	\item Content Management Interoperability Services (CMIS) Version 1.0. OASIS Standard.\\
+\begin{itemize}
+	\item Content Management Interoperability Services (CMIS) Version 1.0. OASIS Standard:\\
 	\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/os/cmis-spec-v1.0.html}
-\end{itemize*}
+	\item Content Management Interoperability Services (CMIS) Version 1.0 Errata 01:\\
+	\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/errata-01/cmis-spec-v1.0-errata-01.html}
+\end{itemize}
 
 \hfill\\
 
 \noindent
-\textbf{Declared XML namespaces:}
+\textbf{\color{oasis1}Declared XML namespaces:}
 \begin{itemize*}
 	\item \texttt{http://docs.oasis-open.org/ns/cmis/core/200908/}
 	\item \texttt{http://docs.oasis-open.org/ns/cmis/restatom/200908/}
@@ -77,13 +82,13 @@ This specification is related to:
 \newpage
 
 \noindent
-\textbf{Abstract:}\\
+\textbf{\color{oasis1}Abstract:}\\
 The Content Management Interoperability Services (CMIS) standard defines a domain model and Web Services, Restful AtomPub and browser (JSON) bindings that can be used by applications to work with one or more Content Management repositories/systems. 
 
 The CMIS interface is designed to be layered on top of existing Content Management systems and their existing programmatic interfaces. It is not intended to prescribe how specific features should be implemented within those CM systems, not to exhaustively expose all of the CM system's capabilities through the CMIS interfaces. Rather, it is intended to define a generic/universal set of capabilities provided by a CM system and a set of services for working with those capabilities.\\
 
 \noindent
-\textbf{Status:}\\
+\textbf{\color{oasis1}Status:}\\
 This \href{http://www.oasis-open.org/committees/process.php#dWorkingDraft}{Working Draft} (WD) has been produced by one or more TC Members; it has not yet been voted on by the TC or \href{http://www.oasis-open.org/committees/process.php#committeeDraft}{approved} as a Committee Draft (Committee Specification Draft or a Committee Note Draft). The OASIS document \href{http://www.oasis-open.org/committees/process.php#standApprovProcess}{Approval Process} begins officially with a TC vote to approve a WD as a Committee Draft. A TC may approve a Working Draft, revise it, and re-approve it any number of times as a Committee Draft.\\
 
 \noindent

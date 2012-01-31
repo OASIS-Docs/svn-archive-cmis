@@ -8,7 +8,11 @@ CMIS provides a type-based query service for discovering objects that match spec
 
 Through this relational view, queries may be performed via a simplified SQL SELECT statement. This query language is based on a subset of the SQL-92 grammar (ISO/IEC 9075: 1992 – Database Language SQL), with a few extensions to enhance its filtering capability for the CMIS data model, such as existential quantification for multi-valued property, full-text search, and folder membership. Other statements of the SQL language are not adopted by CMIS. The semantics of this query language is defined by the SQL-92 standard, plus the extensions, in conjunction with the model mapping defined by CMIS's relational view.
 
-\todo{add diagram}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=1.0\textwidth]{cmisquery.pdf}
+\caption{CMIS Query}
+\end{figure}
 
 
 \subsubsection{Relational View Projection of the CMIS Data Model}
