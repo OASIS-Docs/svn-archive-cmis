@@ -1,7 +1,5 @@
 \begin{titlepage}
 
-\pagestyle{empty}
-
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr}
 	\includegraphics[height=0.55in]{oasis.png} & \includegraphics[height=0.55in]{cmis.png}\\
 	\hline
@@ -14,61 +12,57 @@
 \textnormal{\color{oasis1}\Large \cmisworkingdraftdate}\\\\
 
 
-\textbf{\color{oasis1}This version:}\\
-\url{http://tools.oasis-open.org/version-control/svn/cmis/trunk/cmis-v1.1/tex/cmis11-draft.pdf}\\
+\begin{cmistitlesection}{This version}
+\url{http://tools.oasis-open.org/version-control/svn/cmis/trunk/cmis-v1.1/tex/\cmisspecfile.pdf}
+\end{cmistitlesection}
 
-\textbf{\color{oasis1}Previous version:}\\
-\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/cmis-spec-v1.0.doc} (Authoritative)\\
-\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/cmis-spec-v1.0.html}\\
-\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/cmis-spec-v1.0.pdf}\\
+\begin{cmistitlesection}{Previous version}
+\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/cmis-spec-v1.0.doc}\newline(Authoritative)\newline
+\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/cmis-spec-v1.0.html}\newline
+\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/cmis-spec-v1.0.pdf}
+\end{cmistitlesection}
 
+\begin{cmistitlesection}{Latest version}
+\url{http://tools.oasis-open.org/version-control/svn/cmis/trunk/cmis-v1.1/tex/\cmisspecfile.pdf}
+\end{cmistitlesection}
 
-\textbf{\color{oasis1}Latest version:}\\
-\url{http://tools.oasis-open.org/version-control/svn/cmis/trunk/cmis-v1.1/tex/cmis11-draft.pdf}\\
+\begin{cmistitlesection}{Technical Committee}
+OASIS Content Management Interoperability Services (CMIS) TC
+\end{cmistitlesection}
 
+\begin{cmistitlesection}{Chair}
+David Choy
+\end{cmistitlesection}
 
-\noindent
-\textbf{\color{oasis1}Technical Committee:}\\
-OASIS Content Management Interoperability Services (CMIS) TC\\
+\begin{cmistitlesection}{Editors}
+Florian Müller, SAP\newline
+Ryan McVeigh, Zia Consulting\newline
+Jens Hübel, Open Text
+\end{cmistitlesection}
 
-\noindent
-\textbf{\color{oasis1}Chair:}\\
-David Choy\\
+\vfill\newpage
 
-\noindent
-\textbf{\color{oasis1}Editors:}\\
-Florian Müller, SAP\\
-Ryan McVeigh, Zia Consulting\\
-Jens Hübel, Open Text\\\\
-
-\newpage
-
-\noindent
-\textbf{\color{oasis1}Additional artifacts:}\\
+\begin{cmistitlesection}{Additional artifacts}
 This prose specification is one component of a Work Product which also includes:
 \begin{itemize}
-	\item XML schemas, WSDL and Orderly schema:\\
+	\item XML schemas, WSDL and Orderly schema:\newline
 	\url{http://tools.oasis-open.org/version-control/svn/cmis/trunk/cmis-v1.1/schema/}
-	\item XML and JSON examples:\\
+	\item XML and JSON examples:\newline
 	\url{http://tools.oasis-open.org/version-control/svn/cmis/trunk/cmis-v1.1/examples/}
 \end{itemize}
+\end{cmistitlesection}
 
-\hfill\\
-
-\noindent
-\textbf{\color{oasis1}Related work:}\\
+\begin{cmistitlesection}{Related work}
 This specification is related to:
 \begin{itemize}
-	\item Content Management Interoperability Services (CMIS) Version 1.0. OASIS Standard:\\
+	\item Content Management Interoperability Services (CMIS) Version 1.0.\newline OASIS Standard:\newline
 	\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/os/cmis-spec-v1.0.html}
-	\item Content Management Interoperability Services (CMIS) Version 1.0 Errata 01:\\
+	\item Content Management Interoperability Services (CMIS) Version 1.0 Errata 01:\newline
 	\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/errata-01/cmis-spec-v1.0-errata-01.html}
 \end{itemize}
+\end{cmistitlesection}
 
-\hfill\\
-
-\noindent
-\textbf{\color{oasis1}Declared XML namespaces:}
+\begin{cmistitlesection}{Declared XML namespaces}
 \begin{itemize*}
 	\item \texttt{http://docs.oasis-open.org/ns/cmis/core/200908/}
 	\item \texttt{http://docs.oasis-open.org/ns/cmis/restatom/200908/}
@@ -76,25 +70,28 @@ This specification is related to:
 	\item \texttt{http://docs.oasis-open.org/ns/cmis/ws/200908/}
 	\item \texttt{http://docs.oasis-open.org/ns/cmis/link/200908/}
 \end{itemize*}
+\end{cmistitlesection}
 
-\vfill
+\vfill\newpage
 
-\newpage
 
-\noindent
-\textbf{\color{oasis1}Abstract:}\\
+\begin{cmistitlesection}{Abstract}
 The Content Management Interoperability Services (CMIS) standard defines a domain model and Web Services, Restful AtomPub and browser (JSON) bindings that can be used by applications to work with one or more Content Management repositories/systems. 
 
-The CMIS interface is designed to be layered on top of existing Content Management systems and their existing programmatic interfaces. It is not intended to prescribe how specific features should be implemented within those CM systems, not to exhaustively expose all of the CM system's capabilities through the CMIS interfaces. Rather, it is intended to define a generic/universal set of capabilities provided by a CM system and a set of services for working with those capabilities.\\
+The CMIS interface is designed to be layered on top of existing Content Management systems and their existing programmatic interfaces. It is not intended to prescribe how specific features should be implemented within those CM systems, not to exhaustively expose all of the CM system's capabilities through the CMIS interfaces. Rather, it is intended to define a generic/universal set of capabilities provided by a CM system and a set of services for working with those capabilities.
+\end{cmistitlesection}
 
-\noindent
-\textbf{\color{oasis1}Status:}\\
+\begin{cmistitlesection}{Status}
 This \href{http://www.oasis-open.org/committees/process.php#dWorkingDraft}{Working Draft} (WD) has been produced by one or more TC Members; it has not yet been voted on by the TC or \href{http://www.oasis-open.org/committees/process.php#committeeDraft}{approved} as a Committee Draft (Committee Specification Draft or a Committee Note Draft). The OASIS document \href{http://www.oasis-open.org/committees/process.php#standApprovProcess}{Approval Process} begins officially with a TC vote to approve a WD as a Committee Draft. A TC may approve a Working Draft, revise it, and re-approve it any number of times as a Committee Draft.\\
+\end{cmistitlesection}
 
-\noindent
-Copyright © OASIS Open 2011-2012. All Rights Reserved.\\
-All capitalized terms in the following text have the meanings assigned to them in the OASIS Intellectual Property Rights \href{http://www.oasis-open.org/who/intellectualproperty.php}{Policy} (the "OASIS IPR Policy"). The full Policy may be found at the OASIS website.\\
-This document and translations of it may be copied and furnished to others, and derivative works that comment on or otherwise explain it or assist in its implementation may be prepared, copied, published, and distributed, in whole or in part, without restriction of any kind, provided that the above copyright notice and this section are included on all such copies and derivative works. However, this document itself may not be modified in any way, including by removing the copyright notice or references to OASIS, except as needed for the purpose of developing any document or deliverable produced by an OASIS Technical Committee (in which case the rules applicable to copyrights, as set forth in the OASIS IPR Policy, must be followed) or as required to translate it into languages other than English.\\
+
+Copyright © OASIS Open 2011-2012. All Rights Reserved.
+
+All capitalized terms in the following text have the meanings assigned to them in the OASIS Intellectual Property Rights \href{http://www.oasis-open.org/who/intellectualproperty.php}{Policy} (the "OASIS IPR Policy"). The full Policy may be found at the OASIS website.
+
+This document and translations of it may be copied and furnished to others, and derivative works that comment on or otherwise explain it or assist in its implementation may be prepared, copied, published, and distributed, in whole or in part, without restriction of any kind, provided that the above copyright notice and this section are included on all such copies and derivative works. However, this document itself may not be modified in any way, including by removing the copyright notice or references to OASIS, except as needed for the purpose of developing any document or deliverable produced by an OASIS Technical Committee (in which case the rules applicable to copyrights, as set forth in the OASIS IPR Policy, must be followed) or as required to translate it into languages other than English.
+
 The limited permissions granted above are perpetual and will not be revoked by OASIS or its successors or assigns.
 
 \end{titlepage}
