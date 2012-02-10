@@ -2,21 +2,72 @@
 %% Commands for the CMIS specification document
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\definecolor{oasis1}{RGB}{85,38,129}
+\definecolor{oasis2}{RGB}{227,175,27}
+
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% CMIS title sections
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newenvironment{cmistitlesection}[1]
+\newcommand{\oasistitle}[1]
+{
+\begin{spacing}{2}
+\fontspec[Color=552681]{Arial}
+\fontsize{24}{24}
+\textbf{\noindent#1}
+\end{spacing}
+}
+
+\newcommand{\oasisstagelabel}[1]
+{
+\begin{spacing}{2}
+\fontspec[Color=552681]{Arial}
+\fontsize{18}{18}
+\textbf{\noindent#1}
+\end{spacing}
+}
+
+\newcommand{\oasisdate}[1]
+{
+\begin{spacing}{2}
+\fontspec[Color=552681]{Arial}
+\fontsize{18}{18}
+\textbf{\noindent#1}
+\end{spacing}
+}
+
+\newcommand{\oasisnoticelabel}[1]
+{
+\begin{spacing}{2}
+\fontspec[Color=552681]{Arial}
+\fontsize{18}{18}
+\textbf{\noindent#1}
+\end{spacing}
+}
+
+\newcommand{\oasisspecificationuris}[1]
+{
+{
+\fontspec[Color=552681]{Arial}
+\fontsize{12}{12}
+\textbf{\noindent#1}
+}
+}
+
+\newenvironment{oasistitlesection}[1]
 {
 \vspace{0.05in}
 \noindent
 \begin{tabular}{p{0.4in}p{5.8in}}
-\multicolumn{2}{l}{\color{oasis1}\textbf{#1:}}\\
+\multicolumn{2}{l}{\fontspec[Color=552681]{Arial}\fontsize{10}{10}\textbf{#1:}}\\
 &\setlength{\topsep}{0in}\setlength{\parsep}{0in}\setlength{\partopsep}{0in}   }
 {\\
 \end{tabular}\\
 \vspace{0.05in}
 }
+
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% CMIS type attributes

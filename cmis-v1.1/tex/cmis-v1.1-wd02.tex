@@ -1,19 +1,21 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% CMIS 1.1 Specification Draft
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\documentclass[pdftex,11pt,titlepage]{report}
+\documentclass[10pt,titlepage]{report}
 
 \usepackage[top=1in,left=0.5in,bottom=1in,right=0.5in]{geometry}
 \usepackage{fullpage}
 \usepackage{parskip}
+\usepackage{setspace}
 \usepackage[english]{babel}
-\usepackage[utf8]{inputenc}
 \usepackage{ae,aecompl} 
 \usepackage[T1]{fontenc}
-\usepackage{graphicx}
+\usepackage[xetex]{graphicx}
 \usepackage{framed}
-\usepackage{hyperref}
+\usepackage[xetex]{hyperref}
 \usepackage{lineno} 
 \usepackage{listings}
 \usepackage{courier}
@@ -28,15 +30,19 @@
 \usepackage{titlesec}
 \usepackage{mdwlist}
 \usepackage{url}
-\usepackage{ifpdf}
 \usepackage{xifthen}
+\usepackage{fontspec}
+\usepackage{xltxtra}
 
-\renewcommand{\familydefault}{\sfdefault}
+\setmainfont[Mapping=tex-text]{Arial}
+\setromanfont{Arial}
+\setmonofont{Courier New}
+\urlstyle{rm}
 
 % define CMIS Working Draft number and date
 \newcommand{\cmisversion}{Content Management Interoperability Services (CMIS) Version 1.1}
 \newcommand{\cmisworkingdraft}{02}
-\newcommand{\cmisworkingdraftdate}{January 2012}
+\newcommand{\cmisworkingdraftdate}{March 2012}
 \newcommand{\cmisspecfile}{cmis-v1.1-wd\cmisworkingdraft}
 \newcommand{\cmisoasiscopyright}{Copyright © OASIS Open 2011-2012. All Rights Reserved.  Intended as a Standards Track Work Product}
 
@@ -150,16 +156,13 @@
 
 
 % PDF setup
-\definecolor{oasis1}{RGB}{85,38,129}
-\definecolor{oasis2}{RGB}{227,175,27}
-
 \hypersetup{
 pdfauthor = {OASIS Content Management Interoperability Services (CMIS) TC},
 pdftitle = {Content Management Interoperability Services (CMIS) Version 1.1},
 pdfsubject = {Content Management Interoperability Services (CMIS) Version 1.1},
 pdfkeywords = {CMIS},
 colorlinks = {true},
-urlcolor = oasis1}
+urlcolor = blue}
 
 % page setup
 \setlength{\headheight}{0pt}
@@ -168,14 +171,12 @@ urlcolor = oasis1}
 \definecolor{shadecolor}{RGB}{230,230,230}
 
 % headers setup
-\ifpdf
 \titleformat{\chapter}[display]{\color{oasis1}\normalfont\huge\bfseries}{\color{oasis1}\chaptertitlename\ \thechapter}{20pt}{\Huge}
 \titleformat{\section}{\color{oasis1}\normalfont\Large\bfseries}{\color{oasis1}\thesection}{1em}{}
 \titleformat{\subsection}{\color{oasis1}\normalfont\large\bfseries}{\color{oasis1}\thesubsection}{1em}{}
 \titleformat{\subsubsection}{\color{oasis1}\normalfont\normalsize\bfseries}{\color{oasis1}\thesubsubsection}{1em}{}
 \titleformat{\paragraph}[hang]{\color{oasis1}\normalfont\normalsize\bfseries}{\color{oasis1}\theparagraph}{1em}{}
 \titleformat{\subparagraph}[hang]{\color{oasis1}\normalfont\normalsize\bfseries}{\color{oasis1}\thesubparagraph}{1em}{}
-\fi
 
 % section numbers 5 levels deep
 \setcounter{secnumdepth}{5}
