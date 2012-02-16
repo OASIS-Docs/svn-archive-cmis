@@ -6,8 +6,8 @@
 
 \documentclass[10pt,titlepage]{report}
 
-\usepackage[top=1in,left=0.5in,bottom=1in,right=0.5in]{geometry}
-\usepackage{fullpage}
+%%\usepackage{tex4ht}
+\usepackage[top=1in,left=1in,bottom=0.5in,right=1in,paperwidth=8.5in, paperheight=11in]{geometry}
 \usepackage{parskip}
 \usepackage{setspace}
 \usepackage[english]{babel}
@@ -31,13 +31,19 @@
 \usepackage{mdwlist}
 \usepackage{url}
 \usepackage{xifthen}
-\usepackage{fontspec}
-\usepackage{xltxtra}
+%%\ifHtml
+%%	\usepackage[utf8]{inputenc}
+%%\else
+	\usepackage[no-math]{fontspec}
+	\usepackage{xltxtra}
+	\setmainfont[Mapping=tex-text]{Arial}
+	\setromanfont{Arial}
+	\setmonofont{Courier New}
+%%\if
 
-\setmainfont[Mapping=tex-text]{Arial}
-\setromanfont{Arial}
-\setmonofont{Courier New}
 \urlstyle{rm}
+
+\definecolor{shadecolor}{RGB}{230,230,230}
 
 % define CMIS Working Draft number and date
 \newcommand{\cmisversion}{Content Management Interoperability Services (CMIS) Version 1.1}
@@ -168,7 +174,6 @@ urlcolor = blue}
 \setlength{\headheight}{0pt}
 \setlength{\headsep}{10pt}
 \setlength{\extrarowheight}{0.05in}
-\definecolor{shadecolor}{RGB}{230,230,230}
 
 % headers setup
 \titleformat{\chapter}[display]{\color{oasis1}\normalfont\huge\bfseries}{\color{oasis1}\chaptertitlename\ \thechapter}{20pt}{\Huge}

@@ -191,6 +191,12 @@
 	<message name="setContentStreamResponse">
 		<part name="parameters" element="cmism:setContentStreamResponse" />
 	</message>
+	<message name="appendContentStreamRequest">
+		<part name="parameters" element="cmism:appendContentStream" />
+	</message>
+	<message name="appendContentStreamResponse">
+		<part name="parameters" element="cmism:appendContentStreamResponse" />
+	</message>
 	<message name="deleteContentStreamRequest">
 		<part name="parameters" element="cmism:deleteContentStream" />
 	</message>
@@ -453,6 +459,11 @@
 		<operation name="setContentStream">
 			<input message="cmisw:setContentStreamRequest" />
 			<output message="cmisw:setContentStreamResponse" />
+			<fault message="cmisw:cmisException" name="cmisException" />
+		</operation>
+		<operation name="appendContentStream">
+			<input message="cmisw:appendContentStreamRequest" />
+			<output message="cmisw:appendContentStreamResponse" />
 			<fault message="cmisw:cmisException" name="cmisException" />
 		</operation>
 		<operation name="deleteContentStream">
@@ -891,6 +902,18 @@
 		</operation>
 		<operation name="setContentStream">
 			<soap:operation soapAction="setContentStream" />
+			<input>
+				<soap:body use="literal" />
+			</input>
+			<output>
+				<soap:body use="literal" />
+			</output>
+			<fault name="cmisException">
+				<soap:fault name="cmisException" use="literal" />
+			</fault>
+		</operation>
+		<operation name="appendContentStream">
+			<soap:operation soapAction="appendContentStream" />
 			<input>
 				<soap:body use="literal" />
 			</input>

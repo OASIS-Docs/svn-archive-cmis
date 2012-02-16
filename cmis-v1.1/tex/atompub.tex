@@ -763,6 +763,8 @@ If an entry does not contain \texttt{cmisra:children} element, then the entry MA
 	\cline{2-4}
   	& \cmisservicelink{setContentStream} & \nameref{atom:contentstream} & PUT \\
 	\cline{2-4}
+  	& \cmisservicelink{appendContentStream} & \nameref{atom:contentstream} & PUT \\
+	\cline{2-4}
   	& \cmisservicelink{deleteContentStream} & \nameref{atom:contentstream} & DELETE \\
 	\hline
 
@@ -2570,17 +2572,21 @@ It is RECOMMENDED that HTTP Range requests are supported on this resource. Pleas
 
 \subsubsection{HTTP PUT}
 
-Sets or replaces the content stream.
+Sets or replaces the content stream or appends a chunk of content to the existing content stream.
 
 If the client wishes to set a new filename, it MAY add a \texttt{Content-Disposition} header, which carries the new filename. The disposition type MUST be "attachment". The repository SHOULD use the "filename" parameter and SHOULD ignore all other parameters. (See \hyperref[intro:rfc2183]{[RFC2183]} and \hyperref[intro:rfc2231]{[RFC2231]}.)
 
 
 \begin{cmisatompubitems}{CMIS Services}
 	\item \cmisservicelink{setContentStream}
+	\item \cmisservicelink{appendContentStream}
 \end{cmisatompubitems}
 
 \begin{cmisatompubitems}{Arguments}
 	\item overwriteFlag\\If not specified, this defaults to TRUE in this binding and behaves consistent with AtomPub.
+	\item changeToken
+	\item append\\If specified and set to \texttt{true}, \cmisservicelink{appendContentStream} is called. Otherwise \cmisservicelink{setContentStream} is called.
+	\item isLastChunk
 \end{cmisatompubitems}
 
 \begin{cmisatompubitems}{Success Status Codes}

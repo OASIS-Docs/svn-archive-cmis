@@ -897,6 +897,20 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {201 Created}
 
 
+\cmisbrowserPOST{appendContentStream}
+{appendContent}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:islastchunk}
+	\item \nameref{browser:control:changetoken}
+	\item \nameref{browser:control:content}
+\end{itemize*}
+}
+{JSON representation of the object}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{200 OK}
+
+
 \cmisbrowserPOST{deleteContentStream}
 {deleteContent}
 {
@@ -1448,6 +1462,21 @@ Example:
 \begin{lstlisting}[language=XML]
 <input name="overwriteFlag" type="hidden" value="true" />
 \end{lstlisting}
+
+
+\paragraph{IsLastChunk}
+\label{browser:control:islastchunk}
+
+Indicates if \cmisservicelink{appendContentStream} should consider this chunk the last chunk of the document content.
+
+\cmisbrowsercontrol{isLastChunk}{Boolean ("true", "false")}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="isLastChunk" type="hidden" value="true" />
+\end{lstlisting}
+
 
 
 \paragraph{Major}

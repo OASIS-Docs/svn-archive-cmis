@@ -112,9 +112,9 @@ See section~\ref{ws:reporting_errors}~\nameref{ws:reporting_errors}.
 \hline
 & & Client to Repository &Repository to Client\\
 \hline
-length & Length of the content stream in bytes.\newline If set it MUST be a positive number.\newline If the length is unknown it MUST NOT be set. & SHOULD be set & SHOULD be set\\
+length & Length of the content stream in bytes.\newline If set it MUST be a positive number.\newline If the length is unknown it MUST NOT be set. If it is used in the context of \cmisservicelink{appendContentStream} this is the size of the chunk in bytes. & SHOULD be set & SHOULD be set\\
 \hline
-mimeType & MIME Media Type of the content stream.\newline For the primary content of a document it SHOULD match the value of the property cmis:contentStreamMimeType. & SHOULD be set & MUST be set\\
+mimeType & MIME Media Type of the content stream.\newline For the primary content of a document it SHOULD match the value of the property cmis:contentStreamMimeType. If it is used in the context of \cmisservicelink{appendContentStream} this MUST either be not set or MUST match the MIME Media Type of the document. If it is the first chunk it SHOULD be set and defines the MIME Media Type of the document. & SHOULD be set & MUST be set\\
 \hline
 filename & Filename of the content stream.\newline For the primary content of a document it SHOULD match the value of the property cmis:contentStreamFileName. & SHOULD be set & SHOULD be set\\
 \hline

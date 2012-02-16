@@ -89,7 +89,7 @@ All services that allow for the retrieval of properties for CMIS objects have a 
 If a property is requested by a filter, a property element MUST be returned for that property. A repository MAY return additional properties. If a property filter specifies a property which value is "not set", it MUST be represented as a property element without a value element.
 
 \begin{sloppypar}
-Unkown query names or query names that are not defined for the object-type SHOULD be ignored. For example, if \cmisservicelink{getChildren} is called with a filter that contains the property \texttt{cmis:contentStreamMimeType}, it SHOULD return all non-document objects without this property and SHOULD NOT return an error.
+Unknown query names or query names that are not defined for the object-type SHOULD be ignored. For example, if \cmisservicelink{getChildren} is called with a filter that contains the property \texttt{cmis:contentStreamMimeType}, it SHOULD return all non-document objects without this property and SHOULD NOT return an error.
 \end{sloppypar}
 
 
@@ -2541,6 +2541,82 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 			\item \cmisexceptionlink{versioning}  The repository MAY throw this exception if the object is a non-current document version.
 		\end{itemize}
 	\end{cmisserviceexpections}
+
+\end{cmisservice}
+
+
+%%% appendContentStream 
+\begin{cmisservice}{appendContentStream}
+
+	\begin{cmisservicedescription}{Description}
+		Appends to the content stream for the specified document object.
+	\end{cmisservicedescription}
+
+	\begin{cmisservicedescription}{Notes}
+		\begin{itemize}
+			\item A repository MAY automatically create new document versions as part of this service method. Therefore, the objectId output NEED NOT be identical to the objectId input.
+			\item The existing content stream for the specified document may or may not be empty prior to calling this service method. If the existing content stream was empty, this service has the effect of setting the content stream with the value of the input contentStream.
+		\end{itemize}
+	\end{cmisservicedescription}
+
+	%%% input
+	\begin{cmisserviceinputs}
+
+		\begin{cmisservicerequired}
+
+			\begin{cmisserviceinout}{Id}{repositoryId}
+				The identifier for the repository.
+			\end{cmisserviceinout}
+
+			\begin{cmisserviceinout}{Id}{objectId}
+				The identifier for the document object. 
+			\end{cmisserviceinout}
+
+			\begin{cmisserviceinout}{ContentStream}{contentStream}
+				The content stream that should be appended to the existing content.
+			\end{cmisserviceinout}
+
+		\end{cmisservicerequired}
+
+		\begin{cmisserviceoptional}
+
+			\begin{cmisserviceinout}{Boolean}{isLastChunk}
+				If TRUE, then this is the last chunk of the document. Clients SHOULD set this parameter but repositories SHOULD be prepared that clients don't provide it.
+			\end{cmisserviceinout}
+
+			\begin{cmisserviceinout}{String}{changeToken}
+				See section \ref{dm:changetokens}~\nameref{dm:changetokens}.
+			\end{cmisserviceinout}
+
+		\end{cmisserviceoptional}
+
+	\end{cmisserviceinputs}
+
+	%%% output
+	\begin{cmisserviceoutputs}
+
+		\begin{cmisserviceinout}{Id}{objectId}
+			The identifier for the object.
+		\end{cmisserviceinout}
+
+		\begin{cmisserviceinout}{String}{changeToken}
+			See section \ref{dm:changetokens}~\nameref{dm:changetokens}.
+		\end{cmisserviceinout}
+
+	\end{cmisserviceoutputs}
+
+	%%% exception
+	\begin{cmisserviceexpections}
+		\begin{itemize}
+			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
+			\item \cmisexceptionlink{constraint}  If the client sends more then one "last chunk". If a repository can accept multiple calls that are marked as "last chunk", it MAY not throw this exception.
+			\item \cmisexceptionlink{storage}  See section \ref{dm:specificexceptions}~\nameref{dm:specificexceptions}.
+			\item \cmisexceptionlink{streamNotSupported}  The repository MUST throw this exception if the "contentStreamAllowed" attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value of the given document is set to "notallowed".
+			\item \cmisexceptionlink{updateConflict}  See section \ref{dm:specificexceptions}~\nameref{dm:specificexceptions}.
+			\item \cmisexceptionlink{versioning}  The repository MAY throw this exception if the object is a non-current document version.
+		\end{itemize}
+	\end{cmisserviceexpections}
+
 
 \end{cmisservice}
 
