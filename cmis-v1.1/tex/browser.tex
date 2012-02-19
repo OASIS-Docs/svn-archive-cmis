@@ -1592,11 +1592,12 @@ A file select control SHOULD be used to attach content.
 
 JSON response content is subject to the same security constraints as any other kind of JavaScript which means that a browser will not allow JavaScript in a page to access JSON objects included in an HTML Form response if that response came from a different domain than the rest of the page content. For example, suppose a browser displayed an HTML Form from Web Server \texttt{foo.example.com} to create a document in a CMIS repository on server \texttt{bar.example.com}. When the user submits the form, there is no way for the page to access the JSON object representing the new document created as a response to the submitted form.   
 
-\begin{figure}[htb]
-\centering
-\includegraphics[width=0.8\textwidth]{transaction1.pdf}
-\caption{Web application cannot retrieve the JSON object returned by the repository}
-\end{figure}
+\cmisgraphics{transaction1}{width=0.8\textwidth}{Web application cannot retrieve the JSON object returned by the repository}
+%\begin{figure}[htb]
+%\centering
+%\includegraphics[width=0.8\textwidth]{transaction1.pdf}
+%\caption{Web application cannot retrieve the JSON object returned by the repository}
+%\end{figure}
 
 To make it possible for a browser client to access the JSON content answered from the CMIS repository, we introduce an optional token called "cmistransaction".  It is a client generated value that is intended to be used exactly once by the client to retrieve information about the results of a previous CMIS HTML Form post.   
 
@@ -1634,11 +1635,13 @@ If the "cmistransaction" control is not specified in the form, the repository do
 
 Example:
 
-\begin{figure}[htb]
-\centering
-\includegraphics[width=0.8\textwidth]{transaction2.pdf}
-\caption{Selector "lastResult" returns the last service result from the repository}
-\end{figure}
+\cmisgraphics{transaction2}{width=0.8\textwidth}{Selector "lastResult" returns the last service result from the repository}
+
+%\begin{figure}[htb]
+%\centering
+%\includegraphics[width=0.8\textwidth]{transaction2.pdf}
+%\caption{Selector "lastResult" returns the last service result from the repository}
+%\end{figure}
 
 When the client submits the HTML form, it can include a form control with the name "cmistransction" like this:
 

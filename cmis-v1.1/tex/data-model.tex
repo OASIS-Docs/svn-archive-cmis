@@ -1185,11 +1185,12 @@ The child objects of a given folder object, their child objects, and grandchild 
 
 A non-folder object does not have any descendant object. Thus, a \emph{folder graph} that consists of all fileable objects as nodes, and all the implicit folder containment relationships as directed edges from parent to child, is a directed acyclic graph, possibly with some disconnected (orphan) nodes. It follows that the tree rooted at any given folder object is also a directed acyclic graph, although a non-folder object in the tree MAY have ancestors that are not ancestors of the rooted folder.
 
-\begin{figure}[htb]
-\centering
-\includegraphics[width=0.6\textwidth]{folders.pdf}
-\caption{Folder Graph}
-\end{figure}
+\cmisgraphics{folders}{width=0.6\textwidth}{Folder Graph}
+%\begin{figure}[htb]
+%\centering
+%\includegraphics[width=0.6\textwidth]{folders.pdf}
+%\caption{Folder Graph}
+%\end{figure}
 
 Folder objects are handled using the basic CRUD services for objects, and the folder graph is traversed using the navigation services.
 
@@ -2843,11 +2844,13 @@ Repository Managed Retentions are used in scenarios where the repository is resp
 
 Support for Repository Managed Retentions is optional. A repository that does not support Repository Managed Retentions will not expose a file plan via the secondary type hierarchy. Repositories that support Repository Managed Retentions MUST expose the categories of the file plan as a subtype of the CMIS defined secondary type \texttt{cmis:rm:repMgtRetention}. The secondary type \texttt{cmis:rm:repMgtRetention} does not require any properties. A repository MAY add repository specific properties. A secondary type hierarchy for Repository Managed Retentions could look like this (white boxes are CMIS defined types, orange boxes are repository specific):
 
-\begin{figure}[htb]
-\centering
-\includegraphics[width=1\textwidth]{repmgtretention.pdf}
-\caption{Repository Managed Retentions Types}
-\end{figure}
+
+\cmisgraphics{repmgtretention}{width=1\textwidth}{Repository Managed Retentions Types}
+%\begin{figure}[htb]
+%\centering
+%\includegraphics[width=1\textwidth]{repmgtretention.pdf}
+%\caption{Repository Managed Retentions Types}
+%\end{figure}
 
 The usage of Repository Managed Retentions allows to support advanced scenarios where the retention period is not fixed at creation time, but managed more dynamically (e.g. depending on certain property changes like "3 years after setting status to released"). The capabilities what kind of rules are supported and how they are enforced varies widely between repository implementations. Some may do this automatically, some may require manually triggered batch runs, require an approval or workflow for certain actions etc. This model has minimal requirements for the application but can use much of the functionality that a repository provides.
 
@@ -2932,11 +2935,12 @@ A repository MAY define its own Destruction Retention. A repository specific Des
 The repository MAY round up the dates used for expiration and destruction dates according to its internal capabilities.
 A secondary type hierarchy for Client Managed Retentions could look like this (white boxes are CMIS defined types, orange boxes are repository specific):
 
-\begin{figure}[htb]
-\centering
-\includegraphics[width=1\textwidth]{clientmgtretention.pdf}
-\caption{Client Managed Retentions Types}
-\end{figure}
+\cmisgraphics{clientmgtretention}{width=1\textwidth}{Client Managed Retentions Types}
+%\begin{figure}[htb]
+%\centering
+%\includegraphics[width=1\textwidth]{clientmgtretention.pdf}
+%\caption{Client Managed Retentions Types}
+%\end{figure}
 
 
 \paragraph{Semantics and Rules to be Checked for the Expiration Date Property}
@@ -3108,11 +3112,12 @@ A repository MAY define its own secondary types for holds with additional proper
 
 A secondary type hierarchy for holds could look like this (white boxes are CMIS defined types, orange boxes are repository specific):
 
-\begin{figure}[htb]
-\centering
-\includegraphics[width=1\textwidth]{hold.pdf}
-\caption{Hold Types}
-\end{figure}
+\cmisgraphics{hold}{width=1\textwidth}{Hold Types}
+%\begin{figure}[htb]
+%\centering
+%\includegraphics[width=1\textwidth]{hold.pdf}
+%\caption{Hold Types}
+%\end{figure}
 
 Whether a user is allowed to apply a hold is repository-specific. If the user has no permission to do so, a \cmisexceptionlink{permissionDenied} exception MUST be thrown. In case of others constraints, a \cmisexceptionlink{constraint} exception MUST be thrown.
 

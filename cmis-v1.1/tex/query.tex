@@ -8,11 +8,12 @@ CMIS provides a type-based query service for discovering objects that match spec
 
 Through this relational view, queries may be performed via a simplified SQL SELECT statement. This query language is based on a subset of the SQL-92 grammar (ISO/IEC 9075: 1992 – Database Language SQL), with a few extensions to enhance its filtering capability for the CMIS data model, such as existential quantification for multi-valued property, full-text search, and folder membership. Other statements of the SQL language are not adopted by CMIS. The semantics of this query language is defined by the SQL-92 standard, plus the extensions, in conjunction with the model mapping defined by CMIS's relational view.
 
-\begin{figure}[htb]
-\centering
-\includegraphics[width=1.0\textwidth]{cmisquery.pdf}
-\caption{CMIS Query}
-\end{figure}
+\cmisgraphics{cmisquery}{width=1\textwidth}{CMIS Query}
+%\begin{figure}[htb]
+%\centering
+%\includegraphics[width=1.0\textwidth]{cmisquery.pdf}
+%\caption{CMIS Query}
+%\end{figure}
 
 
 \subsubsection{Relational View Projection of the CMIS Data Model}
@@ -38,11 +39,12 @@ Thus the virtual table for an object-type includes a row not only for each objec
 
 But since the virtual table will include only columns for properties defined in the object-type underlying the virtual table, a row that is a query result representing an object of a descendant type may only include those columns for properties defined on the object-type underlying the virtual table. 
 
-\begin{figure}[htb]
-\centering
-\includegraphics[width=1.0\textwidth]{searchscope.pdf}
-\caption{Query Search Scope}
-\end{figure}
+\cmisgraphics{searchscope}{width=1\textwidth}{Query Search Scope}
+%\begin{figure}[htb]
+%\centering
+%\includegraphics[width=1.0\textwidth]{searchscope.pdf}
+%\caption{Query Search Scope}
+%\end{figure}
 
 
 \paragraph{Secondary Type Projection}

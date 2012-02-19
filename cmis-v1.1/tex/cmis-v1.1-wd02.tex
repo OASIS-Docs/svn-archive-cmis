@@ -6,7 +6,6 @@
 
 \documentclass[10pt,titlepage]{report}
 
-%%\usepackage{tex4ht}
 \usepackage[top=1in,left=1in,bottom=0.5in,right=1in,paperwidth=8.5in, paperheight=11in]{geometry}
 \usepackage{parskip}
 \usepackage{setspace}
@@ -31,144 +30,31 @@
 \usepackage{mdwlist}
 \usepackage{url}
 \usepackage{xifthen}
-%%\ifHtml
-%%	\usepackage[utf8]{inputenc}
-%%\else
-	\usepackage[no-math]{fontspec}
-	\usepackage{xltxtra}
-	\setmainfont[Mapping=tex-text]{Arial}
-	\setromanfont{Arial}
-	\setmonofont{Courier New}
-%%\if
+
+\usepackage[no-math]{fontspec}
+\usepackage{xltxtra}
+\setmainfont[Mapping=tex-text]{Arial}
+\setromanfont{Arial}
+\setmonofont{Courier New}
 
 \urlstyle{rm}
 
-\definecolor{shadecolor}{RGB}{230,230,230}
-
-% define CMIS Working Draft number and date
-\newcommand{\cmisversion}{Content Management Interoperability Services (CMIS) Version 1.1}
-\newcommand{\cmisworkingdraft}{02}
-\newcommand{\cmisworkingdraftdate}{March 2012}
-\newcommand{\cmisspecfile}{cmis-v1.1-wd\cmisworkingdraft}
-\newcommand{\cmisoasiscopyright}{Copyright © OASIS Open 2011-2012. All Rights Reserved.  Intended as a Standards Track Work Product}
+% commands
+\input{specvars.tex}
+\input{commands.tex}
+\input{commands-pdf.tex}
+\input{listings.tex}
 
 % new command: header and footer
 \newcommand{\cmisheaderfooter}{
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
-%\fancyhead[L]{\cmisversion}
-%\fancyhead[R]{\small Working Draft \cmisworkingdraft}
 \renewcommand{\footrulewidth}{0pt}
 \fancyfoot[L]{\scriptsize\cmisspecfile\\\cmisoasiscopyright}
 \fancyfoot[C]{\scriptsize Working Draft \cmisworkingdraft}
 \fancyfoot[R]{\scriptsize\cmisworkingdraftdate\\Page \thepage\ of \pageref*{LastPage}}
 }
-
-% commands
-\input{commands.tex}
-
-% listings setup
-\definecolor{LISTING_background}{RGB}{245,245,245}
-\lstset{
-	basicstyle=\footnotesize\ttfamily,
-	extendedchars=true,
-	backgroundcolor=\color{LISTING_background},
-	showspaces=false, 
-	showstringspaces=false,
-	showtabs=false, 
-	frame=single, 
-	tabsize=2,  
-	breaklines=true, 
-	breakatwhitespace=true
-}
-
-\definecolor{XML_string}{RGB}{0,0,0}
-\definecolor{XML_identifier}{RGB}{0,0,128}
-\definecolor{XML_keyword}{RGB}{200,0,0}
-\lstdefinelanguage{XML}
-{
-	morestring=[b]",
-	morestring=[s]{>}{<},
-	morecomment=[s]{<?}{?>},
-	stringstyle=\color{XML_string},
-	identifierstyle=\color{XML_identifier},
-	keywordstyle=\color{XML_keyword},
-	morekeywords={cmis,cmisra,atom}
-}
-
-\lstdefinelanguage{CMISAtomPubHTTP}
-{
-	morestring=[b]",
-	morestring=[s]{>}{<},
-	morecomment=[s]{<?}{?>},
-	stringstyle=\color{XML_string},
-	identifierstyle=\color{XML_identifier},
-	keywordstyle=\color{XML_keyword},
-	morekeywords={cmis,cmisra,atom,HTTP,GET,POST,PUT,DELETE}
-}
-
-\lstdefinelanguage{CMISJSONHTTP}
-{
-	morestring=[b]",
-	morecomment=[l]{//},
-	morecomment=[l]{\#},
-	stringstyle=\color{XML_string},
-	identifierstyle=\color{XML_identifier},
-	keywordstyle=\color{XML_keyword},
-	morekeywords={HTTP,GET,POST,PUT,DELETE}
-}
-
-\definecolor{CMISQuery_string}{RGB}{0,0,0}
-\definecolor{CMISQuery_identifier}{RGB}{0,0,128}
-\definecolor{CMISQuery_keyword}{RGB}{200,0,0}
-\lstdefinelanguage{CMISQuery}
-{
-	morecomment=[l]{!!},
-	stringstyle=\color{CMISQuery_string},
-	identifierstyle=\color{CMISQuery_identifier},
-	keywordstyle=\color{CMISQuery_keyword},
-	morekeywords={SELECT,FROM,WHERE,ORDER,BY,AS,JOIN,LEFT,INNER,OUTER,ON,NOT,LIKE,IS,NULL,IN,ANY,IN_FOLDER,IN_TREE,TIMESTAMP,OR,AND,CONTAINS,SCORE,ASC,DESC}
-}
-
-\definecolor{Orderly_string}{RGB}{0,0,0}
-\definecolor{Orderly_identifier}{RGB}{0,0,128}
-\definecolor{Orderly_keyword}{RGB}{200,0,0}
-\lstdefinelanguage{Orderly }
-{
-	morestring=[b]",
-	morecomment=[l]{//},
-	morecomment=[l]{\#},
-	stringstyle=\color{Orderly_string},
-	identifierstyle=\color{Orderly_identifier},
-	keywordstyle=\color{Orderly_keyword},
-	morekeywords={object,string,id,integer,number,boolean,null,array,union,map,ref,base,any}
-}
-
-\definecolor{OrderlyGrammer_string}{RGB}{0,0,0}
-\definecolor{OrderlyGrammer_identifier}{RGB}{0,0,128}
-\definecolor{OrderlyGrammer_keyword}{RGB}{200,0,0}
-\lstdefinelanguage{OrderlyGrammer}
-{
-	morestring=[b]",
-	morestring=[b]',
-	morecomment=[l]{!!},
-	morecomment=[l]{\#},
-	morecomment=[l]{---},
-	stringstyle=\color{OrderlyGrammer_string},
-	identifierstyle=\color{OrderlyGrammer_identifier},
-	keywordstyle=\color{OrderlyGrammer_keyword}
-}
-
-
-% PDF setup
-\hypersetup{
-pdfauthor = {OASIS Content Management Interoperability Services (CMIS) TC},
-pdftitle = {Content Management Interoperability Services (CMIS) Version 1.1},
-pdfsubject = {Content Management Interoperability Services (CMIS) Version 1.1},
-pdfkeywords = {CMIS},
-colorlinks = {true},
-urlcolor = blue}
 
 % page setup
 \setlength{\headheight}{0pt}
@@ -183,66 +69,5 @@ urlcolor = blue}
 \titleformat{\paragraph}[hang]{\color{oasis1}\normalfont\normalsize\bfseries}{\color{oasis1}\theparagraph}{1em}{}
 \titleformat{\subparagraph}[hang]{\color{oasis1}\normalfont\normalsize\bfseries}{\color{oasis1}\thesubparagraph}{1em}{}
 
-% section numbers 5 levels deep
-\setcounter{secnumdepth}{5}
-
-\begin{document}
-\pagestyle{fancy}
-
-% start text
-\setcounter{page}{1}
-
-%%% define header and footer
-\cmisheaderfooter
-
-%%% define header an footer for chapter title pages
-\fancypagestyle{plain}{\fancyhf{}\cmisheaderfooter}
-
-% title page
-\input{title.tex} 
-
-% ToC
-\setcounter{page}{4}
-\setcounter{tocdepth}{3}
-\renewcommand{\contentsname}{Table of Contents}
-\addtocontents{toc}{\protect\cmisheaderfooter}
-\tableofcontents
-\newpage
-
-%%% line numbers?
-%\linenumbers
-
-% introduction
-\input{introduction.tex} 
-
-% CMIS Domain Model
-\input{domain-model.tex} 
-
-% AtomPub Binding
-\input{atompub.tex} 
-
-% Web Services Binding
-\input{webservices.tex} 
-
-% Browser Binding
-\input{browser.tex} 
-
-% Conformance
-\input{conformance.tex}
-
-% appendix
-\appendix
-
-% IANA Considerations (AtomPub binding)
-\input{iana.tex} 
-
-% Orderly (Browser Binding)
-\input{Orderly.tex} 
-
-% acknowledgements
-\input{acknowledgements.tex} 
-
-% draft change log
-\input{changelog.tex} 
-
-\end{document} 
+% main document
+\input{main.tex}
