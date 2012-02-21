@@ -1,5 +1,5 @@
 POST /inmemory/services/ACLService HTTP/1.1
-Content-type: multipart/related;start="<rootpart*50ff67ba-b07f-4022-a239-8c91d60fb937@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:50ff67ba-b07f-4022-a239-8c91d60fb937";start-info="text/xml"
+Content-type: multipart/related;start="<rootpart*3a9b2cc4-ed06-4b9e-a4b5-731bf262e922@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:3a9b2cc4-ed06-4b9e-a4b5-731bf262e922";start-info="text/xml"
 X-cmis-client: Apache Chemistry OpenCMIS/?
 Authorization: Basic YWRtaW46YWRtaW4=
 Soapaction: "getACL"
@@ -7,10 +7,10 @@ Accept: text/xml, multipart/related, text/html, image/gif, image/jpeg, *; q=.2, 
 User-agent: JAX-WS RI 2.1.7-b01-
 Host: de05189:8080
 Connection: keep-alive
-Content-length: 1291
+Content-length: 1323
 
---uuid:50ff67ba-b07f-4022-a239-8c91d60fb937
-Content-Id: <rootpart*50ff67ba-b07f-4022-a239-8c91d60fb937@example.jaxws.sun.com>
+--uuid:3a9b2cc4-ed06-4b9e-a4b5-731bf262e922
+Content-Id: <rootpart*3a9b2cc4-ed06-4b9e-a4b5-731bf262e922@example.jaxws.sun.com>
 Content-Type: application/xop+xml;charset=utf-8;type="text/xml"
 Content-Transfer-Encoding: binary
 
@@ -19,22 +19,22 @@ Content-Transfer-Encoding: binary
     <S:Header>
         <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
             <Timestamp xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
-                <Created>2012-01-26T10:13:35Z</Created>
-                <Expires>2012-01-27T10:13:35Z</Expires>
+                <Created>2012-02-21T09:39:04Z</Created>
+                <Expires>2012-02-22T09:39:04Z</Expires>
             </Timestamp>
             <UsernameToken>
                 <Username>admin</Username>
                 <Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">admin</Password>
-                <Created xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">2012-01-26T10:13:35Z</Created>
+                <Created xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">2012-02-21T09:39:04Z</Created>
             </UsernameToken>
         </Security>
     </S:Header>
     <S:Body>
-        <getACL xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
-            <repositoryId>A1</repositoryId>
-            <objectId>133</objectId>
-            <onlyBasicPermissions>true</onlyBasicPermissions>
-        </getACL>
+        <ns2:getACL xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:repositoryId>A1</ns2:repositoryId>
+            <ns2:objectId>133</ns2:objectId>
+            <ns2:onlyBasicPermissions>true</ns2:onlyBasicPermissions>
+        </ns2:getACL>
     </S:Body>
 </S:Envelope>
---uuid:50ff67ba-b07f-4022-a239-8c91d60fb937--
+--uuid:3a9b2cc4-ed06-4b9e-a4b5-731bf262e922--

@@ -9,15 +9,15 @@ Cache-Control: private, max-age=0
         <atom:name>unknown</atom:name>
     </atom:author>
     <atom:id>http://chemistry.apache.org/MTMz</atom:id>
-    <atom:published>2012-01-26T10:13:12Z</atom:published>
+    <atom:published>2012-02-21T09:38:41Z</atom:published>
     <atom:title>My_Document-0-0</atom:title>
-    <app:edited>2012-01-26T10:13:12Z</app:edited>
-    <atom:updated>2012-01-26T10:13:12Z</atom:updated>
+    <app:edited>2012-02-21T09:38:41Z</app:edited>
+    <atom:updated>2012-02-21T09:38:41Z</atom:updated>
     <atom:content src="http://de05189:8080/inmemory/atom/A1/content/data.txt?id=133" type="text/plain"/>
     <cmisra:object xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
         <cmis:properties>
             <cmis:propertyInteger queryName="cmis:contentStreamLength" displayName="CMIS Content Stream Length Property" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
-                <cmis:value>33585</cmis:value>
+                <cmis:value>33804</cmis:value>
             </cmis:propertyInteger>
             <cmis:propertyId queryName="cmis:objectTypeId" displayName="CMIS Object Type Id Property" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
                 <cmis:value>ComplexType</cmis:value>
@@ -65,10 +65,10 @@ Cache-Control: private, max-age=0
                 <cmis:value>My Doc StringProperty 18</cmis:value>
             </cmis:propertyString>
             <cmis:propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                <cmis:value>2012-01-26T10:13:12.184Z</cmis:value>
+                <cmis:value>2012-02-21T09:38:41.002Z</cmis:value>
             </cmis:propertyDateTime>
             <cmis:propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                <cmis:value>1327572792184</cmis:value>
+                <cmis:value>1329817121002</cmis:value>
             </cmis:propertyString>
             <cmis:propertyDecimal queryName="DecimalPropMV" displayName="Sample Decimal multi-value Property" localName="DecimalPropMV" propertyDefinitionId="DecimalPropMV"/>
             <cmis:propertyDateTime queryName="DateTimeProp" displayName="Sample DateTime Property" localName="DateTimeProp" propertyDefinitionId="DateTimeProp"/>
@@ -91,7 +91,7 @@ Cache-Control: private, max-age=0
                 <cmis:value>data.txt</cmis:value>
             </cmis:propertyString>
             <cmis:propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                <cmis:value>2012-01-26T10:13:12.184Z</cmis:value>
+                <cmis:value>2012-02-21T09:38:41.002Z</cmis:value>
             </cmis:propertyDateTime>
         </cmis:properties>
         <exampleExtension:exampleExtension xmlns="http://apache.org/opencmis/inmemory" xmlns:exampleExtension="http://apache.org/opencmis/inmemory">

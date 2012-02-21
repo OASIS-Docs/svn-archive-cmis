@@ -1,9 +1,9 @@
 HTTP/1.1 200
-Content-Type: multipart/related;start="<rootpart*c9ce6ca9-fcb2-464d-b056-12a9c34ba985@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:c9ce6ca9-fcb2-464d-b056-12a9c34ba985";start-info="text/xml"
+Content-Type: multipart/related;start="<rootpart*ed469e35-33d9-4dfa-9ef4-6391919c3930@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:ed469e35-33d9-4dfa-9ef4-6391919c3930";start-info="text/xml"
 Server: Apache-Chemistry-OpenCMIS/?
 
---uuid:c9ce6ca9-fcb2-464d-b056-12a9c34ba985
-Content-Id: <rootpart*c9ce6ca9-fcb2-464d-b056-12a9c34ba985@example.jaxws.sun.com>
+--uuid:ed469e35-33d9-4dfa-9ef4-6391919c3930
+Content-Id: <rootpart*ed469e35-33d9-4dfa-9ef4-6391919c3930@example.jaxws.sun.com>
 Content-Type: application/xop+xml;charset=utf-8;type="text/xml"
 Content-Transfer-Encoding: binary
 
@@ -12,16 +12,16 @@ Content-Transfer-Encoding: binary
     <S:Header>
         <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
             <Timestamp xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
-                <Created>2012-01-26T10:13:37Z</Created>
-                <Expires>2012-01-27T10:13:37Z</Expires>
+                <Created>2012-02-21T09:39:05Z</Created>
+                <Expires>2012-02-22T09:39:05Z</Expires>
             </Timestamp>
         </Security>
     </S:Header>
     <S:Body>
-        <checkOutResponse xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
-            <objectId>147</objectId>
-            <contentCopied>true</contentCopied>
-        </checkOutResponse>
+        <ns2:checkOutResponse xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:objectId>147</ns2:objectId>
+            <ns2:contentCopied>true</ns2:contentCopied>
+        </ns2:checkOutResponse>
     </S:Body>
 </S:Envelope>
---uuid:c9ce6ca9-fcb2-464d-b056-12a9c34ba985--
+--uuid:ed469e35-33d9-4dfa-9ef4-6391919c3930--

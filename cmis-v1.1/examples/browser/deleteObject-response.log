@@ -1,6 +1,18 @@
-HTTP/1.1 200
-Content-Length: 0
-Content-Type: text/plain
+HTTP/1.1 201
+Content-Type: application/json;charset=UTF-8
 Server: Apache-Chemistry-OpenCMIS/?
 Cache-Control: private, max-age=0
 
+{
+    "aces":[
+        {
+            "isDirect":true,
+            "principal":{
+                "principalId":"anyone"
+            },
+            "permissions":[
+                "cmis:all"
+            ]
+        }
+    ]
+}

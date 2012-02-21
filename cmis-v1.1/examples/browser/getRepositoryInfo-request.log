@@ -1,4 +1,4 @@
-GET /inmemory/browser HTTP/1.1
+GET /inmemory/browser/A1?cmisselector=repositoryInfo HTTP/1.1
 User-agent: Apache Chemistry OpenCMIS/?
 Authorization: Basic YWRtaW46YWRtaW4=
 Cache-control: no-cache

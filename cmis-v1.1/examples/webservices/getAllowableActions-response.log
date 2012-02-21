@@ -1,9 +1,9 @@
 HTTP/1.1 200
-Content-Type: multipart/related;start="<rootpart*4f48f87d-e7a2-403f-869e-e6c727d47781@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:4f48f87d-e7a2-403f-869e-e6c727d47781";start-info="text/xml"
+Content-Type: multipart/related;start="<rootpart*6e759ae2-a8bf-4774-ba14-9baa4fd9ecb8@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:6e759ae2-a8bf-4774-ba14-9baa4fd9ecb8";start-info="text/xml"
 Server: Apache-Chemistry-OpenCMIS/?
 
---uuid:4f48f87d-e7a2-403f-869e-e6c727d47781
-Content-Id: <rootpart*4f48f87d-e7a2-403f-869e-e6c727d47781@example.jaxws.sun.com>
+--uuid:6e759ae2-a8bf-4774-ba14-9baa4fd9ecb8
+Content-Id: <rootpart*6e759ae2-a8bf-4774-ba14-9baa4fd9ecb8@example.jaxws.sun.com>
 Content-Type: application/xop+xml;charset=utf-8;type="text/xml"
 Content-Transfer-Encoding: binary
 
@@ -12,45 +12,45 @@ Content-Transfer-Encoding: binary
     <S:Header>
         <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
             <Timestamp xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
-                <Created>2012-01-26T10:13:35Z</Created>
-                <Expires>2012-01-27T10:13:35Z</Expires>
+                <Created>2012-02-21T09:39:04Z</Created>
+                <Expires>2012-02-22T09:39:04Z</Expires>
             </Timestamp>
         </Security>
     </S:Header>
     <S:Body>
-        <getAllowableActionsResponse xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
-            <allowableActions>
-                <ns2:canDeleteObject>true</ns2:canDeleteObject>
-                <ns2:canUpdateProperties>true</ns2:canUpdateProperties>
-                <ns2:canGetFolderTree>false</ns2:canGetFolderTree>
-                <ns2:canGetProperties>true</ns2:canGetProperties>
-                <ns2:canGetObjectRelationships>false</ns2:canGetObjectRelationships>
-                <ns2:canGetObjectParents>true</ns2:canGetObjectParents>
-                <ns2:canGetFolderParent>false</ns2:canGetFolderParent>
-                <ns2:canGetDescendants>false</ns2:canGetDescendants>
-                <ns2:canMoveObject>true</ns2:canMoveObject>
-                <ns2:canDeleteContentStream>true</ns2:canDeleteContentStream>
-                <ns2:canCheckOut>false</ns2:canCheckOut>
-                <ns2:canCancelCheckOut>false</ns2:canCancelCheckOut>
-                <ns2:canCheckIn>false</ns2:canCheckIn>
-                <ns2:canSetContentStream>true</ns2:canSetContentStream>
-                <ns2:canGetAllVersions>false</ns2:canGetAllVersions>
-                <ns2:canAddObjectToFolder>true</ns2:canAddObjectToFolder>
-                <ns2:canRemoveObjectFromFolder>true</ns2:canRemoveObjectFromFolder>
-                <ns2:canGetContentStream>true</ns2:canGetContentStream>
-                <ns2:canApplyPolicy>false</ns2:canApplyPolicy>
-                <ns2:canGetAppliedPolicies>false</ns2:canGetAppliedPolicies>
-                <ns2:canRemovePolicy>false</ns2:canRemovePolicy>
-                <ns2:canGetChildren>false</ns2:canGetChildren>
-                <ns2:canCreateDocument>false</ns2:canCreateDocument>
-                <ns2:canCreateFolder>false</ns2:canCreateFolder>
-                <ns2:canCreateRelationship>false</ns2:canCreateRelationship>
-                <ns2:canDeleteTree>false</ns2:canDeleteTree>
-                <ns2:canGetRenditions>false</ns2:canGetRenditions>
-                <ns2:canGetACL>false</ns2:canGetACL>
-                <ns2:canApplyACL>false</ns2:canApplyACL>
-            </allowableActions>
-        </getAllowableActionsResponse>
+        <ns2:getAllowableActionsResponse xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:allowableActions>
+                <canDeleteObject>true</canDeleteObject>
+                <canUpdateProperties>true</canUpdateProperties>
+                <canGetFolderTree>false</canGetFolderTree>
+                <canGetProperties>true</canGetProperties>
+                <canGetObjectRelationships>false</canGetObjectRelationships>
+                <canGetObjectParents>true</canGetObjectParents>
+                <canGetFolderParent>false</canGetFolderParent>
+                <canGetDescendants>false</canGetDescendants>
+                <canMoveObject>true</canMoveObject>
+                <canDeleteContentStream>true</canDeleteContentStream>
+                <canCheckOut>false</canCheckOut>
+                <canCancelCheckOut>false</canCancelCheckOut>
+                <canCheckIn>false</canCheckIn>
+                <canSetContentStream>true</canSetContentStream>
+                <canGetAllVersions>false</canGetAllVersions>
+                <canAddObjectToFolder>true</canAddObjectToFolder>
+                <canRemoveObjectFromFolder>true</canRemoveObjectFromFolder>
+                <canGetContentStream>true</canGetContentStream>
+                <canApplyPolicy>false</canApplyPolicy>
+                <canGetAppliedPolicies>false</canGetAppliedPolicies>
+                <canRemovePolicy>false</canRemovePolicy>
+                <canGetChildren>false</canGetChildren>
+                <canCreateDocument>false</canCreateDocument>
+                <canCreateFolder>false</canCreateFolder>
+                <canCreateRelationship>false</canCreateRelationship>
+                <canDeleteTree>false</canDeleteTree>
+                <canGetRenditions>false</canGetRenditions>
+                <canGetACL>false</canGetACL>
+                <canApplyACL>false</canApplyACL>
+            </ns2:allowableActions>
+        </ns2:getAllowableActionsResponse>
     </S:Body>
 </S:Envelope>
---uuid:4f48f87d-e7a2-403f-869e-e6c727d47781--
+--uuid:6e759ae2-a8bf-4774-ba14-9baa4fd9ecb8--

@@ -1,5 +1,5 @@
 POST /inmemory/services/VersioningService HTTP/1.1
-Content-type: multipart/related;start="<rootpart*aa22700a-b54a-4995-b9bf-510871f3cd0d@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:aa22700a-b54a-4995-b9bf-510871f3cd0d";start-info="text/xml"
+Content-type: multipart/related;start="<rootpart*7eae1152-528f-4030-a826-390f3dc336c6@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:7eae1152-528f-4030-a826-390f3dc336c6";start-info="text/xml"
 X-cmis-client: Apache Chemistry OpenCMIS/?
 Authorization: Basic YWRtaW46YWRtaW4=
 Soapaction: "checkIn"
@@ -9,8 +9,8 @@ Host: de05189:8080
 Connection: keep-alive
 Transfer-encoding: chunked
 
---uuid:aa22700a-b54a-4995-b9bf-510871f3cd0d
-Content-Id: <rootpart*aa22700a-b54a-4995-b9bf-510871f3cd0d@example.jaxws.sun.com>
+--uuid:7eae1152-528f-4030-a826-390f3dc336c6
+Content-Id: <rootpart*7eae1152-528f-4030-a826-390f3dc336c6@example.jaxws.sun.com>
 Content-Type: application/xop+xml;charset=utf-8;type="text/xml"
 Content-Transfer-Encoding: binary
 
@@ -19,23 +19,23 @@ Content-Transfer-Encoding: binary
     <S:Header>
         <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
             <Timestamp xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
-                <Created>2012-01-26T10:13:37Z</Created>
-                <Expires>2012-01-27T10:13:37Z</Expires>
+                <Created>2012-02-21T09:39:05Z</Created>
+                <Expires>2012-02-22T09:39:05Z</Expires>
             </Timestamp>
             <UsernameToken>
                 <Username>admin</Username>
                 <Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">admin</Password>
-                <Created xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">2012-01-26T10:13:37Z</Created>
+                <Created xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">2012-02-21T09:39:05Z</Created>
             </UsernameToken>
         </Security>
     </S:Header>
     <S:Body>
-        <checkIn xmlns="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/core/200908/">
-            <repositoryId>A1</repositoryId>
-            <objectId>146</objectId>
-            <major>true</major>
-            <checkinComment>final version in series</checkinComment>
-        </checkIn>
+        <ns2:checkIn xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:repositoryId>A1</ns2:repositoryId>
+            <ns2:objectId>146</ns2:objectId>
+            <ns2:major>true</ns2:major>
+            <ns2:checkinComment>final version in series</ns2:checkinComment>
+        </ns2:checkIn>
     </S:Body>
 </S:Envelope>
---uuid:aa22700a-b54a-4995-b9bf-510871f3cd0d--
+--uuid:7eae1152-528f-4030-a826-390f3dc336c6--

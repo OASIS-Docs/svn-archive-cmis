@@ -11,10 +11,10 @@ Cache-Control: private, max-age=0
         <atom:name>admin</atom:name>
     </atom:author>
     <atom:id>http://chemistry.apache.org/MTQw</atom:id>
-    <atom:published>2012-01-26T10:13:29Z</atom:published>
+    <atom:published>2012-02-21T09:38:59Z</atom:published>
     <atom:title>VersionedDocument</atom:title>
-    <app:edited>2012-01-26T10:13:29Z</app:edited>
-    <atom:updated>2012-01-26T10:13:29Z</atom:updated>
+    <app:edited>2012-02-21T09:38:59Z</app:edited>
+    <atom:updated>2012-02-21T09:38:59Z</atom:updated>
     <atom:content src="http://de05189:8080/inmemory/atom/A1/content/VersionedDocument?id=140" type="text/plain"/>
     <cmisra:object xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
         <cmis:properties>
@@ -41,10 +41,10 @@ Cache-Control: private, max-age=0
                 <cmis:value>138</cmis:value>
             </cmis:propertyId>
             <cmis:propertyDateTime queryName="cmis:creationDate" displayName="CMIS Creation Date Property" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                <cmis:value>2012-01-26T10:13:29.911Z</cmis:value>
+                <cmis:value>2012-02-21T09:38:59.874Z</cmis:value>
             </cmis:propertyDateTime>
             <cmis:propertyString queryName="cmis:changeToken" displayName="CMIS Change Token Property" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                <cmis:value>1327572809911</cmis:value>
+                <cmis:value>1329817139874</cmis:value>
             </cmis:propertyString>
             <cmis:propertyString queryName="cmis:versionLabel" displayName="CMIS Version Label Property" localName="cmis:versionLabel" propertyDefinitionId="cmis:versionLabel">
                 <cmis:value>V 2.1</cmis:value>
@@ -80,7 +80,7 @@ Cache-Control: private, max-age=0
                 <cmis:value>VersionedDocument</cmis:value>
             </cmis:propertyString>
             <cmis:propertyDateTime queryName="cmis:lastModificationDate" displayName="CMIS Last Modification Date Property" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                <cmis:value>2012-01-26T10:13:29.911Z</cmis:value>
+                <cmis:value>2012-02-21T09:38:59.874Z</cmis:value>
             </cmis:propertyDateTime>
         </cmis:properties>
     </cmisra:object>
