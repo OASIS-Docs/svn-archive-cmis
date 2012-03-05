@@ -2044,7 +2044,6 @@ Notes:
 The secondary base object-type has no properties. Repositories MAY provide custom property definitions.
 
 
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Object-Type Creation, Modification and Deletion
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -2114,6 +2113,21 @@ The execution of the \cmisservicelink{createType} and \cmisservicelink{updateTyp
 For example, any properties on the type being created must not place constraints on other type's properties when/if other properties 'share' property definitions.  
 
 An object-type can only be deleted if there are no objects of this type and the object-type has no sub-types. The \cmisservicelink{deleteType} service MUST return a \cmisexceptionlink{constraint} error if an instance of the object-type exists or the object-type is a parent type of another object-type.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Object-Type Summary
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Object-Type Summary}
+
+The following diagrams illustrate the CMIS object model. Note that they only reflect the logical model. The CMIS bindings use a slightly different data structures.
+
+\todo{Better description}
+
+\cmisgraphics{cmis11-highlevel-uml}{width=1\textwidth}{CMIS Model}
+
+\cmisgraphics{cmis11-types-uml}{width=1\textwidth}{CMIS Object Types and Property Types}
+
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -2840,7 +2854,7 @@ Retentions and Holds are applied to document versions. How this affects the vers
 Repository Managed Retentions are used in scenarios where the repository is responsible to calculate the concrete expiration date for a document. As a first step a records manager usually creates a file plan in the repository and assigns rules which are used to calculate the retention period for a specific entry in the file plan. Creating a file plan is out-of-scope for CMIS. It has to be done using the native (user) interfaces of the repository. In order to enable a client to classify documents according to this file plan, the repository exposes the file plan as a secondary type hierarchy. The CMIS client can now apply one of the exposed file plan categories to a document. This process is called classification:
 
 
-\todo{diagram}
+\cmisgraphics{fileplan}{width=1\textwidth}{Classification}
 
 Support for Repository Managed Retentions is optional. A repository that does not support Repository Managed Retentions will not expose a file plan via the secondary type hierarchy. Repositories that support Repository Managed Retentions MUST expose the categories of the file plan as a subtype of the CMIS defined secondary type \texttt{cmis:rm:repMgtRetention}. The secondary type \texttt{cmis:rm:repMgtRetention} does not require any properties. A repository MAY add repository specific properties. A secondary type hierarchy for Repository Managed Retentions could look like this (white boxes are CMIS defined types, orange boxes are repository specific):
 
