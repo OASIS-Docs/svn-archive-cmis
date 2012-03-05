@@ -2830,7 +2830,7 @@ Retentions and Holds can be used to protect documents from being deleted or modi
  
 If a repository does not support one of the predefined types for Retention and Hold management, the corresponding secondary type MUST NOT be returned by a getTypeChildren service call.
  
-All secondary types for retention and hold management SHOULD be able to be applied to objects derived from the \texttt{cmis:document} base type. Applying such types to other CMIS objects and its behavior is repository specific. A repository MUST throw a \cmisexceptionlink{constraint} exception if the application is not supported.
+All secondary types for retention and hold management SHOULD be able to be applied to objects derived from the \texttt{cmis:document} base type. Applying such types to other CMIS objects and its behavior is repository specific. A repository MUST throw a \cmisexceptionlink{constraint} exception if the operation is not supported.
  
 Retentions and Holds are applied to document versions. How this affects the version series is repository specfic.
 
@@ -2854,16 +2854,16 @@ Support for Repository Managed Retentions is optional. A repository that does no
 
 The usage of Repository Managed Retentions allows to support advanced scenarios where the retention period is not fixed at creation time, but managed more dynamically (e.g. depending on certain property changes like "3 years after setting status to released"). The capabilities what kind of rules are supported and how they are enforced varies widely between repository implementations. Some may do this automatically, some may require manually triggered batch runs, require an approval or workflow for certain actions etc. This model has minimal requirements for the application but can use much of the functionality that a repository provides.
 
-This specification only defines the classification process, that is applying a Repository Managed Retention to a document. Creation and managing the rules and how rules are mapped to file plan categories is out-of-scope and repository specific. Restrictions that certain Repository Managed Retentions can be applied to a subset of objects are also repository specific.
+This specification only defines the classification process, that is applying a Repository Managed Retention to a document. Creation and managing the rules and how rules are mapped to file plan categories is out-of-scope and repository specific. Which set of Repository Managed Retentions can be assigned to which objects is also repository specific.
 
 Whether a user is allowed to apply a Repository Managed Retention is repository specific. If the user has no permission to do so, a \cmisexceptionlink{permissionDenied} exception MUST be thrown. In case of others constraints, a \cmisexceptionlink{constraint} exception MUST be thrown.
 
 
-\paragraph {Repository Managed Retentions Type}
+\paragraph {Repository Managed Retention Type}
 
 \subparagraph{Attribute Values}
 
-The Repository Managed Retentions object-type MUST have the following attribute values.
+The Repository Managed Retention object-type MUST have the following attribute values.
 
 \cmisattributevalue{id}{cmis:rm:repMgtRetention}
 
@@ -2875,13 +2875,13 @@ The Repository Managed Retentions object-type MUST have the following attribute 
 
 \cmisattributevalue{displayName}{<repository-specific>}
 
-\cmisattributevalue{baseId}{cmis:secondaryType}
+\cmisattributevalue{baseId}{cmis:secondary}
 
-\cmisattributevalue{parentId}{cmis:secondaryType}
+\cmisattributevalue{parentId}{cmis:secondary}
 
 \cmisattributevalue{description}{<repository-specific>}
 
-\cmisattributevalue{creatable}{FLASE}
+\cmisattributevalue{creatable}{FALSE}
 
 \cmisattributevalue{fileable}{FALSE}
 
@@ -2909,7 +2909,7 @@ This type has no properties defined by this specification. A repository MAY add 
 
 \subsubsection{Client Managed Retentions}
 
-Client Managed Retentions are used in scenarios where the CMIS client is responsible to calculate the concrete expiration date for a document. This usually required when documents are related to other objects (like a Business Object in an ERP system) and the documents must get the same retention period than the object where they are related to. In this case a CMIS client can apply a retention period to a document using the Client Managed Retentions type.
+Client Managed Retentions are used in scenarios where the CMIS client is responsible to calculate the concrete expiration date for a document. This is usually required when documents are related to other objects (like a Business Object in an ERP system) and the documents must get the same retention period than the object where they are related to. In this case a CMIS client can apply a retention period to a document using the Client Managed Retention object-type.
 
 \begin{sloppypar}
 If a repository supports Client Managed Retentions, it exposes the secondary type \texttt{cmis:rm:clientMgtRetention} via the secondary type hierarchy. The CMIS defined secondary type \texttt{cmis:rm:clientMgtRetention} defines two properties:
@@ -2919,18 +2919,19 @@ If a repository supports Client Managed Retentions, it exposes the secondary typ
 	\item[cmis:rm:startOfRetention] contains the date from which the retention time was calculated (for documentation purposes only).
 \end{description}
 
+
 A repository may define its own secondary types for Client Managed Retentions with additional properties. Those types MUST be derived from the type \texttt{cmis:rm:clientMgtRetention}.
 
 \begin{sloppypar}
-Repositories that support automatic destruction of documents after the retention period has ended, can expose the type \texttt{cmis:rm:destructionRetention} which is derived from \texttt{cmis:rm:clientMgtRetention}. This type provides an additional property that defines the date when the document has to be deleted:
+
+
+Repository that support a process to dispose documents after a certain period of time, MAY expose the type \texttt{cmis:rm:destructionRetention} which is derived from \texttt{cmis:rm:clientMgtRetention}. This type provides an additional property that defines the date when destruction process SHOULD be triggered:
 \end{sloppypar}
 \begin{description}
-	\item[cmis:rm:destructionDate] contains the date when the document has to be deleted.
+	\item[cmis:rm:destructionDate] holds the date when the destruction process SHOULD be triggered.
 \end{description}
 
-A document which has \texttt{cmis:rm:destructionRetention} applied SHOULD be deleted automatically if the retention period ended and no hold is applied.
-
-A repository MAY define its own Destruction Retention. A repository specific Destruction Retention MUST be derived from the type \texttt{cmis:rm:destructionRetention}.
+A repository MAY define its own Destruction Retentions. A repository specific Destruction Retention MUST be derived from the type \texttt{cmis:rm:destructionRetention}.
 
 The repository MAY round up the dates used for expiration and destruction dates according to its internal capabilities.
 A secondary type hierarchy for Client Managed Retentions could look like this (white boxes are CMIS defined types, orange boxes are repository specific):
@@ -2943,31 +2944,31 @@ A secondary type hierarchy for Client Managed Retentions could look like this (w
 %\end{figure}
 
 
-\paragraph{Semantics and Rules to be Checked for the Expiration Date Property}
+\paragraph{Semantics and Rules to be checked for the Expiration Date Property}
 
-The property \texttt{cmis:rm:expirationDate} either contains a concrete date or (if not known yet) is in the state not-set. In the first case ("specific expiration date"), the affected object MUST NOT be deletable until the specified date (including the specified date). That does NOT imply that the object is being automatically deleted by the storage system.
+The property \texttt{cmis:rm:expirationDate} either contains a concrete date or (if not known yet) is in the state not-set. In the first case ("specific expiration date"), the affected object MUST NOT be deletable until the specified date (including the specified date). That does NOT imply that the object is being automatically deleted by the storage system after it expired.
 In the second case (expiration date not-set), the affected object MUST NOT be deletable at all.
 If a new expiration date is applied to an object, the following rules MUST be obeyed:
 
 \textbf{Assignment rule:}
 
 \begin{enumerate}
-	\item A specific expiration date MUST NOT be removable replaced by a expiration date not-set. The reverse is allowed, i.e. it MUST be possible to set a specific expiration date as long as the expiration date is not set.
+	\item A specific expiration date MUST NOT be removable or replaced by an expiration date not-set. The reverse MUST be allowed. That is, it MUST be possible to set a specific expiration date as long as the expiration date is not set.
 	\item Moreover, a new expiration date SHALL only be applicable if the expiration date does not lie in the past. Only an expiration date with a current or a future date MUST be assignable to an object.
 \end{enumerate}
 
 \textbf{Prolongation rule:}
 
 \begin{enumerate}
-	\item In case an object has already an expiration date assigned, the repository SHALL check whether the new expiration date is equal or greater than the one already assigned. The repository must prevent a client from shortening the retention time.
+	\item In case an object has already an expiration date assigned, the repository SHALL check whether the new expiration date is equal or greater than the one already assigned. The repository MUST prevent a client from shortening the retention time.
 	\item Finally, once a Client Managed Retention has been set (with a specific expiration date or expiration date not-set) the Client Managed Retention MUST NOT be removable, even if the expiration date is expired.
-A violation of any aspect of these rules MUST result in a constraint exception. A prolongation of an expiration date MUST succeed regardless of whether the previous expiration date is expired or not.
+A violation of any aspect of these rules MUST result in a \cmisexceptionlink{constraint} exception. A prolongation of an expiration date MUST succeed regardless of whether the previous expiration date is expired or not.
 \end{enumerate}
 
 Whether a user is allowed to apply a Client Managed Retention or Destruction Retention is repository specific. If the user has no permission to do so, a \cmisexceptionlink{permissionDenied} exception MUST be thrown. In case of others constraints, a \cmisexceptionlink{constraint} exception MUST be thrown.
 
 
-\paragraph{Client Managed Retentions Type}
+\paragraph{Client Managed Retention Type}
 
 \subparagraph{Attribute Values}
 
@@ -2983,13 +2984,13 @@ The Client Managed Retentions object-type MUST have the following attribute valu
 
 \cmisattributevalue{displayName}{<repository-specific>}
 
-\cmisattributevalue{baseId}{cmis:secondaryType}
+\cmisattributevalue{baseId}{cmis:secondary}
 
-\cmisattributevalue{parentId}{cmis:secondaryType}
+\cmisattributevalue{parentId}{cmis:secondary}
 
 \cmisattributevalue{description}{<repository-specific>}
 
-\cmisattributevalue{creatable}{FLASE}
+\cmisattributevalue{creatable}{FALSE}
 
 \cmisattributevalue{fileable}{FALSE}
 
@@ -3039,11 +3040,11 @@ The Client Managed Retentions object-type MUST have the following property defin
 \end{cmisproperty}
 
 
-\paragraph {Destruction Retentions Type}
+\paragraph {Destruction Retention Type}
 
 \subparagraph{Attribute Values}
 
-The Destruction Retentions object-type MUST have the following attribute values.
+The Destruction Retention object-type MUST have the following attribute values.
 
 \cmisattributevalue{id}{cmis:rm:destructionRetention}
 
@@ -3055,13 +3056,13 @@ The Destruction Retentions object-type MUST have the following attribute values.
 
 \cmisattributevalue{displayName}{<repository-specific>}
 
-\cmisattributevalue{baseId}{cmis:secondaryType}
+\cmisattributevalue{baseId}{cmis:secondary}
 
 \cmisattributevalue{parentId}{cmis:rm:clientMgtRetention}
 
 \cmisattributevalue{description}{<repository-specific>}
 
-\cmisattributevalue{creatable}{FLASE}
+\cmisattributevalue{creatable}{FALSE}
 
 \cmisattributevalue{fileable}{FALSE}
 
@@ -3084,7 +3085,7 @@ The Destruction Retentions object-type MUST have the following attribute values.
 
 \subparagraph{Property Definitions}
 
-The Destruction Retentions object-type MUST have the following property definitions, inherits all property defintions from \texttt{cmis:rm:clientMgtRetention}, and MAY include additional property definitions. Any attributes not specified for the property definition are repository specific. The repository MUST have the following property definitions on the Destruction Retentions object-type:\\
+The Destruction Retention object-type MUST have the following property definitions, inherits all property defintions from \texttt{cmis:rm:clientMgtRetention}, and MAY include additional property definitions. Any attributes not specified for the property definition are repository specific. The repository MUST have the following property definitions on the Destruction Retentions object-type:\\
 
 \begin{cmisproperty}{cmis:rm:destructionDate}{Destruction date.}
 	\cmispropertydetail{Property Type}{DateTime}
@@ -3112,7 +3113,7 @@ A repository MAY define its own secondary types for holds with additional proper
 
 A secondary type hierarchy for holds could look like this (white boxes are CMIS defined types, orange boxes are repository specific):
 
-\cmisgraphics{hold}{width=1\textwidth}{Hold Types}
+\cmisgraphics{hold}{width=1\textwidth}{Hold Type}
 %\begin{figure}[htb]
 %\centering
 %\includegraphics[width=1\textwidth]{hold.pdf}
@@ -3139,13 +3140,13 @@ The Hold object-type MUST have the following attribute values.
 
 \cmisattributevalue{displayName}{<repository-specific>}
 
-\cmisattributevalue{baseId}{cmis:secondaryType}
+\cmisattributevalue{baseId}{cmis:secondary}
 
-\cmisattributevalue{parentId}{cmis:secondaryType}
+\cmisattributevalue{parentId}{cmis:secondary}
 
 \cmisattributevalue{description}{<repository-specific>}
 
-\cmisattributevalue{creatable}{FLASE}
+\cmisattributevalue{creatable}{FALSE}
 
 \cmisattributevalue{fileable}{FALSE}
 

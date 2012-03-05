@@ -63,6 +63,7 @@
 			<xs:enumeration value="cmis:folder" />
 			<xs:enumeration value="cmis:relationship" />
 			<xs:enumeration value="cmis:policy" />
+			<xs:enumeration value="cmis:secondary" />
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="enumCapabilityQuery">

@@ -353,6 +353,8 @@ All operations that return the HTTP status code 201 SHOULD also return a HTTP Lo
 
 The service URL has no selector.
 
+\cmisexample{browser/getRepositoryInfos}
+
 
 \subsection{Repository URL}
 
@@ -361,6 +363,8 @@ The service URL has no selector.
 {\textit{none}}
 {JSON representation of the repository info of the specified repository}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/repositories}
+
+\cmisexample{browser/getRepositoryInfo}
 
 
 \cmisbrowserGET{getTypeChildren}
@@ -401,6 +405,8 @@ The service URL has no selector.
 }
 {JSON representation of the specified type}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/typeDefinitionType}
+
+\cmisexample{browser/getTypeDefinition}
 
 
 \cmisbrowserGET{getCheckedOutDocs}
@@ -502,6 +508,8 @@ The service URL has no selector.
 }
 {JSON representation of the results of the query}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/queryResultList}
+
+\cmisexample{browser/doQuery}
 
 
 \cmisbrowserPOST{query}
@@ -697,6 +705,8 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 {http://docs.oasis-open.org/ns/cmis/browser/201103/object}
 {201 Created}
 
+\cmisexample{browser/createDocument}
+
 
 \cmisbrowserPOST{createDocumentFromSource}
 {createDocumentFromSource}
@@ -756,6 +766,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 {http://docs.oasis-open.org/ns/cmis/browser/201103/allowableActions}
 
 \cmisexample{browser/getAllowableActions}
+
 
 \cmisbrowserGET{getObject}
 {object}
@@ -841,6 +852,8 @@ The selector can be omitted since \cmisservicelink{getContentStream} only works 
 {http://docs.oasis-open.org/ns/cmis/browser/201103/object}
 {200 OK, if the object has been updated\newline 201 Created, if a new version has been created}
 
+\cmisexample{browser/updateProperties}
+
 
 \cmisbrowserPOST{moveObject}
 {move}
@@ -865,6 +878,8 @@ The selector can be omitted since \cmisservicelink{getContentStream} only works 
 {\textit{empty}}
 {}
 {200 OK}
+
+\cmisexample{browser/deleteObject}
 
 
 \cmisbrowserPOST{deleteTree}
@@ -955,6 +970,8 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {http://docs.oasis-open.org/ns/cmis/browser/201103/object}
 {201 Created}
 
+\cmisexample{browser/checkOut}
+
 
 \cmisbrowserPOST{cancelCheckOut}
 {cancelCheckOut}
@@ -981,6 +998,8 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {JSON representation of the new version}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/object}
 {201 Created}
+
+\cmisexample{browser/checkIn}
 
 
 \cmisbrowserGET{getObjectOfLatestVersion}
@@ -1034,6 +1053,8 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 }
 {JSON representation of all the versions in the Version Series}
 {<array>http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+
+\cmisexample{browser/getAllVersions}
 
 
 \cmisbrowserGET{getObjectRelationships}
@@ -1109,6 +1130,8 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 }
 {JSON representation of the ACL}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/acl}
+
+\cmisexample{browser/getAcl}
 
 
 \subsection{Use of HTML Forms}

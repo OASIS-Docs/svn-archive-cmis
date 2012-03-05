@@ -219,7 +219,8 @@ This is only used for CMIS repositories to advertise what media types are accept
 
 All feeds and entries from a CMIS repository MUST utilize the Atom media type for exposing Atom resources.  Please see the individual resources for more information on the media type.  This provides the interoperability with Atom clients.
 
-\cmisatompubxml{Example}{cmisatom.xml}
+%\cmisatompubxml{Example}{cmisatom.xml}
+\cmisexample{atompub/getObject}
 
 
 \subsection{CMIS Query}
@@ -231,7 +232,8 @@ Starting tag: & \texttt{cmis:query}\\
 
 This document contains the representation of a query to be executed in a CMIS repository.
 
-\cmisatompubxml{Example}{cmisquery.xml}
+%\cmisatompubxml{Example}{cmisquery.xml}
+\cmisexample{atompub/doQuery}
 
 
 \subsection{CMIS Allowable Actions}
@@ -243,10 +245,12 @@ Starting tag: & \texttt{cmis:allowableActions}\\
 
 This document contains the representation of the allowable actions the user may perform on the referenced object.
 
-\cmisatompubxml{Example}{cmisallowableactions.xml}
+%\cmisatompubxml{Example}{cmisallowableactions.xml}
+\cmisexample{atompub/getAllowableActions}
 
 
 \subsection{CMIS Tree}
+\label{atom:cmistree}
 
 \begin{cmisatompubmedia}
 Media Type: & \texttt{application/cmistree+xml}\\
@@ -257,7 +261,9 @@ This document is an Atom feed (\texttt{application/atom+xml;type=feed}) with CMI
 
 Please see section \ref{atom:hierarchicalatomentries}~\nameref{atom:hierarchicalatomentries}.
 
-\cmisatompubxml{Example}{cmistree.xml}
+%\cmisatompubxml{Example}{cmistree.xml}
+\cmisexample{atompub/getDescendants}
+
 
 Note: This media type is used on links with relation \texttt{down} (see section \ref{atom:hierarchynavigationlink}~\nameref{atom:hierarchynavigationlink}).  When the individual resources are returned by the CMIS repository they will use the Atom media type (\texttt{application/atom+xml})
 
@@ -271,7 +277,8 @@ Starting tag: & \texttt{cmis:acl}\\
 
 This document specifies an Access Control List based on the schema in CMIS Domain Model.
 
-\cmisatompubxml{Example}{cmisacl.xml}
+%\cmisatompubxml{Example}{cmisacl.xml}
+\cmisexample{atompub/getAcl}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -673,7 +680,9 @@ The \texttt{cmisra:children} element MUST include an \texttt{atom:feed} element 
 
 If an entry does not contain \texttt{cmisra:children} element, then the entry MAY have children even though it is not represented in the Atom entry.
 
-\cmisatompubxml{Example}{hierarchical.xml}
+%%\cmisatompubxml{Example}{hierarchical.xml}
+
+Please see section \ref{atom:cmistree}~\nameref{atom:cmistree}.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1818,7 +1827,6 @@ If a repository does not support \texttt{capabilityGetDescendants}, then these r
 \end{cmisatompubitems}
 
 %\cmisatompubhttp{Example server response}{descendants-response.txt}
-
 \cmisexample{atompub/getDescendants}
 
 
@@ -1875,7 +1883,7 @@ This is a hierarchical feed comprising all the folders under a specified folder.
 	\item 200 OK
 \end{cmisatompubitems}
 
-\cmisatompubhttp{Example server response}{foldertree-response.txt}
+%\cmisatompubhttp{Example server response}{foldertree-response.txt}
 
 
 \subsubsection{HTTP DELETE}
@@ -1941,7 +1949,8 @@ This is a feed comprised of all the versions of the given document. The feed MUS
 	\item 200 OK
 \end{cmisatompubitems}
 
-\cmisatompubhttp{Example server response}{allversions-response.txt}
+%\cmisatompubhttp{Example server response}{allversions-response.txt}
+\cmisexample{atompub/getAllVersions}
 
 
 %%
@@ -2032,8 +2041,8 @@ This represents a type definition in the repository. This is enclosed as an Atom
 	\item 200 OK
 \end{cmisatompubitems}
 
-\cmisatompubhttp{Example server response}{typeentry-response.txt}
-
+%\cmisatompubhttp{Example server response}{typeentry-response.txt}
+\cmisexample{atompub/getTypeDefinition}
 
 \subsubsection{HTTP PUT}
 
@@ -2227,7 +2236,7 @@ vailable for the specified object.  Please see section \ref{atom:renditions}~\na
 	\item 200 OK
 \end{cmisatompubitems}
 
-\cmisatompubhttp{Example server response}{pwcentry-response.txt}
+%\cmisatompubhttp{Example server response}{pwcentry-response.txt}
 
 
 \subsubsection{HTTP PUT}

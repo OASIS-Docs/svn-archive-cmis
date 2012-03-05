@@ -168,17 +168,20 @@ This BNF grammar is a "subset" of the SQL-92 grammar (ISO/IEC 9075: 1992 – Dat
 <conjunct> ::= <term> [ {<space> <term>} ... ]
 <term>   ::= ['-'] <simple term>
 <simple term> ::= <word> | <phrase>
-<word>   ::= <non space char> [ {<non space char>} ... ]
-<phrase> ::= <quote> <word> [ {<space> <word>} ... ] <quote>
+<word> ::= <word element> {<word element>} 
+<phrase> ::= <double quote> <word> {<space> <word>} <double quote> 
+<quote symbol> ::= <quote><quote> | <backslash><quote> 
+<word element> ::= <char> - <space char> - <backslash char> - <quote> - <double quote> | <quote symbol>
 <space>  ::= <space char> [ {<space char>} ... ]
-<non space char> ::= <char> - <space char> 
 <space char> ::= ' '
+<backslash char> ::= <backslash><backslash>
 <char>   ::= !! Any character 
-
 <datetime literal> ::= TIMESTAMP <quote> <datetime string> <quote> 
-<datetime string>  ::= YYYY-MM-DDThh:mm:ss.sss[Z | +hh:mm | -hh:mm] 
+<datetime string>  ::= YYYY-MM-DDThh:mm:ss.sss{Z | +hh:mm | -hh:mm}
 <boolean literal>  ::= TRUE | FALSE | true | false
 <quote> ::= "'"	!! Single-quote only, consistent with SQL-92 string literal
+<double quote> ::= " !! U+0022 
+<backslash> ::= \ !! U+005C 
 \end{lstlisting}
 
 
@@ -350,16 +353,15 @@ This is a predicate function that encapsulates the full-text search capability t
 		\item If not specified, applies to the single virtual table.  If the query is a join, a server SHOULD throw an exception if the qualifier is not specified.
 	\end{itemize}
 	\item[<Text Search Expression>] The <text search expression> parameter MUST be a character string, specifying the full-text search criteria.
+	\begin{itemize*}
+		\item The Text Search Expression may be a set of terms or phrases with an optional '-' to signal negation.  A phrase is defined as a word or group of words. A group of words must be surrounded by double quotes to be considered a single phrase.
+		\item Terms may contain wildcards. The wildcard '*' substitutes for zero or more characters. The wildcard '?' substitutes for exactly one character. The characters '\%' and '\_', which are wildcards in LIKE expressions are not considered wildcards in text serach terms.
+		\item Terms separated by whitespace are AND'ed together.
+		\item Terms separated by "OR" are OR'ed together.
+		\item Implicit "AND" has higher precedence than "OR".
+		\item Within a word or phrase, each (single-)quote must also be escaped by a preceding backslash '\textbackslash'. Using double single-quotes (") as a SQL-92 way to escape a literal single-quote (') character SHOULD BE supported as an allowable alternative to the double character '.
+	\end{itemize*}
 
-	The Text Search Expression may be a set of terms or phrases with an optional '-' to signal negation.  A phrase is defined as a word or group of words.  A group of words must be surrounded by quotes to be considered a single phrase.
-
-	Terms separated by whitespace are AND'ed together.
-
-	Terms separated by "OR" are OR'ed together
-	
-	Implicit "AND" has higher precedence than "OR"
-
-	Within a word or phrase, each (single-)quote must also be escaped by a preceding backslash "\textbackslash".
 \end{description}
 \end{cmisdescription}
 
@@ -487,6 +489,7 @@ Character escaping for character strings differs from SQL-92's escaping. A repos
 	\item The double character \textbackslash' represents a literal single-quote (') character.
 	\item The double character \textbackslash\textbackslash{} represents a literal backslash (\textbackslash) character.
 	\item Within a LIKE string, the double characters \textbackslash\% and \textbackslash\_ represent a literal percent (\%) character and a literal underscore (\_) character respectively.
+	\item Within a CONTAINS text search expression, the double characters \textbackslash * and \textbackslash ? represent a literal asterisk (*) character and a literal question mark (?) character respectively.
 	\item All other instances of a backslash (\textbackslash) character are errors.
 \end{itemize}
 Using double single-quotes ('') as a SQL-92 way to escape a literal single-quote (') character SHOULD BE supported as an allowable alternative to the double character \textbackslash'.
@@ -495,16 +498,10 @@ For a <text search expression>, a second-level character escaping is required so
 
 An <identifier> in a query statement MUST conform to the SQL-92 identifier syntax, and MUST NOT require character escaping.\\
 
-\textbf{Example 1:}\\
+\textbf{Example:}\\
 A query statement that contains a full-text search for the literal string "John'sPresentation-Version2" may be composed as:\\
 
 \texttt{SELECT ... FROM ... WHERE ... CONTAINS('John\textbackslash\textbackslash\textbackslash'sPresentation\textbackslash\textbackslash-Version2') ...}\\
 
-A query parser extracts from this statement the text search expression "John\textbackslash'sPresentation\textbackslash-Version2" as a character string literal, and passes it to a text-search parser, which interprets it as a single-word full-text search criteria: John'sPresentation-Version2.\\
+A query parser extracts from this statement the text search expression "John\textbackslash'sPresentation\textbackslash-Version2" as a character string literal, and passes it to a text-search parser, which interprets it as a single-word full-text search criteria: John'sPresentation-Version2.
 
-\textbf{Example 2:}\\
-A query statement that contains a full-text search for the phrase "Content Management" may be composed as:\\
-
-\texttt{SELECT ... FROM ... WHERE ... CONTAINS('\textbackslash'Content Management\textbackslash'') ...}\\
-
-A query parser extracts from this statement the text search expression "'Content Management'" as a character string literal, and passes it to a text-search parser, which interprets it as a full-text search criteria consisting of a single phrase: Content Management. There is no second-level escaping.
