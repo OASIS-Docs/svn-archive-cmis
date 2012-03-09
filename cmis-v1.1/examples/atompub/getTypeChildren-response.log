@@ -10,8 +10,8 @@ Cache-Control: private, max-age=0
     </atom:author>
     <atom:id>http://chemistry.apache.org/RG9jdW1lbnRUb3BMZXZlbA==</atom:id>
     <atom:title>Document type with properties, Level 1</atom:title>
-    <app:edited>2012-02-21T09:38:58Z</app:edited>
-    <atom:updated>2012-02-21T09:38:58Z</atom:updated>
+    <app:edited>2012-03-09T08:18:04Z</app:edited>
+    <atom:updated>2012-03-09T08:18:04Z</atom:updated>
     <cmisra:numItems>1</cmisra:numItems>
     <atom:link rel="service" href="http://de05189:8080/inmemory/atom/A1?repositoryId=A1" type="application/atomsvc+xml"/>
     <atom:link rel="self" href="http://de05189:8080/inmemory/atom/A1/types?typeId=DocumentTopLevel&amp;includePropertyDefinitions=true" type="application/atom+xml;type=entry" cmisra:id="DocumentTopLevel"/>
@@ -29,8 +29,8 @@ Cache-Control: private, max-age=0
         </atom:author>
         <atom:id>http://chemistry.apache.org/RG9jdW1lbnRMZXZlbDE=</atom:id>
         <atom:title>Document type with inherited properties, Level 2</atom:title>
-        <app:edited>2012-02-21T09:38:58Z</app:edited>
-        <atom:updated>2012-02-21T09:38:58Z</atom:updated>
+        <app:edited>2012-03-09T08:18:04Z</app:edited>
+        <atom:updated>2012-03-09T08:18:04Z</atom:updated>
         <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xsi:type="cmis:cmisTypeDocumentDefinitionType">
             <cmis:id>DocumentLevel1</cmis:id>
             <cmis:localName>DocumentLevel1</cmis:localName>
@@ -51,9 +51,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:contentStreamLength</cmis:id>
                 <cmis:localName>cmis:contentStreamLength</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Content Stream Length Property</cmis:displayName>
+                <cmis:displayName>Content Length</cmis:displayName>
                 <cmis:queryName>cmis:contentStreamLength</cmis:queryName>
-                <cmis:description>This is a CMIS Content Stream Length Property property.</cmis:description>
+                <cmis:description>This is a Content Length property.</cmis:description>
                 <cmis:propertyType>integer</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -67,9 +67,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:objectTypeId</cmis:id>
                 <cmis:localName>cmis:objectTypeId</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Object Type Id Property</cmis:displayName>
+                <cmis:displayName>Type-Id</cmis:displayName>
                 <cmis:queryName>cmis:objectTypeId</cmis:queryName>
-                <cmis:description>This is a CMIS Object Type Id Property property.</cmis:description>
+                <cmis:description>This is a Type-Id property.</cmis:description>
                 <cmis:propertyType>id</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>oncreate</cmis:updatability>
@@ -83,9 +83,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:versionSeriesCheckedOutBy</cmis:id>
                 <cmis:localName>cmis:versionSeriesCheckedOutBy</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Version Series Checked Out By Property</cmis:displayName>
+                <cmis:displayName>Checked Out By</cmis:displayName>
                 <cmis:queryName>cmis:versionSeriesCheckedOutBy</cmis:queryName>
-                <cmis:description>This is a CMIS Version Series Checked Out By Property property.</cmis:description>
+                <cmis:description>This is a Checked Out By property.</cmis:description>
                 <cmis:propertyType>string</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -99,9 +99,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:versionSeriesCheckedOutId</cmis:id>
                 <cmis:localName>cmis:versionSeriesCheckedOutId</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Version Series Checked Out Id Property</cmis:displayName>
+                <cmis:displayName>Checked Out Id</cmis:displayName>
                 <cmis:queryName>cmis:versionSeriesCheckedOutId</cmis:queryName>
-                <cmis:description>This is a CMIS Version Series Checked Out Id Property property.</cmis:description>
+                <cmis:description>This is a Checked Out Id property.</cmis:description>
                 <cmis:propertyType>id</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -115,9 +115,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:versionSeriesId</cmis:id>
                 <cmis:localName>cmis:versionSeriesId</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Version Series Id Property</cmis:displayName>
+                <cmis:displayName>Version Series Id</cmis:displayName>
                 <cmis:queryName>cmis:versionSeriesId</cmis:queryName>
-                <cmis:description>This is a CMIS Version Series Id Property property.</cmis:description>
+                <cmis:description>This is a Version Series Id property.</cmis:description>
                 <cmis:propertyType>id</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -147,9 +147,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:isLatestVersion</cmis:id>
                 <cmis:localName>cmis:isLatestVersion</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Is Latest Version Property</cmis:displayName>
+                <cmis:displayName>Is Latest Version</cmis:displayName>
                 <cmis:queryName>cmis:isLatestVersion</cmis:queryName>
-                <cmis:description>This is a CMIS Is Latest Version Property property.</cmis:description>
+                <cmis:description>This is a Is Latest Version property.</cmis:description>
                 <cmis:propertyType>boolean</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -163,9 +163,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:versionLabel</cmis:id>
                 <cmis:localName>cmis:versionLabel</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Version Label Property</cmis:displayName>
+                <cmis:displayName>Version Label</cmis:displayName>
                 <cmis:queryName>cmis:versionLabel</cmis:queryName>
-                <cmis:description>This is a CMIS Version Label Property property.</cmis:description>
+                <cmis:description>This is a Version Label property.</cmis:description>
                 <cmis:propertyType>string</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -179,9 +179,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:isVersionSeriesCheckedOut</cmis:id>
                 <cmis:localName>cmis:isVersionSeriesCheckedOut</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Is Version Series Checked Out Property</cmis:displayName>
+                <cmis:displayName>Checked Out</cmis:displayName>
                 <cmis:queryName>cmis:isVersionSeriesCheckedOut</cmis:queryName>
-                <cmis:description>This is a CMIS Is Version Series Checked Out Property property.</cmis:description>
+                <cmis:description>This is a Checked Out property.</cmis:description>
                 <cmis:propertyType>boolean</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -195,9 +195,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:lastModifiedBy</cmis:id>
                 <cmis:localName>cmis:lastModifiedBy</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Last Modified By Property</cmis:displayName>
+                <cmis:displayName>Modified By</cmis:displayName>
                 <cmis:queryName>cmis:lastModifiedBy</cmis:queryName>
-                <cmis:description>This is a CMIS Last Modified By Property property.</cmis:description>
+                <cmis:description>This is a Modified By property.</cmis:description>
                 <cmis:propertyType>string</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -211,9 +211,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:createdBy</cmis:id>
                 <cmis:localName>cmis:createdBy</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Created By Property</cmis:displayName>
+                <cmis:displayName>Created By</cmis:displayName>
                 <cmis:queryName>cmis:createdBy</cmis:queryName>
-                <cmis:description>This is a CMIS Created By Property property.</cmis:description>
+                <cmis:description>This is a Created By property.</cmis:description>
                 <cmis:propertyType>string</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -227,9 +227,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:isLatestMajorVersion</cmis:id>
                 <cmis:localName>cmis:isLatestMajorVersion</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Is Latest Major Version Property</cmis:displayName>
+                <cmis:displayName>Is Latest Major Version</cmis:displayName>
                 <cmis:queryName>cmis:isLatestMajorVersion</cmis:queryName>
-                <cmis:description>This is a CMIS Is Latest Major Version Property property.</cmis:description>
+                <cmis:description>This is a Is Latest Major Version property.</cmis:description>
                 <cmis:propertyType>boolean</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -243,9 +243,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:contentStreamId</cmis:id>
                 <cmis:localName>cmis:contentStreamId</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Stream Id Property</cmis:displayName>
+                <cmis:displayName>Stream Id</cmis:displayName>
                 <cmis:queryName>cmis:contentStreamId</cmis:queryName>
-                <cmis:description>This is a CMIS Stream Id Property property.</cmis:description>
+                <cmis:description>This is a Stream Id property.</cmis:description>
                 <cmis:propertyType>id</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -259,9 +259,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:name</cmis:id>
                 <cmis:localName>cmis:name</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Name Property</cmis:displayName>
+                <cmis:displayName>Name</cmis:displayName>
                 <cmis:queryName>cmis:name</cmis:queryName>
-                <cmis:description>This is a CMIS Name Property property.</cmis:description>
+                <cmis:description>This is a Name property.</cmis:description>
                 <cmis:propertyType>string</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readwrite</cmis:updatability>
@@ -275,9 +275,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:contentStreamMimeType</cmis:id>
                 <cmis:localName>cmis:contentStreamMimeType</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Content Stream Mime Type Property</cmis:displayName>
+                <cmis:displayName>Mime Type</cmis:displayName>
                 <cmis:queryName>cmis:contentStreamMimeType</cmis:queryName>
-                <cmis:description>This is a CMIS Content Stream Mime Type Property property.</cmis:description>
+                <cmis:description>This is a Mime Type property.</cmis:description>
                 <cmis:propertyType>string</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -291,9 +291,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:creationDate</cmis:id>
                 <cmis:localName>cmis:creationDate</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Creation Date Property</cmis:displayName>
+                <cmis:displayName>Creation Date</cmis:displayName>
                 <cmis:queryName>cmis:creationDate</cmis:queryName>
-                <cmis:description>This is a CMIS Creation Date Property property.</cmis:description>
+                <cmis:description>This is a Creation Date property.</cmis:description>
                 <cmis:propertyType>datetime</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -307,9 +307,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:changeToken</cmis:id>
                 <cmis:localName>cmis:changeToken</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Change Token Property</cmis:displayName>
+                <cmis:displayName>Change Token</cmis:displayName>
                 <cmis:queryName>cmis:changeToken</cmis:queryName>
-                <cmis:description>This is a CMIS Change Token Property property.</cmis:description>
+                <cmis:description>This is a Change Token property.</cmis:description>
                 <cmis:propertyType>string</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -339,9 +339,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:checkinComment</cmis:id>
                 <cmis:localName>cmis:checkinComment</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Checkin Comment Property</cmis:displayName>
+                <cmis:displayName>Checkin Comment</cmis:displayName>
                 <cmis:queryName>cmis:checkinComment</cmis:queryName>
-                <cmis:description>This is a CMIS Checkin Comment Property property.</cmis:description>
+                <cmis:description>This is a Checkin Comment property.</cmis:description>
                 <cmis:propertyType>string</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -355,9 +355,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:objectId</cmis:id>
                 <cmis:localName>cmis:objectId</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Object Id Property</cmis:displayName>
+                <cmis:displayName>Object Id</cmis:displayName>
                 <cmis:queryName>cmis:objectId</cmis:queryName>
-                <cmis:description>This is a CMIS Object Id Property property.</cmis:description>
+                <cmis:description>This is a Object Id property.</cmis:description>
                 <cmis:propertyType>id</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -371,9 +371,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:isMajorVersion</cmis:id>
                 <cmis:localName>cmis:isMajorVersion</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Is Major Version Property</cmis:displayName>
+                <cmis:displayName>Is Major Version</cmis:displayName>
                 <cmis:queryName>cmis:isMajorVersion</cmis:queryName>
-                <cmis:description>This is a CMIS Is Major Version Property property.</cmis:description>
+                <cmis:description>This is a Is Major Version property.</cmis:description>
                 <cmis:propertyType>boolean</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -387,9 +387,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:isImmutable</cmis:id>
                 <cmis:localName>cmis:isImmutable</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Is Immutable Property</cmis:displayName>
+                <cmis:displayName>Immutable</cmis:displayName>
                 <cmis:queryName>cmis:isImmutable</cmis:queryName>
-                <cmis:description>This is a CMIS Is Immutable Property property.</cmis:description>
+                <cmis:description>This is a Immutable property.</cmis:description>
                 <cmis:propertyType>boolean</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -403,9 +403,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:baseTypeId</cmis:id>
                 <cmis:localName>cmis:baseTypeId</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Base Type Id Property</cmis:displayName>
+                <cmis:displayName>Base-Type-Id</cmis:displayName>
                 <cmis:queryName>cmis:baseTypeId</cmis:queryName>
-                <cmis:description>This is a CMIS Base Type Id Property property.</cmis:description>
+                <cmis:description>This is a Base-Type-Id property.</cmis:description>
                 <cmis:propertyType>id</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -419,9 +419,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:lastModificationDate</cmis:id>
                 <cmis:localName>cmis:lastModificationDate</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Last Modification Date Property</cmis:displayName>
+                <cmis:displayName>Modification Date</cmis:displayName>
                 <cmis:queryName>cmis:lastModificationDate</cmis:queryName>
-                <cmis:description>This is a CMIS Last Modification Date Property property.</cmis:description>
+                <cmis:description>This is a Modification Date property.</cmis:description>
                 <cmis:propertyType>datetime</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>
@@ -435,9 +435,9 @@ Cache-Control: private, max-age=0
                 <cmis:id>cmis:contentStreamFileName</cmis:id>
                 <cmis:localName>cmis:contentStreamFileName</cmis:localName>
                 <cmis:localNamespace>local</cmis:localNamespace>
-                <cmis:displayName>CMIS Content Stream File Name Property</cmis:displayName>
+                <cmis:displayName>File Name</cmis:displayName>
                 <cmis:queryName>cmis:contentStreamFileName</cmis:queryName>
-                <cmis:description>This is a CMIS Content Stream File Name Property property.</cmis:description>
+                <cmis:description>This is a File Name property.</cmis:description>
                 <cmis:propertyType>string</cmis:propertyType>
                 <cmis:cardinality>single</cmis:cardinality>
                 <cmis:updatability>readonly</cmis:updatability>

@@ -1,9 +1,9 @@
 HTTP/1.1 200
-Content-Type: multipart/related;start="<rootpart*8c154876-e7aa-40ce-8788-3db4e8e3142b@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:8c154876-e7aa-40ce-8788-3db4e8e3142b";start-info="text/xml"
+Content-Type: multipart/related;start="<rootpart*9c981e2b-45c2-42eb-bd8a-4b4fef468b75@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:9c981e2b-45c2-42eb-bd8a-4b4fef468b75";start-info="text/xml"
 Server: Apache-Chemistry-OpenCMIS/?
 
---uuid:8c154876-e7aa-40ce-8788-3db4e8e3142b
-Content-Id: <rootpart*8c154876-e7aa-40ce-8788-3db4e8e3142b@example.jaxws.sun.com>
+--uuid:9c981e2b-45c2-42eb-bd8a-4b4fef468b75
+Content-Id: <rootpart*9c981e2b-45c2-42eb-bd8a-4b4fef468b75@example.jaxws.sun.com>
 Content-Type: application/xop+xml;charset=utf-8;type="text/xml"
 Content-Transfer-Encoding: binary
 
@@ -12,8 +12,8 @@ Content-Transfer-Encoding: binary
     <S:Header>
         <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
             <Timestamp xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
-                <Created>2012-02-21T09:39:02Z</Created>
-                <Expires>2012-02-22T09:39:02Z</Expires>
+                <Created>2012-03-09T08:18:07Z</Created>
+                <Expires>2012-03-10T08:18:07Z</Expires>
             </Timestamp>
         </Security>
     </S:Header>
@@ -40,9 +40,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:contentStreamLength</id>
                         <localName>cmis:contentStreamLength</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Content Stream Length Property</displayName>
+                        <displayName>Content Length</displayName>
                         <queryName>cmis:contentStreamLength</queryName>
-                        <description>This is a CMIS Content Stream Length Property property.</description>
+                        <description>This is a Content Length property.</description>
                         <propertyType>integer</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -56,9 +56,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:objectTypeId</id>
                         <localName>cmis:objectTypeId</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Object Type Id Property</displayName>
+                        <displayName>Type-Id</displayName>
                         <queryName>cmis:objectTypeId</queryName>
-                        <description>This is a CMIS Object Type Id Property property.</description>
+                        <description>This is a Type-Id property.</description>
                         <propertyType>id</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>oncreate</updatability>
@@ -72,9 +72,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:versionSeriesCheckedOutBy</id>
                         <localName>cmis:versionSeriesCheckedOutBy</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Version Series Checked Out By Property</displayName>
+                        <displayName>Checked Out By</displayName>
                         <queryName>cmis:versionSeriesCheckedOutBy</queryName>
-                        <description>This is a CMIS Version Series Checked Out By Property property.</description>
+                        <description>This is a Checked Out By property.</description>
                         <propertyType>string</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -88,9 +88,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:versionSeriesCheckedOutId</id>
                         <localName>cmis:versionSeriesCheckedOutId</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Version Series Checked Out Id Property</displayName>
+                        <displayName>Checked Out Id</displayName>
                         <queryName>cmis:versionSeriesCheckedOutId</queryName>
-                        <description>This is a CMIS Version Series Checked Out Id Property property.</description>
+                        <description>This is a Checked Out Id property.</description>
                         <propertyType>id</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -104,9 +104,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:versionSeriesId</id>
                         <localName>cmis:versionSeriesId</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Version Series Id Property</displayName>
+                        <displayName>Version Series Id</displayName>
                         <queryName>cmis:versionSeriesId</queryName>
-                        <description>This is a CMIS Version Series Id Property property.</description>
+                        <description>This is a Version Series Id property.</description>
                         <propertyType>id</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -136,9 +136,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:isLatestVersion</id>
                         <localName>cmis:isLatestVersion</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Is Latest Version Property</displayName>
+                        <displayName>Is Latest Version</displayName>
                         <queryName>cmis:isLatestVersion</queryName>
-                        <description>This is a CMIS Is Latest Version Property property.</description>
+                        <description>This is a Is Latest Version property.</description>
                         <propertyType>boolean</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -152,9 +152,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:versionLabel</id>
                         <localName>cmis:versionLabel</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Version Label Property</displayName>
+                        <displayName>Version Label</displayName>
                         <queryName>cmis:versionLabel</queryName>
-                        <description>This is a CMIS Version Label Property property.</description>
+                        <description>This is a Version Label property.</description>
                         <propertyType>string</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -168,9 +168,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:isVersionSeriesCheckedOut</id>
                         <localName>cmis:isVersionSeriesCheckedOut</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Is Version Series Checked Out Property</displayName>
+                        <displayName>Checked Out</displayName>
                         <queryName>cmis:isVersionSeriesCheckedOut</queryName>
-                        <description>This is a CMIS Is Version Series Checked Out Property property.</description>
+                        <description>This is a Checked Out property.</description>
                         <propertyType>boolean</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -184,9 +184,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:lastModifiedBy</id>
                         <localName>cmis:lastModifiedBy</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Last Modified By Property</displayName>
+                        <displayName>Modified By</displayName>
                         <queryName>cmis:lastModifiedBy</queryName>
-                        <description>This is a CMIS Last Modified By Property property.</description>
+                        <description>This is a Modified By property.</description>
                         <propertyType>string</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -200,9 +200,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:createdBy</id>
                         <localName>cmis:createdBy</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Created By Property</displayName>
+                        <displayName>Created By</displayName>
                         <queryName>cmis:createdBy</queryName>
-                        <description>This is a CMIS Created By Property property.</description>
+                        <description>This is a Created By property.</description>
                         <propertyType>string</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -216,9 +216,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:isLatestMajorVersion</id>
                         <localName>cmis:isLatestMajorVersion</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Is Latest Major Version Property</displayName>
+                        <displayName>Is Latest Major Version</displayName>
                         <queryName>cmis:isLatestMajorVersion</queryName>
-                        <description>This is a CMIS Is Latest Major Version Property property.</description>
+                        <description>This is a Is Latest Major Version property.</description>
                         <propertyType>boolean</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -232,9 +232,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:contentStreamId</id>
                         <localName>cmis:contentStreamId</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Stream Id Property</displayName>
+                        <displayName>Stream Id</displayName>
                         <queryName>cmis:contentStreamId</queryName>
-                        <description>This is a CMIS Stream Id Property property.</description>
+                        <description>This is a Stream Id property.</description>
                         <propertyType>id</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -248,9 +248,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:name</id>
                         <localName>cmis:name</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Name Property</displayName>
+                        <displayName>Name</displayName>
                         <queryName>cmis:name</queryName>
-                        <description>This is a CMIS Name Property property.</description>
+                        <description>This is a Name property.</description>
                         <propertyType>string</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readwrite</updatability>
@@ -264,9 +264,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:contentStreamMimeType</id>
                         <localName>cmis:contentStreamMimeType</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Content Stream Mime Type Property</displayName>
+                        <displayName>Mime Type</displayName>
                         <queryName>cmis:contentStreamMimeType</queryName>
-                        <description>This is a CMIS Content Stream Mime Type Property property.</description>
+                        <description>This is a Mime Type property.</description>
                         <propertyType>string</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -280,9 +280,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:creationDate</id>
                         <localName>cmis:creationDate</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Creation Date Property</displayName>
+                        <displayName>Creation Date</displayName>
                         <queryName>cmis:creationDate</queryName>
-                        <description>This is a CMIS Creation Date Property property.</description>
+                        <description>This is a Creation Date property.</description>
                         <propertyType>datetime</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -296,9 +296,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:changeToken</id>
                         <localName>cmis:changeToken</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Change Token Property</displayName>
+                        <displayName>Change Token</displayName>
                         <queryName>cmis:changeToken</queryName>
-                        <description>This is a CMIS Change Token Property property.</description>
+                        <description>This is a Change Token property.</description>
                         <propertyType>string</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -328,9 +328,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:checkinComment</id>
                         <localName>cmis:checkinComment</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Checkin Comment Property</displayName>
+                        <displayName>Checkin Comment</displayName>
                         <queryName>cmis:checkinComment</queryName>
-                        <description>This is a CMIS Checkin Comment Property property.</description>
+                        <description>This is a Checkin Comment property.</description>
                         <propertyType>string</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -344,9 +344,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:objectId</id>
                         <localName>cmis:objectId</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Object Id Property</displayName>
+                        <displayName>Object Id</displayName>
                         <queryName>cmis:objectId</queryName>
-                        <description>This is a CMIS Object Id Property property.</description>
+                        <description>This is a Object Id property.</description>
                         <propertyType>id</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -360,9 +360,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:isMajorVersion</id>
                         <localName>cmis:isMajorVersion</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Is Major Version Property</displayName>
+                        <displayName>Is Major Version</displayName>
                         <queryName>cmis:isMajorVersion</queryName>
-                        <description>This is a CMIS Is Major Version Property property.</description>
+                        <description>This is a Is Major Version property.</description>
                         <propertyType>boolean</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -376,9 +376,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:isImmutable</id>
                         <localName>cmis:isImmutable</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Is Immutable Property</displayName>
+                        <displayName>Immutable</displayName>
                         <queryName>cmis:isImmutable</queryName>
-                        <description>This is a CMIS Is Immutable Property property.</description>
+                        <description>This is a Immutable property.</description>
                         <propertyType>boolean</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -392,9 +392,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:baseTypeId</id>
                         <localName>cmis:baseTypeId</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Base Type Id Property</displayName>
+                        <displayName>Base-Type-Id</displayName>
                         <queryName>cmis:baseTypeId</queryName>
-                        <description>This is a CMIS Base Type Id Property property.</description>
+                        <description>This is a Base-Type-Id property.</description>
                         <propertyType>id</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -408,9 +408,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:lastModificationDate</id>
                         <localName>cmis:lastModificationDate</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Last Modification Date Property</displayName>
+                        <displayName>Modification Date</displayName>
                         <queryName>cmis:lastModificationDate</queryName>
-                        <description>This is a CMIS Last Modification Date Property property.</description>
+                        <description>This is a Modification Date property.</description>
                         <propertyType>datetime</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -424,9 +424,9 @@ Content-Transfer-Encoding: binary
                         <id>cmis:contentStreamFileName</id>
                         <localName>cmis:contentStreamFileName</localName>
                         <localNamespace>local</localNamespace>
-                        <displayName>CMIS Content Stream File Name Property</displayName>
+                        <displayName>File Name</displayName>
                         <queryName>cmis:contentStreamFileName</queryName>
-                        <description>This is a CMIS Content Stream File Name Property property.</description>
+                        <description>This is a File Name property.</description>
                         <propertyType>string</propertyType>
                         <cardinality>single</cardinality>
                         <updatability>readonly</updatability>
@@ -445,4 +445,4 @@ Content-Transfer-Encoding: binary
         </ns2:getTypeChildrenResponse>
     </S:Body>
 </S:Envelope>
---uuid:8c154876-e7aa-40ce-8788-3db4e8e3142b--
+--uuid:9c981e2b-45c2-42eb-bd8a-4b4fef468b75--

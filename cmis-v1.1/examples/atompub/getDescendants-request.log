@@ -1,4 +1,4 @@
-GET /inmemory/atom/A1/descendants?id=101&depth=3&filter=*&includeAllowableActions=false&includeRelationships=none&includePathSegment=true HTTP/1.1
+GET /inmemory/atom/A1/descendants?id=101&depth=3&filter=*&includeAllowableActions=true&includeRelationships=none&includePathSegment=true HTTP/1.1
 User-agent: Apache Chemistry OpenCMIS/?
 Authorization: Basic YWRtaW46YWRtaW4=
 Cache-control: no-cache

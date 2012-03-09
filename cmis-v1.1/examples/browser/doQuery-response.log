@@ -7,14 +7,45 @@ Cache-Control: private, max-age=0
     "hasMoreItems":false,
     "objects":[
         {
+            "allowableActions":{
+                "canGetACL":false,
+                "canGetObjectRelationships":false,
+                "canGetContentStream":true,
+                "canCheckIn":false,
+                "canApplyACL":false,
+                "canRemoveObjectFromFolder":true,
+                "canMoveObject":true,
+                "canDeleteContentStream":true,
+                "canGetProperties":true,
+                "canGetAllVersions":false,
+                "canApplyPolicy":false,
+                "canGetObjectParents":true,
+                "canSetContentStream":true,
+                "canCreateRelationship":false,
+                "canGetFolderTree":false,
+                "canCheckOut":false,
+                "canCreateDocument":false,
+                "canCancelCheckOut":false,
+                "canAddObjectToFolder":true,
+                "canRemovePolicy":false,
+                "canDeleteObject":true,
+                "canGetDescendants":false,
+                "canGetFolderParent":false,
+                "canGetAppliedPolicies":false,
+                "canDeleteTree":false,
+                "canUpdateProperties":true,
+                "canGetRenditions":false,
+                "canCreateFolder":false,
+                "canGetChildren":false
+            },
             "properties":{
                 "cmis:contentStreamLength":{
                     "id":"cmis:contentStreamLength",
                     "localName":"cmis:contentStreamLength",
                     "queryName":"cmis:contentStreamLength",
-                    "value":34014,
+                    "value":33584,
                     "type":"integer",
-                    "displayName":"CMIS Content Stream Length Property",
+                    "displayName":"Content Length",
                     "cardinality":"single"
                 },
                 "cmis:objectTypeId":{
@@ -23,7 +54,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:objectTypeId",
                     "value":"ComplexType",
                     "type":"id",
-                    "displayName":"CMIS Object Type Id Property",
+                    "displayName":"Type-Id",
                     "cardinality":"single"
                 },
                 "cmis:versionSeriesCheckedOutBy":{
@@ -32,7 +63,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:versionSeriesCheckedOutBy",
                     "value":null,
                     "type":"string",
-                    "displayName":"CMIS Version Series Checked Out By Property",
+                    "displayName":"Checked Out By",
                     "cardinality":"single"
                 },
                 "cmis:versionSeriesCheckedOutId":{
@@ -41,7 +72,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:versionSeriesCheckedOutId",
                     "value":null,
                     "type":"id",
-                    "displayName":"CMIS Version Series Checked Out Id Property",
+                    "displayName":"Checked Out Id",
                     "cardinality":"single"
                 },
                 "cmis:versionSeriesId":{
@@ -50,7 +81,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:versionSeriesId",
                     "value":null,
                     "type":"id",
-                    "displayName":"CMIS Version Series Id Property",
+                    "displayName":"Version Series Id",
                     "cardinality":"single"
                 },
                 "cmis:isLatestVersion":{
@@ -59,7 +90,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:isLatestVersion",
                     "value":true,
                     "type":"boolean",
-                    "displayName":"CMIS Is Latest Version Property",
+                    "displayName":"Is Latest Version",
                     "cardinality":"single"
                 },
                 "cmis:versionLabel":{
@@ -68,7 +99,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:versionLabel",
                     "value":null,
                     "type":"string",
-                    "displayName":"CMIS Version Label Property",
+                    "displayName":"Version Label",
                     "cardinality":"single"
                 },
                 "cmis:isVersionSeriesCheckedOut":{
@@ -77,7 +108,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:isVersionSeriesCheckedOut",
                     "value":false,
                     "type":"boolean",
-                    "displayName":"CMIS Is Version Series Checked Out Property",
+                    "displayName":"Checked Out",
                     "cardinality":"single"
                 },
                 "cmis:lastModifiedBy":{
@@ -86,7 +117,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:lastModifiedBy",
                     "value":"unknown",
                     "type":"string",
-                    "displayName":"CMIS Last Modified By Property",
+                    "displayName":"Modified By",
                     "cardinality":"single"
                 },
                 "cmis:createdBy":{
@@ -95,7 +126,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:createdBy",
                     "value":"unknown",
                     "type":"string",
-                    "displayName":"CMIS Created By Property",
+                    "displayName":"Created By",
                     "cardinality":"single"
                 },
                 "PickListProp":{
@@ -113,7 +144,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:isLatestMajorVersion",
                     "value":true,
                     "type":"boolean",
-                    "displayName":"CMIS Is Latest Major Version Property",
+                    "displayName":"Is Latest Major Version",
                     "cardinality":"single"
                 },
                 "cmis:contentStreamId":{
@@ -122,7 +153,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:contentStreamId",
                     "value":null,
                     "type":"id",
-                    "displayName":"CMIS Stream Id Property",
+                    "displayName":"Stream Id",
                     "cardinality":"single"
                 },
                 "cmis:name":{
@@ -131,7 +162,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:name",
                     "value":"My_Document-0-1",
                     "type":"string",
-                    "displayName":"CMIS Name Property",
+                    "displayName":"Name",
                     "cardinality":"single"
                 },
                 "cmis:contentStreamMimeType":{
@@ -140,7 +171,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:contentStreamMimeType",
                     "value":"text\/plain",
                     "type":"string",
-                    "displayName":"CMIS Content Stream Mime Type Property",
+                    "displayName":"Mime Type",
                     "cardinality":"single"
                 },
                 "StringProp":{
@@ -156,18 +187,18 @@ Cache-Control: private, max-age=0
                     "id":"cmis:creationDate",
                     "localName":"cmis:creationDate",
                     "queryName":"cmis:creationDate",
-                    "value":1329817121064,
+                    "value":1331280890366,
                     "type":"datetime",
-                    "displayName":"CMIS Creation Date Property",
+                    "displayName":"Creation Date",
                     "cardinality":"single"
                 },
                 "cmis:changeToken":{
                     "id":"cmis:changeToken",
                     "localName":"cmis:changeToken",
                     "queryName":"cmis:changeToken",
-                    "value":"1329817121064",
+                    "value":"1331280890366",
                     "type":"string",
-                    "displayName":"CMIS Change Token Property",
+                    "displayName":"Change Token",
                     "cardinality":"single"
                 },
                 "cmis:checkinComment":{
@@ -176,7 +207,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:checkinComment",
                     "value":null,
                     "type":"string",
-                    "displayName":"CMIS Checkin Comment Property",
+                    "displayName":"Checkin Comment",
                     "cardinality":"single"
                 },
                 "cmis:objectId":{
@@ -185,7 +216,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:objectId",
                     "value":"134",
                     "type":"id",
-                    "displayName":"CMIS Object Id Property",
+                    "displayName":"Object Id",
                     "cardinality":"single"
                 },
                 "cmis:isImmutable":{
@@ -194,7 +225,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:isImmutable",
                     "value":false,
                     "type":"boolean",
-                    "displayName":"CMIS Is Immutable Property",
+                    "displayName":"Immutable",
                     "cardinality":"single"
                 },
                 "cmis:isMajorVersion":{
@@ -203,7 +234,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:isMajorVersion",
                     "value":true,
                     "type":"boolean",
-                    "displayName":"CMIS Is Major Version Property",
+                    "displayName":"Is Major Version",
                     "cardinality":"single"
                 },
                 "cmis:baseTypeId":{
@@ -212,7 +243,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:baseTypeId",
                     "value":"cmis:document",
                     "type":"id",
-                    "displayName":"CMIS Base Type Id Property",
+                    "displayName":"Base-Type-Id",
                     "cardinality":"single"
                 },
                 "cmis:contentStreamFileName":{
@@ -221,29 +252,60 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:contentStreamFileName",
                     "value":"data.txt",
                     "type":"string",
-                    "displayName":"CMIS Content Stream File Name Property",
+                    "displayName":"File Name",
                     "cardinality":"single"
                 },
                 "cmis:lastModificationDate":{
                     "id":"cmis:lastModificationDate",
                     "localName":"cmis:lastModificationDate",
                     "queryName":"cmis:lastModificationDate",
-                    "value":1329817121064,
+                    "value":1331280890366,
                     "type":"datetime",
-                    "displayName":"CMIS Last Modification Date Property",
+                    "displayName":"Modification Date",
                     "cardinality":"single"
                 }
             }
         },
         {
+            "allowableActions":{
+                "canGetACL":false,
+                "canGetObjectRelationships":false,
+                "canGetContentStream":true,
+                "canCheckIn":false,
+                "canApplyACL":false,
+                "canRemoveObjectFromFolder":true,
+                "canMoveObject":true,
+                "canDeleteContentStream":true,
+                "canGetProperties":true,
+                "canGetAllVersions":false,
+                "canApplyPolicy":false,
+                "canGetObjectParents":true,
+                "canSetContentStream":true,
+                "canCreateRelationship":false,
+                "canGetFolderTree":false,
+                "canCheckOut":false,
+                "canCreateDocument":false,
+                "canCancelCheckOut":false,
+                "canAddObjectToFolder":true,
+                "canRemovePolicy":false,
+                "canDeleteObject":true,
+                "canGetDescendants":false,
+                "canGetFolderParent":false,
+                "canGetAppliedPolicies":false,
+                "canDeleteTree":false,
+                "canUpdateProperties":true,
+                "canGetRenditions":false,
+                "canCreateFolder":false,
+                "canGetChildren":false
+            },
             "properties":{
                 "cmis:contentStreamLength":{
                     "id":"cmis:contentStreamLength",
                     "localName":"cmis:contentStreamLength",
                     "queryName":"cmis:contentStreamLength",
-                    "value":33804,
+                    "value":34048,
                     "type":"integer",
-                    "displayName":"CMIS Content Stream Length Property",
+                    "displayName":"Content Length",
                     "cardinality":"single"
                 },
                 "cmis:objectTypeId":{
@@ -252,7 +314,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:objectTypeId",
                     "value":"ComplexType",
                     "type":"id",
-                    "displayName":"CMIS Object Type Id Property",
+                    "displayName":"Type-Id",
                     "cardinality":"single"
                 },
                 "cmis:versionSeriesCheckedOutBy":{
@@ -261,7 +323,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:versionSeriesCheckedOutBy",
                     "value":null,
                     "type":"string",
-                    "displayName":"CMIS Version Series Checked Out By Property",
+                    "displayName":"Checked Out By",
                     "cardinality":"single"
                 },
                 "cmis:versionSeriesCheckedOutId":{
@@ -270,7 +332,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:versionSeriesCheckedOutId",
                     "value":null,
                     "type":"id",
-                    "displayName":"CMIS Version Series Checked Out Id Property",
+                    "displayName":"Checked Out Id",
                     "cardinality":"single"
                 },
                 "cmis:versionSeriesId":{
@@ -279,7 +341,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:versionSeriesId",
                     "value":null,
                     "type":"id",
-                    "displayName":"CMIS Version Series Id Property",
+                    "displayName":"Version Series Id",
                     "cardinality":"single"
                 },
                 "cmis:isLatestVersion":{
@@ -288,7 +350,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:isLatestVersion",
                     "value":true,
                     "type":"boolean",
-                    "displayName":"CMIS Is Latest Version Property",
+                    "displayName":"Is Latest Version",
                     "cardinality":"single"
                 },
                 "cmis:versionLabel":{
@@ -297,7 +359,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:versionLabel",
                     "value":null,
                     "type":"string",
-                    "displayName":"CMIS Version Label Property",
+                    "displayName":"Version Label",
                     "cardinality":"single"
                 },
                 "cmis:isVersionSeriesCheckedOut":{
@@ -306,7 +368,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:isVersionSeriesCheckedOut",
                     "value":false,
                     "type":"boolean",
-                    "displayName":"CMIS Is Version Series Checked Out Property",
+                    "displayName":"Checked Out",
                     "cardinality":"single"
                 },
                 "cmis:lastModifiedBy":{
@@ -315,7 +377,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:lastModifiedBy",
                     "value":"unknown",
                     "type":"string",
-                    "displayName":"CMIS Last Modified By Property",
+                    "displayName":"Modified By",
                     "cardinality":"single"
                 },
                 "cmis:createdBy":{
@@ -324,7 +386,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:createdBy",
                     "value":"unknown",
                     "type":"string",
-                    "displayName":"CMIS Created By Property",
+                    "displayName":"Created By",
                     "cardinality":"single"
                 },
                 "PickListProp":{
@@ -342,7 +404,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:isLatestMajorVersion",
                     "value":true,
                     "type":"boolean",
-                    "displayName":"CMIS Is Latest Major Version Property",
+                    "displayName":"Is Latest Major Version",
                     "cardinality":"single"
                 },
                 "cmis:contentStreamId":{
@@ -351,7 +413,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:contentStreamId",
                     "value":null,
                     "type":"id",
-                    "displayName":"CMIS Stream Id Property",
+                    "displayName":"Stream Id",
                     "cardinality":"single"
                 },
                 "cmis:name":{
@@ -360,7 +422,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:name",
                     "value":"My_Document-0-0",
                     "type":"string",
-                    "displayName":"CMIS Name Property",
+                    "displayName":"Name",
                     "cardinality":"single"
                 },
                 "cmis:contentStreamMimeType":{
@@ -369,7 +431,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:contentStreamMimeType",
                     "value":"text\/plain",
                     "type":"string",
-                    "displayName":"CMIS Content Stream Mime Type Property",
+                    "displayName":"Mime Type",
                     "cardinality":"single"
                 },
                 "StringProp":{
@@ -385,18 +447,18 @@ Cache-Control: private, max-age=0
                     "id":"cmis:creationDate",
                     "localName":"cmis:creationDate",
                     "queryName":"cmis:creationDate",
-                    "value":1329817121002,
+                    "value":1331280890313,
                     "type":"datetime",
-                    "displayName":"CMIS Creation Date Property",
+                    "displayName":"Creation Date",
                     "cardinality":"single"
                 },
                 "cmis:changeToken":{
                     "id":"cmis:changeToken",
                     "localName":"cmis:changeToken",
                     "queryName":"cmis:changeToken",
-                    "value":"1329817121002",
+                    "value":"1331280890313",
                     "type":"string",
-                    "displayName":"CMIS Change Token Property",
+                    "displayName":"Change Token",
                     "cardinality":"single"
                 },
                 "cmis:checkinComment":{
@@ -405,7 +467,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:checkinComment",
                     "value":null,
                     "type":"string",
-                    "displayName":"CMIS Checkin Comment Property",
+                    "displayName":"Checkin Comment",
                     "cardinality":"single"
                 },
                 "cmis:objectId":{
@@ -414,7 +476,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:objectId",
                     "value":"133",
                     "type":"id",
-                    "displayName":"CMIS Object Id Property",
+                    "displayName":"Object Id",
                     "cardinality":"single"
                 },
                 "cmis:isImmutable":{
@@ -423,7 +485,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:isImmutable",
                     "value":false,
                     "type":"boolean",
-                    "displayName":"CMIS Is Immutable Property",
+                    "displayName":"Immutable",
                     "cardinality":"single"
                 },
                 "cmis:isMajorVersion":{
@@ -432,7 +494,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:isMajorVersion",
                     "value":true,
                     "type":"boolean",
-                    "displayName":"CMIS Is Major Version Property",
+                    "displayName":"Is Major Version",
                     "cardinality":"single"
                 },
                 "cmis:baseTypeId":{
@@ -441,7 +503,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:baseTypeId",
                     "value":"cmis:document",
                     "type":"id",
-                    "displayName":"CMIS Base Type Id Property",
+                    "displayName":"Base-Type-Id",
                     "cardinality":"single"
                 },
                 "cmis:contentStreamFileName":{
@@ -450,29 +512,60 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:contentStreamFileName",
                     "value":"data.txt",
                     "type":"string",
-                    "displayName":"CMIS Content Stream File Name Property",
+                    "displayName":"File Name",
                     "cardinality":"single"
                 },
                 "cmis:lastModificationDate":{
                     "id":"cmis:lastModificationDate",
                     "localName":"cmis:lastModificationDate",
                     "queryName":"cmis:lastModificationDate",
-                    "value":1329817121002,
+                    "value":1331280890313,
                     "type":"datetime",
-                    "displayName":"CMIS Last Modification Date Property",
+                    "displayName":"Modification Date",
                     "cardinality":"single"
                 }
             }
         },
         {
+            "allowableActions":{
+                "canGetACL":false,
+                "canGetObjectRelationships":false,
+                "canGetContentStream":true,
+                "canCheckIn":false,
+                "canApplyACL":false,
+                "canRemoveObjectFromFolder":true,
+                "canMoveObject":true,
+                "canDeleteContentStream":true,
+                "canGetProperties":true,
+                "canGetAllVersions":false,
+                "canApplyPolicy":false,
+                "canGetObjectParents":true,
+                "canSetContentStream":true,
+                "canCreateRelationship":false,
+                "canGetFolderTree":false,
+                "canCheckOut":false,
+                "canCreateDocument":false,
+                "canCancelCheckOut":false,
+                "canAddObjectToFolder":true,
+                "canRemovePolicy":false,
+                "canDeleteObject":true,
+                "canGetDescendants":false,
+                "canGetFolderParent":false,
+                "canGetAppliedPolicies":false,
+                "canDeleteTree":false,
+                "canUpdateProperties":true,
+                "canGetRenditions":false,
+                "canCreateFolder":false,
+                "canGetChildren":false
+            },
             "properties":{
                 "cmis:contentStreamLength":{
                     "id":"cmis:contentStreamLength",
                     "localName":"cmis:contentStreamLength",
                     "queryName":"cmis:contentStreamLength",
-                    "value":33754,
+                    "value":33904,
                     "type":"integer",
-                    "displayName":"CMIS Content Stream Length Property",
+                    "displayName":"Content Length",
                     "cardinality":"single"
                 },
                 "cmis:objectTypeId":{
@@ -481,7 +574,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:objectTypeId",
                     "value":"ComplexType",
                     "type":"id",
-                    "displayName":"CMIS Object Type Id Property",
+                    "displayName":"Type-Id",
                     "cardinality":"single"
                 },
                 "cmis:versionSeriesCheckedOutBy":{
@@ -490,7 +583,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:versionSeriesCheckedOutBy",
                     "value":null,
                     "type":"string",
-                    "displayName":"CMIS Version Series Checked Out By Property",
+                    "displayName":"Checked Out By",
                     "cardinality":"single"
                 },
                 "cmis:versionSeriesCheckedOutId":{
@@ -499,7 +592,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:versionSeriesCheckedOutId",
                     "value":null,
                     "type":"id",
-                    "displayName":"CMIS Version Series Checked Out Id Property",
+                    "displayName":"Checked Out Id",
                     "cardinality":"single"
                 },
                 "cmis:versionSeriesId":{
@@ -508,7 +601,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:versionSeriesId",
                     "value":null,
                     "type":"id",
-                    "displayName":"CMIS Version Series Id Property",
+                    "displayName":"Version Series Id",
                     "cardinality":"single"
                 },
                 "cmis:isLatestVersion":{
@@ -517,7 +610,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:isLatestVersion",
                     "value":true,
                     "type":"boolean",
-                    "displayName":"CMIS Is Latest Version Property",
+                    "displayName":"Is Latest Version",
                     "cardinality":"single"
                 },
                 "cmis:versionLabel":{
@@ -526,7 +619,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:versionLabel",
                     "value":null,
                     "type":"string",
-                    "displayName":"CMIS Version Label Property",
+                    "displayName":"Version Label",
                     "cardinality":"single"
                 },
                 "cmis:isVersionSeriesCheckedOut":{
@@ -535,7 +628,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:isVersionSeriesCheckedOut",
                     "value":false,
                     "type":"boolean",
-                    "displayName":"CMIS Is Version Series Checked Out Property",
+                    "displayName":"Checked Out",
                     "cardinality":"single"
                 },
                 "cmis:lastModifiedBy":{
@@ -544,7 +637,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:lastModifiedBy",
                     "value":"unknown",
                     "type":"string",
-                    "displayName":"CMIS Last Modified By Property",
+                    "displayName":"Modified By",
                     "cardinality":"single"
                 },
                 "cmis:createdBy":{
@@ -553,7 +646,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:createdBy",
                     "value":"unknown",
                     "type":"string",
-                    "displayName":"CMIS Created By Property",
+                    "displayName":"Created By",
                     "cardinality":"single"
                 },
                 "PickListProp":{
@@ -571,7 +664,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:isLatestMajorVersion",
                     "value":true,
                     "type":"boolean",
-                    "displayName":"CMIS Is Latest Major Version Property",
+                    "displayName":"Is Latest Major Version",
                     "cardinality":"single"
                 },
                 "cmis:contentStreamId":{
@@ -580,7 +673,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:contentStreamId",
                     "value":null,
                     "type":"id",
-                    "displayName":"CMIS Stream Id Property",
+                    "displayName":"Stream Id",
                     "cardinality":"single"
                 },
                 "cmis:name":{
@@ -589,7 +682,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:name",
                     "value":"My_Document-0-2",
                     "type":"string",
-                    "displayName":"CMIS Name Property",
+                    "displayName":"Name",
                     "cardinality":"single"
                 },
                 "cmis:contentStreamMimeType":{
@@ -598,7 +691,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:contentStreamMimeType",
                     "value":"text\/plain",
                     "type":"string",
-                    "displayName":"CMIS Content Stream Mime Type Property",
+                    "displayName":"Mime Type",
                     "cardinality":"single"
                 },
                 "StringProp":{
@@ -614,18 +707,18 @@ Cache-Control: private, max-age=0
                     "id":"cmis:creationDate",
                     "localName":"cmis:creationDate",
                     "queryName":"cmis:creationDate",
-                    "value":1329817121111,
+                    "value":1331280890418,
                     "type":"datetime",
-                    "displayName":"CMIS Creation Date Property",
+                    "displayName":"Creation Date",
                     "cardinality":"single"
                 },
                 "cmis:changeToken":{
                     "id":"cmis:changeToken",
                     "localName":"cmis:changeToken",
                     "queryName":"cmis:changeToken",
-                    "value":"1329817121111",
+                    "value":"1331280890418",
                     "type":"string",
-                    "displayName":"CMIS Change Token Property",
+                    "displayName":"Change Token",
                     "cardinality":"single"
                 },
                 "cmis:checkinComment":{
@@ -634,7 +727,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:checkinComment",
                     "value":null,
                     "type":"string",
-                    "displayName":"CMIS Checkin Comment Property",
+                    "displayName":"Checkin Comment",
                     "cardinality":"single"
                 },
                 "cmis:objectId":{
@@ -643,7 +736,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:objectId",
                     "value":"135",
                     "type":"id",
-                    "displayName":"CMIS Object Id Property",
+                    "displayName":"Object Id",
                     "cardinality":"single"
                 },
                 "cmis:isImmutable":{
@@ -652,7 +745,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:isImmutable",
                     "value":false,
                     "type":"boolean",
-                    "displayName":"CMIS Is Immutable Property",
+                    "displayName":"Immutable",
                     "cardinality":"single"
                 },
                 "cmis:isMajorVersion":{
@@ -661,7 +754,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:isMajorVersion",
                     "value":true,
                     "type":"boolean",
-                    "displayName":"CMIS Is Major Version Property",
+                    "displayName":"Is Major Version",
                     "cardinality":"single"
                 },
                 "cmis:baseTypeId":{
@@ -670,7 +763,7 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:baseTypeId",
                     "value":"cmis:document",
                     "type":"id",
-                    "displayName":"CMIS Base Type Id Property",
+                    "displayName":"Base-Type-Id",
                     "cardinality":"single"
                 },
                 "cmis:contentStreamFileName":{
@@ -679,16 +772,16 @@ Cache-Control: private, max-age=0
                     "queryName":"cmis:contentStreamFileName",
                     "value":"data.txt",
                     "type":"string",
-                    "displayName":"CMIS Content Stream File Name Property",
+                    "displayName":"File Name",
                     "cardinality":"single"
                 },
                 "cmis:lastModificationDate":{
                     "id":"cmis:lastModificationDate",
                     "localName":"cmis:lastModificationDate",
                     "queryName":"cmis:lastModificationDate",
-                    "value":1329817121111,
+                    "value":1331280890418,
                     "type":"datetime",
-                    "displayName":"CMIS Last Modification Date Property",
+                    "displayName":"Modification Date",
                     "cardinality":"single"
                 }
             }

@@ -1,4 +1,4 @@
-GET /inmemory/browser/A1/root?objectId=133&cmisselector=object&filter=*&includeAllowableActions=false&includeRelationships=none&includePolicyIds=false&includeACL=false HTTP/1.1
+GET /inmemory/browser/A1/root?objectId=133&cmisselector=object&filter=*&includeAllowableActions=true&includeRelationships=none&includePolicyIds=false&includeACL=true HTTP/1.1
 User-agent: Apache Chemistry OpenCMIS/?
 Authorization: Basic YWRtaW46YWRtaW4=
 Cache-control: no-cache

@@ -1,4 +1,4 @@
-GET /inmemory/atom/A1/id?id=133&filter=*&includeAllowableActions=false&includeACL=false&includePolicyIds=false&includeRelationships=none&renditionFilter= HTTP/1.1
+GET /inmemory/atom/A1/id?id=133&filter=*&includeAllowableActions=true&includeACL=true&includePolicyIds=false&includeRelationships=none&renditionFilter= HTTP/1.1
 User-agent: Apache Chemistry OpenCMIS/?
 Authorization: Basic YWRtaW46YWRtaW4=
 Cache-control: no-cache
