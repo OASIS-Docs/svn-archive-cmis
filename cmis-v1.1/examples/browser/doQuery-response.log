@@ -4,8 +4,7 @@ Server: Apache-Chemistry-OpenCMIS/?
 Cache-Control: private, max-age=0
 
 {
-    "hasMoreItems":false,
-    "objects":[
+    "results":[
         {
             "allowableActions":{
                 "canGetACL":false,
@@ -43,7 +42,7 @@ Cache-Control: private, max-age=0
                     "id":"cmis:contentStreamLength",
                     "localName":"cmis:contentStreamLength",
                     "queryName":"cmis:contentStreamLength",
-                    "value":33584,
+                    "value":34159,
                     "type":"integer",
                     "displayName":"Content Length",
                     "cardinality":"single"
@@ -187,7 +186,7 @@ Cache-Control: private, max-age=0
                     "id":"cmis:creationDate",
                     "localName":"cmis:creationDate",
                     "queryName":"cmis:creationDate",
-                    "value":1331280890366,
+                    "value":1331734596903,
                     "type":"datetime",
                     "displayName":"Creation Date",
                     "cardinality":"single"
@@ -196,7 +195,7 @@ Cache-Control: private, max-age=0
                     "id":"cmis:changeToken",
                     "localName":"cmis:changeToken",
                     "queryName":"cmis:changeToken",
-                    "value":"1331280890366",
+                    "value":"1331734596903",
                     "type":"string",
                     "displayName":"Change Token",
                     "cardinality":"single"
@@ -259,7 +258,7 @@ Cache-Control: private, max-age=0
                     "id":"cmis:lastModificationDate",
                     "localName":"cmis:lastModificationDate",
                     "queryName":"cmis:lastModificationDate",
-                    "value":1331280890366,
+                    "value":1331734596903,
                     "type":"datetime",
                     "displayName":"Modification Date",
                     "cardinality":"single"
@@ -303,7 +302,7 @@ Cache-Control: private, max-age=0
                     "id":"cmis:contentStreamLength",
                     "localName":"cmis:contentStreamLength",
                     "queryName":"cmis:contentStreamLength",
-                    "value":34048,
+                    "value":34546,
                     "type":"integer",
                     "displayName":"Content Length",
                     "cardinality":"single"
@@ -447,7 +446,7 @@ Cache-Control: private, max-age=0
                     "id":"cmis:creationDate",
                     "localName":"cmis:creationDate",
                     "queryName":"cmis:creationDate",
-                    "value":1331280890313,
+                    "value":1331734596850,
                     "type":"datetime",
                     "displayName":"Creation Date",
                     "cardinality":"single"
@@ -456,7 +455,7 @@ Cache-Control: private, max-age=0
                     "id":"cmis:changeToken",
                     "localName":"cmis:changeToken",
                     "queryName":"cmis:changeToken",
-                    "value":"1331280890313",
+                    "value":"1331734596850",
                     "type":"string",
                     "displayName":"Change Token",
                     "cardinality":"single"
@@ -519,7 +518,7 @@ Cache-Control: private, max-age=0
                     "id":"cmis:lastModificationDate",
                     "localName":"cmis:lastModificationDate",
                     "queryName":"cmis:lastModificationDate",
-                    "value":1331280890313,
+                    "value":1331734596850,
                     "type":"datetime",
                     "displayName":"Modification Date",
                     "cardinality":"single"
@@ -707,7 +706,7 @@ Cache-Control: private, max-age=0
                     "id":"cmis:creationDate",
                     "localName":"cmis:creationDate",
                     "queryName":"cmis:creationDate",
-                    "value":1331280890418,
+                    "value":1331734596957,
                     "type":"datetime",
                     "displayName":"Creation Date",
                     "cardinality":"single"
@@ -716,7 +715,7 @@ Cache-Control: private, max-age=0
                     "id":"cmis:changeToken",
                     "localName":"cmis:changeToken",
                     "queryName":"cmis:changeToken",
-                    "value":"1331280890418",
+                    "value":"1331734596957",
                     "type":"string",
                     "displayName":"Change Token",
                     "cardinality":"single"
@@ -779,7 +778,7 @@ Cache-Control: private, max-age=0
                     "id":"cmis:lastModificationDate",
                     "localName":"cmis:lastModificationDate",
                     "queryName":"cmis:lastModificationDate",
-                    "value":1331280890418,
+                    "value":1331734596957,
                     "type":"datetime",
                     "displayName":"Modification Date",
                     "cardinality":"single"
@@ -787,5 +786,6 @@ Cache-Control: private, max-age=0
             }
         }
     ],
+    "hasMoreItems":false,
     "numItems":3
 }
