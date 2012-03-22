@@ -550,6 +550,8 @@ The service URL has no selector.
 {http://docs.oasis-open.org/ns/cmis/browser/201103/typeDefinitionType}
 {201 Created}
 
+\todo{TODO}
+
 
 \cmisbrowserPOST{updateType}
 {updateType}
@@ -563,6 +565,8 @@ The service URL has no selector.
 {JSON representation of the updated type}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/typeDefinitionType}
 {201}
+
+\todo{TODO}
 
 
 \cmisbrowserPOST{deleteType}
@@ -1624,7 +1628,7 @@ JSON response content is subject to the same security constraints as any other k
 
 To make it possible for a browser client to access the JSON content answered from the CMIS repository, we introduce an optional token called "cmistransaction".  It is a client generated value that is intended to be used exactly once by the client to retrieve information about the results of a previous CMIS HTML Form post.   
 
-To make this work, the CMIS repository MUST keep the core result details (the status code, object id and error message) of a completed request and make those details available to the client in a later request.
+To make this work, the CMIS repository MUST keep the core result details (the status code, object id and potential error message) of a completed request and make those details available to the client in a later request.
 
 In order to correlate the result of a CMIS request with the later call to retrieve the result of that request, the client needs to generate a unique string and include this in the submitted HTML form in a form control with the name "cmistransaction".   The mechanism to generate the value for this form control is a client decision and the only requirement on this mechanism is that it should be generated in a way that makes it unique enough that the client can retrieve the intended result, within a relatively short period of time (within about one hour). For example, one approach would generate the value by concatenating the number of milliseconds since 1970/01/01 00:00:00 UTC,  with a random number and the name of the cmis object.
 
@@ -1656,6 +1660,8 @@ If the value of the parameter "cmistransaction" is invalid, the "code" field of 
 
 If the "cmistransaction" control is not specified in the form, the repository does not need to keep the result details because there is no way for the client to retrieve them.
 
+If the "cmistransaction" control is specified, the repository MUST return the HTTP status code 200 and a HTML page. This is necessary to avoid problems with certain web browsers, which cannot display a JSON response or ask the end user to save the JSON response. Since the purpose of  the "cmistransaction" control is to fetch the result of the request at a later point in time, the immediate response doesn't matter and can be empty.
+
 Example:
 
 \cmisgraphics{transaction2}{width=0.8\textwidth}{Selector "lastResult" returns the last service result from the repository}
@@ -1669,7 +1675,7 @@ Example:
 When the client submits the HTML form, it can include a form control with the name "cmistransction" like this:
 
 \begin{lstlisting}[language=XML]
-<input name="cmistransaction" type="hidden" value="1296216073275-4312331-document" />type="hidden" value="0" />
+<input name="cmistransaction" type="hidden" value="1296216073275-4312331-document" />
 \end{lstlisting}
 
 Soon thereafter, the client could retrieve the results of the form post by making a request like this
@@ -1691,9 +1697,9 @@ The client can then retrieve the details for the object using its objectId.
 
 
 \paragraph{Client Implementation Hints}
-Most applications don't want to show the JSON object representations to the end-user after (s)he clicks the form submit button. After all, business users using web browsers don't want to look at raw JSON content.
+Whenever the "cmistransaction" control is used the repository must respond with a HTML page. The content of this page is not defined in this specification and might be empty. In general, the response is not useful for an end-user.
 
-To avoid showing JSON to the user, the POST response can instead be directed to a hidden iframe. The iframe's onLoad event can be used as an operation status notification. When it is triggered the operation is complete on the repository side and it is safe then to retrieve the results. 
+Therefore, clients should redirect the response to a hidden iframe. The iframe's onLoad event can be used as an operation status notification. When it is triggered the operation is complete on the repository side and it is safe then to retrieve the results. 
 
 
 \paragraph{Server Implementation Hints}

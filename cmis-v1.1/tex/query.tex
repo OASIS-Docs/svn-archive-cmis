@@ -193,7 +193,7 @@ The SELECT clause MUST contain exactly one of the following:
 	\item * : If this token is specified, then the repository MUST return columns for ALL single-valued properties defined in the Object-Types whose virtual tables are listed in the FROM clause, and SHOULD also return all multi-valued properties. 
 \end{itemize}
 
-All column names MUST be valid "queryName" values for properties that are defined as "queryable" in the object-type(s) whose virtual tables are listed in the FROM clause. 
+All column names MUST be valid "queryName" values for properties whose virtual tables are listed in the FROM clause. For each "queryName" an alias MAY be defined by adding the string " AS " and the name of the alias to the query name. Alias names MUST comply with the rules for query names. (See section \ref{dm:querynamelimitations}~\nameref{dm:querynamelimitations}.)
 
 
 \paragraph{FROM Clause}
