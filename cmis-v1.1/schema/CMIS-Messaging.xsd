@@ -1249,6 +1249,49 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
+	
+	<!-- bulkUpdateProperties Operation -->
+	<xs:element name="bulkUpdateProperties">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="repositoryId" type="xs:string"
+					minOccurs="1" maxOccurs="1" />
+					
+				<xs:element name="bulkUpdateData" type="cmis:cmisBulkUpdateType"
+					minOccurs="1" maxOccurs="1" />
+					
+				<xs:element name="extension" type="cmism:cmisExtensionType"
+					minOccurs="0" maxOccurs="1" nillable="true">
+					<xs:annotation>
+						<xs:documentation>
+							This is an extension element to hold any
+							repository or
+							vendor-specific extensions
+					</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="bulkUpdatePropertiesResponse">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="objectIdAndChangeToken" type="cmis:cmisObjectIdAndChangeTokenType"
+					minOccurs="1" maxOccurs="1" />
+
+				<xs:element name="extension" type="cmism:cmisExtensionType"
+					minOccurs="0" maxOccurs="1" nillable="true">
+					<xs:annotation>
+						<xs:documentation>
+							This is an extension element to hold any
+							repository or
+							vendor-specific extensions
+					</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
 
 	<!-- moveObject Operation -->
 	<xs:element name="moveObject">

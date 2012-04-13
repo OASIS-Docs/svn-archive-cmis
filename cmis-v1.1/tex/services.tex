@@ -301,7 +301,7 @@ The following set of properties SHOULD be supported by the repository if optiona
 
 The CMIS base object-type definitions include an opaque string \texttt{cmis:changeToken} property that a repository MAY use for optimistic locking and/or concurrency checking to ensure that user updates do not conflict. 
 
-If a repository provides values for the \texttt{cmis:changeToken} property for an object, then all invocations of the "update" methods on that object (\texttt{updateProperties}, \texttt{setContentStream}, \texttt{deleteContentStream}) MUST provide the value of the \texttt{cmis:changeToken} property as an input parameter, and the repository MUST throw an \texttt{updateConflictException} if the value specified for the change token does NOT match the change token value for the object being updated. 
+If a repository provides values for the \texttt{cmis:changeToken} property for an object, then all invocations of the "update" methods on that object (\cmisservicelink{updateProperties}, \cmisservicelink{bulkUpdateProperties}, \cmisservicelink{setContentStream}, \cmisservicelink{deleteContentStream}) MUST provide the value of the \texttt{cmis:changeToken} property as an input parameter, and the repository MUST throw an \texttt{updateConflictException} if the value specified for the change token does NOT match the change token value for the object being updated. 
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -2279,6 +2279,86 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 			\item \cmisexceptionlink{updateConflict}  See section \ref{dm:specificexceptions}~\nameref{dm:specificexceptions}.
 			\item \cmisexceptionlink{versioning}  If the object is not checked out and ANY of the properties being updated are defined in their object-type definition have an attribute value of Updatability when checked-out.
 			\item \cmisexceptionlink{versioning}  The repository MAY throw this exception if the object is a non-current document version.
+		\end{itemize}
+	\end{cmisserviceexpections}
+
+\end{cmisservice}
+
+
+%%% bulkUpdateProperties
+\begin{cmisservice}{bulkUpdateProperties}
+
+	\begin{cmisservicedescription}{Description}
+		Updates properties and secondary types of one or more objects.
+	\end{cmisservicedescription}
+
+	\begin{cmisservicedescription}{Notes}
+		\begin{itemize}
+			\item A repository MAY automatically create new document versions as part of an update properties operation. Therefore, the objectId output NEED NOT be identical to the objectId input.
+			\item Only properties whose values are different than the original value of the object SHOULD be provided.
+			\item This service is not atomic.
+			\item This service MUST NOT throw an exception if the update of an object fails. If an update fails, the object id of this particular object MUST be omitted from the result.
+		\end{itemize}
+	\end{cmisservicedescription}
+
+	%%% input
+	\begin{cmisserviceinputs}
+
+		\begin{cmisservicerequired}
+
+			\begin{cmisserviceinout}{Id}{repositoryId}
+				The identifier for the repository.
+			\end{cmisserviceinout}
+
+			\begin{cmisserviceinout}{<Array> <Id, String>}{objectIdAndChangeToken}
+				The identifiers of the objects to be updated and their change tokens. Invalid object ids, for example ids of objects that don't exist, MUST be ignored.
+
+				 Change tokens are optional. See section \ref{dm:changetokens}~\nameref{dm:changetokens}.
+			\end{cmisserviceinout}
+
+		\end{cmisservicerequired}
+
+		\begin{cmisserviceoptional}
+
+			\begin{cmisserviceinout}{<Array> Properties}{properties}
+				The updated property values that MUST be applied to the objects.
+			\end{cmisserviceinout}
+
+			\begin{cmisserviceinout}{<Array> Id}{addSecondaryTypeIds}
+				A list of secondary type ids that SHOULD be added to the objects.
+			\end{cmisserviceinout}
+
+			\begin{cmisserviceinout}{<Array> Id}{removeSecondaryTypeIds}
+				A list of secondary type ids that SHOULD be removed from the objects. Secondary type ids in this list that are not attached to an object SHOULD be ignored.
+			\end{cmisserviceinout}
+
+		\end{cmisserviceoptional}
+
+	\end{cmisserviceinputs}
+
+	%%% output
+	\begin{cmisserviceoutputs}
+
+		\begin{cmisserviceinout}{<Array> <Id, Id, String>}{objectIdAndChangeToken}
+			A triple for each updated object composed of:
+			\begin{enumerate*}
+				\item The original object id. MUST always be set.
+				\item The new object id if the update triggered a new version. MUST NOT be set if no new version has been created.
+				\item The new change token of the object. MUST be set if the repository supports change tokens.
+			\end{enumerate*}
+
+			Objects that have not been updated MUST NOT be returned. This service does not disclose why updates failed. Clients may call \cmisservicelink{updateProperties} for each failed object to retrieve individual exceptions.
+		\end{cmisserviceinout}
+
+	\end{cmisserviceoutputs}
+
+	%%% exception
+	\begin{cmisserviceexpections}
+		\begin{itemize}
+			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
+			\item \cmisexceptionlink{invalidArgument} If the input list of object ids is empty.
+			\item \cmisexceptionlink{invalidArgument} If secondary type ids are provided that don't exist in the repository.
+			\item \cmisexceptionlink{constraint} If the number of objects is too high for the repository.
 		\end{itemize}
 	\end{cmisserviceexpections}
 

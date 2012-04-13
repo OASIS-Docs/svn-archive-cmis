@@ -167,6 +167,12 @@
 	<message name="updatePropertiesResponse">
 		<part name="parameters" element="cmism:updatePropertiesResponse" />
 	</message>
+	<message name="bulkUpdatePropertiesRequest">
+		<part name="parameters" element="cmism:bulkUpdateProperties" />
+	</message>
+	<message name="bulkUpdatePropertiesResponse">
+		<part name="parameters" element="cmism:bulkUpdatePropertiesResponse" />
+	</message>
 	<message name="moveObjectRequest">
 		<part name="parameters" element="cmism:moveObject" />
 	</message>
@@ -439,6 +445,11 @@
 		<operation name="updateProperties">
 			<input message="cmisw:updatePropertiesRequest" />
 			<output message="cmisw:updatePropertiesResponse" />
+			<fault message="cmisw:cmisException" name="cmisException" />
+		</operation>
+		<operation name="bulkUpdateProperties">
+			<input message="cmisw:bulkUpdatePropertiesRequest" />
+			<output message="cmisw:bulkUpdatePropertiesResponse" />
 			<fault message="cmisw:cmisException" name="cmisException" />
 		</operation>
 		<operation name="moveObject">
@@ -854,6 +865,18 @@
 		</operation>
 		<operation name="updateProperties">
 			<soap:operation soapAction="updateProperties" />
+			<input>
+				<soap:body use="literal" />
+			</input>
+			<output>
+				<soap:body use="literal" />
+			</output>
+			<fault name="cmisException">
+				<soap:fault name="cmisException" use="literal" />
+			</fault>
+		</operation>
+		<operation name="bulkUpdateProperties">
+			<soap:operation soapAction="bulkUpdateProperties" />
 			<input>
 				<soap:body use="literal" />
 			</input>

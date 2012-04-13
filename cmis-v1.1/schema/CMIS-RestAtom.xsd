@@ -32,8 +32,7 @@
 	<xs:attribute name="renditionKind" type="xs:string">
 		<xs:annotation>
 			<xs:documentation>
-				This is the AtomPub extension attribute that will
-				be
+				This is the AtomPub extension attribute that will be
 				used to specify the rendition kind of a link with relation
 				alternate if it is a CMIS Rendition.
 			</xs:documentation>
@@ -111,6 +110,15 @@
 			</xs:documentation>
 		</xs:annotation>
 	</xs:element>
+	
+	<xs:element name="bulkUpdate" type="cmis:cmisBulkUpdateType">
+		<xs:annotation>
+			<xs:documentation>
+				This is the AtomPub extension element that will be
+				used to transport bulk update data inside an Atom entry element.
+			</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 
 	<xs:simpleType name="enumCollectionType">
 		<xs:restriction base="xs:string">
@@ -148,8 +156,8 @@
 			<xs:documentation>
 				This is the AtomPub extension element that will be
 				used to contain CMIS URI Templates inside an AtomPub
-				workspace
-				element inside an AtomPub Service document</xs:documentation>
+				workspace element inside an AtomPub Service document
+			</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="object" type="cmis:cmisObjectType">
@@ -207,8 +215,7 @@
 
 				This is used
 				to convey the content on creation or update via AtomPub as
-				an
-				alternate mechanism.
+				an alternate mechanism.
 			</xs:documentation>
 		</xs:annotation>
 	</xs:element>
@@ -378,6 +385,7 @@
 	<!--  CMIS Rest Arguments -->
 	<xs:simpleType name="enumArguments">
 		<xs:restriction base="xs:string">
+			<xs:enumeration value="allVersions" />
 			<xs:enumeration value="childTypes" />
 			<xs:enumeration value="continueOnFailure" />
 			<xs:enumeration value="checkin" />
@@ -395,9 +403,11 @@
 			<xs:enumeration value="includePolicyIds" />
 			<xs:enumeration value="includeRelationships" />
 			<xs:enumeration value="includeSubRelationshipTypes" />
+			<xs:enumeration value="isLastChunk" />
 			<xs:enumeration value="length" />
 			<xs:enumeration value="major" />
 			<xs:enumeration value="maxItems" />
+			<xs:enumeration value="orderBy" />
 			<xs:enumeration value="overwriteFlag" />
 			<xs:enumeration value="relationshipDirection" />
 			<xs:enumeration value="relationshipType" />
@@ -407,6 +417,8 @@
 			<xs:enumeration value="returnVersion" />
 			<xs:enumeration value="skipCount" />
 			<xs:enumeration value="sourceFolderId" />
+			<xs:enumeration value="streamId" />
+			<xs:enumeration value="targetFolderId" />
 			<xs:enumeration value="thisVersion" />
 			<xs:enumeration value="typeId" />
 			<xs:enumeration value="types" />
@@ -414,8 +426,6 @@
 			<xs:enumeration value="versioningState" />
 		</xs:restriction>
 	</xs:simpleType>
-
-
 
 </xs:schema>
 	<!-- EOF -->

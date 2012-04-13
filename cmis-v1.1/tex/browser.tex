@@ -494,6 +494,23 @@ The service URL has no selector.
 {201 Created}
 
 
+\cmisbrowserPOST{bulkUpdateProperties}
+{bulkUpdate}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:objectids}
+	\item \nameref{browser:control:changetokens}
+	\item \nameref{browser:control:singlevalueproperties}
+	\item \nameref{browser:control:multivalueproperties}
+	\item \nameref{browser:control:addsecondarytypeids}
+	\item \nameref{browser:control:removesecondarytypeids}
+\end{itemize*}
+}
+{List of ids of the updated objects with their new ids and change tokens}
+{<Array>http://docs.oasis-open.org/ns/cmis/browser/201103/objectIdAndChangeToken}
+{200 OK}
+
+
 \cmisbrowserGET{query}
 {query}
 {
@@ -1199,6 +1216,8 @@ This section lists all HTML form controls used by CMIS services.
 \paragraph{Object Id}
 \label{browser:control:objectid}
 
+This is used if one object should be addressed.
+
 \cmisbrowsercontrol{objectId}{Object Id}
 
 Example:
@@ -1206,6 +1225,24 @@ Example:
 \begin{lstlisting}[language=XML]
 <input name="objectId" type="hidden" value="1234-abcd-5678" />
 \end{lstlisting}
+
+
+\paragraph{Object Ids}
+\label{browser:control:objectids}
+
+This is used if multiple objects should be addressed. (Only applies to \cmisservicelink{bulkUpdateProperties}.)
+
+
+\cmisbrowsercontrol{objectId[<idIndex>]}{Object Id}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="objectId[0]" type="hidden" value="1234-abcd-5678" />
+<input name="objectId[1]" type="hidden" value="9876-bcde-5432" />
+<input name="objectId[2]" type="hidden" value="7654-qwer-2345" />
+\end{lstlisting}
+
 
 
 \paragraph{Folder Id}
@@ -1331,6 +1368,37 @@ Example:
 \end{lstlisting}
 
 
+\paragraph{Adding Secondary Type Ids}
+\label{browser:control:addsecondarytypeids}
+
+Secondary type ids can be added by providing a list of ids.
+
+\cmisbrowsercontrol{addSecondaryTypeId[<typeIndex>]}{Secondary Type Id}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="addSecondaryTypeId[0]" type="hidden" value="my:audit" />
+<input name="addSecondaryTypeId[1]" type="hidden" value="my:comment" />
+\end{lstlisting}
+
+
+\paragraph{Removing Secondary Type Ids}
+\label{browser:control:removesecondarytypeids}
+
+Secondary type ids can be removed by providing a list of ids.
+
+\cmisbrowsercontrol{removeSecondaryTypeId[<typeIndex>]}{Secondary Type Id}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="removeSecondaryTypeId[0]" type="hidden" value="my:favorite" />
+<input name="removeSecondaryTypeId[1]" type="hidden" value="my:workflow123" />
+\end{lstlisting}
+
+
+
 \paragraph{Adding Access Control Entries (ACEs)}
 \label{browser:control:addaces}
 
@@ -1433,6 +1501,25 @@ Example:
 \begin{lstlisting}[language=XML]
 <input name="changeToken" type="hidden" value="8923653942" />
 \end{lstlisting}
+
+
+\paragraph{Change Tokens}
+\label{browser:control:changetokens}
+
+If multiple objects are addressed, this list of change tokens matches the list of object ids (see section \ref{browser:control:objectids}~\nameref{browser:control:objectids}). The index of each change token MUST match the index of the corresponding object id.
+
+The rules defined in section \ref{browser:control:changetoken}~\nameref{browser:control:changetoken} apply to each change token.
+
+\cmisbrowsercontrol{changeToken[<idIndex>]}{Change Token}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="changeToken[0]" type="hidden" value="8923653942" />
+<input name="changeToken[1]" type="hidden" value="1234567890" />
+<input name="changeToken[2]" type="hidden" value="5555555555" />
+\end{lstlisting}
+
 
 
 \paragraph{All Versions}

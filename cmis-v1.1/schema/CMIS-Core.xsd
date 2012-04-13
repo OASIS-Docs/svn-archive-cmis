@@ -586,6 +586,40 @@
 		<xs:attributeGroup ref="cmis:cmisUndefinedAttribute" />
 	</xs:complexType>
 
+	<!-- bulkUpdateProperties -->
+	<xs:complexType name="cmisObjectIdAndChangeTokenType">
+		<xs:sequence>
+			<xs:element name="id" type="xs:string" minOccurs="1"
+				maxOccurs="1" />
+			<xs:element name="newId" type="xs:string" minOccurs="0"
+				maxOccurs="1" />
+			<xs:element name="changeToken" type="xs:string" minOccurs="0"
+				maxOccurs="1" />
+
+			<xs:any processContents="lax" namespace="##other" minOccurs="0"
+				maxOccurs="unbounded" />
+		</xs:sequence>
+		<xs:attributeGroup ref="cmis:cmisUndefinedAttribute" />
+	</xs:complexType>
+
+	<xs:complexType name="cmisBulkUpdateType">
+		<xs:sequence>
+			<xs:element name="objectIdAndChangeToken" type="cmis:cmisObjectIdAndChangeTokenType"
+				minOccurs="1" maxOccurs="unbounded" />
+			<xs:element name="properties" type="cmis:cmisPropertiesType"
+				minOccurs="0" maxOccurs="1" />
+			<xs:element name="addSecondaryTypeIds" type="xs:string"
+				minOccurs="0" maxOccurs="unbounded" />
+			<xs:element name="removeSecondaryTypeIds" type="xs:string"
+				minOccurs="0" maxOccurs="unbounded" />
+				
+			<!--  extension -->
+			<xs:any processContents="lax" namespace="##other" minOccurs="0"
+				maxOccurs="unbounded" />
+		</xs:sequence>
+		<xs:attributeGroup ref="cmis:cmisUndefinedAttribute" />
+	</xs:complexType>
+
 
 	<!-- Property Attributes -->
 	<xs:complexType name="cmisPropertyDefinitionType">
@@ -1267,7 +1301,6 @@
 	</xs:element>
 	
 	<!-- type mutability -->
-	
 	<xs:complexType name="cmisTypeMutabilityCapabilitiesType"> 
 		<xs:sequence> 
 			<xs:element name="create" type="xs:boolean"/> 
@@ -1285,7 +1318,6 @@
 			</xs:element>
 		</xs:sequence>
 	</xs:complexType>
-	
 	
 	<xs:complexType name="cmisNewTypeSettableAttributes">
 		<xs:sequence>
@@ -1306,7 +1338,6 @@
 	</xs:complexType>
 
 	<!-- feature extensions -->
-
 	<xs:complexType name="cmisExtensionFeatureKeyValuePair">	
 		<xs:sequence>
 			<xs:element minOccurs="1" maxOccurs="1" name="key" type="xs:string" />
