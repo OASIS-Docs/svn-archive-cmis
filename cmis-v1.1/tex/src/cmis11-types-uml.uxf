@@ -1,13 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<diagram program="umlet" version="11.3">
-  <zoom_level>10</zoom_level>
+<?xml version="1.0" encoding="UTF-8"?><diagram program="umlet" version="11.3">
+  <zoom_level>7</zoom_level>
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>510</x>
-      <y>20</y>
-      <w>270</w>
-      <h>270</h>
+      <x>504</x>
+      <y>140</y>
+      <w>189</w>
+      <h>189</h>
     </coordinates>
     <panel_attributes>/Property Type/
 --
@@ -30,10 +29,10 @@ openChoice : Boolean</panel_attributes>
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>30</x>
-      <y>20</y>
-      <w>300</w>
-      <h>340</h>
+      <x>168</x>
+      <y>140</y>
+      <w>210</w>
+      <h>238</h>
     </coordinates>
     <panel_attributes>/Primary Object Type/
 --
@@ -61,23 +60,23 @@ typeMutability.delete : Boolean
   <element>
     <type>com.umlet.element.Relation</type>
     <coordinates>
-      <x>300</x>
-      <y>130</y>
-      <w>230</w>
-      <h>50</h>
+      <x>357</x>
+      <y>217</y>
+      <w>160</w>
+      <h>34</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
 m2=13..*</panel_attributes>
-    <additional_attributes>30;30;210;30</additional_attributes>
+    <additional_attributes>21;21;147;21</additional_attributes>
   </element>
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>580</x>
-      <y>530</y>
-      <w>270</w>
-      <h>60</h>
+      <x>553</x>
+      <y>497</y>
+      <w>189</w>
+      <h>42</h>
     </coordinates>
     <panel_attributes>Integer Property Type
 --
@@ -88,21 +87,21 @@ maxValue : Integer</panel_attributes>
   <element>
     <type>com.umlet.element.Relation</type>
     <coordinates>
-      <x>500</x>
-      <y>260</y>
-      <w>100</w>
-      <h>100</h>
+      <x>497</x>
+      <y>308</y>
+      <w>69</w>
+      <h>69</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>30;30;30;80;80;80</additional_attributes>
+    <additional_attributes>21;21;21;56;56;56</additional_attributes>
   </element>
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>580</x>
-      <y>610</y>
-      <w>270</w>
-      <h>50</h>
+      <x>553</x>
+      <y>553</y>
+      <w>189</w>
+      <h>35</h>
     </coordinates>
     <panel_attributes>DateTime Property Type
 --
@@ -113,10 +112,10 @@ resolution : Enum
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>580</x>
-      <y>430</y>
-      <w>270</w>
-      <h>80</h>
+      <x>553</x>
+      <y>427</y>
+      <w>189</w>
+      <h>56</h>
     </coordinates>
     <panel_attributes>Decimal Property Type
 --
@@ -128,10 +127,10 @@ maxValue : Decimal</panel_attributes>
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>580</x>
-      <y>310</y>
-      <w>270</w>
-      <h>50</h>
+      <x>553</x>
+      <y>343</y>
+      <w>189</w>
+      <h>35</h>
     </coordinates>
     <panel_attributes>String Property Type
 --
@@ -141,10 +140,10 @@ maxLength : Integer</panel_attributes>
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>580</x>
-      <y>380</y>
-      <w>270</w>
-      <h>30</h>
+      <x>553</x>
+      <y>392</y>
+      <w>189</w>
+      <h>21</h>
     </coordinates>
     <panel_attributes>Boolean Property Type
 </panel_attributes>
@@ -153,10 +152,10 @@ maxLength : Integer</panel_attributes>
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>580</x>
-      <y>680</y>
-      <w>270</w>
-      <h>30</h>
+      <x>553</x>
+      <y>602</y>
+      <w>189</w>
+      <h>21</h>
     </coordinates>
     <panel_attributes>URI Property Type
 </panel_attributes>
@@ -165,10 +164,10 @@ maxLength : Integer</panel_attributes>
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>580</x>
-      <y>730</y>
-      <w>270</w>
-      <h>30</h>
+      <x>553</x>
+      <y>637</y>
+      <w>189</w>
+      <h>21</h>
     </coordinates>
     <panel_attributes>Id Property Type
 </panel_attributes>
@@ -177,10 +176,10 @@ maxLength : Integer</panel_attributes>
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>580</x>
-      <y>780</y>
-      <w>270</w>
-      <h>30</h>
+      <x>553</x>
+      <y>672</y>
+      <w>189</w>
+      <h>21</h>
     </coordinates>
     <panel_attributes>HTML Property Type
 </panel_attributes>
@@ -189,87 +188,87 @@ maxLength : Integer</panel_attributes>
   <element>
     <type>com.umlet.element.Relation</type>
     <coordinates>
-      <x>500</x>
-      <y>260</y>
-      <w>100</w>
+      <x>497</x>
+      <y>308</y>
+      <w>69</w>
+      <h>111</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>21;21;21;98;56;98</additional_attributes>
+  </element>
+  <element>
+    <type>com.umlet.element.Relation</type>
+    <coordinates>
+      <x>497</x>
+      <y>308</y>
+      <w>69</w>
       <h>160</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>30;30;30;140;80;140</additional_attributes>
+    <additional_attributes>21;21;21;147;56;147</additional_attributes>
   </element>
   <element>
     <type>com.umlet.element.Relation</type>
     <coordinates>
-      <x>500</x>
-      <y>260</y>
-      <w>100</w>
-      <h>230</h>
+      <x>497</x>
+      <y>308</y>
+      <w>69</w>
+      <h>223</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>30;30;30;210;80;210</additional_attributes>
+    <additional_attributes>21;21;21;210;56;210</additional_attributes>
   </element>
   <element>
     <type>com.umlet.element.Relation</type>
     <coordinates>
-      <x>500</x>
-      <y>260</y>
-      <w>100</w>
-      <h>320</h>
+      <x>497</x>
+      <y>308</y>
+      <w>69</w>
+      <h>279</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>30;30;30;300;80;300</additional_attributes>
+    <additional_attributes>21;21;21;266;56;266</additional_attributes>
   </element>
   <element>
     <type>com.umlet.element.Relation</type>
     <coordinates>
-      <x>500</x>
-      <y>260</y>
-      <w>100</w>
-      <h>400</h>
+      <x>497</x>
+      <y>308</y>
+      <w>69</w>
+      <h>321</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>30;30;30;380;80;380</additional_attributes>
+    <additional_attributes>21;21;21;308;56;308</additional_attributes>
   </element>
   <element>
     <type>com.umlet.element.Relation</type>
     <coordinates>
-      <x>500</x>
-      <y>260</y>
-      <w>100</w>
-      <h>460</h>
+      <x>497</x>
+      <y>308</y>
+      <w>69</w>
+      <h>356</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>30;30;30;440;80;440</additional_attributes>
+    <additional_attributes>21;21;21;343;56;343</additional_attributes>
   </element>
   <element>
     <type>com.umlet.element.Relation</type>
     <coordinates>
-      <x>500</x>
-      <y>260</y>
-      <w>100</w>
-      <h>510</h>
+      <x>497</x>
+      <y>308</y>
+      <w>69</w>
+      <h>391</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>30;30;30;490;80;490</additional_attributes>
-  </element>
-  <element>
-    <type>com.umlet.element.Relation</type>
-    <coordinates>
-      <x>500</x>
-      <y>260</y>
-      <w>100</w>
-      <h>560</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>30;30;30;540;80;540</additional_attributes>
+    <additional_attributes>21;21;21;378;56;378</additional_attributes>
   </element>
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>940</x>
-      <y>20</y>
-      <w>300</w>
-      <h>30</h>
+      <x>805</x>
+      <y>140</y>
+      <w>210</w>
+      <h>21</h>
     </coordinates>
     <panel_attributes>/Secondary Object Type/
 </panel_attributes>
@@ -278,23 +277,23 @@ maxLength : Integer</panel_attributes>
   <element>
     <type>com.umlet.element.Relation</type>
     <coordinates>
-      <x>750</x>
-      <y>10</y>
-      <w>210</w>
-      <h>50</h>
+      <x>672</x>
+      <y>133</y>
+      <w>146</w>
+      <h>34</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
 m2=0..*</panel_attributes>
-    <additional_attributes>190;30;30;30</additional_attributes>
+    <additional_attributes>133;21;21;21</additional_attributes>
   </element>
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>100</x>
-      <y>380</y>
-      <w>300</w>
-      <h>70</h>
+      <x>217</x>
+      <y>392</y>
+      <w>210</w>
+      <h>49</h>
     </coordinates>
     <panel_attributes>Document Object Type
 --
@@ -305,10 +304,10 @@ contentStreamAllowed : Enum</panel_attributes>
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>100</x>
-      <y>470</y>
-      <w>300</w>
-      <h>30</h>
+      <x>217</x>
+      <y>455</y>
+      <w>210</w>
+      <h>21</h>
     </coordinates>
     <panel_attributes>Folder Object Type</panel_attributes>
     <additional_attributes/>
@@ -316,10 +315,10 @@ contentStreamAllowed : Enum</panel_attributes>
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>100</x>
-      <y>610</y>
-      <w>300</w>
-      <h>30</h>
+      <x>217</x>
+      <y>553</y>
+      <w>210</w>
+      <h>21</h>
     </coordinates>
     <panel_attributes>Policy Object Type</panel_attributes>
     <additional_attributes/>
@@ -327,10 +326,10 @@ contentStreamAllowed : Enum</panel_attributes>
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>100</x>
-      <y>520</y>
-      <w>300</w>
-      <h>70</h>
+      <x>217</x>
+      <y>490</y>
+      <w>210</w>
+      <h>49</h>
     </coordinates>
     <panel_attributes>Relationship Object Type
 --
@@ -341,54 +340,54 @@ allowedTargetTypes : Id[]</panel_attributes>
   <element>
     <type>com.umlet.element.Relation</type>
     <coordinates>
-      <x>20</x>
-      <y>330</y>
-      <w>100</w>
-      <h>110</h>
+      <x>161</x>
+      <y>357</y>
+      <w>69</w>
+      <h>76</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>30;30;30;90;80;90</additional_attributes>
+    <additional_attributes>21;21;21;63;56;63</additional_attributes>
   </element>
   <element>
     <type>com.umlet.element.Relation</type>
     <coordinates>
-      <x>20</x>
-      <y>330</y>
-      <w>100</w>
-      <h>180</h>
+      <x>161</x>
+      <y>357</y>
+      <w>69</w>
+      <h>125</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>30;30;30;160;80;160</additional_attributes>
+    <additional_attributes>21;21;21;112;56;112</additional_attributes>
   </element>
   <element>
     <type>com.umlet.element.Relation</type>
     <coordinates>
-      <x>20</x>
-      <y>330</y>
-      <w>100</w>
-      <h>250</h>
+      <x>161</x>
+      <y>357</y>
+      <w>69</w>
+      <h>174</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>30;30;30;230;80;230</additional_attributes>
+    <additional_attributes>21;21;21;161;56;161</additional_attributes>
   </element>
   <element>
     <type>com.umlet.element.Relation</type>
     <coordinates>
-      <x>20</x>
-      <y>330</y>
-      <w>100</w>
-      <h>320</h>
+      <x>161</x>
+      <y>357</y>
+      <w>69</w>
+      <h>223</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>30;30;30;300;80;300</additional_attributes>
+    <additional_attributes>21;21;21;210;56;210</additional_attributes>
   </element>
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>870</x>
-      <y>130</y>
-      <w>160</w>
-      <h>80</h>
+      <x>756</x>
+      <y>217</y>
+      <w>112</w>
+      <h>56</h>
     </coordinates>
     <panel_attributes>Choice
 --
@@ -399,36 +398,36 @@ value: &lt;data type&gt;</panel_attributes>
   <element>
     <type>com.umlet.element.Relation</type>
     <coordinates>
-      <x>750</x>
-      <y>150</y>
-      <w>140</w>
-      <h>50</h>
+      <x>672</x>
+      <y>231</y>
+      <w>97</w>
+      <h>34</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
 m2=0..*</panel_attributes>
-    <additional_attributes>30;30;120;30</additional_attributes>
+    <additional_attributes>21;21;84;21</additional_attributes>
   </element>
   <element>
     <type>com.umlet.element.Relation</type>
     <coordinates>
-      <x>1000</x>
-      <y>120</y>
-      <w>110</w>
-      <h>90</h>
+      <x>847</x>
+      <y>210</y>
+      <w>76</w>
+      <h>62</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
 m2=0..*</panel_attributes>
-    <additional_attributes>30;30;90;30;90;70;30;70</additional_attributes>
+    <additional_attributes>21;21;63;21;63;49;21;49</additional_attributes>
   </element>
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>100</x>
-      <y>660</y>
-      <w>300</w>
-      <h>30</h>
+      <x>217</x>
+      <y>588</y>
+      <w>210</w>
+      <h>21</h>
     </coordinates>
     <panel_attributes>Object Object Type</panel_attributes>
     <additional_attributes/>
@@ -436,21 +435,21 @@ m2=0..*</panel_attributes>
   <element>
     <type>com.umlet.element.Relation</type>
     <coordinates>
-      <x>20</x>
-      <y>330</y>
-      <w>100</w>
-      <h>370</h>
+      <x>161</x>
+      <y>357</y>
+      <w>69</w>
+      <h>258</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>30;30;30;350;80;350</additional_attributes>
+    <additional_attributes>21;21;21;245;56;245</additional_attributes>
   </element>
   <element>
     <type>com.umlet.element.Class</type>
     <coordinates>
-      <x>870</x>
-      <y>230</y>
-      <w>160</w>
-      <h>50</h>
+      <x>756</x>
+      <y>287</y>
+      <w>112</w>
+      <h>35</h>
     </coordinates>
     <panel_attributes>/Default Value/
 --
@@ -461,14 +460,37 @@ value: &lt;data type&gt;
   <element>
     <type>com.umlet.element.Relation</type>
     <coordinates>
-      <x>750</x>
-      <y>220</y>
-      <w>140</w>
-      <h>50</h>
+      <x>672</x>
+      <y>280</y>
+      <w>97</w>
+      <h>34</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
 m2=0..1</panel_attributes>
-    <additional_attributes>30;30;120;30</additional_attributes>
+    <additional_attributes>21;21;84;21</additional_attributes>
+  </element>
+  <element>
+    <type>com.umlet.element.Class</type>
+    <coordinates>
+      <x>217</x>
+      <y>623</y>
+      <w>210</w>
+      <h>21</h>
+    </coordinates>
+    <panel_attributes>Item Object Type
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <type>com.umlet.element.Relation</type>
+    <coordinates>
+      <x>161</x>
+      <y>357</y>
+      <w>69</w>
+      <h>286</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>21;21;21;273;56;273</additional_attributes>
   </element>
 </diagram>
