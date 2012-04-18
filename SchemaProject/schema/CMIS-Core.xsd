@@ -66,6 +66,7 @@
 			<xs:enumeration value="cmis:folder" />
 			<xs:enumeration value="cmis:relationship" />
 			<xs:enumeration value="cmis:policy" />
+			<xs:enumeration value="cmis:item" />
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="enumCapabilityQuery">
@@ -555,6 +556,8 @@
 			<xs:element name="canCreateFolder" type="xs:boolean"
 				minOccurs="0" maxOccurs="1" />
 			<xs:element name="canCreateRelationship" type="xs:boolean"
+				minOccurs="0" maxOccurs="1" />
+			<xs:element name="canCreateItem" type="xs:boolean"
 				minOccurs="0" maxOccurs="1" />
 			<xs:element name="canDeleteTree" type="xs:boolean"
 				minOccurs="0" maxOccurs="1" />
