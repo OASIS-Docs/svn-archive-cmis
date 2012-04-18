@@ -129,6 +129,12 @@
 	<message name="createPolicyResponse">
 		<part name="parameters" element="cmism:createPolicyResponse" />
 	</message>
+		<message name="createItemRequest">
+		<part name="parameters" element="cmism:createItem" />
+	</message>
+	<message name="createItemResponse">
+		<part name="parameters" element="cmism:createItemResponse" />
+	</message>
 	<message name="getAllowableActionsRequest">
 		<part name="parameters" element="cmism:getAllowableActions" />
 	</message>
@@ -410,6 +416,11 @@
 		<operation name="createPolicy">
 			<input message="cmisw:createPolicyRequest" />
 			<output message="cmisw:createPolicyResponse" />
+			<fault message="cmisw:cmisException" name="cmisException" />
+		</operation>
+		<operation name="createItem">
+			<input message="cmisw:createItemRequest" />
+			<output message="cmisw:createItemResponse" />
 			<fault message="cmisw:cmisException" name="cmisException" />
 		</operation>
 		<operation name="getAllowableActions">
@@ -781,6 +792,18 @@
 		</operation>
 		<operation name="createPolicy">
 			<soap:operation soapAction="createPolicy" />
+			<input>
+				<soap:body use="literal" />
+			</input>
+			<output>
+				<soap:body use="literal" />
+			</output>
+			<fault name="cmisException">
+				<soap:fault name="cmisException" use="literal" />
+			</fault>
+		</operation>
+		<operation name="createItem">
+			<soap:operation soapAction="" />
 			<input>
 				<soap:body use="literal" />
 			</input>

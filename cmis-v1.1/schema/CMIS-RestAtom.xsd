@@ -326,6 +326,15 @@
 					</xs:appinfo>
 				</xs:annotation>
 			</xs:enumeration>
+			
+			<xs:enumeration
+				value="http://docs.oasis-open.org/ns/cmis/link/200908/items">
+				<xs:annotation>
+					<xs:appinfo>
+						<jaxb:typesafeEnumMember name="CMIS_ITEMS" />
+					</xs:appinfo>
+				</xs:annotation>
+			</xs:enumeration>
 
 			<xs:enumeration value="http://docs.oasis-open.org/ns/cmis/link/200908/acl">
 				<xs:annotation>
