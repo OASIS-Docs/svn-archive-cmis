@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 	<!--
-		$Revision$ $Date$
-		$Author$ $HeadURL:
-		http://tools.oasis-open.org/version-control/svn/cmis/trunk/SchemaProject/schema/CMIS-Core.xsd
-		$
+		CMIS 1.1 Core Schema
 	-->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
 	elementFormDefault="qualified" targetNamespace="http://docs.oasis-open.org/ns/cmis/core/200908/"
@@ -66,6 +63,7 @@
 			<xs:enumeration value="cmis:folder" />
 			<xs:enumeration value="cmis:relationship" />
 			<xs:enumeration value="cmis:policy" />
+			<xs:enumeration value="cmis:secondary" />
 			<xs:enumeration value="cmis:item" />
 		</xs:restriction>
 	</xs:simpleType>
@@ -259,7 +257,7 @@
 
 	<!-- start the prop definitions -->
 	<xs:complexType name="cmisProperty">
-		<xs:attribute name="propertyDefinitionId" use="optional">
+		<xs:attribute name="propertyDefinitionId" type="xs:string" use="optional">
 			<xs:annotation>
 				<xs:documentation>
 					This is the property definition id for this
@@ -269,10 +267,10 @@
 					required to be set when used for query result
 					set or returning
 					properties on an object.
-		</xs:documentation>
+				</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
-		<xs:attribute name="localName" use="optional">
+		<xs:attribute name="localName" type="xs:string" use="optional">
 			<xs:annotation>
 				<xs:documentation>
 					This is the localname as defined by the property
@@ -280,7 +278,7 @@
 				</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
-		<xs:attribute name="displayName" use="optional">
+		<xs:attribute name="displayName" type="xs:string" use="optional">
 			<xs:annotation>
 				<xs:documentation>
 					This is the displayname as defined by the property
@@ -288,7 +286,7 @@
 				</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
-		<xs:attribute name="queryName" use="optional">
+		<xs:attribute name="queryName" type="xs:string" use="optional">
 			<xs:annotation>
 				<xs:documentation>
 					This is the queryName. This must be specified if
@@ -401,7 +399,7 @@
 
 	<!-- cmis choice -->
 	<xs:complexType name="cmisChoice">
-		<xs:attribute name="displayName" use="required" />
+		<xs:attribute name="displayName" type="xs:string" use="required" />
 		<xs:attributeGroup ref="cmis:cmisUndefinedAttribute" />
 	</xs:complexType>
 	<xs:complexType name="cmisChoiceBoolean">
@@ -584,6 +582,40 @@
 			<xs:element name="id" type="xs:string" minOccurs="1"
 				maxOccurs="unbounded" />
 
+			<!--  extension -->
+			<xs:any processContents="lax" namespace="##other" minOccurs="0"
+				maxOccurs="unbounded" />
+		</xs:sequence>
+		<xs:attributeGroup ref="cmis:cmisUndefinedAttribute" />
+	</xs:complexType>
+
+	<!-- bulkUpdateProperties -->
+	<xs:complexType name="cmisObjectIdAndChangeTokenType">
+		<xs:sequence>
+			<xs:element name="id" type="xs:string" minOccurs="1"
+				maxOccurs="1" />
+			<xs:element name="newId" type="xs:string" minOccurs="0"
+				maxOccurs="1" />
+			<xs:element name="changeToken" type="xs:string" minOccurs="0"
+				maxOccurs="1" />
+
+			<xs:any processContents="lax" namespace="##other" minOccurs="0"
+				maxOccurs="unbounded" />
+		</xs:sequence>
+		<xs:attributeGroup ref="cmis:cmisUndefinedAttribute" />
+	</xs:complexType>
+
+	<xs:complexType name="cmisBulkUpdateType">
+		<xs:sequence>
+			<xs:element name="objectIdAndChangeToken" type="cmis:cmisObjectIdAndChangeTokenType"
+				minOccurs="1" maxOccurs="unbounded" />
+			<xs:element name="properties" type="cmis:cmisPropertiesType"
+				minOccurs="0" maxOccurs="1" />
+			<xs:element name="addSecondaryTypeIds" type="xs:string"
+				minOccurs="0" maxOccurs="unbounded" />
+			<xs:element name="removeSecondaryTypeIds" type="xs:string"
+				minOccurs="0" maxOccurs="unbounded" />
+				
 			<!--  extension -->
 			<xs:any processContents="lax" namespace="##other" minOccurs="0"
 				maxOccurs="unbounded" />
@@ -784,7 +816,7 @@
 						This is the id for the parent type definition. If
 						this is a base type,
 						this is not present.
-			</xs:documentation>
+					</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 
@@ -961,6 +993,10 @@
 				</xs:annotation>
 			</xs:element>
 
+			<xs:element name="extendedFeatures"
+				type="cmis:cmisExtensionFeatureType" maxOccurs="unbounded" minOccurs="0">
+			</xs:element>
+
 			<xs:any namespace="##other" processContents="lax" minOccurs="0"
 				maxOccurs="unbounded" />
 		</xs:sequence>
@@ -999,6 +1035,13 @@
 				minOccurs="1" maxOccurs="1" />
 			<xs:element name="capabilityJoin" type="cmis:enumCapabilityJoin"
 				minOccurs="1" maxOccurs="1" />
+
+			<xs:element name="capabilityCreatablePropertiesList"
+				type="cmis:cmisCreatablePropertyTypeListType" maxOccurs="1" minOccurs="0">
+			</xs:element>
+			<xs:element name="capabilitySettableAttributesForNewTypes"
+				type="cmis:cmisNewTypeSettableAttributes" maxOccurs="1" minOccurs="0">
+			</xs:element>
 
 			<!-- extension -->
 			<xs:any namespace="##other" processContents="skip" minOccurs="0"
@@ -1177,7 +1220,7 @@
 	<xs:complexType name="cmisAccessControlListType">
 		<xs:sequence>
 			<xs:element name="permission" type="cmis:cmisAccessControlEntryType"
-				minOccurs="1" maxOccurs="unbounded" />
+				minOccurs="0" maxOccurs="unbounded" />
 			<xs:any namespace="##other" minOccurs="0" maxOccurs="unbounded"
 				processContents="lax" />
 		</xs:sequence>
@@ -1259,5 +1302,67 @@
 			</xs:documentation>
 		</xs:annotation>
 	</xs:element>
+	
+	<!-- type mutability -->
+	<xs:complexType name="cmisTypeMutabilityCapabilitiesType"> 
+		<xs:sequence> 
+			<xs:element name="create" type="xs:boolean"/> 
+			<xs:element name="update" type="xs:boolean"/> 
+			<xs:element name="delete" type="xs:boolean"/> 
+			<xs:any namespace="##other" minOccurs="0" maxOccurs="unbounded"
+				processContents="lax" />
+		</xs:sequence> 
+	</xs:complexType> 
+
+	<xs:complexType name="cmisCreatablePropertyTypeListType">
+		<xs:sequence maxOccurs="unbounded" minOccurs="0">
+			<xs:element name="canCreate"
+				type="cmis:enumPropertyType">
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	
+	<xs:complexType name="cmisNewTypeSettableAttributes">
+		<xs:sequence>
+			<xs:element name="id" type="xs:boolean" minOccurs="1" maxOccurs="1" />
+			<xs:element name="localName" type="xs:boolean" minOccurs="1" maxOccurs="1" />
+			<xs:element name="localNamespace" type="xs:boolean" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="displayName" type="xs:boolean" minOccurs="1" maxOccurs="1" />
+			<xs:element name="queryName" type="xs:boolean" minOccurs="1" maxOccurs="1" />
+			<xs:element name="description" type="xs:boolean" minOccurs="1" maxOccurs="1" />
+			<xs:element name="creatable" type="xs:boolean" minOccurs="1" maxOccurs="1" />
+			<xs:element name="fileable" type="xs:boolean" minOccurs="1" maxOccurs="1" />
+			<xs:element name="queryable" type="xs:boolean" minOccurs="1" maxOccurs="1" />
+			<xs:element name="fulltextIndexed" type="xs:boolean" minOccurs="1" maxOccurs="1" />
+			<xs:element name="includedInSupertypeQuery" type="xs:boolean" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="controllablePolicy" type="xs:boolean" minOccurs="1" maxOccurs="1" />
+			<xs:element name="controllableACL" type="xs:boolean" minOccurs="1" maxOccurs="1" />
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- feature extensions -->
+	<xs:complexType name="cmisExtensionFeatureKeyValuePair">	
+		<xs:sequence>
+			<xs:element minOccurs="1" maxOccurs="1" name="key" type="xs:string" />
+			<xs:element minOccurs="1" maxOccurs="1" name="value" type="xs:string" />
+		</xs:sequence>
+	</xs:complexType> 
+
+	<xs:complexType name="cmisExtensionFeatureType">	
+	    <xs:sequence>
+			<!-- id is the only mandatory field - typically will be a URN-->
+			<xs:element minOccurs="1" maxOccurs="1" name="id" type="xs:anyURI" />
+			<!-- optional url for a site describing the extension -->
+			<xs:element minOccurs="0" maxOccurs="1" name="url" type="xs:anyURI" />
+			<!-- optional short name for standard i.e. FooStandard -->
+			<xs:element minOccurs="0" maxOccurs="1" name="commonName" type="xs:string" />
+			<!-- optional version label-->
+			<xs:element minOccurs="0" maxOccurs="1" name="versionLabel" type="xs:string" />
+			<xs:element minOccurs="0" maxOccurs="1" name="description" type="xs:string" />
+			<xs:element name="featureData" type="cmis:cmisExtensionFeatureKeyValuePair" minOccurs="0" maxOccurs="unbounded" />
+			<xs:any processContents="lax" namespace="##other" minOccurs="0" maxOccurs="unbounded" />
+	    </xs:sequence>
+	</xs:complexType> 
+	
 </xs:schema>
 	<!-- EOF -->
