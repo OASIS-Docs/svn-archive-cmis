@@ -333,7 +333,8 @@ If the "cmisselector" parameter is absent, the following default values are used
 	cmis:document & \texttt{content}\\
 	cmis:folder & \texttt{children}\\
 	cmis:relationship & \texttt{object}\\
-	cmis:policy & \texttt{object}
+	cmis:policy & \texttt{object}\\
+	cmis:item & \texttt{object}
 \end{tabular}
 
 The value of the "cmisselector" parameter is case insensitive.
@@ -490,6 +491,22 @@ The service URL has no selector.
 \end{itemize*}
 }
 {JSON representation of the newly created, unfiled policy}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{201 Created}
+
+
+\cmisbrowserPOST{createItem}
+{createItem}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:singlevalueproperties}
+	\item \nameref{browser:control:multivalueproperties}
+	\item \nameref{browser:control:policies}
+	\item \nameref{browser:control:addaces}
+	\item \nameref{browser:control:removeaces}
+\end{itemize*}
+}
+{JSON representation of the newly created, unfiled item}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/object}
 {201 Created}
 
@@ -776,6 +793,22 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 \end{itemize*}
 }
 {JSON representation of the newly created policy in this folder}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/object}
+{201 Created}
+
+
+\cmisbrowserPOST{createItem}
+{createItem}
+{
+\begin{itemize*}
+	\item \nameref{browser:control:singlevalueproperties}
+	\item \nameref{browser:control:multivalueproperties}
+	\item \nameref{browser:control:policies}
+	\item \nameref{browser:control:addaces}
+	\item \nameref{browser:control:removeaces}
+\end{itemize*}
+}
+{JSON representation of the newly created item in this folder}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/object}
 {201 Created}
 
@@ -1700,6 +1733,10 @@ A file select control SHOULD be used to attach content.
 <input name="content" type="file" />
 \end{lstlisting}
 
+\paragraph{Type Definition}
+\label{browser:control:typedefinition}
+
+***
 
 \subsubsection{Access to Form Response Content }
 \label{browser:responsecontent}

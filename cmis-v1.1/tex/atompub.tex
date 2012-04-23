@@ -659,7 +659,7 @@ The repository SHOULD use the \texttt{atom:content/src} attribute to point to th
 \end{cmisdescription}
 
 \begin{cmisdescription}{Other objects}
-(Folders, relationships, policies, and other document types that do not support content streams, etc.)
+(Folders, relationships, policies, items, and other document types that do not support content streams, etc.)
 
 The repository SHOULD provide an \texttt{atom:summary} element and no \texttt{atom:content} element in order to comply with the Atom specifictaion. Any value in the content field MUST be ignored if the Atom entry represents a non-document object by the CMIS repository when the Atom entry is POST'ed to a collection or sent to the repository via a PUT. 
 \end{cmisdescription}
@@ -753,6 +753,7 @@ Please see section \ref{atom:cmistree}~\nameref{atom:cmistree}.
 		\nameref{atom:folderentry} or \newline 
 		\nameref{atom:relationshipentry} or \newline 
 		\nameref{atom:policyentry} or \newline 
+		\nameref{atom:itementry} or \newline 
 		\texttt{objectbyid} URI template & GET \\
 	\cline{2-4}
   	& \cmisservicelink{getProperties} & See \ref{atom:servicesnotexposed}~\nameref{atom:servicesnotexposed} & \\
@@ -767,7 +768,8 @@ Please see section \ref{atom:cmistree}~\nameref{atom:cmistree}.
 		\nameref{atom:pwcentry} or \newline 
 		\nameref{atom:folderentry} or \newline 
 		\nameref{atom:relationshipentry} or \newline 
-		\nameref{atom:policyentry} & PUT \\
+		\nameref{atom:policyentry} or \newline 
+		\nameref{atom:itementry} & PUT \\
 	\cline{2-4}
   	& \cmisservicelink{bulkUpdateProperties} & \nameref{atom:bulkupdatecollection} & POST  \\
 	\cline{2-4}
@@ -776,7 +778,8 @@ Please see section \ref{atom:cmistree}~\nameref{atom:cmistree}.
   	& \cmisservicelink{deleteObject} & \nameref{atom:documententry} or \newline
 		\nameref{atom:folderentry} or \newline 
 		\nameref{atom:relationshipentry} or \newline 
-		\nameref{atom:policyentry} & DELETE \\
+		\nameref{atom:policyentry} or \newline 
+		\nameref{atom:itementry} & DELETE \\
 	\cline{2-4}
   	& \cmisservicelink{deleteTree} & \nameref{atom:foldertreefeed} & DELETE\\
 	\cline{2-4}
@@ -1253,7 +1256,7 @@ If this is called with an existing object, the object will be removed from all f
 
 If this is called with an entry that doesn't have an object id, a new, unfiled object will be created.
 
-The removed or newly created \nameref{atom:documententry} or \nameref{atom:policyentry}  MUST be returned.
+The removed or newly created \nameref{atom:documententry}, \nameref{atom:policyentry} , or \nameref{atom:itementry}  MUST be returned.
 
 \begin{cmisatompubitems}{CMIS Services}
 	\item \cmisservicelink{removeObjectFromFolder}
@@ -1261,7 +1264,7 @@ The removed or newly created \nameref{atom:documententry} or \nameref{atom:polic
 	\item \cmisservicelink{createPolicy}
 \end{cmisatompubitems}
 
-If the Atom Entry POSTed has a valid \texttt{cmis:objectId} property, \cmisservicelink{removeObjectFromFolder} will be performed. If the Atom Entry POSTed has no \texttt{cmis:objectId} property, the value of the \texttt{cmis:objectTypeId} property decides if \cmisservicelink{createDocument} or \cmisservicelink{createPolicy} will be performed. In all other cases (invalid object id, the object does not exist, the object is not in that folder, the object type id is invalid, the base type is neither \texttt{cmis:document} nor \texttt{cmis:policy}, etc.) the appropriate HTTP status code MUST be returned. See also  \ref{atom:folderchildrencollection}~\nameref{atom:folderchildrencollection}. 
+If the Atom Entry POSTed has a valid \texttt{cmis:objectId} property, \cmisservicelink{removeObjectFromFolder} will be performed. If the Atom Entry POSTed has no \texttt{cmis:objectId} property, the value of the \texttt{cmis:objectTypeId} property decides if \cmisservicelink{createDocument}, \cmisservicelink{createPolicy}, or \cmisservicelink{createItem} will be performed. In all other cases (invalid object id, the object does not exist, the object is not in that folder, the object type id is invalid, the base type is neither \texttt{cmis:document} nor \texttt{cmis:policy} nor \texttt{cmis:item}, etc.) the appropriate HTTP status code MUST be returned. See also  \ref{atom:folderchildrencollection}~\nameref{atom:folderchildrencollection}. 
 
 \begin{cmisatompubitems}{Arguments}
 	\item removeFrom
@@ -2607,6 +2610,90 @@ This does a replacement of the Atom entry with the Atom entry document specified
 \subsubsection{HTTP DELETE}
 
 This removes the policy from the repository. If this policy entry was discovered through a policy collection on an object, then \cmisservicelink{removePolicy} is performed rather than \cmisservicelink{deleteObject} on the policy itself.
+
+\begin{cmisatompubitems}{CMIS Services}
+	\item \cmisservicelink{deleteObject}
+\end{cmisatompubitems}
+
+\begin{cmisatompubitems}{Success Status Codes}
+	\item 204 No Content
+\end{cmisatompubitems}
+
+
+%%
+\subsection{Item Entry}
+\label{atom:itementry}
+
+This is a CMIS item instance.
+
+\subsubsection{HTTP GET}
+
+\begin{cmisatompubitems}{CMIS Services}
+	\item \cmisservicelink{getObject}
+\end{cmisatompubitems}
+
+\begin{cmisatompubitems}{Arguments}
+	\item includeAllowableActions
+	\item includeACL
+	\item filter
+	\item renditionFilter
+\end{cmisatompubitems}
+
+\begin{cmisatompubitems}{Media Type}
+	\item \texttt{application/atom+xml;type=entry}
+\end{cmisatompubitems}
+
+\begin{cmisatompubdescs}{Link Relations}
+	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[self] Points to an URI that returns the Atom entry for this item.  Please see Atom for more information.
+	\item[edit] Points to an URI that accepts PUT of Atom entry.  Please see AtomPub for more information.
+	\item[describedby] Points to the type definition as an Atom entry for the type of this item.
+	\item[alternate] This is used to identify the renditions available for the specified object.  Please see section \ref{atom:renditions}~\nameref{atom:renditions}.
+	\item[http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions] Points to the allowable actions document for this object.
+	\item[http://docs.oasis-open.org/ns/cmis/link/200908/relationships] Points to the relationships feed for this object.
+	\item[http://docs.oasis-open.org/ns/cmis/link/200908/acl] Points to ACL document for this object.
+\end{cmisatompubdescs}
+
+\begin{cmisatompubitems}{The following CMIS Atom extension element MUST be included inside the Atom entry}
+	\item \texttt{cmisra:object}
+\end{cmisatompubitems}
+
+\begin{cmisatompubitems}{Success Status Codes}
+	\item 200 OK
+\end{cmisatompubitems}
+
+%\cmisatompubhttp{Example server response}{policyentry-response.txt}
+
+
+\subsubsection{HTTP PUT}
+
+This does a replacement of the Atom entry with the Atom entry document specified.  If readwrite properties are not included, the repository SHOULD NOT modify them. The updated entry SHOULD be returned.
+
+\begin{cmisatompubitems}{CMIS Services}
+	\item \cmisservicelink{updateProperties}
+\end{cmisatompubitems}
+
+\begin{cmisatompubitems}{Accept}
+	\item Atom Entry documents with CMIS extensions\\
+		 \texttt{application/atom+xml;type=entry} or \texttt{application/cmisatom+xml}
+\end{cmisatompubitems}
+
+\begin{cmisatompubitems}{Media Type}
+	\item \texttt{application/atom+xml;type=entry}
+\end{cmisatompubitems}
+
+\begin{cmisatompubitems}{Success Status Codes}
+	\item 200 OK
+\end{cmisatompubitems}
+
+\begin{cmisatompubitems}{Headers returned}
+	\item \texttt{Location}
+\end{cmisatompubitems}
+
+
+\subsubsection{HTTP DELETE}
+
+This removes the item from the repository.
 
 \begin{cmisatompubitems}{CMIS Services}
 	\item \cmisservicelink{deleteObject}

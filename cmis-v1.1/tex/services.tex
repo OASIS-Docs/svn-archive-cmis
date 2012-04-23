@@ -494,6 +494,7 @@ Indicates whether changes are available for base types in the repository.  Valid
 				\item \texttt{cmis:folder}
 				\item \texttt{cmis:policy}
 				\item \texttt{cmis:relationship}
+				\item \texttt{cmis:item}
 			\end{itemize*}
 		\end{cmisserviceinout}
 
@@ -1765,7 +1766,7 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{<Array> Property}{properties}
-				The property values that MUST be applied to the newly-created relationship object.
+				The property values that MUST be applied to the newly-created policy object.
 			\end{cmisserviceinout}
 
 		\end{cmisservicerequired}
@@ -1773,19 +1774,19 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 		\begin{cmisserviceoptional}
 
 			\begin{cmisserviceinout}{Id}{folderId}
-				If specified, the identifier for the folder that MUST be the parent folder for the newly-created document object. This parameter MUST be specified if the repository does NOT support the optional "unfiling" capability.
+				If specified, the identifier for the folder that MUST be the parent folder for the newly-created policy object. This parameter MUST be specified if the repository does NOT support the optional "unfiling" capability.
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{<Array> Id}{policies}
-				A list of policy ids that MUST be applied to the newly-created document object. 
+				A list of policy ids that MUST be applied to the newly-created policy object. 
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{<Array> ACE}{addACEs}
-				A list of ACEs that MUST be added to the newly-created document object, either using the ACL from folderId if specified, or being applied if no folderId is specified. 
+				A list of ACEs that MUST be added to the newly-created policy object, either using the ACL from folderId if specified, or being applied if no folderId is specified. 
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{<Array> ACE}{removeACEs}
-				A list of ACEs that MUST be removed from the newly-created document object, either using the ACL from folderId if specified, or being ignored if no folderId is specified.
+				A list of ACEs that MUST be removed from the newly-created policy object, either using the ACL from folderId if specified, or being ignored if no folderId is specified.
 			\end{cmisserviceinout}
 
 		\end{cmisserviceoptional}
@@ -1806,6 +1807,77 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 		\begin{itemize}
 			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
 			\item \cmisexceptionlink{constraint}  If the \texttt{cmis:objectTypeId} property value is not an object-type whose base type is \texttt{cmis:policy}.
+			\item \cmisexceptionlink{constraint}  If the value of any of the properties violates the constraints (min/max/required/length etc.) specified in the property definition in the object-type.
+			\item \cmisexceptionlink{constraint}  If the \texttt{cmis:objectTypeId} property value is NOT in the list of \texttt{AllowedChildObjectTypeIds} of the parent-folder specified by folderId. 
+			\item \cmisexceptionlink{constraint}  If the \texttt{controllablePolicy} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and at least one policy is provided.
+			\item \cmisexceptionlink{constraint}  If the \texttt{controllableACL} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and at least one ACE is provided.
+			\item \cmisexceptionlink{constraint}  If at least one of the permissions is used in an ACE provided which is not supported by the repository.
+			\item \cmisexceptionlink{nameConstraintViolation} If the repository detects a violation with the given \texttt{cmis:name} property value, the repository MAY throw this exception or chose a name which does not conflict.
+			\item \cmisexceptionlink{storage}  See section \ref{dm:specificexceptions}~\nameref{dm:specificexceptions}.
+		\end{itemize}
+	\end{cmisserviceexpections}
+
+\end{cmisservice}
+
+
+%%% createItem
+\begin{cmisservice}{createItem}
+
+	\begin{cmisservicedescription}{Description}
+		Creates an item object of the specified type.
+	\end{cmisservicedescription}
+
+	%%% input
+	\begin{cmisserviceinputs}
+
+		\begin{cmisservicerequired}
+
+			\begin{cmisserviceinout}{Id}{repositoryId}
+				The identifier for the repository.
+			\end{cmisserviceinout}
+
+			\begin{cmisserviceinout}{<Array> Property}{properties}
+				The property values that MUST be applied to the newly-created item object.
+			\end{cmisserviceinout}
+
+		\end{cmisservicerequired}
+
+		\begin{cmisserviceoptional}
+
+			\begin{cmisserviceinout}{Id}{folderId}
+				If specified, the identifier for the folder that MUST be the parent folder for the newly-created item object. This parameter MUST be specified if the repository does NOT support the optional "unfiling" capability.
+			\end{cmisserviceinout}
+
+			\begin{cmisserviceinout}{<Array> Id}{policies}
+				A list of policy ids that MUST be applied to the newly-created item object. 
+			\end{cmisserviceinout}
+
+			\begin{cmisserviceinout}{<Array> ACE}{addACEs}
+				A list of ACEs that MUST be added to the newly-created item object, either using the ACL from folderId if specified, or being applied if no folderId is specified. 
+			\end{cmisserviceinout}
+
+			\begin{cmisserviceinout}{<Array> ACE}{removeACEs}
+				A list of ACEs that MUST be removed from the newly-created item object, either using the ACL from folderId if specified, or being ignored if no folderId is specified.
+			\end{cmisserviceinout}
+
+		\end{cmisserviceoptional}
+
+	\end{cmisserviceinputs}
+
+	%%% output
+	\begin{cmisserviceoutputs}
+
+		\begin{cmisserviceinout}{Id}{objectId}
+			The id of the newly-created item.
+		\end{cmisserviceinout}
+
+	\end{cmisserviceoutputs}
+
+	%%% exception
+	\begin{cmisserviceexpections}
+		\begin{itemize}
+			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
+			\item \cmisexceptionlink{constraint}  If the \texttt{cmis:objectTypeId} property value is not an object-type whose base type is \texttt{cmis:item}.
 			\item \cmisexceptionlink{constraint}  If the value of any of the properties violates the constraints (min/max/required/length etc.) specified in the property definition in the object-type.
 			\item \cmisexceptionlink{constraint}  If the \texttt{cmis:objectTypeId} property value is NOT in the list of \texttt{AllowedChildObjectTypeIds} of the parent-folder specified by folderId. 
 			\item \cmisexceptionlink{constraint}  If the \texttt{controllablePolicy} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and at least one policy is provided.

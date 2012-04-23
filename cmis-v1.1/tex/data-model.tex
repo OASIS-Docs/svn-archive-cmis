@@ -194,13 +194,14 @@ Furthermore, each feature MAY supply an arbitrary number of key-value pairs.  Th
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Object}
 
-The entities managed by CMIS are modeled as typed \emph{objects}. There are four primary base types of objects: \emph{document objects}, \emph{folder objects}, \emph{relationship objects}, and \emph{policy objects}. 
+The entities managed by CMIS are modeled as typed \emph{objects}. There are five primary base types of objects: \emph{document objects}, \emph{folder objects}, \emph{relationship objects}, \emph{policy objects}, and \emph{item objects}. 
 
 \begin{itemize}
 	\item A \emph{document object} represents a standalone information asset. Document objects are the elementary entities managed by a CMIS repository.
 	\item A \emph{folder object} represents a logical container for a collection of "file-able" objects, which include \emph{folder objects}, \emph{document objects} and \emph{policy objects}. Folder objects are used to organize file-able objects. Whether or not an object is file-able is specified in its object-type definition.
 	\item A \emph{relationship object} represents an instance of directional relationship between two objects. The support for relationship objects is optional. The \cmisservicelink{getTypeChildren} service when asked for the base object-types MUST return the base relationship object-type if the repository supports relationships.
 	\item A \emph{policy object} represents an administrative policy, which may be "applied" to one or more "controllablePolicy" objects. Whether or not an object is controllable is specified in its object-type definition. The support for policy objects is optional. The \cmisservicelink{getTypeChildren} service when asked for the base object-types MUST return the base policy object-type if the repository supports policies.
+	\item A \emph{item object} represents a generic type of CMIS information asset that is file-able. Item objects are not versionable and do not have content streams like documents but have properties like all other CMIS objects. The support for item objects is optional. The \cmisservicelink{getTypeChildren} service when asked for the base object-types MUST return the base item object-type if the repository supports items.
 \end{itemize} 
 
 Additional object-types MAY be defined in a repository as subtypes of these base types. CMIS services are provided for the discovery of object-types that are defined in a repository. Furthermore, object-type management services are provided to create, modify and delete object-types if that is supported by the repository.
@@ -307,6 +308,7 @@ While a repository MAY define additional object-types beyond the CMIS base objec
 	\begin{itemize}
 		\item \texttt{cmis:relationship} object-type
 		\item \texttt{cmis:policy} object-type
+		\item \texttt{cmis:item} object-type
 		\item \texttt{cmis:secondary} object-type
 	\end{itemize}
 	\item Additional base types MUST NOT exist.  Additional object-types MAY be defined as sub-types or descendant types of these four base types. 
@@ -1463,7 +1465,7 @@ A relationship object is semantically a \emph{dependent object}. A relationship 
 
 If a repository does not support relationship objects, the relationship base object-type SHOULD NOT be returned by a \cmisservicelink{getTypeChildren} service call.
 
-A \emph{relationship object} instantiates an explicit, binary, directional, non-invasive, and typed relationship between a \emph{source object} and a \emph{target object}. The source object and the target object MUST both be independent objects, such as a document object, a folder object, or a policy object. Whether a policy object is allowed to be the source or target object of a relationship object is repository-specific.
+A \emph{relationship object} instantiates an explicit, binary, directional, non-invasive, and typed relationship between a \emph{source object} and a \emph{target object}. The source object and the target object MUST both be independent objects, such as a document object, a folder object, a policy object, or an item object. Whether a policy object is allowed to be the source or target object of a relationship object is repository-specific.
 
 The relationship instantiated by a relationship object is explicit since it is explicitly represented by an object and is explicitly managed by application.
 
@@ -1752,7 +1754,7 @@ This section describes the definition of the policy object-type's attribute valu
 
 \paragraph{Attribute Values}
 
-The relationship object-type MUST have the following attribute values.
+The policy object-type MUST have the following attribute values.
 
 Notes:
 \begin{itemize}
@@ -1956,6 +1958,216 @@ The policy base object-type MUST have the following property definitions, and MA
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Item Object
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Item Object}
+\label{dm:itemobject}
+
+The item object is an extension point for repositories that want to expose other object types via CMIS that do not fit the definition for document, folder, relationship or policy. For example an independently persistable collection of properties that that was not versionable and did not have content. Another example could be a base identity object for users and groups.
+
+A repository may create subtypes of this base type to support different kinds of generic base objects more specifically. If a repository does not support item objects, the item base object-type SHOULD NOT be returned by a \cmisservicelink{getTypeChildren} service call. Item objects are not versionable and do not have content. Item objects are manipulated with the basic CRUD operations as well as with \cmisservicelink{query} if the repository has them marked as queryable. 
+
+
+\subsubsection{Item Object-Type Definition}
+
+This section describes the definition of the item object-type's attribute values and property definitions which must be present on item instance objects. All attributes and property definitions are listed by their id.  
+
+
+\paragraph{Attribute Values}
+
+The item object-type MUST have the following attribute values.
+
+Notes:
+\begin{itemize}
+	\item A value of <repository-specific> indicates that the value of the property MAY be set to any valid value for the attribute type.
+	\item Unless explicitly stated otherwise, all values specified in the list MUST be followed for the object-type definition.
+\end{itemize}
+
+\cmisattributevalue{id}{cmis:item}
+
+\cmisattributevalue{localName}{<repository-specific>}
+
+\cmisattributevalue{localNamespace}{<repository-specific>}
+
+\cmisattributevalue{queryName}{cmis:item}
+
+\cmisattributevalue{displayName}{<repository-specific>}
+
+\cmisattributevalue{baseId}{cmis:item}
+
+\cmisattributevalue{parentId}{MUST NOT be set}
+
+\cmisattributevalue{description}{<repository-specific>}
+
+\cmisattributevalue{creatable}{<repository-specific>}
+
+\cmisattributevalue{fileable}{<repository-specific>}
+
+\cmisattributevalue{queryable}{<repository-specific>}
+
+\cmisattributevalue{controllablePolicy}{<repository-specific>}
+
+\cmisattributevalue{controllableACL}{<repository-specific>}
+
+\cmisattributevalue{includedInSupertypeQuery}{<repository-specific>}
+
+\cmisattributevalue{fulltextIndexed}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.create}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.update}{<repository-specific>}
+
+\cmisattributevalue{typeMutability.delete}{<repository-specific>}
+
+
+\paragraph{Property Definitions}
+
+The item base object-type MUST have the following property definitions, and MAY include additional property definitions. Any attributes not specified for the property definition are repository specific. For all property definitions on base types, the query name MUST be the same as the property id. The repository MUST have the following property definitions on the policy object-type:\\
+
+\begin{cmisproperty}{cmis:name}{Name of the object.}
+	\cmispropertydetail{Property Type}{String}
+	\cmispropertydetail{Inherited}{FALSE}
+	\cmispropertydetail{Required}{TRUE}
+	\cmispropertydetail{Cardinality}{single}
+	\cmispropertydetail{Updatability}{SHOULD be readwrite or whencheckedout}
+	\cmispropertydetail{Choices}{Not Applicable}
+	\cmispropertydetail{Open Choice}{Not Applicable}
+	\cmispropertydetail{Queryable}{SHOULD be TRUE}
+	\cmispropertydetail{Orderable}{SHOULD be TRUE}
+	\cmispropertycomment{If the repository does not support names for items, it MAY ignore the value of this property when provided by a client. The repository MUST return a name even if the item has no name. It MAY return the object id in this case.}
+\end{cmisproperty}
+
+\begin{cmisproperty}{cmis:description}{Description of the object.}
+	\cmispropertydetail{Property Type}{String}
+	\cmispropertydetail{Inherited}{FALSE}
+	\cmispropertydetail{Required}{FALSE}
+	\cmispropertydetail{Cardinality}{single}
+	\cmispropertydetail{Updatability}{SHOULD be readwrite or whencheckedout}
+	\cmispropertydetail{Choices}{Not Applicable}
+	\cmispropertydetail{Open Choice}{Not Applicable}
+	\cmispropertydetail{Queryable}{<repository specific>}
+	\cmispropertydetail{Orderable}{<repository specific>}
+\end{cmisproperty}
+
+\begin{cmisproperty}{cmis:objectId}{Id of the object.}
+	\cmispropertydetail{Property Type}{Id}
+	\cmispropertydetail{Inherited}{FALSE}
+	\cmispropertydetail{Required}{FALSE}
+	\cmispropertydetail{Cardinality}{single}
+	\cmispropertydetail{Updatability}{readonly}
+	\cmispropertydetail{Choices}{Not Applicable}
+	\cmispropertydetail{Open Choice}{Not Applicable}
+	\cmispropertydetail{Queryable}{TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
+	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
+\end{cmisproperty}
+
+\begin{cmisproperty}{cmis:baseTypeId}{Id of the base object-type for the object.}
+	\cmispropertydetail{Property Type}{Id}
+	\cmispropertydetail{Inherited}{FALSE}
+	\cmispropertydetail{Required}{FALSE}
+	\cmispropertydetail{Cardinality}{single}
+	\cmispropertydetail{Updatability}{readonly}
+	\cmispropertydetail{Choices}{Not Applicable}
+	\cmispropertydetail{Open Choice}{Not Applicable}
+	\cmispropertydetail{Queryable}{SHOULD be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
+	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
+\end{cmisproperty}
+
+\begin{cmisproperty}{cmis:objectTypeId}{Id of the object's type.}
+	\cmispropertydetail{Property Type}{Id}
+	\cmispropertydetail{Inherited}{FALSE}
+	\cmispropertydetail{Required}{FALSE}
+	\cmispropertydetail{Cardinality}{single}
+	\cmispropertydetail{Updatability}{readonly}
+	\cmispropertydetail{Choices}{Not Applicable}
+	\cmispropertydetail{Open Choice}{Not Applicable}
+	\cmispropertydetail{Queryable}{SHOULD be TRUE}
+	\cmispropertydetail{Orderable}{<repository specific>}
+	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
+\end{cmisproperty}
+
+\begin{cmisproperty}{cmis:secondaryObjectTypeIds}{Ids of the object's secondary types.}
+	\cmispropertydetail{Property Type}{Id}
+	\cmispropertydetail{Inherited}{FALSE}
+	\cmispropertydetail{Required}{FALSE}
+	\cmispropertydetail{Cardinality}{multi}
+	\cmispropertydetail{Updatability}{readwrite if secondary types are supported, readonly otherwise}
+	\cmispropertydetail{Choices}{Not Applicable}
+	\cmispropertydetail{Open Choice}{Not Applicable}
+	\cmispropertydetail{Queryable}{SHOULD be TRUE}
+	\cmispropertydetail{Orderable}{FALSE}
+	\cmispropertycomment{If the repository does not support secondary types, the repository MUST return "not set".}
+\end{cmisproperty}
+
+\begin{cmisproperty}{cmis:createdBy}{User who created the object.}
+	\cmispropertydetail{Property Type}{String}
+	\cmispropertydetail{Inherited}{FALSE}
+	\cmispropertydetail{Required}{FALSE}
+	\cmispropertydetail{Cardinality}{single}
+	\cmispropertydetail{Updatability}{readonly}
+	\cmispropertydetail{Choices}{Not Applicable}
+	\cmispropertydetail{Open Choice}{Not Applicable}
+	\cmispropertydetail{Queryable}{TRUE}
+	\cmispropertydetail{Orderable}{TRUE}
+	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
+\end{cmisproperty}
+
+\begin{cmisproperty}{cmis:creationDate}{DateTime when the object was created.}
+	\cmispropertydetail{Property Type}{DateTime}
+	\cmispropertydetail{Inherited}{FALSE}
+	\cmispropertydetail{Required}{FALSE}
+	\cmispropertydetail{Cardinality}{single}
+	\cmispropertydetail{Updatability}{readonly}
+	\cmispropertydetail{Choices}{Not Applicable}
+	\cmispropertydetail{Open Choice}{Not Applicable}
+	\cmispropertydetail{Queryable}{TRUE}
+	\cmispropertydetail{Orderable}{TRUE}
+	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
+\end{cmisproperty}
+
+\begin{cmisproperty}{cmis:lastModifiedBy}{User who last modified the object.}
+	\cmispropertydetail{Property Type}{String}
+	\cmispropertydetail{Inherited}{FALSE}
+	\cmispropertydetail{Required}{FALSE}
+	\cmispropertydetail{Cardinality}{single}
+	\cmispropertydetail{Updatability}{readonly}
+	\cmispropertydetail{Choices}{Not Applicable}
+	\cmispropertydetail{Open Choice}{Not Applicable}
+	\cmispropertydetail{Queryable}{TRUE}
+	\cmispropertydetail{Orderable}{TRUE}
+	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
+\end{cmisproperty}
+
+\begin{cmisproperty}{cmis:lastModificationDate}{DateTime when the object was last modified.}
+	\cmispropertydetail{Property Type}{DateTime}
+	\cmispropertydetail{Inherited}{FALSE}
+	\cmispropertydetail{Required}{FALSE}
+	\cmispropertydetail{Cardinality}{single}
+	\cmispropertydetail{Updatability}{readonly}
+	\cmispropertydetail{Choices}{Not Applicable}
+	\cmispropertydetail{Open Choice}{Not Applicable}
+	\cmispropertydetail{Queryable}{TRUE}
+	\cmispropertydetail{Orderable}{TRUE}
+	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it.}
+\end{cmisproperty}
+
+\begin{cmisproperty}{cmis:changeToken}{Opaque token used for optimistic locking and concurrency checking.(See section \ref{dm:changetokens}~\nameref{dm:changetokens}.)}
+	\cmispropertydetail{Property Type}{String}
+	\cmispropertydetail{Inherited}{FALSE}
+	\cmispropertydetail{Required}{FALSE}
+	\cmispropertydetail{Cardinality}{single}
+	\cmispropertydetail{Updatability}{readonly}
+	\cmispropertydetail{Choices}{Not Applicable}
+	\cmispropertydetail{Open Choice}{Not Applicable}
+	\cmispropertydetail{Queryable}{FALSE}
+	\cmispropertydetail{Orderable}{FALSE}
+	\cmispropertycomment{The repository MUST return this property with a non-empty value if the property filter does not exclude it. If the repository does not support change tokens, this property SHOULD not be set.}
+\end{cmisproperty}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Secondary Object-Types
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Secondary Object-Types}
@@ -1965,7 +2177,7 @@ A secondary type defines a set of properties that can be dynamically added to an
 
 Secondary types can be simple markers without properties. Or they can contain technical information about an object. For example, a repository might analyse the content of a document, detects a photo and adds a secondary type that adds EXIF data to the document. Applications might want to attach temporary data to an object such the state of the object in a workflow. Secondary types may also change the behaviour of the repository. 
 
-The CMIS specification does not define the semantics of secondary types with the exception of ... (retentions, holds, tags) \todo{TODO}. CMIS only provides a way to add and remove additional properties on an object.  Additionally, CMIS provides an optional ability to create, update and remove secondary types.
+The CMIS specification does not define the semantics of secondary types with the exception of secondary types for retentions and holds (see section \ref{dm:renditionsandholds}~\nameref{dm:renditionsandholds}). CMIS only provides a way to add and remove additional properties on an object.  Additionally, CMIS provides an optional ability to create, update and remove secondary types.
 
 If a repository does not support secondary types, the secondary type base object-type SHOULD NOT be returned by a \cmisservicelink{getTypeChildren} service call.
 
@@ -2259,7 +2471,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 
 \begin{cmisallowableaction}{canGetObjectParents}
 	\cmisallowableactiondetail{Description}{Can get the parent folders of the object (\cmisservicelink{getObjectParents}).}
-	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:policy}
+	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:policy, cmis:item}
 	\cmisallowableactiondetail{Operand}{Object}
 	\cmisallowableactiondetail{Key}{canGetParents.Object}
 	\cmisallowableactiondetail{Permission}{cmis:read}
@@ -2294,7 +2506,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 
 \begin{cmisallowableaction}{canCreateRelationship}
 	\cmisallowableactiondetail{Description}{Can create a relationship object with the object as its source (\cmisservicelink{createRelationship}).}
-	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:policy}
+	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:policy, cmis:item}
 	\cmisallowableactiondetail{Operand}{Object}
 	\cmisallowableactiondetail{Key}{canCreateRelationship.Source}
 	\cmisallowableactiondetail{Permission}{cmis:read}
@@ -2302,7 +2514,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 
 \begin{cmisallowableaction}{canCreateRelationship}
 	\cmisallowableactiondetail{Description}{Can create a relationship object with the object as its target (\cmisservicelink{createRelationship}).}
-	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:policy}
+	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:policy, cmis:item}
 	\cmisallowableactiondetail{Operand}{Object}
 	\cmisallowableactiondetail{Key}{canCreateRelationship.Target}
 	\cmisallowableactiondetail{Permission}{cmis:read}
@@ -2310,7 +2522,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 
 \begin{cmisallowableaction}{canGetProperties}
 	\cmisallowableactiondetail{Description}{Can read the properties of the specified object (\cmisservicelink{getProperties}, \cmisservicelink{getObject} and \cmisservicelink{getObjectByPath}).}
-	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:relationship, cmis:policy}
+	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:relationship, cmis:policy, cmis:item}
 	\cmisallowableactiondetail{Operand}{Object}
 	\cmisallowableactiondetail{Key}{canGetProperties.Object}
 	\cmisallowableactiondetail{Permission}{cmis:read}
@@ -2318,7 +2530,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 
 \begin{cmisallowableaction}{canUpdateProperties}
 	\cmisallowableactiondetail{Description}{Can update the properties of  the specified  object (\cmisservicelink{updateProperties}).}
-	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:relationship, cmis:policy}
+	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:relationship, cmis:policy, cmis:item}
 	\cmisallowableactiondetail{Operand}{Object}
 	\cmisallowableactiondetail{Key}{canUpdateProperties.Object}
 	\cmisallowableactiondetail{Permission}{cmis:write}
@@ -2326,7 +2538,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 
 \begin{cmisallowableaction}{canMoveObject}
 	\cmisallowableactiondetail{Description}{Can move the specified object (\cmisservicelink{moveObject}).}
-	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:policyr}
+	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:policy, cmis:item}
 	\cmisallowableactiondetail{Operand}{Object}
 	\cmisallowableactiondetail{Key}{canMove.Object}
 	\cmisallowableactiondetail{Permission}{cmis:write}
@@ -2350,7 +2562,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 
 \begin{cmisallowableaction}{canDeleteObject}
 	\cmisallowableactiondetail{Description}{Can delete the specified object (\cmisservicelink{deleteObject}).}
-	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:relationship, cmis:policy}
+	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:relationship, cmis:policy, cmis:item}
 	\cmisallowableactiondetail{Operand}{Object}
 	\cmisallowableactiondetail{Key}{canDelete.Object}
 	\cmisallowableactiondetail{Permission}{cmis:write}
@@ -2382,7 +2594,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 
 \begin{cmisallowableaction}{canDeleteTree}
 	\cmisallowableactiondetail{Description}{Can delete the specified folder and all contained objects (\cmisservicelink{deleteTree}).}
-	\cmisallowableactiondetail{Base Type}{cmis:document}
+	\cmisallowableactiondetail{Base Type}{cmis:folder}
 	\cmisallowableactiondetail{Operand}{Object}
 	\cmisallowableactiondetail{Key}{canDeleteTree.Folder}
 	\cmisallowableactiondetail{Permission}{cmis:write}
@@ -2393,7 +2605,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 
 \begin{cmisallowableaction}{canAddObjectToFolder}
 	\cmisallowableactiondetail{Description}{Can file the object in a folder (\cmisservicelink{addObjectToFolder}).}
-	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:policy}
+	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:policy, cmis:item}
 	\cmisallowableactiondetail{Operand}{Object}
 	\cmisallowableactiondetail{Key}{canAddToFolder.Object}
 	\cmisallowableactiondetail{Permission}{cmis:read}
@@ -2401,7 +2613,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 
 \begin{cmisallowableaction}{canAddObjectToFolder}
 	\cmisallowableactiondetail{Description}{Can file an object in the specified folder (\cmisservicelink{addObjectToFolder}).}
-	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:policy}
+	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:policy, cmis:item}
 	\cmisallowableactiondetail{Operand}{Folder}
 	\cmisallowableactiondetail{Key}{canAddToFolder.Folder}
 	\cmisallowableactiondetail{Permission}{cmis:read}
@@ -2409,7 +2621,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 
 \begin{cmisallowableaction}{canRemoveObjectFromFolder}
 	\cmisallowableactiondetail{Description}{Can unfile the specified document from a folder (\cmisservicelink{removeObjectFromFolder}).}
-	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:policy}
+	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:policy, cmis:item}
 	\cmisallowableactiondetail{Operand}{Object}
 	\cmisallowableactiondetail{Key}{canRemoveFromFolder.Object}
 	\cmisallowableactiondetail{Permission}{cmis:read}
@@ -2463,7 +2675,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 
 \begin{cmisallowableaction}{canGetObjectRelationships}
 	\cmisallowableactiondetail{Description}{Can get the relationship in which this object is a source  or a target (\cmisservicelink{getObjectRelationships}).}
-	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:policy}
+	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:policy, cmis:item}
 	\cmisallowableactiondetail{Operand}{Object}
 	\cmisallowableactiondetail{Key}{canGetObjectRelationships.Object}
 	\cmisallowableactiondetail{Permission}{cmis:read}
@@ -2474,7 +2686,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 
 \begin{cmisallowableaction}{canApplyPolicy}
 	\cmisallowableactiondetail{Description}{Can apply a policy to the specified object (\cmisservicelink{applyPolicy}).}
-	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:policy, cmis:relationship}
+	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:policy, cmis:relationship, cmis:item}
 	\cmisallowableactiondetail{Operand}{Object}
 	\cmisallowableactiondetail{Key}{canAddPolicy.Object}
 	\cmisallowableactiondetail{Permission}{cmis:read}
@@ -2490,7 +2702,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 
 \begin{cmisallowableaction}{canRemovePolicy}
 	\cmisallowableactiondetail{Description}{Can remove a policy from the specified object (\cmisservicelink{removePolicy}).}
-	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:policy, cmis:relationship}
+	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:policy, cmis:relationship, cmis:item}
 	\cmisallowableactiondetail{Operand}{Object}
 	\cmisallowableactiondetail{Key}{canRemovePolicy.Object}
 	\cmisallowableactiondetail{Permission}{cmis:read}
@@ -2506,7 +2718,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 
 \begin{cmisallowableaction}{canGetAppliedPolicies}
 	\cmisallowableactiondetail{Description}{Can get the list of policies applied to the specified object (\cmisservicelink{getAppliedPolicies}).}
-	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:policy, cmis:relationship}
+	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:policy, cmis:relationship, cmis:item}
 	\cmisallowableactiondetail{Operand}{Object}
 	\cmisallowableactiondetail{Key}{canGetAppliedPolicies.Object}
 	\cmisallowableactiondetail{Permission}{cmis:read}
@@ -2517,7 +2729,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 
 \begin{cmisallowableaction}{canGetACL}
 	\cmisallowableactiondetail{Description}{Can get ACL of the specified object (\cmisservicelink{getACL}).}
-	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:relationship, cmis:policy}
+	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:relationship, cmis:policy, cmis:item}
 	\cmisallowableactiondetail{Operand}{Object}
 	\cmisallowableactiondetail{Key}{canGetACL.Object}
 	\cmisallowableactiondetail{Permission}{cmis:read}
@@ -2525,7 +2737,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 
 \begin{cmisallowableaction}{canApplyACL}
 	\cmisallowableactiondetail{Description}{Can apply ACL to this object (\cmisservicelink{applyACL}).}
-	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:relationship, cmis:policy}
+	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:folder, cmis:relationship, cmis:policy, cmis:item}
 	\cmisallowableactiondetail{Operand}{Object}
 	\cmisallowableactiondetail{Key}{canApplyACL.Object}
 	\cmisallowableactiondetail{Permission}{cmis:write}
@@ -2539,7 +2751,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 \subsection{Versioning}
 \label{dm:versioning}
 
-CMIS supports versioning of document objects. Folder objects, relationship objects, and policy objects cannot be versioned.
+CMIS supports versioning of document objects. Folder objects, relationship objects, policy objects, and item objects cannot be versioned.
  
 Whether or not a document object is versionable (i.e.\ whether or not operations performed on the object via the Versioning Services MUST be allowed) is specified by the "versionable" attribute on its object-type.
 
