@@ -35,6 +35,7 @@ object {
     array { ref http://docs.oasis-open.org/ns/cmis/browser/201103/baseObjectType } changesOnType?;
     string principalIdAnonymous?;
     string principalIdAnyone?;
+    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/extendedFeatures" extendedFeatures?;
 }*; 
 
 
@@ -119,6 +120,17 @@ object {
                    ];
     array { string } permission;
 }*; 
+
+
+object {
+    id "http://docs.oasis-open.org/ns/cmis/browser/201103/extendedFeatures";
+    string id;
+    string url?;
+    string commonName?;
+    string versionLabel?;
+    string description?;
+	map { string => string } featureData?;
+}*;
 
 
 ####################################################################################################
