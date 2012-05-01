@@ -1,3 +1,15 @@
 #!/bin/sh
 
-htlatex cmis-v1.1-wd02-html.tex "cmishtml,info,charset=utf-8" " -cunihtf -utf8"
+SPECDOC=cmis-v1.1-wd03-html
+
+htlatex $SPECDOC.tex "cmishtml,info,charset=utf-8" " -cunihtf -utf8"
+
+mv $SPECDOC.html $SPECDOC.tmp1
+
+sed 's/~~/"/g' $SPECDOC.tmp1 >$SPECDOC.tmp2
+sed 's/>~/>"/g' $SPECDOC.tmp2 >$SPECDOC.tmp3
+sed 's/>=~/>="/g' $SPECDOC.tmp3 >$SPECDOC.tmp4
+sed 's/~</"</g' $SPECDOC.tmp4 >$SPECDOC.tmp5
+
+mv $SPECDOC.tmp5 $SPECDOC.html
+rm $SPECDOC.tmp*
