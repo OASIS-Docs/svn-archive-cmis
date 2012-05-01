@@ -70,4 +70,63 @@ Boxes like the following point to appropriate example files throughout this docu
 
 \section{Summary of significant changes since CMIS 1.0}
 
-\todo{TODO}
+This section provides a very brief description of each major new 1.1 feature along with links to the sections of this document for complete descriptions.
+
+
+\subsection{Type Mutability}
+
+Allows CMIS clients to create, modify and delete Type Definitions and Property Definitions for a given repository.
+
+Please see section \ref{dm:typemutability}~\nameref{dm:typemutability} for a detailed discussion of this feature.
+
+
+\subsection{Repository Features}
+
+Defines additional schema for the \cmisservicelink{getRepositoryInfo} service that allows CMIS clients to discover any extensions or additional CMIS based standards supported on each repository.
+
+Please see section \ref{dm:repositoryfeatures}~\nameref{dm:repositoryfeatures} for a detailed discussion of this feature.
+
+
+\subsection{Secondary object types}
+
+Defines named sets of properties that can be dynamically added and removed from CMIS objects.
+
+Please see section \ref{dm:secondarytypes}~\nameref{dm:secondarytypes} for a detailed discussion of this feature. 
+
+
+\subsection{Retention and Hold Support}
+
+Defines secondary types for formally representing Retentions and Holds on CMIS objects. These in turn can be used by the repository to protect objects from being deleted or modified. A Retention describes a period of time that a document must not be deleted, while a Hold marks the document as protected as long as the Hold is applied.
+
+Please see section \ref{dm:renditionsandholds}~\nameref{dm:renditionsandholds} for a detailed discussion of these features.
+
+
+\subsection{Browser Binding} 
+
+A new optional binding specifically designed to support applications running in a web browser without the need for any additional client libraries. Notable among the differences in this binding are the use of JSON (Java Script Object Notation, \hyperref[intro:rfc4627]{[RFC4627]}) instead of XML and the exclusive use of HTTP GET and POST for all operations.
+
+Please see section \ref{browser:browserbinding}~\nameref{browser:browserbinding} for a detailed discussion of this feature. 
+
+
+\subsection{New cmis:item Object Type}
+
+A new top level data model type that is an extension point for repositories that need to expose any other object types via CMIS that do
+not fit the model's definition for document, folder, relationship or policy.
+
+Please see section \ref{dm:itemobject}~\nameref{dm:itemobject} for a detailed discussion of this feature.
+
+
+\subsection{Service bulkUpdateProperties}
+
+A method for supporting bulk property updates on a set of objects within a single service call.
+
+Please see section \cmisserviceref{bulkUpdateProperties}  for a detailed discussion of this feature.
+
+
+\subsection{Append to a content stream}
+
+Support for appending to a content stream. Enables clients to break very large uploads of document content into numerous smaller calls. 
+
+Please see section \cmisserviceref{appendContentStream} for a detailed discussion of this feature.
+
+
