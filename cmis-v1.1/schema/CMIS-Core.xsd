@@ -837,6 +837,10 @@
 				minOccurs="1" maxOccurs="1" />
 			<xs:element name="controllableACL" type="xs:boolean"
 				minOccurs="1" maxOccurs="1" />
+				
+			<!-- type mutability-->
+			<xs:element name="typeMutability" type="cmis:cmisTypeMutabilityCapabilitiesType"
+				minOccurs="0" maxOccurs="1" />
 
 			<!-- property definitions -->
 			<xs:choice minOccurs="0" maxOccurs="unbounded">
@@ -1073,8 +1077,6 @@
 		</xs:restriction>
 	</xs:simpleType>
 
-
-
 	<xs:complexType name="cmisChangeEventType">
 		<xs:sequence>
 			<xs:element name="changeType" type="cmis:enumTypeOfChanges" />
@@ -1226,7 +1228,6 @@
 		</xs:sequence>
 	</xs:complexType>
 
-
 	<xs:complexType name="cmisACLCapabilityType">
 		<xs:sequence>
 			<xs:element name="supportedPermissions" type="cmis:enumSupportedPermissions" />
@@ -1306,19 +1307,20 @@
 	<!-- type mutability -->
 	<xs:complexType name="cmisTypeMutabilityCapabilitiesType"> 
 		<xs:sequence> 
-			<xs:element name="create" type="xs:boolean"/> 
-			<xs:element name="update" type="xs:boolean"/> 
-			<xs:element name="delete" type="xs:boolean"/> 
+			<xs:element name="create" type="xs:boolean"/>
+			<xs:element name="update" type="xs:boolean"/>
+			<xs:element name="delete" type="xs:boolean"/>
 			<xs:any namespace="##other" minOccurs="0" maxOccurs="unbounded"
 				processContents="lax" />
 		</xs:sequence> 
 	</xs:complexType> 
 
 	<xs:complexType name="cmisCreatablePropertyTypeListType">
-		<xs:sequence maxOccurs="unbounded" minOccurs="0">
-			<xs:element name="canCreate"
-				type="cmis:enumPropertyType">
-			</xs:element>
+		<xs:sequence>
+			<xs:element name="canCreate" type="cmis:enumPropertyType"
+				minOccurs="0" maxOccurs="unbounded"/>
+			<xs:any namespace="##other" minOccurs="0" maxOccurs="unbounded"
+				processContents="lax" />
 		</xs:sequence>
 	</xs:complexType>
 	
@@ -1349,7 +1351,7 @@
 	</xs:complexType> 
 
 	<xs:complexType name="cmisExtensionFeatureType">	
-	    <xs:sequence>
+		<xs:sequence>
 			<!-- id is the only mandatory field - typically will be a URN-->
 			<xs:element minOccurs="1" maxOccurs="1" name="id" type="xs:anyURI" />
 			<!-- optional url for a site describing the extension -->
@@ -1361,7 +1363,7 @@
 			<xs:element minOccurs="0" maxOccurs="1" name="description" type="xs:string" />
 			<xs:element name="featureData" type="cmis:cmisExtensionFeatureKeyValuePair" minOccurs="0" maxOccurs="unbounded" />
 			<xs:any processContents="lax" namespace="##other" minOccurs="0" maxOccurs="unbounded" />
-	    </xs:sequence>
+		</xs:sequence>
 	</xs:complexType> 
 	
 </xs:schema>

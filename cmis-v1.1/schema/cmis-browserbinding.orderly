@@ -61,6 +61,41 @@ object {
     boolean capabilityUnfiling;
     boolean capabilityVersionSpecificFiling;
     string  capabilityJoin [ "none", "inneronly",  "innerandouter" ];
+    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/capabilityCreatablePropertiesList" capabilityCreatablePropertiesList?;
+    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/capabilitySettableAttributesForNewTypes" capabilitySettableAttributesForNewTypes?;
+}*;
+
+
+object {                                     
+    id "http://docs.oasis-open.org/ns/cmis/browser/201103/capabilityCreatablePropertiesList";
+    array { string [
+    	"boolean",
+    	"id",
+		"integer",
+		"datetime",
+		"decimal",
+		"html",
+		"string",
+		"uri"
+		] } canCreate;
+}*;
+
+
+object {                                     
+    id "http://docs.oasis-open.org/ns/cmis/browser/201103/capabilitySettableAttributesForNewTypes";
+    boolean id;
+    boolean localName;
+    boolean localNamespace;
+    boolean displayName;
+    boolean queryName;
+    boolean description;
+    boolean creatable;
+    boolean fileable;
+    boolean queryable;
+    boolean fulltextIndexed;
+    boolean includedInSupertypeQuery;
+    boolean controllablePolicy;
+    boolean controllableACL;
 }*;
 
 
@@ -440,6 +475,7 @@ object {
     boolean includedInSupertypeQuery;
     boolean controllablePolicy;
     boolean controllableACL;
+    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/typeMutability" typeMutability?;
     map { // property id -> property definition
         string =>
             union {
@@ -453,6 +489,14 @@ object {
                 ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyHtmlDefinitionType"
             } propertyDefinition;
     } propertyDefinitions;
+}*;
+
+
+object {
+	id "http://docs.oasis-open.org/ns/cmis/browser/201103/typeMutability";
+	boolean create;
+	boolean update;
+	boolean delete;
 }*;
 
 
