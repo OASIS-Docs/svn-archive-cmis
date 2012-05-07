@@ -251,6 +251,9 @@ In addition, the following property-types are also specified by CMIS:
 Individual protocol bindings MAY override or re-specify these property-types. 
 \hfill \\
 
+For single valued String, Id and HTML properties, a repository MAY support the distinction between a set value with an empty string (length = 0), and a "not set" value. In this case an empty value element (e.g. \texttt{<cmis:value/>}) inside of a property element will indicate a "set but empty" string property. A property element without a \texttt{<cmis:value/>} will indicate a property in a "not set" state. For repositories that do not support this distinction the latter example (absence of the  \texttt{<cmis:value>} element) should be used for all cases.
+
+
 \label{dm:querynamelimitations}
 All properties MUST supply a string \texttt{queryName} attribute which is used for query and filter operations on object-types. This is an opaque string with limitations. This string SHOULD NOT contain any characters that negatively interact with the BNF grammar.\\
 The string MUST NOT contain:
@@ -1147,6 +1150,7 @@ A \emph{file-able} object is one that MAY be "filed" into a folder. That is, it 
 	\item[cmis:document] MUST be file-able
 	\item[cmis:relationship] MUST NOT be file-able
 	\item[cmis:policy] MAY be file-able
+	\item[cmis:item] MAY be file-able
 \end{description}
 
 
