@@ -2764,7 +2764,7 @@ A \emph{version} of a document object is an explicit/"deep" copy of the object, 
 
 \subsubsection{Version Series}
 
-A \emph{version series} for a document object is a transitively closed collection of all document objects that have been created from an original document in the repository. Each version series has a unique, system-assigned, and immutable \emph{version series id}. 
+A \emph{version series} for a document object is a transitively closed collection of all document objects, other than any Private Working Copy (see section \ref{dm:checkout}~\nameref{dm:checkout}), that have been created from an original document in the repository. Each version series has a unique, system-assigned, and immutable \emph{version series id}. 
 
 The version series has transitive closure -- that is, if object B is a version of object A, and object C is a version of object B, then object C is also a version of object A. The objects in a version series can be conceptually sequenced by their respective creation date properties (\texttt{cmis:creationDate}).
 
@@ -2802,6 +2802,7 @@ When the latest major version is deleted, a previous major version (if there is 
 
 
 \paragraph{Checkout}
+\label{dm:checkout}
 
 A new version of a versionable document object is created when the \cmisservicelink{checkIn} service is invoked on the \emph{Private Working Copy (PWC)} of this object. A PWC is created by invoking \cmisservicelink{checkOut} on a versionable document object. A repository MAY allow any document object in a version series to be checked out, or MAY only allow the latest version to be checked out.\\
 
@@ -2810,12 +2811,12 @@ The effects of invoking the \cmisservicelink{checkOut} service MUST be as follow
 	\item A new document object, referred to herein as the \emph{Private Working Copy (PWC)}, is created. The object id of this new document object MUST be unique and MUST NOT be equal to the id of the object on which the \cmisservicelink{checkOut} service was invoked.
 	\item The PWC NEED NOT be visible to users who have permissions to view other document objects in the version series. 
 	\item The value of the \texttt{cmis:isPrivateWorkingCopy} property MUST be TRUE.
-	\item The PWC is NOT be considered a version in the version series but inherits the version series id from the document it was created from.
+	\item The PWC is NOT to be considered a version in the version series but inherits the version series id from the document it was created from.
 	\item Therefore, until it is checked in (using the \cmisservicelink{checkIn} service), the PWC MUST NOT be considered the latest or latest major version in the version series. That is, the values of the \texttt{cmis:isLatestVersion} and \texttt{cmis:isLatestMajorVersion} properties MUST be FALSE.
 	\item The property values for the PWC SHOULD be identical to the properties of the document object on which the \cmisservicelink{checkOut} service was invoked. Certain properties may be different.  Properties such as \texttt{cmis:creationDate} most likely will be different. The content stream of the PWC MAY be identical to the content stream of the document object on which the \cmisservicelink{checkOut} service was invoked, or MAY be "not set". 
 \end{itemize}
 
-After a successful \cmisservicelink{checkOut} operation is completed, and until such time when the PWC is deleted (via the \cmisservicelink{cancelCheckOut} service) or checked-in (via the \cmisservicelink{checkIn} service), the effects on other documents in the version series MUST be as follows:
+After a successful \cmisservicelink{checkOut} operation is completed, and until such time when the PWC is deleted (via the \cmisservicelink{cancelCheckOut} service) or checked-in (via the \cmisservicelink{checkIn} service), the effects on the PWC or on other documents in the version series MUST be as follows:
 \begin{itemize}
 	\item The repository MUST throw an exception if the \cmisservicelink{checkOut} service is invoked on any document in the version series. (I.e.\ there can only be one PWC for a version series at a time.)
 	\item The value of the \texttt{cmis:isVersionSeriesCheckedOut} property MUST be TRUE.
