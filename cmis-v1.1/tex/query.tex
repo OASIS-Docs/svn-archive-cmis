@@ -59,7 +59,7 @@ In order to distinguish secondary type properties from primary type properties, 
 
 \begin{cmisdescription}{Example}
 \begin{lstlisting}[language=SQL]
-SELECT cmis:name, pic:exif.xResolution, pic:exif.yResolution, 
+SELECT cmis:name, pic:exif.xResolution, pic:exif.yResolution
 FROM   cmis:document
 WHERE  pic:exif.exposureTime < 0.002
 \end{lstlisting}
@@ -343,6 +343,11 @@ WHERE  ANY ANIMAL.SPECIES IN ('dog', 'cat')
 
 \begin{cmisdescription}{Usage}
 This is a predicate function that encapsulates the full-text search capability that MAY be provided by a repository. See the optional capability attribute \texttt{capabilityQuery}.
+\begin{itemize}
+	\item If the repository's value for the \texttt{capabilityQuery} attribute is \texttt{fulltextonly}, then only queries that filter based on the full-text content of documents can be fulfilled. Specifically, only the CONTAINS() predicate function can be included in the WHERE clause.
+	\item If the repository's value for the \texttt{capabilityQuery} attribute is \texttt{bothseparate}, then the repository can fulfill queries that filter EITHER on the full-text content of documents OR on their properties, but NOT if both types of filters are included in the same query.
+	\item If the repository's value for the \texttt{capabilityQuery} attribute is \texttt{bothcombined}, then the repository can fulfill queries that filter on both the full-text content of documents and their properties in the same query.
+\end{itemize}
 \end{cmisdescription}
 
 \begin{cmisdescription}{Inputs}
@@ -484,9 +489,9 @@ Collation rules for the ORDER BY clause are repository specific.
 
 \subsubsection{Escaping}
 
-Character escaping for character strings differs from SQL-92's escaping. A repository MUST support the escaping of certain literal characters in a character string, or in a text expression, using a backslash character (\textbackslash) in the following manner.  For a <character string literal>, which MUST BE a string enclosed in single-quotes according to the SQL-92 grammar, any occurrence of the single-quote character (') and the escape character (\textbackslash) in the string MUST BE escaped. This applies to <folder id>, which is a <character string literal>. Furthermore, when a <character string literal> is used in a LIKE predicate, any occurrence of the percent character (\%) and the underscore character (\_) in the string as a literal MUST BE escaped also. Therefore, within a quoted string in a query:
+Character escaping for character strings differs from SQL-92's escaping. A repository MUST support the escaping of certain literal characters in a character string, or in a text search expression, using a backslash character (\textbackslash) in the following manner.  For a <character string literal>, which MUST BE a string enclosed in single-quotes according to the SQL-92 grammar, any occurrence of the single-quote character (') and the escape character (\textbackslash) in the string MUST BE escaped. This applies to <folder id>, which is a <character string literal>. Furthermore, when a <character string literal> is used in a LIKE predicate, any occurrence of the percent character (\%) and the underscore character (\_) in the string as a literal MUST BE escaped also. Therefore, within a quoted string in a query:
 \begin{itemize}
-	\item The double character \textbackslash' represents a literal single-quote (') character.
+	\item The double character '' represents a literal single-quote (') character.
 	\item The double character \textbackslash\textbackslash{} represents a literal backslash (\textbackslash) character.
 	\item Within a LIKE string, the double characters \textbackslash\% and \textbackslash\_ represent a literal percent (\%) character and a literal underscore (\_) character respectively.
 	\item Within a CONTAINS text search expression, the double characters \textbackslash * and \textbackslash ? represent a literal asterisk (*) character and a literal question mark (?) character respectively.
