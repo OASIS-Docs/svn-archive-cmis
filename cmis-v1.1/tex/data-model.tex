@@ -210,7 +210,16 @@ Every CMIS object has an opaque and immutable \emph{object id}, which is assigne
 
 Every CMIS object has a set of named, but not explicitly ordered, \emph{properties}. (However, a repository SHOULD always return object properties in a consistent order.) Within an object, each property is uniquely identified by its property definition id. The object properties are defined by the object-type.
 
-In addition to the primary object-type, zero or more secondary object-types can be applied to an object. A secondary type consists of zero or more property definitions. That is, applying a secondary type to an object adds the properties defined by this type to the object. Removing a secondary type removes the properties. The support for secondary types is optional, and may be discovered via the \cmisservicelink{getTypeChildren} service. See section \ref{dm:secondarytypes}~\nameref{dm:secondarytypes}.
+An object must have one and only one primary object-type, which cannot be changed. An object's primary object-type may be simply called its object-type. The primary object-type of an object classifies the object and defines the properties that the object must have.
+
+An object MAY have zero or more secondary object types applied to it. A secondary type is a named marking that may add extra properties to an object in addition to the properties defined by the object's primary type. That is, applying a secondary type to an object adds the properties defined by this type to the object. Removing a secondary type removes the properties. 
+Secondary object-types can only be defined as subtypes or descendant types of the \texttt{cmis:secondary} base type.  All other base object types and their descendant types are primary object-types.
+
+Consequently, each instance of a primary object-type corresponds to a distinct object, whereas each instance of a secondary object type does not.  Therefore, the "creatable", "fileable", "queryable", "controllablePolicy", "controllableACL", "fulltextIndexed", and "includedInSupertypeQuery" object type attributes are not applicable to a secondary object type and must be set to FALSE.
+
+\todo{discuss "queryable" and "includedInSupertypeQuery"}
+
+The support for secondary types is optional, and may be discovered via the \cmisservicelink{getTypeChildren} service. See section \ref{dm:secondarytypes}~\nameref{dm:secondarytypes}.
 
 In addition, a document object MAY have a \emph{content stream}, which may be used to hold a raw digital asset such as an image or a word-processing document. A repository MUST specify, in each object-type definition, whether document objects of that type MAY, MUST, or MUST NOT have a content stream. A document MAY also have one or more \emph{renditions} associated with it. A rendition can be a thumbnail or an alternate representation of the content stream.
 
@@ -314,7 +323,7 @@ While a repository MAY define additional object-types beyond the CMIS base objec
 		\item \texttt{cmis:item} object-type
 		\item \texttt{cmis:secondary} object-type
 	\end{itemize}
-	\item Additional base types MUST NOT exist.  Additional object-types MAY be defined as sub-types or descendant types of these four base types. 
+	\item Additional base types MUST NOT exist.  Additional object-types MAY be defined as sub-types or descendant types of these six base types. 
 	\item A \emph{base type} does not have a parent type.
 	\item A non-base type has one and only one parent type. An object-type's \emph{parent type} is a part of the object-type definition.
 	\item An object-type definition includes a set of object-type attributes (e.g. fileable, queryable, etc.) and a property schema that will apply to objects of that type.
@@ -483,14 +492,14 @@ Indicates whether the property definition is inherited from the parent type when
 \end{cmisattribute}
 
 \begin{cmisattribute}{required}{Boolean}
-This attribute is only applicable to non-sytem properties, i.e.\ properties whose value is provided by the application. 
+This attribute is only applicable to non-system properties, i.e.\ properties whose value is provided by the application. 
 
 If TRUE, then the value of this property MUST never be set to the "not set" state when an object of this type is created/updated.  If not provided during a create or update operation, the repository MUST provide a value for this property.
 If a value is not provided, then the default value defined for the property MUST be set. If no default value is provided and no default value is defined, the repository MUST throw an exception.
 
 This attribute is not applicable when the "updatability" attribute is "readonly". In that case, "required" SHOULD be set to FALSE. 
 
-Note: For CMIS-defined object-types, the value of a system property (such as cmis:objectId, cmis:createdBy) MUST be set by the repository. However, the property's "required" attribute SHOULD be FALSE because it is read-only to applications.
+Note: For CMIS-defined object-types, the value of a system property (such as \texttt{cmis:objectId}, \texttt{cmis:createdBy}) MUST be set by the repository. However, the property's "required" attribute SHOULD be FALSE because it is read-only to applications.
 \end{cmisattribute}
 
 \begin{cmisattribute}{queryable}{Boolean}
@@ -619,7 +628,7 @@ The following Object attributes MUST only apply to property type definitions who
 \begin{cmisattribute}{maxLength}{Integer}
 The maximum length (in characters) allowed for a value of this property.
 
-If an application attempts to set the value of this property to a string larger than the specified maximum length, the repository MUST throw a \cmisexceptionlink{constraint} exception.  
+If an application attempts to set the value of this property to a string longer than the specified maximum length, the repository MUST throw a \cmisexceptionlink{constraint} exception.  
 \end{cmisattribute}
 
 
@@ -2181,9 +2190,9 @@ A secondary type defines a set of properties that can be dynamically added to an
 
 Secondary types can be simple markers without properties. Or they can contain technical information about an object. For example, a repository might analyse the content of a document, detects a photo and adds a secondary type that adds EXIF data to the document. Applications might want to attach temporary data to an object such the state of the object in a workflow. Secondary types may also change the behaviour of the repository. 
 
-The CMIS specification does not define the semantics of secondary types with the exception of secondary types for retentions and holds (see section \ref{dm:renditionsandholds}~\nameref{dm:renditionsandholds}). CMIS only provides a way to add and remove additional properties on an object.  Additionally, CMIS provides an optional ability to create, update and remove secondary types.
+The CMIS specification does not define the semantics of secondary types with the exception of secondary types for retentions and holds (see section \ref{dm:renditionsandholds}~\nameref{dm:renditionsandholds}). CMIS provides a way to apply and remove secondary types to/from an object. Additionally, CMIS provides an optional ability to create, update and remove secondary types.
 
-If a repository does not support secondary types, the secondary type base object-type SHOULD NOT be returned by a \cmisservicelink{getTypeChildren} service call.
+If a repository does not support secondary types, the secondary type base object-type \texttt{cmis:secondary} SHOULD NOT be returned by a \cmisservicelink{getTypeChildren} service call.
 
 The base object-type does not specify any property definitions and its sole purpose is to be the root type of all other secondary object-types. Repositories MAY provide property definitions on the base type that are then inherited by other secondary object-types.
 
@@ -2252,7 +2261,7 @@ Notes:
 
 \cmisattributevalue{includedInSupertypeQuery}{<repository-specific>}
 
-\cmisattributevalue{fulltextIndexed}{<repository-specific>}
+\cmisattributevalue{fulltextIndexed}{SHOULD be FALSE}
 
 
 \paragraph{Property Definitions}
