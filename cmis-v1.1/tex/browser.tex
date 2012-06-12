@@ -64,7 +64,7 @@ The URLs used by the Browser Binding are meant to be predictable in order to sim
 
 \subsection{Multipart Forms}
 
-Browser applications typically use HTTP multipart forms as described in \hyperref[intro:rfc2388]{[RFC2388]} to create and update content. This is especially useful for updating file content with the addition of the FILE attribute in \hyperref[intro:rfc1867]{[RFC1867]}. In this binding, HTTP POST of multipart/form-data MUST be used to update content streams.
+Browser applications typically use HTTP multipart forms as described in \hyperref[intro:rfc2388]{[RFC2388]} to create and update content. This is especially useful for updating file content with the addition of the FILE attribute in \hyperref[intro:rfc1867]{[RFC1867]}. In this binding, HTTP POST of \texttt{multipart/form-data} MUST be used to update content streams.
 
 
 \subsection{Properties in a "value not set" state}
@@ -1194,7 +1194,9 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 
 As described in section \ref{browser:services}~\nameref{browser:services} HTML forms are used to create, update and delete CMIS content.   
 
+\begin{sloppypar}
 The form submission method (HTML form attribute "method") MUST be "POST". If a content stream is not attached to the form, the encoding type (HTML form attribute "enctype") MUST be either \texttt{application/x-www-form-urlencoded} or \texttt{multipart/form-data}. If a content stream is attached, the encoding type MUST be \texttt{multipart/form-data}.
+\end{sloppypar}
 
 The names of the controls within the form are defined by the patterns in the following sections. All control names are case-insensitive as defined by the HTML specification. Control names MUST be unique within a form. If the control value of an optional parameter is set to an empty string ("") the default value MUST be used.
 

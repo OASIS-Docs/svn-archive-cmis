@@ -496,6 +496,7 @@ Indicates whether changes are available for base types in the repository.  Valid
 				\item \texttt{cmis:relationship}
 				\item \texttt{cmis:item}
 			\end{itemize*}
+			Note: The base type \texttt{cmis:secondary} MUST NOT be used here. Only the primary base types can be in this list.
 		\end{cmisserviceinout}
 
 		\begin{cmisserviceinout}{Enum}{supportedPermissions}
@@ -508,7 +509,7 @@ Indicates whether changes are available for base types in the repository.  Valid
 		\end{cmisserviceinout}
 
 		\begin{cmisserviceinout}{Enum}{propagation}
-			The list of allowed values for applyACL, which control how non-direct ACEs are handled by the repository. See section \ref{dm:aclcapabilities}~\nameref{dm:aclcapabilities}. \todo{create issue: list or not?}
+			The list of allowed values for \cmisservicelink{applyACL}, which control how non-direct ACEs are handled by the repository. See section \ref{dm:aclcapabilities}~\nameref{dm:aclcapabilities}.
 		\end{cmisserviceinout}
 
 		\begin{cmisserviceinout}{<Array> Permission}{permissions}
@@ -1509,9 +1510,9 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 			\item \cmisexceptionlink{constraint}  If the value of any of the properties violates the constraints (min/max/required/length etc.) specified in the property definition in the object-type.
 			\item \cmisexceptionlink{constraint}  If the \texttt{contentStreamAllowed} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to "required" and no contentStream input parameter is provided.
 			\item \cmisexceptionlink{constraint}  If the \texttt{versionable} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and a value for the versioningState input parameter is provided that is something other than \texttt{none}.
-			\item \cmisexceptionlink{constraint}  If the \texttt{versionable} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to TRUE and the value for the versioningState input parameter is provided that is \texttt{none}.
+			\item \cmisexceptionlink{constraint}If the \texttt{versionable} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to TRUE and the value for the versioningState input parameter is provided that is \texttt{none}.
 			\item \cmisexceptionlink{constraint}  If the \texttt{controllablePolicy} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and at least one policy is provided.
-			\item \cmisexceptionlink{constraint}  If the \texttt{controllableACL} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and at least one ACE is provided.
+			\item \cmisexceptionlink{constraint} If the \texttt{controllableACL} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and at least one ACE is provided.
 			\item \cmisexceptionlink{constraint}  If at least one of the permissions is used in an ACE provided which is not supported by the repository.
 			\item \cmisexceptionlink{nameConstraintViolation} If the repository detects a violation with the given \texttt{cmis:name} property value, the repository MAY throw this exception or chose a name which does not conflict.
 			\item \cmisexceptionlink{storage} The repository MUST throw this exception if the \texttt{contentStreamAllowed} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to "not allowed" and a contentStream input parameter is provided.

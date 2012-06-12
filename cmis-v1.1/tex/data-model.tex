@@ -301,7 +301,9 @@ All CMIS objects are strongly typed.  If a property not specified in an object's
 
 Each object-type is uniquely identified within a repository by a system-assigned and immutable \emph{object-type identifier}, which is of type \hyperref[dm:idproperty]{Id}.
 
+\begin{sloppypar}
 A CMIS repository MUST expose exactly one collection of object-types via the "repository" services (\cmisservicelink{getTypeChildren}, \cmisservicelink{getTypeDescendants}, \cmisservicelink{getTypeDefinition}).
+\end{sloppypar}
 
 While a repository MAY define additional object-types beyond the CMIS base object-types, these object-types MUST NOT extend or alter the behavior or semantics of a CMIS service (for example, by adding new services). A repository MAY attach additional constraints to an object-type underneath CMIS, provided that the effect visible through the CMIS interface is consistent with the allowable behavior of CMIS.
 
@@ -733,7 +735,8 @@ This section describes the definition of the document object-type's attribute va
 The following object attributes MUST only apply to object-type definitions whose baseId is the \texttt{cmis:document} object-type, in addition to the common attributes specified above:
 
 \begin{cmisattribute}{versionable}{Boolean}
-Indicates whether or not objects of this type are version-able. (See section \ref{dm:versioning}~\nameref{dm:versioning}.) 
+Indicates whether or not objects of this type are version-able. (See section \ref{dm:versioning}~\nameref{dm:versioning}.)
+If this attribute is set to TRUE, then documents of this type MUST be versionable. If this attribute is set to FALSE, then documents of this type MUST NOT be versionable.
 \end{cmisattribute}
 
 \begin{cmisattribute}{contentStreamAllowed}{Enum}
@@ -2423,7 +2426,7 @@ A PermissionDefinition holds:
 
 \paragraph{AllowableActions and Permission Mapping}
 
-CMIS provides a mechanism called \emph{allowable actions} which allows an application to discover the set of service operations that can currently be performed on a particular object by the current user, without having to actually invoke the service. 
+CMIS provides a mechanism called \emph{Allowable Actions} which allows an application to discover the set of service operations that can currently be performed on a particular object by the current user, without having to actually invoke the service. 
 
 The set of allowable actions on an object at a point in time are affected not only by CMIS ACLs, but also by other factors such as: 
 \begin{itemize}
@@ -2433,7 +2436,7 @@ The set of allowable actions on an object at a point in time are affected not on
 
 CMIS defines several services that applications can use at run-time to discover the allowable actions for an object.
 
-If a Repository supports ACLs, then the repository MUST provide a mapping table that defines how the permissions supported by the repository interact with the CMIS allowable actions, i.e.\ which permissions are necessary for a principal to have on one or more objects in order to potentially perform each action, subject to the other constraints on allowable actions mentioned above. 
+If a repository supports ACLs, then the repository MUST provide a mapping table that defines how the permissions supported by the repository interact with the CMIS allowable actions, i.e.\ which permissions are necessary for a principal to have on one or more objects in order to potentially perform each action, subject to the other constraints on allowable actions mentioned above. 
 
 This section defines both the allowable actions as well as how those actions are presented in the permission mapping table.  
 
@@ -2454,7 +2457,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 	\item[Key] The permission mapping key.
 	\item[Permissions] The permission values.
 \end{description}
-\todo{Revisit}
+
 
 \subparagraph{Navigation Services}
 
@@ -2927,7 +2930,9 @@ If \texttt{cmis:isVersionSeriesCheckedOut} is TRUE:  The object id for the Priva
 Textual comment associated with the given version. MAY be "not set".
 \end{cmisversionproperty}
 
+\begin{sloppypar}
 Note: Changes made via the Versioning Services that affect the values of these properties MUST NOT constitute modifications to the document objects in the version series (e.g.\ MUST NOT affect the \texttt{cmis:lastModificationDate}, etc.).
+\end{sloppypar}
  
 
 \subsubsection{Document Creation and Initial Versioning State}
