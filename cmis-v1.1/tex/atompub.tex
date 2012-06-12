@@ -33,7 +33,9 @@ This specification uses the following namespaces and prefixes when referring to 
 
 \subsection{Authentication}
 
-Authentication SHOULD be handled by the transport protocol.  Please see AtomPub \hyperref[intro:rfc5023]{[RFC5023]} section 14.
+Authentication SHOULD be handled by the transport protocol. Please see AtomPub \hyperref[intro:rfc5023]{[RFC5023]} section 14.
+
+If the provided credentials are incorrect or unknown or entirely missing, a repository MAY return the HTTP status code 403 (Forbidden) instead of the HTTP status code 401 (Unauthorized). This may prevent attacks against the Browser Binding. See also section  \ref{browser:Authentication}~\nameref{browser:Authentication}.
 
 
 \subsection{Response Formats}
@@ -2639,6 +2641,8 @@ This is a CMIS item instance.
 
 \begin{cmisatompubitems}{Arguments}
 	\item includeAllowableActions
+	\item includeRelationships
+	\item includePolicyIds
 	\item includeACL
 	\item filter
 	\item renditionFilter

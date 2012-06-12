@@ -83,6 +83,7 @@ The \texttt{callback} MAY be included by clients on read operations defined by t
 
 
 \subsection{Authentication}
+\label{browser:Authentication}
 
 This specification RECOMMENDS the authentication mechanisms described in the following sections. Repositories MAY provide more, other or no authentication mechanisms.
 
@@ -96,97 +97,71 @@ Repositories SHOULD accept HTTP Basic Authentication (see \hyperref[intro:rfc261
 If the provided credentials are incorrect or unknown or entirely missing, a repository MAY return the HTTP status code 403 (Forbidden) instead of the HTTP status code 401 (Unauthorized). This prevents web browsers from providing a login dialog and subsequently remembering the credentials. This in turn can prevent a form of cross-site request forgery (CSRF).
 
 
-\subsubsection{OAuth} 
-
-\todo{needs further discussions}
-
-
 \subsubsection{Authentication with Tokens for Browser Clients}
 
 The authentication mechanism described in this section addresses the following scenario:
 
-The JavaScript application is hosted on one domain; the CMIS browser binding interface is served from another domain. There is no proxy processes on the application server. That is, all communication between the application and the repository has to happen in the web browser via JavaScript. The "same origin policy" enforced by the web browser prohibits a direct and secure two-way communication between the application and the repository.
+A web application is hosted on one domain; the CMIS browser binding interface is served from another domain. There is no proxy process on the server that hosts the web application. That is, all communication between the application and the repository has to happen in the web browser via JavaScript. The "same-origin policy" (see \hyperref[intro:sameoriginpolicy]{[SameOriginPolicy]}) enforced by the web browser prohibits a direct and secure two-way communication between the application and the repository.
 
-In order to access the repository, a user has to be authenticated and has to authorize the application (and only this application, not all scripts in the web browser) to make CMIS calls.
+To access the repository, a user has to authenticate and has to authorize the application (and only this application, not all scripts in the web browser) to make CMIS calls.
 
 
-\paragraph{Tokens}
+\paragraph{JSONP and Form Requests}
 
-The repository MUST generate two tokens when the user logs in. Both tokens MUST ONLY consist of alphanumeric characters and MUST be at least 2 characters long. The tokens SHOULD be considerably longer.
+Cross-domain requests should use JSONP and callbacks (see section \ref{browser:callback}~\nameref{browser:callback}) for GET requests and should use HTML forms for POST requests.
 
-One token identifies the session between the user and the repository. 
-When a user logs in, the session starts and the repository generates the token. The repository decides when the session ends. For example, a session token may expire after some time. The session token MUST be added as an argument "cmissession" to all GET requests and as a control "cmissession" to all POST requests. If it is missing, the repository SHOULD return a \cmisexceptionlink{permissionDenied} error.
+A token SHOULD be added to each request to prevent cross-site request forgery (CSRF) attacks. For this purpose, a parameter \texttt{token} MUST be added to the parameters of a GET request and a control \texttt{token} MUST be added to the controls of a HTML form. 
 
-The second token is also issued when the user logs in and is used together with the SHA-256 hash algorithm (see \hyperref[intro:rfc6234]{[RFC6234]}) to sign requests. This hash token MUST be kept secret by the application and MUST NOT be included in any request.
+The repository SHOULD return a \cmisexceptionlink{permissionDenied} error if the client sends an invalid token.
 
-GET requests MUST have an attribute "cmistimestamp" and an attribute "cmishash" attached to the URL. The "cmistimestamp" attribute value is the current time in milliseconds since 1970/01/01, UTC. The "cmishash" attribute value is the SHA-256 hash of:
-\begin{verbatim}
-[hash token] + ':' + [session token] + ':' + [timestamp] + ':' +
-  lowercase([cmisselector])
-\end{verbatim}
+If the client sends any other form of authentication (Basic Authentication, OAuth, etc.), the token MAY be omitted. It is RECOMMENDED for web applications always to provide a token, even if another form of authentication is in place.
 
-\begin{sloppypar}
-For example, if the session token is "\texttt{1234567890}", the hash token is "\texttt{abcdefghij}", the timestamp is "\texttt{1293861600}" and the selector is "\texttt{object}" then the "cmishash" value must be the SHA-256 hash of "\texttt{abcdefghij:1234567890:1293861600:object}", which is "\texttt{69f9637d734c8fd064ca88ccad9ffcf78f56f9eee3674878a63fe1cf9473ea57}".
-\end{sloppypar}
+
+\paragraph{Login and Tokens}
+
+Tokens are obtained from the repository in the following way.
+
+The repository provides a JavaScript script that the web application includes into its HTML page via the HTML \texttt{<script>} tag.
+
+This script provides four functions:
+
+\begin{description}
+	\item[cmisServiceURL()] This function returns the Service URL. See section \ref{browser:serviceurl}~\nameref{browser:serviceurl}.
+	\item[cmisLogin(callback)] This function triggers the login process. The web application MUST call this function before it calls any other functions.
+How the login works is repository specific. A repository MAY replace the application page in the web browser with a login page and later return back to the application page.
+
+The function takes a callback function. It is called when the login process has been completed. The callback function MUST accept a boolean parameter. The repository MUST provide TRUE if the login process was successful and FALSE if it was not successful. 
+	\item[cmisLogout(callback)] This function triggers the logout process. How the logout works is repository specific. After a successful logout, \texttt{cmisNextToken()} MUST NOT return a valid token. The application MAY call \texttt{cmisLogin()} again to trigger a new login.
+
+The function takes a callback function. It is called when the logout process has been completed. The callback function MUST accept a boolean parameter. The repository MUST provide TRUE if the logout process was successful and FALSE if it was not successful.
+	\item[cmisNextToken(callback)] This function calls the provided callback function with a new token. How this token is generated and obtained is repository specific. Whether the repository returns unique tokens or the same token for a user or for all users is repository specific. The repository SHOULD signal an invalid state (e.g. no logged in user) with an empty token (=empty string).
+\end{description}
+
+
+The flow in a web application could looks like this:
 
 \begin{lstlisting}
-GET /cmis/repository/123/root?objectId=id1&cmisselector=object&
-	cmissession=1234567890&cmistimestamp=1293861600&
-	cmishash=69f9637d734c8fd064ca88ccad9ffcf78f56f9eee3674878a63fe1cf9473ea57
+<script src="http://cmis.example.com/cmis.js"/>
+<script>
+  cmisLogin(function(success) {
+    if (success) {
+      displayRootFolder();
+    } else {
+      showLoginErrorMessage();
+    }
+  });
+
+
+  function displayRootFolder() {
+    cmisNextToken(function(token) {
+      loadChildren('/', ..., token);
+    });
+  }
+
+  ...
+
+</script>
 \end{lstlisting}
-
-
-POST requests MUST contain a control "cmistimestamp" and a control "cmishash". The "cmistimestamp" control value is the current time in milliseconds since 1970/01/01 00:00:00 UTC. The "cmishash" control value is the SHA-256 hash of:
-\begin{verbatim}
-[hash token] + ':' + [session token] + ':' + [timestamp] + ':' +
-  lowercase([cmisaction])
-\end{verbatim}
-
-\begin{sloppypar}
-For example, if the session token is "\texttt{1234567890}", the hash token is "\texttt{abcdefghij}", the timestamp is "\texttt{1293861600}" and the action is "\texttt{createDocument}" then the "cmishash" value must be the SHA-256 hash of "\texttt{abcdefghij:1234567890:1293861600:createdocument}", which is "\texttt{2aeb65a83132f3163aa1d2bd760eea74a99a63e5794c0d1805c091896153ac4f}".
-\end{sloppypar}
-
-\begin{lstlisting}[language=XML]
-<input name="cmisaction" type="hidden" value="createDocument" />
-<input name="cmissession" type="hidden" value="1234567890" />
-<input name="cmistimestamp" type="hidden" value="1293861600" />
-<input name="cmishash" type="hidden" value="2aeb65a83132f3163aa1d2bd760eea74a99a63e5794c0d1805c091896153ac4f" />
-\end{lstlisting}
-
-
-\paragraph{User Login and Token Handover}
-
-The application communicates with the repository via the JavaScript operation \texttt{postMessage()} (see \hyperref[intro:rfcpostmessage]{[PostMessage]}). This is the login flow:
-
-\begin{enumerate}
-	\item The application embeds a hidden iframe. The content of this iframe is loaded from the repository server and contains JavaScript code that can handle messages.
-
-	\item The application sends the message "\texttt{tokenrequest}" to the iframe, requesting a session token and a hash token.
-
-	\item The JavaScript code in the iframe receives the message. If the repository doesn't require any authentication or if the user can be identified in any other way (e.g. SSO), the iframe sends a session token and a hash token to the application window. 
-
-The message MUST follow the pattern:\\\texttt{'tokens:' + [session token] + ':' + [hash token]}. 
-
-How these tokens are generated and managed (storage, expiration, etc.) is repository specific. 
-
-If the repository needs further authentication, it sends a URL to the application windows. The URL SHOULD point to a login page.
-
-The message MUST follow the pattern:\\\texttt{'url:' + [login page url]}
-
-	\item If the application receives the tokens, it should remember them for the rest of session. It could, for example, store them in a cookie.
-
-If the application receives a login URL, it SHOULD open this page in another iframe or a popup window. This iframe or window SHOULD be at least 400 pixels wide and 200 pixels high \todo{random numbers}. It is important that the application window is the parent of the login window. The repository can now do whatever is necessary to authenticate the user. For example, it can present a login form. Finally, it sends a session token and a hash token to its parent window, which is the application window or frame.
-
-The message MUST follow the pattern:\\\texttt{'tokens:' + [session token] + ':' + [hash token]}. 
-
-	\item The application finally receives the tokens.
-\end{enumerate}
-
-
-Message receivers SHOULD always check the message attributes \texttt{origin} and \texttt{source} to make sure that the message is legitimate!
-
-
-\todo{add diagram}
 
 
 \subsection{Error Handling and Return Codes}
@@ -272,6 +247,7 @@ Content-Length: xxxx
 
 
 \subsection{Service URL}
+\label{browser:serviceurl}
 
 The document returned by the Service URL provides the repository information for all available repositories. How the client will get the Service URL is repository specific.   
 
@@ -879,6 +855,10 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 {}
 
 The selector can be omitted since \cmisservicelink{getContentStream} only works on documents and the selector "content" is the default selector for documents.
+
+If the request is not authenticated (no authentication HTTP header, no token, etc.) or the authentication details are invalid (wrong credentials, expired token, etc.), the repository MAY redirect the request to a login page (using HTTP status code 307 (Temporary Redirect)).  
+
+How the login works is repository specific. If the user can be logged on, the repository either returns the requested document content directly or redirects to a URL that provides the document content.
 
 
 \cmisbrowserGET{getRenditions}
