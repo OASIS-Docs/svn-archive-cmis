@@ -83,7 +83,7 @@ The \texttt{callback} MAY be included by clients on read operations defined by t
 
 
 \subsection{Authentication}
-\label{browser:Authentication}
+\label{browser:authentication}
 
 This specification RECOMMENDS the authentication mechanisms described in the following sections. Repositories MAY provide more, other or no authentication mechanisms.
 
@@ -98,6 +98,7 @@ If the provided credentials are incorrect or unknown or entirely missing, a repo
 
 
 \subsubsection{Authentication with Tokens for Browser Clients}
+\label{browser:authenticationtoken}
 
 The authentication mechanism described in this section addresses the following scenario:
 
@@ -325,7 +326,11 @@ All operations that return the HTTP status code 201 SHOULD also return a HTTP Lo
 
 \cmisbrowserGET{getRepositories}
 {}
-{\textit{none}}
+{
+\begin{itemize*}
+	\item token
+\end{itemize*}
+}
 {JSON representation of the repository infos of all repositories}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/repositories}
 
@@ -338,7 +343,11 @@ The service URL has no selector.
 
 \cmisbrowserGET{getRepositoryInfo}
 {repositoryInfo}
-{\textit{none}}
+{
+\begin{itemize*}
+	\item token
+\end{itemize*}
+}
 {JSON representation of the repository info of the specified repository}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/repositories}
 
@@ -353,6 +362,7 @@ The service URL has no selector.
 	\item includePropertyDefinitions
 	\item maxItems
 	\item skipCount
+	\item token
 \end{itemize*}
 }
 {JSON representation of the types that are immediate children of the specified typeId, or the base types if no typeId is provided}
@@ -368,6 +378,7 @@ The service URL has no selector.
 	\item typeId
 	\item depth
 	\item includePropertyDefinitions
+	\item token
 \end{itemize*}
 }
 {JSON representation of all types descended from the specified typeId, or all the types in the repository if no typeId is provided}
@@ -379,6 +390,7 @@ The service URL has no selector.
 {
 \begin{itemize*}
 	\item typeId
+	\item token
 \end{itemize*}
 }
 {JSON representation of the specified type}
@@ -397,6 +409,7 @@ The service URL has no selector.
 	\item renditionFilter 
 	\item includeAllowableActions
 	\item includeRelationships
+	\item token
 \end{itemize*}
 }
 {JSON representation of the documents that have been checked out in the repository}
@@ -414,6 +427,7 @@ The service URL has no selector.
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the newly created, unfiled document}
@@ -433,6 +447,7 @@ The service URL has no selector.
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the newly created, unfiled document}
@@ -449,6 +464,7 @@ The service URL has no selector.
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the newly created relationship}
@@ -465,6 +481,7 @@ The service URL has no selector.
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the newly created, unfiled policy}
@@ -481,6 +498,7 @@ The service URL has no selector.
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the newly created, unfiled item}
@@ -498,6 +516,7 @@ The service URL has no selector.
 	\item \nameref{browser:control:multivalueproperties}
 	\item \nameref{browser:control:addsecondarytypeids}
 	\item \nameref{browser:control:removesecondarytypeids}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {List of ids of the updated objects with their new ids and change tokens}
@@ -515,6 +534,7 @@ The service URL has no selector.
 	\item includeAllowableActions
 	\item includeRelationships
 	\item renditionFilter
+	\item token
 \end{itemize*}
 }
 {JSON representation of the results of the query}
@@ -528,6 +548,7 @@ The service URL has no selector.
 {
 \begin{itemize*}
 	\item \nameref{browser:control:query}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the results of the query}
@@ -544,6 +565,7 @@ The service URL has no selector.
 	\item includePolicyIds
 	\item includeACL
 	\item maxItems
+	\item token
 \end{itemize*}
 }
 {JSON representation of the changed objects. The list object SHOULD contain the next change log token.}
@@ -555,6 +577,7 @@ The service URL has no selector.
 {
 \begin{itemize*}
 	\item \nameref{browser:control:type} (TODO)
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the newly created type}
@@ -570,6 +593,7 @@ The service URL has no selector.
 \begin{itemize*}
 	\item \nameref{browser:control:typeid}
 	\item \nameref{browser:control:propertydefinition} (TODO)
+	\item \nameref{browser:control:token}
 \end{itemize*}
 
 }
@@ -585,6 +609,7 @@ The service URL has no selector.
 {
 \begin{itemize*}
 	\item \nameref{browser:control:typeid}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {\textit{empty}}
@@ -596,7 +621,7 @@ The service URL has no selector.
 {lastResult}
 {
 \begin{itemize*}
-	\item cmistransaction
+	\item token
 \end{itemize*}
 }
 {See section \ref{browser:responsecontent}~\nameref{browser:responsecontent}}
@@ -617,6 +642,7 @@ The service URL has no selector.
 	\item renditionFilter
 	\item orderBy
 	\item includePathSegment
+	\item token
 \end{itemize*}
 }
 {JSON representation of the children of the specified folder}
@@ -637,6 +663,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item includeRelationships
 	\item renditionFilter
 	\item includePathSegment
+	\item token
 \end{itemize*}
 }
 {JSON representation of the descendants of the specified folder}
@@ -655,6 +682,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item includeRelationships
 	\item renditionFilter
 	\item includePathSegment
+	\item token
 \end{itemize*}
 }
 {JSON representation of the folder tree of the specified folder}
@@ -666,6 +694,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 {
 \begin{itemize*}
 	\item filter
+	\item token
 \end{itemize*}
 }
 {JSON representation of the parent folder of the specified folder}
@@ -681,6 +710,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item renditionFilter
 	\item includeAllowableActions
 	\item includeRelativePathSegment
+	\item token
 \end{itemize*}
 }
 {JSON representation of the folders that are the parents of the specified object}
@@ -697,6 +727,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item renditionFilter 
 	\item includeAllowableActions
 	\item includeRelationships
+	\item token
 \end{itemize*}
 }
 {JSON representation of the documents that have been checked out in this folder}
@@ -714,6 +745,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the newly created document in this folder}
@@ -735,6 +767,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the newly created document in this folder}
@@ -751,6 +784,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the newly created folder in this folder}
@@ -767,6 +801,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the newly created policy in this folder}
@@ -783,6 +818,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the newly created item in this folder}
@@ -792,7 +828,11 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 
 \cmisbrowserGET{getAllowableActions}
 {allowableActions}
-{\textit{none}}
+{
+\begin{itemize*}
+	\item token
+\end{itemize*}
+}
 {JSON representation of the allowable actions of the specified object}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/allowableActions}
 
@@ -809,6 +849,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item renditionFilter
 	\item includeACL
 	\item includeAllowableActions
+	\item token
 \end{itemize*}
 }
 {JSON representation of the specified object}
@@ -822,6 +863,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 {
 \begin{itemize*}
 	\item filter
+	\item token	
 \end{itemize*}
 }
 {JSON representation of the properties of the specified object}
@@ -838,6 +880,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item renditionFilter
 	\item includeACL
 	\item includeAllowableActions
+	\item token
 \end{itemize*}
 }
 {JSON representation of the specified object}
@@ -849,6 +892,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 {
 \begin{itemize*}
 	\item streamId
+	\item token
 \end{itemize*}
 }
 {The content stream}
@@ -868,6 +912,7 @@ How the login works is repository specific. If the user can be logged on, the re
 	\item renditionFilter
 	\item maxItems
 	\item skipCount
+	\item token
 \end{itemize*}
 }
 {JSON representation of the renditions for the specified object}
@@ -881,6 +926,7 @@ How the login works is repository specific. If the user can be logged on, the re
 	\item \nameref{browser:control:singlevalueproperties}
 	\item \nameref{browser:control:multivalueproperties}
 	\item \nameref{browser:control:changetoken}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the updated object}
@@ -896,6 +942,7 @@ How the login works is repository specific. If the user can be logged on, the re
 \begin{itemize*}
 	\item \nameref{browser:control:targetfolderid}
 	\item \nameref{browser:control:sourcefolderid}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the moved object}
@@ -908,6 +955,7 @@ How the login works is repository specific. If the user can be logged on, the re
 {
 \begin{itemize*}
 	\item \nameref{browser:control:allversions}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {\textit{empty}}
@@ -924,6 +972,7 @@ How the login works is repository specific. If the user can be logged on, the re
 	\item \nameref{browser:control:allversions}
 	\item \nameref{browser:control:unfileobjects}
 	\item \nameref{browser:control:continueonfailure}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {\textit{empty} if successfull. A list of Ids otherwise.}
@@ -940,6 +989,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 	\item \nameref{browser:control:overwriteflag}
 	\item \nameref{browser:control:changetoken}
 	\item \nameref{browser:control:content}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the object}
@@ -954,6 +1004,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 	\item \nameref{browser:control:islastchunk}
 	\item \nameref{browser:control:changetoken}
 	\item \nameref{browser:control:content}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the object}
@@ -966,6 +1017,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {
 \begin{itemize*}
 	\item \nameref{browser:control:changetoken}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the object}
@@ -979,6 +1031,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 \begin{itemize*}
 	\item \nameref{browser:control:folderid} 
 	\item \nameref{browser:control:allversions}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the object}
@@ -991,6 +1044,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {
 \begin{itemize*}
 	\item \nameref{browser:control:folderid} 
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the object}
@@ -999,8 +1053,11 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 
 
 \cmisbrowserPOST{checkOut}
-{checkOut}
-{\textit{none}}
+{checkOut}{
+\begin{itemize*}
+	\item token
+\end{itemize*}
+}
 {JSON representation of the private working copy}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/object}
 {201 Created}
@@ -1010,7 +1067,11 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 
 \cmisbrowserPOST{cancelCheckOut}
 {cancelCheckOut}
-{\textit{none}}
+{
+\begin{itemize*}
+	\item token
+\end{itemize*}
+}
 {\textit{empty}}
 {}
 {200 OK}
@@ -1028,6 +1089,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the new version}
@@ -1054,6 +1116,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 		\item If the value is 'latest' \cmisservicelink{getObjectOfLatestVersion} MUST be called with the parameter \texttt{major} set to FALSE.
 		\item If the value is 'latestmajor' \cmisservicelink{getObjectOfLatestVersion} MUST be called with the parameter \texttt{major} set to TRUE.
 	\end{itemize*}
+	\item token
 \end{itemize*}
 }
 {JSON representation of the specified object}
@@ -1072,6 +1135,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 		\item If the value is 'latest' \cmisservicelink{getPropertiesOfLatestVersion} MUST be called with the parameter \texttt{major} set to FALSE.
 		\item If the value is 'latestmajor' \cmisservicelink{getPropertiesOfLatestVersion} MUST be called with the parameter \texttt{major} set to TRUE.
 	\end{itemize*}
+	\item token
 \end{itemize*}
 }
 {JSON representation of the properties of the specified object}
@@ -1084,6 +1148,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 \begin{itemize*}
 	\item filter
 	\item includeAllowableActions
+	\item token
 \end{itemize*}
 }
 {JSON representation of all the versions in the Version Series}
@@ -1102,6 +1167,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 	\item skipCount
 	\item filter
 	\item includeAllowableActions
+	\item token
 \end{itemize*}
 }
 {JSON representations of the relationships of the specified object}
@@ -1112,6 +1178,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {
 \begin{itemize*}
 	\item filter
+	\item token
 \end{itemize*}
 }
 {JSON representations of the policies applied to the specified object}
@@ -1123,6 +1190,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {
 \begin{itemize*}
 	\item \nameref{browser:control:policies}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the updated object}
@@ -1135,6 +1203,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {
 \begin{itemize*}
 	\item \nameref{browser:control:policies}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the updated object}
@@ -1149,6 +1218,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
 	\item \nameref{browser:control:aclpropagation}
+	\item \nameref{browser:control:token}
 \end{itemize*}
 }
 {JSON representation of the updated ACL}
@@ -1161,6 +1231,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {
 \begin{itemize*}
 	\item onlyBasicPermissions
+	\item token
 \end{itemize*}
 }
 {JSON representation of the ACL}
@@ -1228,6 +1299,20 @@ If a client sends invalid, incomplete or inconsistent data the repository SHOULD
 \subsubsection{CMIS Controls}
 
 This section lists all HTML form controls used by CMIS services.
+
+\paragraph{Token}
+\label{browser:control:token}
+
+This is used to authorize the request. See section \ref{browser:authenticationtoken}~\nameref{browser:authenticationtoken}.
+
+\cmisbrowsercontrol{token}{Token String}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="token" type="hidden" value="e45ab575d6fe4aab901e9" />
+\end{lstlisting}
+
 
 \paragraph{Object Id}
 \label{browser:control:objectid}
@@ -1733,19 +1818,11 @@ JSON response content is subject to the same security constraints as any other k
 %\caption{Web application cannot retrieve the JSON object returned by the repository}
 %\end{figure}
 
-To make it possible for a browser client to access the JSON content answered from the CMIS repository, we introduce an optional token called "cmistransaction".  It is a client generated value that is intended to be used exactly once by the client to retrieve information about the results of a previous CMIS HTML Form post.   
+To make it possible for a browser client to access the JSON content answered from the CMIS repository, the repository MUST keep the core result details (the status code, object id and potential error message) of a completed request and make those details available to the client in a later request.
 
-To make this work, the CMIS repository MUST keep the core result details (the status code, object id and potential error message) of a completed request and make those details available to the client in a later request.
+To correlate the result of a CMIS request with the later call to retrieve the result of that request, the "token" is used (see section \ref{browser:authenticationtoken}~\nameref{browser:authenticationtoken}).
 
-In order to correlate the result of a CMIS request with the later call to retrieve the result of that request, the client needs to generate a unique string and include this in the submitted HTML form in a form control with the name "cmistransaction".   The mechanism to generate the value for this form control is a client decision and the only requirement on this mechanism is that it should be generated in a way that makes it unique enough that the client can retrieve the intended result, within a relatively short period of time (within about one hour). For example, one approach would generate the value by concatenating the number of milliseconds since 1970/01/01 00:00:00 UTC,  with a random number and the name of the cmis object.
-
-Example:
-
-\begin{lstlisting}[language=XML]
-<input name="cmistransaction" type="hidden" value="1296216073275-4312331-document" />
-\end{lstlisting}
-
-After the operation has been performed, the client can retrieve the result by sending a HTTP GET requested to the \nameref{browser:repositoryurl} with the selector set to "lastResult" and an attribute "cmistransaction" which is set to the same string previously sent with the form.
+After the operation has been performed, the client can retrieve the result by sending a HTTP GET requested to the \nameref{browser:repositoryurl} with the selector set to \texttt{lastResult} and an attribute "token" which is set to the same token string previously sent with the form.
 
 The result details MUST be answered as a JSON object containing these elements.
 
@@ -1763,31 +1840,32 @@ The result details SHOULD
 	\item only be retrievable once. That is, a second attempt SHOULD return an \cmisexceptionlink{invalidArgument} error (code = 0).
 \end{itemize}
 
-If the value of the parameter "cmistransaction" is invalid, the "code" field of this JSON object MUST be set to 0.
+If the value of the parameter "token" is invalid, the "code" field of this JSON object MUST be set to 0.
 
-If the "cmistransaction" control is not specified in the form, the repository does not need to keep the result details because there is no way for the client to retrieve them.
+If the "token" control is not specified in the form, the repository does not need to keep the result details because there is no way for the client to retrieve them. Note that in this case some other form of authentication SHOULD be in place.
 
-If the "cmistransaction" control is specified, the repository MUST return the HTTP status code 200 and a HTML page. This is necessary to avoid problems with certain web browsers, which cannot display a JSON response or ask the end user to save the JSON response. Since the purpose of  the "cmistransaction" control is to fetch the result of the request at a later point in time, the immediate response doesn't matter and can be empty.
+If the "token" control is specified, the repository MUST return the HTTP status code 200 and a HTML page. This is necessary to avoid problems with certain web browsers, which cannot display a JSON response or ask the end user to save the JSON response. Since the purpose of  this method is to fetch the result of the request at a later point in time, the immediate response doesn't matter and can be empty.
 
 Example:
 
 \cmisgraphics{transaction2}{width=0.8\textwidth}{Selector "lastResult" returns the last service result from the repository}
-
+\todo{update figure 5.2}
 %\begin{figure}[htb]
 %\centering
 %\includegraphics[width=0.8\textwidth]{transaction2.pdf}
 %\caption{Selector "lastResult" returns the last service result from the repository}
 %\end{figure}
 
-When the client submits the HTML form, it can include a form control with the name "cmistransction" like this:
+When the client submits the HTML form, it can include a form control with the name "token" like this:
 
 \begin{lstlisting}[language=XML]
-<input name="cmistransaction" type="hidden" value="1296216073275-4312331-document" />
+<input name="token" type="hidden" value="e45ab575d6fe4aab901e9" />
 \end{lstlisting}
 
 Soon thereafter, the client could retrieve the results of the form post by making a request like this
 
-\path{http://localhost:8080/opencmis/browser/A1?cmisselector=lastResult&callback=showNewDocumentId&cmistransaction=1296216073275-4312331-document}
+\path{http://localhost:8080/opencmis/browser/A1?cmisselector=lastResult&}
+\path{callback=showNewDocumentId&token=e45ab575d6fe4aab901e9}
 
 and then, the repository would answer a JSON object that contains the result details, like
 
@@ -1804,20 +1882,20 @@ The client can then retrieve the details for the object using its objectId.
 
 
 \paragraph{Client Implementation Hints}
-Whenever the "cmistransaction" control is used the repository must respond with a HTML page. The content of this page is not defined in this specification and might be empty. In general, the response is not useful for an end-user.
+Whenever the "token" control is used, the repository must respond with a HTML page. The content of this page is not defined in this specification and might be empty. In general, the response is not useful for an end-user.
 
-Therefore, clients should redirect the response to a hidden iframe. The iframe's onLoad event can be used as an operation status notification. When it is triggered the operation is complete on the repository side and it is safe then to retrieve the results. 
+Therefore, clients should redirect the response to a hidden iframe. The iframe's \texttt{onLoad} event can be used as an operation status notification. When it is triggered the operation is complete on the repository side and it is safe then to retrieve the results. 
 
 
 \paragraph{Server Implementation Hints}
-The use of transaction ids can make CMIS stateful since the server has to remember details of a previous service request. However, the state can in fact be kept entirely on the client, to eliminate the need for the server to be stateful at all.   
+The use of this method can make CMIS stateful since the server has to remember details of a previous service request. However, the state can be kept entirely on the client, to eliminate the need for the server to be stateful at all.   
 
 
 \subparagraph{State on Server}
 
 Result details are non-permanent data and don't need to be persisted. The repository might store the state in-memory or in shared session state.
 
-When a repository receives a "lastResult" request it should check the IP address of the client and the expiration time of the result details before it replies. This ensures that the data is not being retrieved by a malicious client, and that the requested data is relevant.
+When a repository receives a \texttt{lastResult} request it should check the IP address of the client and the expiration time of the result details before it replies. This ensures that the data is not being retrieved by a malicious client, and that the requested data is relevant.
 
 
 \subparagraph{State on Client}
@@ -1826,7 +1904,7 @@ The state can be managed on the client side using browser cookies, which keeps t
 
 When a "cmistransaction" control is sent with the form data, the repository can attach a cookie to its POST response. The cookie name is derived from the "cmistransaction" value and the cookie value would contain the result details.
 
-When the repository receives a "lastResult" request, it also receives the cookies from the browser. So, if the repository can find a cookie that matches the "cmistransaction" parameter value it can send back the cookie value and delete the cookie. If there is no corresponding cookie, it can reply with an error message.  
+When the repository receives a \texttt{lastResult} request, it also receives the cookies from the browser. So, if the repository can find a cookie that matches the "token" parameter value it can send back the cookie value and delete the cookie. If there is no corresponding cookie, it can reply with an error message.  
 
 Since the browser takes care of the cookie expiration and cookies can only be sent from the originating client, there are no new additional security and lifecycle issues for the repository to handle.
 
