@@ -105,7 +105,7 @@ This BNF grammar is a "subset" of the SQL-92 grammar (ISO/IEC 9075: 1992 – Dat
 
 \lstset{language=CMISQuery}
 \begin{lstlisting}
-<CMIS 1.0 query statement> ::= <simple table> [ <order by clause> ]
+<CMIS 1.1 query statement> ::= <simple table> [ <order by clause> ]
 <simple table>   ::= SELECT <select list> <from clause> [ <where clause> ]
 <select list>    ::= "*" | <select sublist> [ { "," <select sublist> }... ]
 <select sublist> ::= <qualifier> ".*" 

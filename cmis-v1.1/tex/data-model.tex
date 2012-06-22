@@ -661,9 +661,9 @@ Note: When a document is versioned, each version of the document is a separate d
 
 A content stream is a binary stream. Its maximum length is repository specific.  Each content stream has a MIME Media Type, as defined by \hyperref[intro:rfc2045]{[RFC2045]} and \hyperref[intro:rfc2046]{[RFC2046]}.  A content stream's attributes are represented as properties of the content stream's containing document object. There is no MIME type specific attribute or name directly associated with the content stream outside of the document object. 
 
-CMIS provides basic CRUD\footnote{Create, Read, Update and Delete} services for content stream, using the id of a content stream's containing document object for identification. A content stream also has a contentStreamId which is used for access to the stream. The \cmisservicelink{setContentStream} service either creates a new content stream for a document object or replaces an existing content stream. The \cmisservicelink{getContentStream} service retrieves a content stream. The \cmisservicelink{deleteContentStream} service deletes a content stream from a document object. In addition, the \cmisservicelink{createDocument} and \cmisservicelink{checkIn} services MAY also take a content stream as an optional input. A content stream MUST be specified if required by the object-type definition. These are the only services that operate on content stream. The \cmisservicelink{getObject} and \cmisservicelink{query} services, for example, do not return a content stream. 
+CMIS provides basic CRUD\footnote{Create, Read, Update and Delete} services for content stream, using the id of a content stream's containing document object for identification. A content stream also has a \texttt{contentStreamId} which is used for access to the stream. The \cmisservicelink{setContentStream} service either creates a new content stream for a document object or replaces an existing content stream. The \cmisservicelink{appendContentStream} service either creates a new content stream or appends content to an existing content stream. The \cmisservicelink{getContentStream} service retrieves a content stream. The \cmisservicelink{deleteContentStream} service deletes a content stream from a document object. In addition, the \cmisservicelink{createDocument} and \cmisservicelink{checkIn} services MAY also take a content stream as an optional input. A content stream MUST be specified if required by the object-type definition. These are the only services that operate on content stream. The \cmisservicelink{getObject} and \cmisservicelink{query} services, for example, do not return a content stream. 
 
-\cmisservicelink{setContentStream} and \cmisservicelink{deleteContentStream} services are considered modifications to a content stream's containing document object, and SHOULD therefore change the object's last modification date property upon successful completion.
+\cmisservicelink{setContentStream}, \cmisservicelink{appendContentStream} and \cmisservicelink{deleteContentStream} services are considered modifications to a content stream's containing document object, and SHOULD therefore change the object's last modification date property upon successful completion.
 
 The ability to set or delete a content stream is controlled by the \texttt{capabilityContentStreamUpdatability} capability.  
 
@@ -2414,6 +2414,7 @@ If the value of the \texttt{capabilityACL} attribute is \texttt{discover} or \te
 
 
 \paragraph{Supported Permissions}
+\label{dm:aclsupportedpermissions}
 
 The list of permission definitions returned by the \cmisservicelink{getRepositoryInfo} service lists all the permissions a repository supports. This list also includes the CMIS permissions if supported by the repository.
 
@@ -2938,7 +2939,7 @@ Note: Changes made via the Versioning Services that affect the values of these p
 \subsubsection{Document Creation and Initial Versioning State}
 
 \begin{sloppypar}
-When calling the \cmisservicelink{createDocument} service or the \cmisservicelink{createDocumentFromSource} service, a \texttt{versioningState} parameter can be used to specify what the versioing state of the newly-created object MUST be.
+When calling the \cmisservicelink{createDocument} service or the \cmisservicelink{createDocumentFromSource} service, a \texttt{versioningState} parameter can be used to specify what the versioning state of the newly-created object MUST be.
 \end{sloppypar}
 
 A repository MAY create new document objects in a "Private Working Copy" state. This state is logically equivalent to having a version series that contains exactly one object (the PWC) and 0 other documents. 
@@ -3168,7 +3169,7 @@ A repository may define its own secondary types for Client Managed Retentions wi
 \begin{sloppypar}
 
 
-Repository that support a process to dispose documents after a certain period of time, MAY expose the type \texttt{cmis:rm:destructionRetention} which is derived from \texttt{cmis:rm:clientMgtRetention}. This type provides an additional property that defines the date when destruction process SHOULD be triggered:
+Repositories that support a process to dispose documents after a certain period of time, MAY expose the type \texttt{cmis:rm:destructionRetention} which is derived from \texttt{cmis:rm:clientMgtRetention}. This type provides an additional property that defines the date when destruction process SHOULD be triggered:
 \end{sloppypar}
 \begin{description}
 	\item[cmis:rm:destructionDate] holds the date when the destruction process SHOULD be triggered.
