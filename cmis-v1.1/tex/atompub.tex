@@ -40,7 +40,7 @@ If the provided credentials are incorrect or unknown or entirely missing, a repo
 
 \subsection{Response Formats}
 
-The client can specify, in HTTP the Accept header, which formats are acceptable to the client.  With this mechanism the client can chose which response format the CMIS implementation should respond with.  The CMIS compliant implementation MUST support the appropriate Media Types specified in this document.
+The client can specify, in HTTP the Accept header, which formats are acceptable to the client.  With this mechanism the client can choose which response format the CMIS implementation should respond with.  The CMIS compliant implementation MUST support the appropriate Media Types specified in this document.
 
 
 \subsection{Optional Arguments}
@@ -62,7 +62,7 @@ See section \ref{atom:statuscodes}~\nameref{atom:statuscodes} for more informati
 \subsection{Renditions}
 \label{atom:renditions}
 
-Each rendition included in a CMIS AtomPub response is represented as an Atom link with relationship alternate.\\ 
+Each rendition included in a CMIS AtomPub response is represented as an Atom link with a relationship alternate.\\ 
 
 The following attributes SHOULD be included on the link element:
 \begin{description}
@@ -359,7 +359,7 @@ This element MUST take precedence over \texttt{atom:content} on submission of an
 
 A repository MUST use the \texttt{atom:content} element to return back to the client the content of the document.
 
-Note: This is required when the client has an XML document stored that is might not be well formed and thus would not be able to be included inside \texttt{atom:content} element.
+Note: This is required when the client has an XML document stored that might not be well formed and thus would not be able to be included inside \texttt{atom:content} element.
 
 
 \paragraph{cmisra:bulkUpdate}
@@ -422,7 +422,7 @@ Existing link relations should be used where appropriate by the implementation. 
 	\item When used on a CMIS resource, this link relation MUST point to an Atom entry that describes the type of that resource. 
 	\item Service: \cmisservicelink{getTypeDefinition} on specified object
 	\item Media Type: \texttt{application/atom+xml;type=entry}
-	\item Resources: CMIS Document, CMIS Folder, CMIS Relationship, CMIS Policy objects and CMIS Types
+	\item Resources: CMIS document, CMIS folder, CMIS relationship, CMIS policy, CMIS item objects and CMIS types
 \end{cmisatompublink}
 
 \begin{cmisatompublink}{via}
@@ -442,13 +442,13 @@ Existing link relations should be used where appropriate by the implementation. 
 	\item When used on a CMIS resource, this link relation MUST provide an URI that can be used with the HTTP PUT method to modify the atom:entry for the CMIS resource 
 	\item Service: \cmisservicelink{getObject} (GET), \cmisservicelink{updateProperties} (PUT)
 	\item Media Type: \texttt{application/atom+xml;type=entry}
-	\item Resources: CMIS documents, CMIS folders, CMIS relationships and CMIS policies 
+	\item Resources: CMIS documents, CMIS folders, CMIS relationships, CMIS policies, and CMIS item
 \end{cmisatompublink}
 
 \begin{cmisatompublink}{alternate}
 	\item This is used to express renditions on a CMIS resource.  See section \ref{dm:renditions}~\nameref{dm:renditions}.
 	\item Service: \cmisservicelink{getContentStream} for specified rendition
-	\item Resources: CMIS document, CMIS folder and CMIS policies
+	\item Resources: CMIS document and CMIS folder
 \end{cmisatompublink}
 
 \begin{cmisatompublink}{first}
@@ -540,7 +540,7 @@ CMIS defines the following link relations:
 	\item This link relation MUST point to a resource containing an Atom feed of CMIS relationship resources for the CMIS resource containing this link relation.
 	\item Service: \cmisservicelink{getObjectRelationships}
 	\item Media Type: \texttt{application/atom+xml;type=feed}
-	\item Resources: CMIS documents, CMIS folders, and CMIS policies 
+	\item Resources: CMIS documents, CMIS folders, CMIS policies, and CMIS item 
 \end{cmisatompublink}
 
 \begin{cmisatompublink}{http://docs.oasis-open.org/ns/cmis/link/200908/source}
@@ -563,14 +563,14 @@ CMIS defines the following link relations:
 	\item This link relation MUST point to a resource containing an Atom feed of CMIS policy resources for the CMIS resource containing this link relation.
 	\item Service: \cmisservicelink{getAppliedPolicies}
 	\item Media Type: \texttt{application/atom+xml;type=feed}
-	\item Resources: CMIS documents and CMIS folders
+	\item Resources: CMIS documents, CMIS folders, and CMIS item
 \end{cmisatompublink}
 
 \begin{cmisatompublink}{http://docs.oasis-open.org/ns/cmis/link/200908/acl}
 	\item This link relation MUST point to a resource containing a CMIS ACL document for the CMIS resource containing this link relation.
 	\item Service: \cmisservicelink{getACL}
 	\item Media Type: \texttt{application/cmisacl+xml}
-	\item Resources: CMIS documents, CMIS folders, CMIS relationships, and CMIS policies that are securable
+	\item Resources: CMIS documents, CMIS folders, CMIS relationships, CMIS policies, and CMIS item that are securable
 \end{cmisatompublink}
 
 \begin{cmisatompublink}{http://docs.oasis-open.org/ns/cmis/link/200908/changes}
@@ -663,7 +663,7 @@ The repository SHOULD use the \texttt{atom:content/src} attribute to point to th
 \begin{cmisdescription}{Other objects}
 (Folders, relationships, policies, items, and other document types that do not support content streams, etc.)
 
-The repository SHOULD provide an \texttt{atom:summary} element and no \texttt{atom:content} element in order to comply with the Atom specifictaion. Any value in the content field MUST be ignored if the Atom entry represents a non-document object by the CMIS repository when the Atom entry is POST'ed to a collection or sent to the repository via a PUT. 
+The repository SHOULD provide an \texttt{atom:summary} element and no \texttt{atom:content} element in order to comply with the Atom specification. Any value in the content field MUST be ignored if the Atom entry represents a non-document object by the CMIS repository when the Atom entry is POST'ed to a collection or sent to the repository via a PUT. 
 \end{cmisdescription}
 
 When POSTing an Atom Document, the Atom elements MUST take precedence over the corresponding writable CMIS property.  For example, \texttt{atom:title} will overwrite \texttt{cmis:name}.
@@ -992,7 +992,7 @@ All variables MUST be in the template.
 
 \paragraph{Object By Id}
 
-This URI template provides a method for creating an URI that directly accesses an Atom entry representing documents, folders, policies or relationship objects.  See section \ref{atom:resources}~\nameref{atom:resources} for more information.\\
+This URI template provides a method for creating an URI that directly accesses an Atom entry representing documents, folders, policy, relationship, or item objects.  See section \ref{atom:resources}~\nameref{atom:resources} for more information.\\
 
 Type: \texttt{objectbyid}
 
@@ -1023,7 +1023,7 @@ Variables that are supported by the template:
 
 \paragraph{Object By Path}
 
-This URI template provides a method for creating an URI that directly accesses an Atom entry representing documents, folders or policy objects.  See section \ref{atom:resources}~\nameref{atom:resources} for more information.\\
+This URI template provides a method for creating an URI that directly accesses an Atom entry representing documents, folders, policy, relationship, or item objects. See section \ref{atom:resources}~\nameref{atom:resources} for more information.\\
 
 Type: \texttt{objectbyid}
 
@@ -1138,7 +1138,7 @@ If all the selected properties can be mapped to the same type reference, then th
 Please see \hyperref[intro:rfc5023]{[RFC5023]} Section 5.3.
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[first, next, previous, last] Paging link relations as appropriate.
 \end{cmisatompubdescs}
 
@@ -1195,7 +1195,7 @@ This is a collection described in the service document that contains the Private
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[first, next, previous, last] Paging link relations as appropriate.
 \end{cmisatompubdescs}
 
@@ -1250,11 +1250,11 @@ When an Atom Entry is POSTed to this collection, the document will be checked ou
 \subsection{Unfiled Collection}
 \label{atom:unfiledcollection}
 
-This is a collection described in the service document that manges unfiled document and policy objects.
+This is a collection described in the service document to manage unfiled document and policy objects.
 
 \subsubsection{HTTP POST}
 
-If this is called with an existing object, the object will be removed from all folders in the repository by default.  If the optional argument \texttt{removeFrom} is specified, the object will only be removed from that folder only.
+If this is called with an existing object, the object will be removed from all folders in the repository by default.  If the optional argument \texttt{removeFrom} is specified, the object will only be removed from that folder.
 
 If this is called with an entry that doesn't have an object id, a new, unfiled object will be created.
 
@@ -1264,6 +1264,7 @@ The removed or newly created \nameref{atom:documententry}, \nameref{atom:policye
 	\item \cmisservicelink{removeObjectFromFolder}
 	\item \cmisservicelink{createDocument}
 	\item \cmisservicelink{createPolicy}
+	\item \cmisservicelink{createItem}
 \end{cmisatompubitems}
 
 If the Atom Entry POSTed has a valid \texttt{cmis:objectId} property, \cmisservicelink{removeObjectFromFolder} will be performed. If the Atom Entry POSTed has no \texttt{cmis:objectId} property, the value of the \texttt{cmis:objectTypeId} property decides if \cmisservicelink{createDocument}, \cmisservicelink{createPolicy}, or \cmisservicelink{createItem} will be performed. In all other cases (invalid object id, the object does not exist, the object is not in that folder, the object type id is invalid, the base type is neither \texttt{cmis:document} nor \texttt{cmis:policy} nor \texttt{cmis:item}, etc.) the appropriate HTTP status code MUST be returned. See also  \ref{atom:folderchildrencollection}~\nameref{atom:folderchildrencollection}. 
@@ -1322,9 +1323,9 @@ This feed contains a set of Atom entries for each child type definition.
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[via] Points to the type definition entry whose children represent this feed.
-	\item[down] Points to the Atom feed document representing the descendents collection for this same type.\\ Media Type: \texttt{application/cmistree+xml}
+	\item[down] Points to the Atom feed document representing the descendants collection for this same type.\\ Media Type: \texttt{application/cmistree+xml}
 	\item[up] Points to the parent type definition.If this is a children feed for a base object type, this link is not present.
 	\item[first, next, previous, last] Paging link relations as appropriate.
 \end{cmisatompubdescs}
@@ -1403,7 +1404,7 @@ The POSTed entry MUST include a CMIS Atom extension element \texttt{cmisra:bulkU
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 \end{cmisatompubdescs}
 
 \begin{cmisatompubitems}{The following CMIS Atom extension element MAY be included inside the Atom feed}
@@ -1466,7 +1467,7 @@ This collection contains the set of relationships available (either source or ta
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[first, next, previous, last] Paging link relations as appropriate.
 \end{cmisatompubdescs}
 
@@ -1547,10 +1548,10 @@ This collection managed folder children.
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[via] Points to the Atom entry of the folder generating this collection.
 	\item[up] Points to the Atom entry document for this folder’s parent. If the root folder, this link relation MUST NOT be included.\\ Media Type: \texttt{application/atom+xml;type=entry}
-	\item[down] Points to the Atom feed document representing the descendents feed. If a repository does not support \texttt{capabilityGetDescendants}, then this link SHOULD NOT be included.\\ Media Type: \texttt{application/cmistree+xml}
+	\item[down] Points to the Atom feed document representing the descendants feed. If a repository does not support \texttt{capabilityGetDescendants}, then this link SHOULD NOT be included.\\ Media Type: \texttt{application/cmistree+xml}
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/foldertree] Points to the folder tree for this folder.  This is represented as a feed with CMIS hierarchy extensions.\\ Media Type: \texttt{application/atom+xml;type=feed}
 	\item[first, next, previous, last] Paging link relations as appropriate.
 \end{cmisatompubdescs}
@@ -1681,7 +1682,7 @@ The policy entries displayed here are specific to the object generating this col
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[via] Points to the Atom entry of the resource generating this collection.
 	\item[first, next, previous, last] Paging link relations as appropriate.
 \end{cmisatompubdescs}
@@ -1777,7 +1778,7 @@ This is the set of parents for a specific object.
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[first, next, previous, last] Paging link relations as appropriate.
 \end{cmisatompubdescs}
 
@@ -1826,7 +1827,7 @@ If the next changes does not exist yet, the link relation next MAY be available.
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[first, next, previous, last] Paging link relations as appropriate. ChangeLogToken is incorporated into the URI specified by the next link relation.
 \end{cmisatompubdescs}
 
@@ -1874,7 +1875,7 @@ If a repository does not support \texttt{capabilityGetDescendants}, then these r
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[via] Points to the Atom entry of the folder generating this collection.
 	\item[up] Points to the Atom entry document for this folder's parent. If the root folder, this link relation MUST NOT be included.\\ Media Type: \texttt{application/atom+xml;type=entry}
 	\item[down] Points to the Atom feed document representing the children feed for this same folder.\\ Media Type: \texttt{application/atom+xml;type=feed}\\Since this is the descendants, the descendants link SHOULD NOT be included. 
@@ -1931,7 +1932,7 @@ This is a hierarchical feed comprising all the folders under a specified folder.
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[via] Points to the Atom entry of the folder generating this collection.
 	\item[up] Points to the Atom entry document for this folder's parent. If the root folder, this link relation MUST not be included.\\ Media Type: \texttt{application/atom+xml;type=entry}
 	\item[down] Points to the Atom feed document representing the children feed for this same folder.\\ Media Type: \texttt{application/atom+xml;type=feed}
@@ -2005,7 +2006,7 @@ This is a feed comprised of all the versions of the given document. The feed MUS
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[via] Points to the Atom entry of the resource generating this collection.
 	\item[first, next, previous, last] Paging link relations as appropriate.
 \end{cmisatompubdescs}
@@ -2048,8 +2049,8 @@ Types are nested using the CMIS hierarchy extension. Please see section \ref{ato
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
-	\item[via] Points to the type definition whose descendents represent this feed.  This link is not present if no parent type is specified.
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[via] Points to the type definition whose descendants represent this feed.  This link is not present if no parent type is specified.
 	\item[up] Points to the parent type definition. If this is a descendants feed for a base object type, this link is not present.
 	\item[down] Points to the children feed for the same type.
 \end{cmisatompubdescs}
@@ -2095,10 +2096,10 @@ This represents a type definition in the repository. This is enclosed as an Atom
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[up] Points to the parent type as Atom entry if applicable.
 	\item[down] Points to the children feed of this type as Atom feed if applicable.\\ Media Type: \texttt{application/atom+xml;type=feed}
-	\item[down] Points to the descendents feed of this type as Atom feed if applicable.\\ Media Type: \texttt{application/cmistree+xml}
+	\item[down] Points to the descendants feed of this type as Atom feed if applicable.\\ Media Type: \texttt{application/cmistree+xml}
 	\item[describedby] Points to the type definition Atom entry of the base type of this type definition.
 \end{cmisatompubdescs}
 
@@ -2184,7 +2185,7 @@ This returns the document.
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[self] Points to an URI that returns the Atom entry for this document.  Please see Atom for more information.
 	\item[edit] Points to an URI that accepts PUT of Atom entry.  Please see AtomPub for more information.
 	\item[up] Points to the atom feed containing the set of parents.  If there is only one parent, the repository MAY point this link relation directly to the Atom entry of the parent.
@@ -2197,7 +2198,7 @@ This returns the document.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions] Points to the allowable actions document for this object.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/relationships] Points to the relationships feed for this object.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/policies] Points to the policies feed for this object.
-	\item[http://docs.oasis-open.org/ns/cmis/link/200908/acl] Points to ACL document for this object.
+	\item[http://docs.oasis-open.org/ns/cmis/link/200908/acl] Points to the ACL document for this object.
 \end{cmisatompubdescs}
 
 \begin{cmisatompubitems}{The following CMIS Atom extension element MUST be included inside the Atom entry}
@@ -2284,7 +2285,7 @@ This is the private working copy of the document (checkedout version of document
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}	
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}	
 	\item[self] Points to the URI to retrieve this Atom entry.  Please see Atom for more information.
 	\item[edit] Points to the URI to update this Atom entry via PUT.  Please see AtomPub for more information.
 	\item[up] Points to the Atom feed containing the set of parents.  If there is only one parent, the repository MAY point this link relation directly to the Atom entry of the parent.
@@ -2292,7 +2293,7 @@ This is the private working copy of the document (checkedout version of document
 	\item[edit-media] Same as \cmisservicelink{setContentStream}.  Allows updating the content stream on this document. Please see AtomPub for more information.
 	\item[via] Atom entry that created this PWC.
 	\item[describedby] Points to the type definition as an Atom entry for the type of this PWC entry.
-vailable for the specified object.  Please see section \ref{atom:renditions}~\nameref{atom:renditions}.
+	\item[alternate] This is used to identify the renditions available for the specified object.  Please see section \ref{atom:renditions}~\nameref{atom:renditions}.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions] Points to the allowable actions document for this object.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/relationships] Points to the relationships feed for this object.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/policies] Points to the policies feed for this object.
@@ -2382,7 +2383,7 @@ This is a CMIS Folder instance.
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}	
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}	
 	\item[self] Points to an URI that returns the Atom entry for this folder.  Please see Atom for more information.
 	\item[edit] Points to an URI that accepts PUT of Atom entry.  Please see AtomPub for more information.
 	\item[down] Points to the feed document representing the children feed for this same folder.\\ Media Type: \texttt{application/atom+xml;type=feed}
@@ -2477,7 +2478,7 @@ This is a CMIS relationship instance.  These objects are exposed via 'relationsh
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[self] Points to an URI that returns the Atom entry for this relationship.  Please see Atom for more information.
 	\item[edit] Points to an URI that accepts PUT of Atom entry.  Please see AtomPub for more information.
 	\item[describedby] Points to the type definition as an Atom entry for the type of this relationship.
@@ -2485,9 +2486,9 @@ This is a CMIS relationship instance.  These objects are exposed via 'relationsh
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions] Points to the allowable actions document for this object.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/relationships] Points to the relationships feed for this object.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/policies] Points to the policies feed for this object.
-	\item[http://docs.oasis-open.org/ns/cmis/link/200908/acl] Points to ACL document for this object.
-	\item[http://docs.oasis-open.org/ns/cmis/link/200908/source] Points to Atom entry of the source object.
-	\item[http://docs.oasis-open.org/ns/cmis/link/200908/target] Points to Atom entry of the target object.
+	\item[http://docs.oasis-open.org/ns/cmis/link/200908/acl] Points to the ACL document for this object.
+	\item[http://docs.oasis-open.org/ns/cmis/link/200908/source] Points to the Atom entry of the source object.
+	\item[http://docs.oasis-open.org/ns/cmis/link/200908/target] Points to the Atom entry of the target object.
 \end{cmisatompubdescs}
 
 \begin{cmisatompubitems}{The following CMIS Atom extension element MUST be included inside the Atom entry}
@@ -2567,14 +2568,14 @@ This is a CMIS policy instance.
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[self] Points to an URI that returns the Atom entry for this policy.  Please see Atom for more information.
 	\item[edit] Points to an URI that accepts PUT of Atom entry.  Please see AtomPub for more information.
 	\item[describedby] Points to the type definition as an Atom entry for the type of this policy.
 	\item[alternate] This is used to identify the renditions available for the specified object.  Please see section \ref{atom:renditions}~\nameref{atom:renditions}.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions] Points to the allowable actions document for this object.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/relationships] Points to the relationships feed for this object.
-	\item[http://docs.oasis-open.org/ns/cmis/link/200908/acl] Points to ACL document for this object.
+	\item[http://docs.oasis-open.org/ns/cmis/link/200908/acl] Points to the ACL document for this object.
 \end{cmisatompubdescs}
 
 \begin{cmisatompubitems}{The following CMIS Atom extension element MUST be included inside the Atom entry}
@@ -2653,14 +2654,14 @@ This is a CMIS item instance.
 \end{cmisatompubitems}
 
 \begin{cmisatompubdescs}{Link Relations}
-	\item[service] Points to service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
+	\item[service] Points to the service document containing the CMIS repository.  The service document MUST contain only one workspace element.\\ Media Type: \texttt{application/atomsvc+xml}
 	\item[self] Points to an URI that returns the Atom entry for this item.  Please see Atom for more information.
 	\item[edit] Points to an URI that accepts PUT of Atom entry.  Please see AtomPub for more information.
 	\item[describedby] Points to the type definition as an Atom entry for the type of this item.
 	\item[alternate] This is used to identify the renditions available for the specified object.  Please see section \ref{atom:renditions}~\nameref{atom:renditions}.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions] Points to the allowable actions document for this object.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/relationships] Points to the relationships feed for this object.
-	\item[http://docs.oasis-open.org/ns/cmis/link/200908/acl] Points to ACL document for this object.
+	\item[http://docs.oasis-open.org/ns/cmis/link/200908/acl] Points to the ACL document for this object.
 \end{cmisatompubdescs}
 
 \begin{cmisatompubitems}{The following CMIS Atom extension element MUST be included inside the Atom entry}
@@ -2817,7 +2818,7 @@ This is an ACL document.
 
 \subsubsection{HTTP GET}
 
-This returns the CMIS ACL for a specified object.  The client will follow the link on the atom entry to get the CMIS ACL for that object.
+This returns the CMIS ACL for a specified object.
 
 \begin{cmisatompubitems}{CMIS Services}
 	\item \cmisservicelink{getACL}

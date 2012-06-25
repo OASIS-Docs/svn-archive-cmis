@@ -576,7 +576,7 @@ The service URL has no selector.
 {createType}
 {
 \begin{itemize*}
-	\item \nameref{browser:control:type} (TODO)
+	\item \nameref{browser:control:typedefinition}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -591,15 +591,14 @@ The service URL has no selector.
 {updateType}
 {
 \begin{itemize*}
-	\item \nameref{browser:control:typeid}
-	\item \nameref{browser:control:propertydefinition} (TODO)
+	\item \nameref{browser:control:typedefinition}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 
 }
 {JSON representation of the updated type}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/typeDefinitionType}
-{201}
+{200}
 
 \todo{TODO}
 
@@ -1780,7 +1779,7 @@ A CMIS query can be constructed using a control named \texttt{statement} and set
 Example:
 
 \begin{lstlisting}[language=XML]
-<input name="statement" type="text" value="SELECT * FROM cmis:document" />
+<input name="statement" type="text"  value="SELECT * FROM cmis:document" />
 <input name="searchAllVersions"       type="hidden" value="false" />
 <input name="includeRelationships"    type="hidden" value="none" />
 <input name="renditionFilter"         type="hidden" value="cmis:none" />
@@ -1804,7 +1803,48 @@ A file select control SHOULD be used to attach content.
 \paragraph{Type Definition}
 \label{browser:control:typedefinition}
 
-***
+\cmisbrowsercontrol{typedefinition}{JSON representation of the type definition.\newline Schema element:\newline \texttt{http://docs.oasis-open.org/ns/cmis/browser/201103/typeDefinitionType}}
+
+\begin{lstlisting}[language=XML]
+<textarea name="typedefinition">
+{
+    "id":"my:documentType",
+    "baseId":"cmis:document",
+    "parentId":"cmis:document",
+    "displayName":"My Document Type",
+    "description":"My new type",
+    "localNamespace":"local",
+    "localName":"my:documentType",
+    "queryName":"my:documentType",
+    "fileable":true,
+    "includedInSupertypeQuery":true,
+    "creatable":true,
+    "fulltextIndexed":false,
+    "queryable":false,
+    "controllableACL":true,
+    "controllablePolicy":false,
+    "propertyDefinitions":{
+        "my:stringProperty":{
+            "id":"my:stringProperty",
+            "localNamespace":"local",
+            "localName":"my:stringProperty",
+            "queryName":"my:stringProperty",
+            "displayName":"My String Property",
+            "description":"This is a String.",
+            "propertyType":"string",
+            "updatability":"readwrite",
+            "inherited":false,
+            "openChoice":false,
+            "required":false,
+            "cardinality":"single",
+            "queryable":true,
+            "orderable":true,
+        }
+    }
+}
+</textarea>
+\end{lstlisting}
+
 
 \subsubsection{Access to Form Response Content }
 \label{browser:responsecontent}
