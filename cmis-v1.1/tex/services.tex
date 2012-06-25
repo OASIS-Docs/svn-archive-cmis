@@ -799,12 +799,10 @@ Indicates whether changes are available for base types in the repository.  Valid
 				The identifier for the repository.
 			\end{cmisserviceinout}
 
-			\begin{cmisserviceinout}{Id}{typeId}
-				The typeId of an object-type specified in the repository.
-			\end{cmisserviceinout}
+			\begin{cmisserviceinout}{Object-Type}{type}
+				A type definition object with the property definitions that are to change. Repositories MUST ignore all fields in the type definition except for the type id and the list of properties.
 
-			\begin{cmisserviceinout}{<Array> Property Definition}{propertyDefinitions}
-				The property definitions that are to change on this type after the update is completed. Properties that are not changing should not be included, including any inherited property definitions. 
+				Properties that are not changing MUST NOT be included, including any inherited property definitions. 
 
 				For the properties that are being included, an entire copy of the property definition should be present (with the exception of the choice values – see special note), even values that are not changing. 
 
@@ -815,6 +813,7 @@ Indicates whether changes are available for base types in the repository.  Valid
 				\end{itemize}
 
 				For any choice that is being added or having its display name changed, both the displayName and value MUST be present.
+
 			\end{cmisserviceinout}
 
 		\end{cmisservicerequired}
