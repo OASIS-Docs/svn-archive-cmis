@@ -251,7 +251,7 @@ If this parameter contains a query name that is unknown or a query name that bel
 \end{cmisdescription}
 
 \begin{cmisdescription}{Common CMIS properties}
-The following set of properties SHOULD be supported by the repository if optional capability \texttt{capabilityOrderBy} is "common" or "custom". 
+The following set of properties SHOULD be supported by the repository if the optional capability \texttt{capabilityOrderBy} is \texttt{common} or \texttt{custom}. 
 	\begin{itemize*}
 		\item \texttt{cmis:name}
 		\item \texttt{cmis:objectId}
@@ -528,7 +528,7 @@ Indicates whether changes are available for base types in the repository.  Valid
 			If set, this field holds the principal who is used to indicate any authenticated user. This principal can then be passed to the ACL services to specify what permissions any authenticated user should have.
 		\end{cmisserviceinout}
 
-		\begin{cmisserviceinout}{<Array> RepositoryFeatures}{features}
+		\begin{cmisserviceinout}{<Array> RepositoryFeatures}{extendedFeatures}
 			Optional list of additional repository features. See section \ref{dm:repositoryfeatures}~\nameref{dm:repositoryfeatures}.
 		\end{cmisserviceinout}
 

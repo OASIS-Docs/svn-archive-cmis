@@ -35,9 +35,8 @@ The relational view projection of the CMIS Data Model ensures that the virtual t
 
 Additionally, an object-type definition's \texttt{includedInSupertypeQuery} specifies whether objects of that object-type MUST be included in the virtual table for any of its ancestor types. If the \texttt{includedInSupertypeQuery} attribute of the object-type is FALSE, then objects of that object-type MUST NOT be included in the virtual table for any of its ancestor types. 
 
-Thus the virtual table for an object-type includes a row not only for each object of that type, but all objects of any of that object-types' descendant types for which the \texttt{includedInSupertypeQuery} attribute is TRUE. 
+In each virtual table, a virtual column is implicitly defined for each property defined in the object-type definition AND also for each property defined on ANY ancestor-type of the object-type but NOT defined (inherited) in the object-type definition. In addition, the virtual table for a secondary object type has one more virtual column for the \texttt{cmis:objectId} property defined by each object's primary type. Virtual columns for properties defined on ancestor-types of the object-type but NOT defined (inherited) in the object-type definition MUST contain the SQL NULL value. Virtual columns for properties whose value is "not set" MUST contain the SQL NULL value. The rows of a virtual table corresponding to a queryable primary type represent the objects of that type. The rows of a virtual table corresponding to a queryable secondary type represent objects of various primary types (which may or may not be queryable) that the secondary type is applied to. To query on both an object's primary type properties and its secondary type properties, a SQL JOIN of the respective tables on the \texttt{cmis:objectId} column may be performed. 
 
-But since the virtual table will include only columns for properties defined in the object-type underlying the virtual table, a row that is a query result representing an object of a descendant type may only include those columns for properties defined on the object-type underlying the virtual table. 
 
 \cmisgraphics{searchscope}{width=1\textwidth}{Query Search Scope}
 %\begin{figure}[htb]
@@ -45,27 +44,6 @@ But since the virtual table will include only columns for properties defined in 
 %\includegraphics[width=1.0\textwidth]{searchscope.pdf}
 %\caption{Query Search Scope}
 %\end{figure}
-
-
-\paragraph{Secondary Type Projection}
-
-The query of secondary type properties can be considered as an implicit LEFT OUTER JOIN with the secondary type that defines the properties. 
-
-Secondary type properties can be specified in SELECT, WHERE and ORDER BY clauses.  If an object does not have this secondary type applied to it, all secondary type property values are assumed as "not-set".
-
-In order to distinguish secondary type properties from primary type properties, they have to be prefixed with the query name of the secondary type. The full pattern is:
-
-\texttt{[<primaryTypeQueryName OR alias>.]<secondaryTypeQueryName>.<propertyQueryName>}
-
-\begin{cmisdescription}{Example}
-\begin{lstlisting}[language=SQL]
-SELECT cmis:name, pic:exif.xResolution, pic:exif.yResolution
-FROM   cmis:document
-WHERE  pic:exif.exposureTime < 0.002
-\end{lstlisting}
-(Note: pic:exif is a secondary type)
-\end{cmisdescription}
-
 
 
 \paragraph{Content Streams}

@@ -400,12 +400,13 @@ The service URL has no selector.
 
 
 \cmisbrowserGET{getCheckedOutDocs}
-{checkedout}
+{checkedOut}
 {
 \begin{itemize*}
 	\item filter
 	\item maxItems
 	\item skipCount
+	\item orderBy
 	\item renditionFilter 
 	\item includeAllowableActions
 	\item includeRelationships
@@ -528,7 +529,8 @@ The service URL has no selector.
 {query}
 {
 \begin{itemize*}
-	\item q
+	\item q (maps to the parameter \texttt{statement})
+	\item searchAllVersions
 	\item maxItems
 	\item skipCount
 	\item includeAllowableActions
@@ -719,6 +721,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item filter
 	\item maxItems
 	\item skipCount
+	\item orderBy
 	\item renditionFilter 
 	\item includeAllowableActions
 	\item includeRelationships
@@ -887,18 +890,20 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 {
 \begin{itemize*}
 	\item streamId
+	\item download
 	\item token
 \end{itemize*}
 }
 {The content stream}
 {}
 
-The selector can be omitted since \cmisservicelink{getContentStream} only works on documents and the selector "content" is the default selector for documents.
+The selector can be omitted since \cmisservicelink{getContentStream} only works on documents and the selector \texttt{content} is the default selector for documents.
 
 If the request is not authenticated (no authentication HTTP header, no token, etc.) or the authentication details are invalid (wrong credentials, expired token, etc.), the repository MAY redirect the request to a login page (using HTTP status code 307 (Temporary Redirect)).  
 
 How the login works is repository specific. If the user can be logged on, the repository either returns the requested document content directly or redirects to a URL that provides the document content.
 
+To control if the web brower should load and show the content or offer it for download, an application can ask the repository to set the HTTP header \texttt{Content-Disposition} (see \hyperref[intro:rfc6266]{[RFC6266]}) by setting the \texttt{download} parameter. Valid values are \texttt{inline} (default) and \texttt{attachment}. These values correspond to the \texttt{disposition-type} in \hyperref[intro:rfc6266]{[RFC6266]}. If the \texttt{download} parameter is not provides, the repository SHOULD set a \texttt{Content-Disposition} header with the disposition type \texttt{inline}.
 
 \cmisbrowserGET{getRenditions}
 {renditions}
@@ -1053,7 +1058,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 	\item token
 \end{itemize*}
 }
-{JSON representation of the private working copy}
+{JSON representation of the private working copy\newline Note: The \texttt{contentCopied} flag is not returned. Clients may check content related properties such as the \texttt{cmis:contentStreamLength} property if the the private working copy has a content stream.}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/object}
 {201 Created}
 
@@ -1098,7 +1103,6 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {object}
 {
 \begin{itemize*}
-	\item major
 	\item filter
 	\item includeRelationships
 	\item includePolicyIds
@@ -1122,7 +1126,6 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {properties}
 {
 \begin{itemize*}
-	\item major
 	\item filter
 	\item returnVersion
 	\begin{itemize*}
@@ -1184,7 +1187,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {applyPolicy}
 {
 \begin{itemize*}
-	\item \nameref{browser:control:policies}
+	\item \nameref{browser:control:policyid}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -1197,7 +1200,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {removePolicy}
 {
 \begin{itemize*}
-	\item \nameref{browser:control:policies}
+	\item \nameref{browser:control:policyid}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -1386,6 +1389,18 @@ Example:
 
 \begin{lstlisting}[language=XML]
 <input name="targetFolderId" type="hidden" value="1234-abcd-5678" />
+\end{lstlisting}
+
+
+\paragraph{Policy Id}
+\label{browser:control:policyid}
+
+\cmisbrowsercontrol{policyId}{Policy Id}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="policyId" type="hidden" value="1234-abcd-5678" />
 \end{lstlisting}
 
 

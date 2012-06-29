@@ -102,7 +102,8 @@ If the repository can include the number of items (numItems in CMIS Domain Model
 \subsection{Services not Exposed}
 \label{atom:servicesnotexposed}
 
-The following services are not exposed in this binding
+The following services are not exposed in this binding:
+\begin{sloppypar}
 \begin{itemize}
 	\item \cmisservicelink{getRenditions}: This is exposed as part of \cmisservicelink{getObject}.
 	\item \cmisservicelink{getProperties}: This is exposed as part of \cmisservicelink{getObject}.
@@ -111,10 +112,10 @@ The following services are not exposed in this binding
 	\item Setting ACL on Create or CheckIn operations: This is currently not possible with the AtomPub binding. The Create or CheckIn operation must be performed first. Then the dependent resource, ACL, must be retrieved and updated.  
 	\item \cmisservicelink{setContentStream}: This does not return the new object id and change token as specified by the domain model.  This is not possible without introducing a new HTTP header.
 	\item \cmisservicelink{deleteContentStream}: This does not return the new object id and change token as specified by the domain model.  This is not possible without introducing a new HTTP header.
-	\item \cmisservicelink{checkOut}: This does not return whether or not content was copied.  This is not possible without introducing a new HTTP header.
+	\item \cmisservicelink{checkOut}: This does not return whether or not content was copied.  This is not possible without introducing a new HTTP header. Clients may check content related properties such as the \texttt{cmis:contentStreamLength} property if the the private working copy has a content stream.
 	\item \cmisservicelink{deleteTree}: This does not return which objects have not been deleted. If the deletion of a folder fails, the client can call \cmisservicelink{getChildren} or \cmisservicelink{getDescendants} to determine which objects could not been deleted. 
 \end{itemize}
-
+\end{sloppypar}
 
 \subsubsection{removePolicy}
 

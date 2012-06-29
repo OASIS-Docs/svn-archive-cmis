@@ -132,6 +132,8 @@ Commercial ECM repositories vary in their designs. Moreover, some repositories a
 
 \item[Type Capabilities] \hfill
 \begin{description}
+	\item[capabilityCreatablePropertyTypes]
+	A list of all property data types that can be used by a client to create or update an object-type definition. See sections \ref{dm:property}~\nameref{dm:property} and \ref{dm:typemutabilityconstraints}~\nameref{dm:typemutabilityconstraints}.
 	\item[capabilityNewTypeSettableAttributes]  \hfill \\
 	Indicates which object-type attributes can be set by a client when a new object-type is created. This capibility is a set of booleans; one for each of the following attributes:
 	\begin{itemize*}
@@ -151,8 +153,6 @@ Commercial ECM repositories vary in their designs. Moreover, some repositories a
 	\end{itemize*}
 	The repository MUST set  the object-type attributes that cannot be set by a client or are not set by a client.\\
 	See section \ref{dm:typemutability}~\nameref{dm:typemutability}.
-	\item[capabilityCreatablePropertyTypes]
-	A list of all property data types that can be used by a client to create or update an object-type definition. See sections \ref{dm:property}~\nameref{dm:property} and \ref{dm:typemutabilityconstraints}~\nameref{dm:typemutabilityconstraints}.
 \end{description} 
 
 \item[ACL Capabilities] \hfill
@@ -404,7 +404,7 @@ Indicates whether or not objects of this type are controllable via policies. Pol
 This attribute indicates whether or not objects of this type are controllable by ACL's. Only objects that are controllableACL can have an ACL.\end{cmisattribute}
 
 \begin{cmisattribute}{fulltextIndexed}{Boolean}
-Indicates whether objects of this type are indexed for full-text search for querying via the CONTAINS() query predicate.
+Indicates whether objects of this type are indexed for full-text search for querying via the CONTAINS() query predicate. If the value of this attribute is TRUE, the full-text index MUST cover the content and MAY cover the metadata.
 \end{cmisattribute}
 
 \begin{cmisattribute}{includedInSupertypeQuery}{Boolean}
@@ -589,9 +589,9 @@ The following object attributes MUST only apply to property type definitions who
 \begin{cmisattribute}{resolution}{Enum}
 This is the resolution supported for values of this property. Valid values for this attribute are:
 \begin{description}
-	\item[Year] Year resolution is persisted. Date and time portion of the value should be ignored.
-	\item[Date] Date resolution is persisted. Time portion of the value should be ignored.
-	\item[Time] Time resolution is persisted.
+	\item[year] Year resolution is persisted. Date and time portion of the value should be ignored.
+	\item[date] Date resolution is persisted. Time portion of the value should be ignored.
+	\item[time] Time resolution is persisted.
 \end{description}
 \end{cmisattribute}
 
@@ -688,7 +688,7 @@ Identifies the rendition stream.
 The MIME type of the rendition stream.
 \end{cmisattribute}
 
-\begin{cmisattribute}{length}{Integer (optional)}
+\begin{cmisattribute}{length}{Integer}
 The length of the rendition stream in bytes.
 \end{cmisattribute}
 
@@ -2264,7 +2264,7 @@ Notes:
 
 \cmisattributevalue{includedInSupertypeQuery}{<repository-specific>}
 
-\cmisattributevalue{fulltextIndexed}{SHOULD be FALSE}
+\cmisattributevalue{fulltextIndexed}{<repository-specific>\newline Note: This attribute defines if the properties of this secondary type are full-text indexed. It does not make a statement about the content.}
 
 
 \paragraph{Property Definitions}
@@ -2348,9 +2348,7 @@ An object-type can only be deleted if there are no objects of this type and the 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Object-Type Summary}
 
-The following diagrams illustrate the CMIS object model. Note that they only reflect the logical model. The CMIS bindings use a slightly different data structures.
-
-\todo{Better description}
+The following diagrams illustrate the CMIS object model. Please note that they only reflect the logical model. The CMIS bindings use slightly different data structures.
 
 \cmisgraphics{cmis11-highlevel-uml}{width=1\textwidth}{CMIS Model}
 
@@ -2490,7 +2488,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 	\cmisallowableactiondetail{Description}{Can get the parent folders of the object (\cmisservicelink{getObjectParents}).}
 	\cmisallowableactiondetail{Base Type}{cmis:document, cmis:policy, cmis:item}
 	\cmisallowableactiondetail{Operand}{Object}
-	\cmisallowableactiondetail{Key}{canGetParents.Object}
+	\cmisallowableactiondetail{Key}{canGetParents.Folder}
 	\cmisallowableactiondetail{Permission}{cmis:read}
 \end{cmisallowableaction}
 
@@ -2729,7 +2727,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 	\cmisallowableactiondetail{Description}{Can remove the specified policy from an object  (\cmisservicelink{removePolicy}).}
 	\cmisallowableactiondetail{Base Type}{cmis:policy}
 	\cmisallowableactiondetail{Operand}{Object}
-	\cmisallowableactiondetail{Key}{canRemovePolicy.Object}
+	\cmisallowableactiondetail{Key}{canRemovePolicy.Policy}
 	\cmisallowableactiondetail{Permission}{cmis:read}
 \end{cmisallowableaction}
 
@@ -3086,7 +3084,7 @@ Repository Managed Retentions are used in scenarios where the repository is resp
 
 \cmisgraphics{fileplan}{width=1\textwidth}{Classification}
 
-Support for Repository Managed Retentions is optional. A repository that does not support Repository Managed Retentions will not expose a file plan via the secondary type hierarchy. Repositories that support Repository Managed Retentions MUST expose the categories of the file plan as a subtype of the CMIS defined secondary type \texttt{cmis:rm:repMgtRetention}. The secondary type \texttt{cmis:rm:repMgtRetention} does not require any properties. A repository MAY add repository specific properties. A secondary type hierarchy for Repository Managed Retentions could look like this (white boxes are CMIS defined types, orange boxes are repository specific):
+Support for Repository Managed Retentions is optional. A repository that does not support Repository Managed Retentions will not expose a file plan via the secondary type hierarchy. Repositories that support Repository Managed Retentions MUST expose the categories of the file plan as a subtype of the CMIS defined secondary type \texttt{cmis:rm\_repMgtRetention}. The secondary type \texttt{cmis:rm\_repMgtRetention} does not require any properties. A repository MAY add repository specific properties. A secondary type hierarchy for Repository Managed Retentions could look like this (white boxes are CMIS defined types, orange boxes are repository specific):
 
 
 \cmisgraphics{repmgtretention}{width=1\textwidth}{Repository Managed Retentions Types}
@@ -3109,13 +3107,13 @@ Whether a user is allowed to apply a Repository Managed Retention is repository 
 
 The Repository Managed Retention object-type MUST have the following attribute values.
 
-\cmisattributevalue{id}{cmis:rm:repMgtRetention}
+\cmisattributevalue{id}{cmis:rm\_repMgtRetention}
 
 \cmisattributevalue{localName}{<repository-specific>}
 
 \cmisattributevalue{localNamespace}{<repository-specific>}
 
-\cmisattributevalue{queryName}{cmis:rm:repMgtRetention}
+\cmisattributevalue{queryName}{cmis:rm\_repMgtRetention}
 
 \cmisattributevalue{displayName}{<repository-specific>}
 
@@ -3156,26 +3154,26 @@ This type has no properties defined by this specification. A repository MAY add 
 Client Managed Retentions are used in scenarios where the CMIS client is responsible to calculate the concrete expiration date for a document. This is usually required when documents are related to other objects (like a Business Object in an ERP system) and the documents must get the same retention period than the object where they are related to. In this case a CMIS client can apply a retention period to a document using the Client Managed Retention object-type.
 
 \begin{sloppypar}
-If a repository supports Client Managed Retentions, it exposes the secondary type \texttt{cmis:rm:clientMgtRetention} via the secondary type hierarchy. The CMIS defined secondary type \texttt{cmis:rm:clientMgtRetention} defines two properties:
+If a repository supports Client Managed Retentions, it exposes the secondary type \texttt{cmis:rm\_clientMgtRetention} via the secondary type hierarchy. The CMIS defined secondary type \texttt{cmis:rm\_clientMgtRetention} defines two properties:
 \end{sloppypar}
 \begin{description}
-	\item[cmis:rm:expirationDate] contains the date until the document must be preserved.
-	\item[cmis:rm:startOfRetention] contains the date from which the retention time was calculated (for documentation purposes only).
+	\item[cmis:rm\_expirationDate] contains the date until the document must be preserved.
+	\item[cmis:rm\_startOfRetention] contains the date from which the retention time was calculated (for documentation purposes only).
 \end{description}
 
 
-A repository may define its own secondary types for Client Managed Retentions with additional properties. Those types MUST be derived from the type \texttt{cmis:rm:clientMgtRetention}.
+A repository may define its own secondary types for Client Managed Retentions with additional properties. Those types MUST be derived from the type \texttt{cmis:rm\_clientMgtRetention}.
 
 \begin{sloppypar}
 
 
-Repositories that support a process to dispose documents after a certain period of time, MAY expose the type \texttt{cmis:rm:destructionRetention} which is derived from \texttt{cmis:rm:clientMgtRetention}. This type provides an additional property that defines the date when destruction process SHOULD be triggered:
+Repositories that support a process to dispose documents after a certain period of time, MAY expose the type \texttt{cmis:rm\_destructionRetention} which is derived from \texttt{cmis:rm\_clientMgtRetention}. This type provides an additional property that defines the date when destruction process SHOULD be triggered:
 \end{sloppypar}
 \begin{description}
-	\item[cmis:rm:destructionDate] holds the date when the destruction process SHOULD be triggered.
+	\item[cmis:rm\_destructionDate] holds the date when the destruction process SHOULD be triggered.
 \end{description}
 
-A repository MAY define its own Destruction Retentions. A repository specific Destruction Retention MUST be derived from the type \texttt{cmis:rm:destructionRetention}.
+A repository MAY define its own Destruction Retentions. A repository specific Destruction Retention MUST be derived from the type \texttt{cmis:rm\_destructionRetention}.
 
 The repository MAY round up the dates used for expiration and destruction dates according to its internal capabilities.
 A secondary type hierarchy for Client Managed Retentions could look like this (white boxes are CMIS defined types, orange boxes are repository specific):
@@ -3190,7 +3188,7 @@ A secondary type hierarchy for Client Managed Retentions could look like this (w
 
 \paragraph{Semantics and Rules to be checked for the Expiration Date Property}
 
-The property \texttt{cmis:rm:expirationDate} either contains a concrete date or (if not known yet) is in the state not-set. In the first case ("specific expiration date"), the affected object MUST NOT be deletable until the specified date (including the specified date). That does NOT imply that the object is being automatically deleted by the storage system after it expired.
+The property \texttt{cmis:rm\_expirationDate} either contains a concrete date or (if not known yet) is in the state not-set. In the first case ("specific expiration date"), the affected object MUST NOT be deletable until the specified date (including the specified date). That does NOT imply that the object is being automatically deleted by the storage system after it expired.
 In the second case (expiration date not-set), the affected object MUST NOT be deletable at all.
 If a new expiration date is applied to an object, the following rules MUST be obeyed:
 
@@ -3218,13 +3216,13 @@ Whether a user is allowed to apply a Client Managed Retention or Destruction Ret
 
 The Client Managed Retentions object-type MUST have the following attribute values.
 
-\cmisattributevalue{id}{cmis:rm:clientMgtRetention}
+\cmisattributevalue{id}{cmis:rm\_clientMgtRetention}
 
 \cmisattributevalue{localName}{<repository-specific>}
 
 \cmisattributevalue{localNamespace}{<repository-specific>}
 
-\cmisattributevalue{queryName}{cmis:rm:clientMgtRetention}
+\cmisattributevalue{queryName}{cmis:rm\_clientMgtRetention}
 
 \cmisattributevalue{displayName}{<repository-specific>}
 
@@ -3259,7 +3257,7 @@ The Client Managed Retentions object-type MUST have the following attribute valu
 
 The Client Managed Retentions object-type MUST have the following property definitions, and MAY include additional property definitions. Any attributes not specified for the property definition are repository specific. The repository MUST have the following property definitions on the Client Managed Retentions object-type:\\
 
-\begin{cmisproperty}{cmis:rm:expirationDate}{Expiration date.}
+\begin{cmisproperty}{cmis:rm\_expirationDate}{Expiration date.}
 	\cmispropertydetail{Property Type}{DateTime}
 	\cmispropertydetail{Inherited}{FALSE}
 	\cmispropertydetail{Required}{FALSE}
@@ -3271,7 +3269,7 @@ The Client Managed Retentions object-type MUST have the following property defin
 	\cmispropertydetail{Orderable}{<repository-specific>}
 \end{cmisproperty}
 
-\begin{cmisproperty}{cmis:rm:startOfRetention}{Start of retention.}
+\begin{cmisproperty}{cmis:rm\_startOfRetention}{Start of retention.}
 	\cmispropertydetail{Property Type}{DateTime}
 	\cmispropertydetail{Inherited}{FALSE}
 	\cmispropertydetail{Required}{FALSE}
@@ -3290,19 +3288,19 @@ The Client Managed Retentions object-type MUST have the following property defin
 
 The Destruction Retention object-type MUST have the following attribute values.
 
-\cmisattributevalue{id}{cmis:rm:destructionRetention}
+\cmisattributevalue{id}{cmis:rm\_destructionRetention}
 
 \cmisattributevalue{localName}{<repository-specific>}
 
 \cmisattributevalue{localNamespace}{<repository-specific>}
 
-\cmisattributevalue{queryName}{cmis:rm:destructionRetention}
+\cmisattributevalue{queryName}{cmis:rm\_destructionRetention}
 
 \cmisattributevalue{displayName}{<repository-specific>}
 
 \cmisattributevalue{baseId}{cmis:secondary}
 
-\cmisattributevalue{parentId}{cmis:rm:clientMgtRetention}
+\cmisattributevalue{parentId}{cmis:rm\_clientMgtRetention}
 
 \cmisattributevalue{description}{<repository-specific>}
 
@@ -3329,9 +3327,9 @@ The Destruction Retention object-type MUST have the following attribute values.
 
 \subparagraph{Property Definitions}
 
-The Destruction Retention object-type MUST have the following property definitions, inherits all property defintions from \texttt{cmis:rm:clientMgtRetention}, and MAY include additional property definitions. Any attributes not specified for the property definition are repository specific. The repository MUST have the following property definitions on the Destruction Retentions object-type:\\
+The Destruction Retention object-type MUST have the following property definitions, inherits all property defintions from \texttt{cmis:rm\_clientMgtRetention}, and MAY include additional property definitions. Any attributes not specified for the property definition are repository specific. The repository MUST have the following property definitions on the Destruction Retentions object-type:\\
 
-\begin{cmisproperty}{cmis:rm:destructionDate}{Destruction date.}
+\begin{cmisproperty}{cmis:rm\_destructionDate}{Destruction date.}
 	\cmispropertydetail{Property Type}{DateTime}
 	\cmispropertydetail{Inherited}{FALSE}
 	\cmispropertydetail{Required}{FALSE}
@@ -3348,12 +3346,12 @@ The Destruction Retention object-type MUST have the following property definitio
 
 A "hold" assures that a document can be restored to the state it was in when the hold has been applied (usually by protecting the document from being deleted or modified). Support for other objects than documents is repository specific.
 
-If a repository supports holds, it exposes the secondary type \texttt{cmis:rm:hold}. This type defines the multi-valued property 
-\texttt{cmis:rm:holdIds} which contains a list of identifiers for the affected litigations or audits.
+If a repository supports holds, it exposes the secondary type \texttt{cmis:rm\_hold}. This type defines the multi-valued property 
+\texttt{cmis:rm\_holdIds} which contains a list of identifiers for the affected litigations or audits.
 
-As long as the property \texttt{cmis:rm:holdIds} does not contain any value, the document is not protected by a hold. To protect a document, this property must contain at least one value. The hold type CANNOT be removed from an object if the property \texttt{cmis:rm:holdIds} contains values.
+As long as the property \texttt{cmis:rm\_holdIds} does not contain any value, the document is not protected by a hold. To protect a document, this property must contain at least one value. The hold type CANNOT be removed from an object if the property \texttt{cmis:rm\_holdIds} contains values.
 
-A repository MAY define its own secondary types for holds with additional properties. Those types MUST be derived from \texttt{cmis:rm:hold}.
+A repository MAY define its own secondary types for holds with additional properties. Those types MUST be derived from \texttt{cmis:rm\_hold}.
 
 A secondary type hierarchy for holds could look like this (white boxes are CMIS defined types, orange boxes are repository specific):
 
@@ -3374,13 +3372,13 @@ Whether a user is allowed to apply a hold is repository-specific. If the user ha
 
 The Hold object-type MUST have the following attribute values.
 
-\cmisattributevalue{id}{cmis:rm:hold}
+\cmisattributevalue{id}{cmis:rm\_hold}
 
 \cmisattributevalue{localName}{<repository-specific>}
 
 \cmisattributevalue{localNamespace}{<repository-specific>}
 
-\cmisattributevalue{queryName}{cmis:rm:hold}
+\cmisattributevalue{queryName}{cmis:rm\_hold}
 
 \cmisattributevalue{displayName}{<repository-specific>}
 
@@ -3415,7 +3413,7 @@ The Hold object-type MUST have the following attribute values.
 
 The hold object-type MUST have the following property definitions, and MAY include additional property definitions. Any attributes not specified for the property definition are repository specific. The repository MUST have the following property definitions on the hold object-type:\\
 
-\begin{cmisproperty}{cmis:rm:holdIds}{Hold Identifiers.}
+\begin{cmisproperty}{cmis:rm\_holdIds}{Hold Identifiers.}
 	\cmispropertydetail{Property Type}{String}
 	\cmispropertydetail{Inherited}{FALSE}
 	\cmispropertydetail{Required}{FALSE}

@@ -63,8 +63,8 @@
 			<xs:enumeration value="cmis:folder" />
 			<xs:enumeration value="cmis:relationship" />
 			<xs:enumeration value="cmis:policy" />
-			<xs:enumeration value="cmis:secondary" />
 			<xs:enumeration value="cmis:item" />
+			<xs:enumeration value="cmis:secondary" />
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="enumCapabilityQuery">
@@ -909,6 +909,22 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
+	<xs:complexType name="cmisTypeItemDefinitionType">
+		<xs:complexContent>
+			<xs:extension base="cmis:cmisTypeDefinitionType">
+				<xs:sequence>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="cmisTypeSecondaryDefinitionType">
+		<xs:complexContent>
+			<xs:extension base="cmis:cmisTypeDefinitionType">
+				<xs:sequence>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>	
 
 	<!--  query -->
 	<xs:complexType name="cmisQueryType">
@@ -1022,6 +1038,8 @@
 				maxOccurs="1" minOccurs="1" />
 			<xs:element name="capabilityGetFolderTree" type="xs:boolean"
 				maxOccurs="1" minOccurs="1" />
+			<xs:element name="capabilityOrderBy" type="cmis:enumCapabilityOrderBy"
+				maxOccurs="1" minOccurs="1" />
 
 			<xs:element name="capabilityMultifiling" type="xs:boolean"
 				minOccurs="1" maxOccurs="1" />
@@ -1040,10 +1058,10 @@
 			<xs:element name="capabilityJoin" type="cmis:enumCapabilityJoin"
 				minOccurs="1" maxOccurs="1" />
 
-			<xs:element name="capabilityCreatablePropertiesList"
-				type="cmis:cmisCreatablePropertyTypeListType" maxOccurs="1" minOccurs="0">
+			<xs:element name="capabilityCreatablePropertyTypes"
+				type="cmis:cmisCreatablePropertyTypesType" maxOccurs="1" minOccurs="0">
 			</xs:element>
-			<xs:element name="capabilitySettableAttributesForNewTypes"
+			<xs:element name="capabilityNewTypeSettableAttributes"
 				type="cmis:cmisNewTypeSettableAttributes" maxOccurs="1" minOccurs="0">
 			</xs:element>
 
@@ -1074,6 +1092,14 @@
 			<xs:enumeration value="objectidsonly" />
 			<xs:enumeration value="properties" />
 			<xs:enumeration value="all" />
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="enumCapabilityOrderBy">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="none" />
+			<xs:enumeration value="common" />
+			<xs:enumeration value="custom" />
 		</xs:restriction>
 	</xs:simpleType>
 
@@ -1315,7 +1341,7 @@
 		</xs:sequence> 
 	</xs:complexType> 
 
-	<xs:complexType name="cmisCreatablePropertyTypeListType">
+	<xs:complexType name="cmisCreatablePropertyTypesType">
 		<xs:sequence>
 			<xs:element name="canCreate" type="cmis:enumPropertyType"
 				minOccurs="0" maxOccurs="unbounded"/>

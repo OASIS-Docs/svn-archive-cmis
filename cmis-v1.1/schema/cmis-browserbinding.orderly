@@ -32,16 +32,16 @@ object {
     string cmisVersionSupported;
     string thinClientURI?;
     boolean changesIncomplete?;
-    array { ref http://docs.oasis-open.org/ns/cmis/browser/201103/baseObjectType } changesOnType?;
+    array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/baseObjectType" } changesOnType?;
     string principalIdAnonymous?;
     string principalIdAnyone?;
-    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/extendedFeatures" extendedFeatures?;
+    array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/extendedFeatures" } extendedFeatures?;
 }*; 
 
 
 object {
     id "http://docs.oasis-open.org/ns/cmis/browser/201103/baseObjectType";
-    string type [ "cmis:document", "cmis:folder", "cmis:relationship", "cmis:policy" ];
+    string type [ "cmis:document", "cmis:folder", "cmis:relationship", "cmis:policy", "cmis:item" ]
 };
 
  
@@ -53,6 +53,7 @@ object {
     string  capabilityContentStreamUpdatability [ "anytime", "pwconly", "none" ];
     boolean capabilityGetDescendants;
     boolean capabilityGetFolderTree;
+    string  capabilityOrderBy [ "none", "common", "custom" ];
     boolean capabilityMultifiling;
     boolean capabilityPWCSearchable;
     boolean capabilityPWCUpdatable;
@@ -61,13 +62,13 @@ object {
     boolean capabilityUnfiling;
     boolean capabilityVersionSpecificFiling;
     string  capabilityJoin [ "none", "inneronly",  "innerandouter" ];
-    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/capabilityCreatablePropertiesList" capabilityCreatablePropertiesList?;
-    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/capabilitySettableAttributesForNewTypes" capabilitySettableAttributesForNewTypes?;
+    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/capabilityCreatablePropertiesList" capabilityCreatablePropertyTypes?;
+    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/capabilityNewTypeSettableAttributes" capabilityNewTypeSettableAttributes?;
 }*;
 
 
 object {                                     
-    id "http://docs.oasis-open.org/ns/cmis/browser/201103/capabilityCreatablePropertiesList";
+    id "http://docs.oasis-open.org/ns/cmis/browser/201103/capabilityCreatablePropertyTypes";
     array { string [
     	"boolean",
     	"id",
@@ -82,7 +83,7 @@ object {
 
 
 object {                                     
-    id "http://docs.oasis-open.org/ns/cmis/browser/201103/capabilitySettableAttributesForNewTypes";
+    id "http://docs.oasis-open.org/ns/cmis/browser/201103/capabilityNewTypeSettableAttributes";
     boolean id;
     boolean localName;
     boolean localNamespace;
@@ -175,6 +176,7 @@ object {
 object {
     id "http://docs.oasis-open.org/ns/cmis/browser/201103/object";
     ref "http://docs.oasis-open.org/ns/cmis/browser/201103/properties"          properties?;
+    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertiesExtension" propertiesExtension?;
     ref "http://docs.oasis-open.org/ns/cmis/browser/201103/allowableActions"    allowableActions?;
     array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/object" }    relationships?;
     ref "http://docs.oasis-open.org/ns/cmis/browser/201103/changeEvent"         changeEventInfo?;
@@ -199,6 +201,11 @@ map { // property id -> property
             ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyHtml"
         } property;  
 };
+
+
+object {
+    id "http://docs.oasis-open.org/ns/cmis/browser/201103/propertiesExtension";
+}*;
 
 
 object { 
@@ -466,7 +473,7 @@ object {
     string displayName?;
     string queryName?;
     string description?;
-    string baseId[ "cmis:document", "cmis:folder", "cmis:relationship", "cmis:policy" ];
+    string baseId[ "cmis:document", "cmis:folder", "cmis:relationship", "cmis:policy", "cmis:item", "cmis:secondary" ];
     string parentId?; // MUST NOT be set for base types but MUST be set for all other types
     boolean creatable;
     boolean fileable;
@@ -529,10 +536,22 @@ object {
 
 
 object {
+    id "http://docs.oasis-open.org/ns/cmis/browser/201103/typeItemDefinitionType";
+    base "http://docs.oasis-open.org/ns/cmis/browser/201103/typeDefinitionType";
+}*;
+
+
+object {
+    id "http://docs.oasis-open.org/ns/cmis/browser/201103/typeSecondaryDefinitionType";
+    base "http://docs.oasis-open.org/ns/cmis/browser/201103/typeDefinitionType";
+}*;
+
+
+object {
     id "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyDefinitionType";
     string  id;
     string  localName;
-    string  localNameSpace?;
+    string  localNamespace?;
     string  displayName?;
     string  queryName?;
     string  description?;
