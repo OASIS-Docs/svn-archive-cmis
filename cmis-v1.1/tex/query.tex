@@ -134,7 +134,7 @@ This BNF grammar is a "subset" of the SQL-92 grammar (ISO/IEC 9075: 1992 – Dat
 <column name> ::= <identifier> !! This MUST be the name of a single-valued property, or an alias for a scalar output value.
 <secondary type column name> ::= <identifier> !! This MUST be the name of a single-valued property for a scalar output value of a secondary type.
 <multi-valued-column name> ::= <identifier>	!! This MUST be the name of a multi-valued property.
-<secondary type multi-valued-column name> ::= <identifier>!! This MUST be the name of a multi-valued property of a secondary type.
+<secondary type multi-valued-column name> ::= <identifier> !! This MUST be the name of a multi-valued property of a secondary type.
 <folder id> ::= <character string literal>		!! This MUST be the object identity of a folder object.
 <identifier> ::=			!! As defined by queryName attribute.
 <signed numeric literal>   ::=	!! As defined by SQL-92 grammar.
@@ -149,7 +149,8 @@ This BNF grammar is a "subset" of the SQL-92 grammar (ISO/IEC 9075: 1992 – Dat
 <word> ::= <word element> {<word element>} 
 <phrase> ::= <double quote> <word> {<space> <word>} <double quote> 
 <quote symbol> ::= <quote><quote> | <backslash><quote> 
-<word element> ::= <char> - <space char> - <backslash char> - <quote> - <double quote> | <quote symbol>
+<word element> ::= <char> - <space char> - <backslash char> - <quote> - <double quote> 
+  | <quote symbol>
 <space>  ::= <space char> [ {<space char>} ... ]
 <space char> ::= ' '
 <backslash char> ::= <backslash><backslash>
@@ -477,7 +478,7 @@ Character escaping for character strings differs from SQL-92's escaping. A repos
 \end{itemize}
 Using double single-quotes ('') as a SQL-92 way to escape a literal single-quote (') character SHOULD BE supported as an allowable alternative to the double character \textbackslash'.
 
-For a <text search expression>, a second-level character escaping is required so that the <text search expression> sub-grammar is isolatable from the query statement-level grammar. When a text search expression is composed for a query according to the <text search expression> sub-grammar, any occurrence of the following three characters in the expression as a literal character MUST BE escaped: hyphen (-), single-quote ('), and the escape character (\textbackslash). Then, before this expression is enclosed in single-quotes and inserted into a CONTAINS() predicate, the query statement-level escaping rules described in the above MUST BE applied. This two-level character escaping allows a query statement parser, using statement-level escaping rules, to correctly extract a <text search expression> as a character string literal independent of the <text search expression> sub-grammar. This extracted <text search expression> can then be correctly interpreted by a full-text search parser independent of the query-statement grammar, using second-level escaping rules. Since the <text search expression> sub-grammar is isolated from the SQL-92 grammar, double single-quotes is not a valid way to escape a literal single-quote character for second-level character escaping.
+For a <text search expression>, a second-level character escaping is required so that the <text search expression> sub-grammar is isolatable from the query statement-level grammar. When a text search expression is composed for a query according to the <text search expression> sub-grammar, any occurrence of the following three characters in the expression as a literal character MUST BE escaped: double-quote ("), hyphen (-), single-quote ('), and the escape character (\textbackslash). Then, before this expression is enclosed in single-quotes and inserted into a CONTAINS() predicate, the query statement-level escaping rules described in the above MUST BE applied. This two-level character escaping allows a query statement parser, using statement-level escaping rules, to correctly extract a <text search expression> as a character string literal independent of the <text search expression> sub-grammar. This extracted <text search expression> can then be correctly interpreted by a full-text search parser independent of the query-statement grammar, using second-level escaping rules. Since the <text search expression> sub-grammar is isolated from the SQL-92 grammar, double single-quotes is not a valid way to escape a literal single-quote character for second-level character escaping.
 
 An <identifier> in a query statement MUST conform to the SQL-92 identifier syntax, and MUST NOT require character escaping.\\
 

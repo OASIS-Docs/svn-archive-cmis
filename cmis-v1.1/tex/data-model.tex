@@ -215,9 +215,7 @@ An object must have one and only one primary object-type, which cannot be change
 An object MAY have zero or more secondary object types applied to it. A secondary type is a named marking that may add extra properties to an object in addition to the properties defined by the object's primary type. That is, applying a secondary type to an object adds the properties defined by this type to the object. Removing a secondary type removes the properties. 
 Secondary object-types can only be defined as subtypes or descendant types of the \texttt{cmis:secondary} base type.  All other base object types and their descendant types are primary object-types.
 
-Consequently, each instance of a primary object-type corresponds to a distinct object, whereas each instance of a secondary object type does not.  Therefore, the "creatable", "fileable", "queryable", "controllablePolicy", "controllableACL", "fulltextIndexed", and "includedInSupertypeQuery" object type attributes are not applicable to a secondary object type and must be set to FALSE.
-
-\todo{discuss "queryable" and "includedInSupertypeQuery"}
+Consequently, each instance of a primary object-type corresponds to a distinct object, whereas each instance of a secondary object type does not.  Therefore, the "creatable", "fileable", "controllablePolicy", and "controllableACL" object type attributes are not applicable to a secondary object type and must be set to FALSE.
 
 The support for secondary types is optional, and may be discovered via the \cmisservicelink{getTypeChildren} service. See section \ref{dm:secondarytypes}~\nameref{dm:secondarytypes}.
 

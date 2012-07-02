@@ -1,6 +1,6 @@
 #!/bin/sh
 
-SPECDOC=cmis-v1.1-wd04-html
+SPECDOC=cmis-v1.1-wd05-html
 
 htlatex $SPECDOC.tex "cmishtml,info,charset=utf-8" " -cunihtf -utf8"
 

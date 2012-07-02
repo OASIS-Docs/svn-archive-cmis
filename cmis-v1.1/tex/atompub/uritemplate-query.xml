@@ -3,7 +3,7 @@
 	xmlns:atom="http://www.w3.org/2005/Atom"
 	xmlns:app="http://www.w3.org/2007/app"
 	xmlns:cmisra="http://docs.oasis-open.org/ns/cmis/restatom/200908/">
-	<cmisra:template>http://repo.org/rep1/query?q={q}&amp;searchAllVersions={searchAllVersions}&amp;maxItems={maxItems}&amp;skipCount={skipCount}&amp;includeAllowableActions={includeAllowableActions}=&amp;includeRelationships={includeRelationships}&amp;renditionFilter={renditionFilter}</cmisra:template>
+	<cmisra:template>http://repo.org/rep1/query?q={q}&amp; searchAllVersions={searchAllVersions}&amp;maxItems={maxItems}&amp; skipCount={skipCount}&amp;includeAllowableActions={includeAllowableActions}=&amp; includeRelationships={includeRelationships}&amp;renditionFilter={renditionFilter} </cmisra:template>
 	<cmisra:type>query</cmisra:type>
 	<cmisra:mediatype>application/atom+xml;type=feed</cmisra:mediatype>
 </cmisra:uritemplate>
