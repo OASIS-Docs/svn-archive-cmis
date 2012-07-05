@@ -311,7 +311,7 @@ Response: \texttt{#1-response.log}
 \ifthenelse{\isempty{#2}}{}{\subsubsection{Selector "#2"}}
 
 \begin{tabular}{p{200px}p{200px}}
-	\textbf{Service:} & \cmisservicelink{#1}\\[0.05in]
+	\ifthenelse{\equal{#2}{lastResult}}{}{\textbf{Service:} & \cmisservicelink{#1}\\[0.05in]}
 	\textbf{HTTP method:} & GET\\[0.05in]
 	\textbf{Argument} \texttt{cmisselector}: & \texttt{#2}\\[0.05in]
 	\textbf{Arguments:} & #3\\[0.05in]

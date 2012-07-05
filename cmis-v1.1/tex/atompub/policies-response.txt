@@ -2,8 +2,8 @@ HTTP/1.1 201 Created
 Date: Mon, 25 Jan 2010 10:20:58 -0800
 Content-Length: 4043
 Content-Type: application/atom+xml;type=entry
-Content-Location: http://repo.org/rep1/55cca51b-6cfa-4354-bdfe-690761576116
-Location: http://repo.org/rep1/55cca51b-6cfa-4354-bdfe-690761576116
+Content-Location: http://example.com/rep1/55cca51b-6cfa-4354-bdfe-690761576116
+Location: http://example.com/rep1/55cca51b-6cfa-4354-bdfe-690761576116
 
 
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -13,20 +13,20 @@ Location: http://repo.org/rep1/55cca51b-6cfa-4354-bdfe-690761576116
 		<atom:uri>http://www.ibm.com/</atom:uri>
 		<atom:email>albertcbrown@us.ibm.com</atom:email>
 	</atom:author>
-	<atom:content src="http://repo.org/rep1/55cca51b-6cfa-4354-bdfe-690761576116"/>
+	<atom:content src="http://example.com/rep1/55cca51b-6cfa-4354-bdfe-690761576116"/>
 	<atom:id>urn:uuid:55cca51b-6cfa-4354-bdfe-690761576116</atom:id>
 	<atom:title type="text">Security Policy for Invoices</atom:title>
 	<atom:updated>2010-01-25T10:20:58.849-08:00</atom:updated>
-	<atom:link rel="self" href="http://repo.org/rep1/55cca51b-6cfa-4354-bdfe-690761576116"/>
-	<atom:link rel="edit" href="http://repo.org/rep1/55cca51b-6cfa-4354-bdfe-690761576116"/>
-	<atom:link type="application/cmis+xml;type=allowableActions" rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://repo.org/rep1/55cca51b-6cfa-4354-bdfe-690761576116/allowableactions"/>
-	<atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://repo.org/rep1/55cca51b-6cfa-4354-bdfe-690761576116/type"/>
-	<atom:link type="application/atomsvc+xml" rel="service" href="http://repo.org/rep1//service"/>
+	<atom:link rel="self" href="http://example.com/rep1/55cca51b-6cfa-4354-bdfe-690761576116"/>
+	<atom:link rel="edit" href="http://example.com/rep1/55cca51b-6cfa-4354-bdfe-690761576116"/>
+	<atom:link type="application/cmis+xml;type=allowableActions" rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://example.com/rep1/55cca51b-6cfa-4354-bdfe-690761576116/allowableactions"/>
+	<atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://example.com/rep1/55cca51b-6cfa-4354-bdfe-690761576116/type"/>
+	<atom:link type="application/atomsvc+xml" rel="service" href="http://example.com/rep1//service"/>
 	<atom:published>2010-01-25T10:20:58.849-08:00</atom:published>
 	<atom:summary type="html">HTML summary of Entry  55cca51b-6cfa-4354-bdfe-690761576116</atom:summary>
-	<atom:link type="application/atom+xml;type=feed" rel="up" href="http://repo.org/rep1/55cca51b-6cfa-4354-bdfe-690761576116/parents"/>
-	<atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/relationships" href="http://repo.org/rep1/55cca51b-6cfa-4354-bdfe-690761576116/relationships"/>
-	<atom:link type="application/cmisacl+xml" rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://repo.org/rep1/55cca51b-6cfa-4354-bdfe-690761576116/acl"/>
+	<atom:link type="application/atom+xml;type=feed" rel="up" href="http://example.com/rep1/55cca51b-6cfa-4354-bdfe-690761576116/parents"/>
+	<atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/relationships" href="http://example.com/rep1/55cca51b-6cfa-4354-bdfe-690761576116/relationships"/>
+	<atom:link type="application/cmisacl+xml" rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://example.com/rep1/55cca51b-6cfa-4354-bdfe-690761576116/acl"/>
 	<cmisra:object>
 		<cmis:properties>
 			<cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId">

@@ -5,7 +5,7 @@ Content-Length: xxxx
 
 {
 	"A1":{
-		"repositoryUrl":"http:\/\/repo.org:8080\/cmis\/browser\/A1",
+		"repositoryUrl":"http:\/\/example.com:8080\/cmis\/browser\/A1",
 		"productName":"OpenCMIS InMemory-Server",
 		"repositoryName":"InMemory Repository",
 		"capabilities":{
@@ -25,7 +25,7 @@ Content-Length: xxxx
 			"capabilityPWCSearchable":false
 		},
 		"rootFolderId":"100",
-		"rootFolderUrl":"http:\/\/repo.org:8080\/cmis\/browser\/A1\/root",
+		"rootFolderUrl":"http:\/\/example.com:8080\/cmis\/browser\/A1\/root",
 		"latestChangeLogToken":null,
 		"thinClientURI":null,
 		"changesIncomplete":true,

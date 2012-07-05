@@ -8,13 +8,13 @@
 	</atom:author>
 	<atom:updated>2010-01-25T10:20:59.818-08:00</atom:updated>
 	<atom:id>urn:uuid:6f541940-4abf-471b-99f0-8e6f66d53789</atom:id>
-	<atom:link type="application/atom+xml;type=feed" rel="self" href="http://repo.org/rep1/268d30b5-91a0-47f0-b985-6765e178f0bb/3"/>
-	<atom:link type="application/atomsvc+xml" rel="service" href="http://repo.org/rep1//service"/>
-	<atom:link type="application/atom+xml;type=entry" rel="via" href="http://repo.org/rep1/268d30b5-91a0-47f0-b985-6765e178f0bb"/>
-	<atom:link type="application/atom+xml;type=feed" rel="first" href="http://repo.org/rep1/268d30b5-91a0-47f0-b985-6765e178f0bb/first"/>
-	<atom:link type="application/atom+xml;type=feed" rel="next" href="http://repo.org/rep1/268d30b5-91a0-47f0-b985-6765e178f0bb/4"/>
-	<atom:link type="application/atom+xml;type=feed" rel="previous" href="http://repo.org/rep1/268d30b5-91a0-47f0-b985-6765e178f0bb/2"/>
-	<atom:link type="application/atom+xml;type=feed" rel="last" href="http://repo.org/rep1/268d30b5-91a0-47f0-b985-6765e178f0bb/last"/>
+	<atom:link type="application/atom+xml;type=feed" rel="self" href="http://example.com/rep1/268d30b5-91a0-47f0-b985-6765e178f0bb/3"/>
+	<atom:link type="application/atomsvc+xml" rel="service" href="http://example.com/rep1//service"/>
+	<atom:link type="application/atom+xml;type=entry" rel="via" href="http://example.com/rep1/268d30b5-91a0-47f0-b985-6765e178f0bb"/>
+	<atom:link type="application/atom+xml;type=feed" rel="first" href="http://example.com/rep1/268d30b5-91a0-47f0-b985-6765e178f0bb/first"/>
+	<atom:link type="application/atom+xml;type=feed" rel="next" href="http://example.com/rep1/268d30b5-91a0-47f0-b985-6765e178f0bb/4"/>
+	<atom:link type="application/atom+xml;type=feed" rel="previous" href="http://example.com/rep1/268d30b5-91a0-47f0-b985-6765e178f0bb/2"/>
+	<atom:link type="application/atom+xml;type=feed" rel="last" href="http://example.com/rep1/268d30b5-91a0-47f0-b985-6765e178f0bb/last"/>
 	<cmisra:numItems>1</cmisra:numItems>
 	<atom:entry>
 		<atom:author>
@@ -22,24 +22,24 @@
 			<atom:uri>http://www.ibm.com/</atom:uri>
 			<atom:email>albertcbrown@us.ibm.com</atom:email>
 		</atom:author>
-		<atom:content src="http://repo.org/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e"/>
+		<atom:content src="http://example.com/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e"/>
 		<atom:id>urn:uuid:661d6945-8f75-4dea-8799-7ba07b0e510e</atom:id>
 		<atom:title type="text">Customer Folder</atom:title>
 		<atom:updated>2010-01-25T10:20:59.833-08:00</atom:updated>
-		<atom:link rel="self" href="http://repo.org/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e"/>
-		<atom:link rel="edit" href="http://repo.org/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e"/>
-		<atom:link type="application/cmis+xml;type=allowableActions" rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://repo.org/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/allowableactions"/>
-		<atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://repo.org/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/type"/>
-		<atom:link type="application/atomsvc+xml" rel="service" href="http://repo.org/rep1//service"/>
+		<atom:link rel="self" href="http://example.com/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e"/>
+		<atom:link rel="edit" href="http://example.com/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e"/>
+		<atom:link type="application/cmis+xml;type=allowableActions" rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://example.com/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/allowableactions"/>
+		<atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://example.com/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/type"/>
+		<atom:link type="application/atomsvc+xml" rel="service" href="http://example.com/rep1//service"/>
 		<atom:published>2010-01-25T10:20:59.833-08:00</atom:published>
 		<atom:summary type="html">HTML summary of Entry  661d6945-8f75-4dea-8799-7ba07b0e510e</atom:summary>
-		<atom:link type="application/atom+xml;type=entry" rel="up" href="http://repo.org/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/up"/>
-		<atom:link type="application/atom+xml;type=feed" rel="down" href="http://repo.org/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/children"/>
-		<atom:link type="application/cmistree+xml" rel="down" href="http://repo.org/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/tree"/>
-		<atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://repo.org/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/foldertree"/>
-		<atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/relationships" href="http://repo.org/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/relationships"/>
-		<atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/policies" href="http://repo.org/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/policies"/>
-		<atom:link type="application/cmisacl+xml" rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://repo.org/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/acl"/>
+		<atom:link type="application/atom+xml;type=entry" rel="up" href="http://example.com/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/up"/>
+		<atom:link type="application/atom+xml;type=feed" rel="down" href="http://example.com/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/children"/>
+		<atom:link type="application/cmistree+xml" rel="down" href="http://example.com/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/tree"/>
+		<atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://example.com/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/foldertree"/>
+		<atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/relationships" href="http://example.com/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/relationships"/>
+		<atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/policies" href="http://example.com/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/policies"/>
+		<atom:link type="application/cmisacl+xml" rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://example.com/rep1/661d6945-8f75-4dea-8799-7ba07b0e510e/acl"/>
 		<cmisra:object>
 			<cmis:properties>
 				<cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId">

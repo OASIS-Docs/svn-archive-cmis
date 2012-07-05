@@ -3,7 +3,7 @@
 	<atom:author>
 		<atom:name>Al Brown</atom:name>
 	</atom:author>
-	<atom:content src="http://repo.org/rep1/af1d8c7f-b554-4dfb-bfe1-1f41e4b34fef"/>
+	<atom:content src="http://example.com/rep1/af1d8c7f-b554-4dfb-bfe1-1f41e4b34fef"/>
 	<atom:id>urn:uuid:af1d8c7f-b554-4dfb-bfe1-1f41e4b34fef</atom:id>
 	<atom:title type="text">CMIS Example Folder as Customer type</atom:title>
 	<atom:updated>2010-01-25T10:20:57.818-08:00</atom:updated>
@@ -25,17 +25,17 @@
 			</atom:author>
 			<atom:updated>2010-01-25T10:20:57.818-08:00</atom:updated>
 			<atom:id>urn:uuid:ce2d65af-b246-454b-90ff-0986d9b05178</atom:id>
-			<atom:link type="application/atom+xml;type=feed" rel="self" href="http://repo.org/rep1/af1d8c7f-b554-4dfb-bfe1-1f41e4b34fef/3"/>
-			<atom:link type="application/atomsvc+xml" rel="service" href="http://repo.org/rep1//service"/>
-			<atom:link type="application/atom+xml;type=entry" rel="via" href="http://repo.org/rep1/af1d8c7f-b554-4dfb-bfe1-1f41e4b34fef"/>
-			<atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://repo.org/rep1/af1d8c7f-b554-4dfb-bfe1-1f41e4b34fef/foldertree"/>
-			<atom:link type="application/atom+xml;type=feed" rel="down" href="http://repo.org/rep1/af1d8c7f-b554-4dfb-bfe1-1f41e4b34fef/children"/>
-			<atom:link type="application/atom+xml;type=entry" rel="up" href="http://repo.org/rep1/2eb09309-58f7-4627-b735-4d5cf4ba6554"/>
+			<atom:link type="application/atom+xml;type=feed" rel="self" href="http://example.com/rep1/af1d8c7f-b554-4dfb-bfe1-1f41e4b34fef/3"/>
+			<atom:link type="application/atomsvc+xml" rel="service" href="http://example.com/rep1//service"/>
+			<atom:link type="application/atom+xml;type=entry" rel="via" href="http://example.com/rep1/af1d8c7f-b554-4dfb-bfe1-1f41e4b34fef"/>
+			<atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://example.com/rep1/af1d8c7f-b554-4dfb-bfe1-1f41e4b34fef/foldertree"/>
+			<atom:link type="application/atom+xml;type=feed" rel="down" href="http://example.com/rep1/af1d8c7f-b554-4dfb-bfe1-1f41e4b34fef/children"/>
+			<atom:link type="application/atom+xml;type=entry" rel="up" href="http://example.com/rep1/2eb09309-58f7-4627-b735-4d5cf4ba6554"/>
 			<atom:entry>
 				<atom:author>
 					<atom:name>Al Brown</atom:name>
 				</atom:author>
-				<atom:content src="http://repo.org/rep1/af1d8c7f-b554-4dfb-bfe1-1f41e4b34fef"/>
+				<atom:content src="http://example.com/rep1/af1d8c7f-b554-4dfb-bfe1-1f41e4b34fef"/>
 				<atom:id>urn:uuid:af1d8c7f-b554-4dfb-bfe1-1f41e4b34fef</atom:id>
 				<atom:title type="text">CMIS Example Child of Folder</atom:title>
 				<atom:updated>2010-01-25T10:20:57.818-08:00</atom:updated>

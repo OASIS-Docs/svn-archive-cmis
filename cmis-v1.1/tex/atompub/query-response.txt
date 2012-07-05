@@ -2,8 +2,8 @@ HTTP/1.1 201 Created
 Date: Mon, 25 Jan 2010 10:21:00 -0800
 Content-Length: 1830
 Content-Type: application/atom+xml;type=feed
-Content-Location: http://repo.org/rep1/queryresult/44ce5b47-ebc3-4513-86e0-d3f46c77d0a8
-Location: http://repo.org/rep1/queryresult/44ce5b47-ebc3-4513-86e0-d3f46c77d0a8
+Content-Location: http://example.com/rep1/queryresult/44ce5b47-ebc3-4513-86e0-d3f46c77d0a8
+Location: http://example.com/rep1/queryresult/44ce5b47-ebc3-4513-86e0-d3f46c77d0a8
 
 
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -16,13 +16,13 @@ Location: http://repo.org/rep1/queryresult/44ce5b47-ebc3-4513-86e0-d3f46c77d0a8
 	</atom:author>
 	<atom:updated>2010-01-25T10:21:00.427-08:00</atom:updated>
 	<atom:id>urn:uuid:811b1b9b-80f5-4788-b46c-aa77564e294b</atom:id>
-	<atom:link type="application/atom+xml;type=feed" rel="self" href="http://repo.org/rep1/11355977-434b-4e71-b83a-77dea9878e04/3"/>
-	<atom:link type="application/atomsvc+xml" rel="service" href="http://repo.org/rep1//service"/>
+	<atom:link type="application/atom+xml;type=feed" rel="self" href="http://example.com/rep1/11355977-434b-4e71-b83a-77dea9878e04/3"/>
+	<atom:link type="application/atomsvc+xml" rel="service" href="http://example.com/rep1//service"/>
 	<atom:entry>
 		<atom:author>
 			<atom:name>Al Brown</atom:name>
 		</atom:author>
-		<atom:content src="http://repo.org/rep1/a3386ea0-0477-4a74-96bd-70d3da1c483a"/>
+		<atom:content src="http://example.com/rep1/a3386ea0-0477-4a74-96bd-70d3da1c483a"/>
 		<atom:id>urn:uuid:a3386ea0-0477-4a74-96bd-70d3da1c483a</atom:id>
 		<atom:title type="text">Resulting Document</atom:title>
 		<atom:updated>2010-01-25T10:21:00.427-08:00</atom:updated>

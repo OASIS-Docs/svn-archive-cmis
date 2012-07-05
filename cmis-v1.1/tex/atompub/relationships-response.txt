@@ -2,8 +2,8 @@ HTTP/1.1 201 Created
 Date: Mon, 25 Jan 2010 10:20:58 -0800
 Content-Length: 4684
 Content-Type: application/atom+xml;type=entry
-Content-Location: http://repo.org/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495
-Location: http://repo.org/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495
+Content-Location: http://example.com/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495
+Location: http://example.com/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495
 
 
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -13,21 +13,21 @@ Location: http://repo.org/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495
 		<atom:uri>http://www.ibm.com/</atom:uri>
 		<atom:email>albertcbrown@us.ibm.com</atom:email>
 	</atom:author>
-	<atom:content src="http://repo.org/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495"/>
+	<atom:content src="http://example.com/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495"/>
 	<atom:id>urn:uuid:b3006a8f-345b-4c27-86df-3f4b157bb495</atom:id>
 	<atom:title type="text">New Relationship</atom:title>
 	<atom:updated>2010-01-25T10:20:58.880-08:00</atom:updated>
-	<atom:link rel="self" href="http://repo.org/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495"/>
-	<atom:link rel="edit" href="http://repo.org/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495"/>
-	<atom:link type="application/cmis+xml;type=allowableActions" rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://repo.org/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495/allowableactions"/>
-	<atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://repo.org/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495/type"/>
-	<atom:link type="application/atomsvc+xml" rel="service" href="http://repo.org/rep1//service"/>
+	<atom:link rel="self" href="http://example.com/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495"/>
+	<atom:link rel="edit" href="http://example.com/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495"/>
+	<atom:link type="application/cmis+xml;type=allowableActions" rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://example.com/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495/allowableactions"/>
+	<atom:link type="application/atom+xml;type=entry" rel="describedby" href="http://example.com/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495/type"/>
+	<atom:link type="application/atomsvc+xml" rel="service" href="http://example.com/rep1//service"/>
 	<atom:published>2010-01-25T10:20:58.880-08:00</atom:published>
 	<atom:summary type="html">HTML summary of Entry  b3006a8f-345b-4c27-86df-3f4b157bb495</atom:summary>
-	<atom:link type="application/atom+xml;type=entry" rel="http://docs.oasis-open.org/ns/cmis/link/200908/source" href="http://repo.org/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495/source"/>
-	<atom:link type="application/atom+xml;type=entry" rel="http://docs.oasis-open.org/ns/cmis/link/200908/target" href="http://repo.org/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495/target"/>
-	<atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/policies" href="http://repo.org/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495/policies"/>
-	<atom:link type="application/cmisacl+xml" rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://repo.org/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495/acl"/>
+	<atom:link type="application/atom+xml;type=entry" rel="http://docs.oasis-open.org/ns/cmis/link/200908/source" href="http://example.com/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495/source"/>
+	<atom:link type="application/atom+xml;type=entry" rel="http://docs.oasis-open.org/ns/cmis/link/200908/target" href="http://example.com/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495/target"/>
+	<atom:link type="application/atom+xml;type=feed" rel="http://docs.oasis-open.org/ns/cmis/link/200908/policies" href="http://example.com/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495/policies"/>
+	<atom:link type="application/cmisacl+xml" rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://example.com/rep1/b3006a8f-345b-4c27-86df-3f4b157bb495/acl"/>
 	<cmisra:object>
 		<cmis:properties>
 			<cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId">

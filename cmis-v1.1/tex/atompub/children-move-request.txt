@@ -12,7 +12,7 @@ Content-Type: application/atom+xml;type=entry
 	<atom:id>urn:uuid:1cd0d82f-d579-4897-9b0a-ad0917595445</atom:id>
 	<atom:title type="text">Document - To Be Moved</atom:title>
 	<atom:updated>2010-01-25T10:20:58.708-08:00</atom:updated>
-	<atom:content src="http://repo.org/rep1//content/1cd0d82f-d579-4897-9b0a-ad0917595445"/>
+	<atom:content src="http://example.com/rep1//content/1cd0d82f-d579-4897-9b0a-ad0917595445"/>
 	<cmisra:object>
 		<cmis:properties>
 			<cmis:propertyId localName="rep-cmis:objectId" propertyDefinitionId="cmis:objectId">
