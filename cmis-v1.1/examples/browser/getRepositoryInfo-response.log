@@ -238,7 +238,7 @@ Cache-Control: private, max-age=0
         "repositoryId":"A1",
         "changesIncomplete":true,
         "thinClientURI":"",
-        "rootFolderUrl":"http:\/\/de05189:8080\/inmemory\/browser\/A1\/root",
+        "rootFolderUrl":"http:\/\/www.example.org:8080\/inmemory\/browser\/A1\/root",
         "latestChangeLogToken":"0",
         "rootFolderId":"100",
         "capabilities":{
@@ -258,7 +258,7 @@ Cache-Control: private, max-age=0
             "capabilityPWCUpdatable":true
         },
         "repositoryName":"Apache Chemistry OpenCMIS InMemory Repository",
-        "repositoryUrl":"http:\/\/de05189:8080\/inmemory\/browser\/A1",
+        "repositoryUrl":"http:\/\/www.example.org:8080\/inmemory\/browser\/A1",
         "changesOnType":[
             
         ],

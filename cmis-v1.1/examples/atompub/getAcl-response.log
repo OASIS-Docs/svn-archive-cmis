@@ -7,21 +7,7 @@ Cache-Control: private, max-age=0
 <acl xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xmlns:ns3="http://docs.oasis-open.org/ns/cmis/restatom/200908/">
     <permission>
         <principal>
-            <principalId>Alice</principalId>
-        </principal>
-        <permission>cmis:read</permission>
-        <direct>true</direct>
-    </permission>
-    <permission>
-        <principal>
-            <principalId>Bob</principalId>
-        </principal>
-        <permission>cmis:write</permission>
-        <direct>true</direct>
-    </permission>
-    <permission>
-        <principal>
-            <principalId>admin</principalId>
+            <principalId>anyone</principalId>
         </principal>
         <permission>cmis:all</permission>
         <direct>true</direct>

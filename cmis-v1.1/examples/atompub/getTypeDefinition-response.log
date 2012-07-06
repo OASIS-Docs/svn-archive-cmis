@@ -10,8 +10,8 @@ Cache-Control: private, max-age=0
     </atom:author>
     <atom:id>http://chemistry.apache.org/Y21pczpmb2xkZXI=</atom:id>
     <atom:title>CMIS Folder</atom:title>
-    <app:edited>2012-03-09T08:18:04Z</app:edited>
-    <atom:updated>2012-03-09T08:18:04Z</atom:updated>
+    <app:edited>2012-07-06T10:08:38Z</app:edited>
+    <atom:updated>2012-07-06T10:08:38Z</atom:updated>
     <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xsi:type="cmis:cmisTypeFolderDefinitionType">
         <cmis:id>cmis:folder</cmis:id>
         <cmis:localName>cmis:folder</cmis:localName>
@@ -220,10 +220,10 @@ Cache-Control: private, max-age=0
             <cmis:openChoice>false</cmis:openChoice>
         </cmis:propertyDateTimeDefinition>
     </cmisra:type>
-    <atom:link rel="service" href="http://de05189:8080/inmemory/atom/A1?repositoryId=A1" type="application/atomsvc+xml"/>
-    <atom:link rel="self" href="http://de05189:8080/inmemory/atom/A1/type?id=cmis%3Afolder" type="application/atom+xml;type=entry" cmisra:id="cmis:folder"/>
-    <atom:link rel="enclosure" href="http://de05189:8080/inmemory/atom/A1/type?id=cmis%3Afolder" type="application/atom+xml;type=entry"/>
-    <atom:link rel="down" href="http://de05189:8080/inmemory/atom/A1/types?typeId=cmis%3Afolder" type="application/atom+xml;type=feed"/>
-    <atom:link rel="down" href="http://de05189:8080/inmemory/atom/A1/typedesc?typeId=cmis%3Afolder" type="application/cmistree+xml"/>
-    <atom:link rel="describedby" href="http://de05189:8080/inmemory/atom/A1/type?id=cmis%3Afolder" type="application/atom+xml;type=entry"/>
+    <atom:link rel="service" href="http://www.example.org:8080/inmemory/atom/A1?repositoryId=A1" type="application/atomsvc+xml"/>
+    <atom:link rel="self" href="http://www.example.org:8080/inmemory/atom/A1/type?id=cmis%3Afolder" type="application/atom+xml;type=entry" cmisra:id="cmis:folder"/>
+    <atom:link rel="enclosure" href="http://www.example.org:8080/inmemory/atom/A1/type?id=cmis%3Afolder" type="application/atom+xml;type=entry"/>
+    <atom:link rel="down" href="http://www.example.org:8080/inmemory/atom/A1/types?typeId=cmis%3Afolder" type="application/atom+xml;type=feed"/>
+    <atom:link rel="down" href="http://www.example.org:8080/inmemory/atom/A1/typedesc?typeId=cmis%3Afolder" type="application/cmistree+xml"/>
+    <atom:link rel="describedby" href="http://www.example.org:8080/inmemory/atom/A1/type?id=cmis%3Afolder" type="application/atom+xml;type=entry"/>
 </atom:entry>

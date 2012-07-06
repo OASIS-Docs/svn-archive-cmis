@@ -6,7 +6,7 @@ Cache-Control: private, max-age=0
 [
     {
         "exampleExtension":{
-            "objectId":"171",
+            "objectId":"195",
             "name":"VersionedDocument"
         },
         "properties":{
@@ -73,15 +73,6 @@ Cache-Control: private, max-age=0
                 "displayName":"Name",
                 "cardinality":"single"
             },
-            "VersionedStringProp":{
-                "id":"VersionedStringProp",
-                "localName":"VersionedStringProp",
-                "queryName":"VersionedStringProp",
-                "value":null,
-                "type":"string",
-                "displayName":"Sample String Property",
-                "cardinality":"single"
-            },
             "cmis:contentStreamMimeType":{
                 "id":"cmis:contentStreamMimeType",
                 "localName":"cmis:contentStreamMimeType",
@@ -91,11 +82,20 @@ Cache-Control: private, max-age=0
                 "displayName":"Mime Type",
                 "cardinality":"single"
             },
+            "VersionedStringProp":{
+                "id":"VersionedStringProp",
+                "localName":"VersionedStringProp",
+                "queryName":"VersionedStringProp",
+                "value":"updated value",
+                "type":"string",
+                "displayName":"Sample String Property",
+                "cardinality":"single"
+            },
             "cmis:versionSeriesId":{
                 "id":"cmis:versionSeriesId",
                 "localName":"cmis:versionSeriesId",
                 "queryName":"cmis:versionSeriesId",
-                "value":"168",
+                "value":"192",
                 "type":"id",
                 "displayName":"Version Series Id",
                 "cardinality":"single"
@@ -104,7 +104,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:creationDate",
                 "localName":"cmis:creationDate",
                 "queryName":"cmis:creationDate",
-                "value":1331281093544,
+                "value":1341569340194,
                 "type":"datetime",
                 "displayName":"Creation Date",
                 "cardinality":"single"
@@ -113,7 +113,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:changeToken",
                 "localName":"cmis:changeToken",
                 "queryName":"cmis:changeToken",
-                "value":"1331281093544",
+                "value":"1341569340194",
                 "type":"string",
                 "displayName":"Change Token",
                 "cardinality":"single"
@@ -176,7 +176,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:objectId",
                 "localName":"cmis:objectId",
                 "queryName":"cmis:objectId",
-                "value":"171",
+                "value":"195",
                 "type":"id",
                 "displayName":"Object Id",
                 "cardinality":"single"
@@ -212,7 +212,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:lastModificationDate",
                 "localName":"cmis:lastModificationDate",
                 "queryName":"cmis:lastModificationDate",
-                "value":1331281093544,
+                "value":1341569340194,
                 "type":"datetime",
                 "displayName":"Modification Date",
                 "cardinality":"single"
@@ -230,7 +230,7 @@ Cache-Control: private, max-age=0
     },
     {
         "exampleExtension":{
-            "objectId":"170",
+            "objectId":"194",
             "name":"VersionedDocument"
         },
         "properties":{
@@ -319,7 +319,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:versionSeriesId",
                 "localName":"cmis:versionSeriesId",
                 "queryName":"cmis:versionSeriesId",
-                "value":"168",
+                "value":"192",
                 "type":"id",
                 "displayName":"Version Series Id",
                 "cardinality":"single"
@@ -328,7 +328,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:creationDate",
                 "localName":"cmis:creationDate",
                 "queryName":"cmis:creationDate",
-                "value":1331281093523,
+                "value":1341569340188,
                 "type":"datetime",
                 "displayName":"Creation Date",
                 "cardinality":"single"
@@ -337,7 +337,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:changeToken",
                 "localName":"cmis:changeToken",
                 "queryName":"cmis:changeToken",
-                "value":"1331281093523",
+                "value":"1341569340188",
                 "type":"string",
                 "displayName":"Change Token",
                 "cardinality":"single"
@@ -400,7 +400,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:objectId",
                 "localName":"cmis:objectId",
                 "queryName":"cmis:objectId",
-                "value":"170",
+                "value":"194",
                 "type":"id",
                 "displayName":"Object Id",
                 "cardinality":"single"
@@ -436,7 +436,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:lastModificationDate",
                 "localName":"cmis:lastModificationDate",
                 "queryName":"cmis:lastModificationDate",
-                "value":1331281093523,
+                "value":1341569340188,
                 "type":"datetime",
                 "displayName":"Modification Date",
                 "cardinality":"single"
@@ -454,7 +454,7 @@ Cache-Control: private, max-age=0
     },
     {
         "exampleExtension":{
-            "objectId":"169",
+            "objectId":"193",
             "name":"VersionedDocument"
         },
         "properties":{
@@ -543,7 +543,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:versionSeriesId",
                 "localName":"cmis:versionSeriesId",
                 "queryName":"cmis:versionSeriesId",
-                "value":"168",
+                "value":"192",
                 "type":"id",
                 "displayName":"Version Series Id",
                 "cardinality":"single"
@@ -552,7 +552,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:creationDate",
                 "localName":"cmis:creationDate",
                 "queryName":"cmis:creationDate",
-                "value":1331281093509,
+                "value":1341569340181,
                 "type":"datetime",
                 "displayName":"Creation Date",
                 "cardinality":"single"
@@ -561,7 +561,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:changeToken",
                 "localName":"cmis:changeToken",
                 "queryName":"cmis:changeToken",
-                "value":"1331281093509",
+                "value":"1341569340181",
                 "type":"string",
                 "displayName":"Change Token",
                 "cardinality":"single"
@@ -624,7 +624,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:objectId",
                 "localName":"cmis:objectId",
                 "queryName":"cmis:objectId",
-                "value":"169",
+                "value":"193",
                 "type":"id",
                 "displayName":"Object Id",
                 "cardinality":"single"
@@ -660,7 +660,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:lastModificationDate",
                 "localName":"cmis:lastModificationDate",
                 "queryName":"cmis:lastModificationDate",
-                "value":1331281093509,
+                "value":1341569340181,
                 "type":"datetime",
                 "displayName":"Modification Date",
                 "cardinality":"single"
@@ -678,7 +678,7 @@ Cache-Control: private, max-age=0
     },
     {
         "exampleExtension":{
-            "objectId":"167",
+            "objectId":"191",
             "name":"VersionedDocument"
         },
         "properties":{
@@ -767,7 +767,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:versionSeriesId",
                 "localName":"cmis:versionSeriesId",
                 "queryName":"cmis:versionSeriesId",
-                "value":"168",
+                "value":"192",
                 "type":"id",
                 "displayName":"Version Series Id",
                 "cardinality":"single"
@@ -776,7 +776,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:creationDate",
                 "localName":"cmis:creationDate",
                 "queryName":"cmis:creationDate",
-                "value":1331281093494,
+                "value":1341569340038,
                 "type":"datetime",
                 "displayName":"Creation Date",
                 "cardinality":"single"
@@ -785,7 +785,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:changeToken",
                 "localName":"cmis:changeToken",
                 "queryName":"cmis:changeToken",
-                "value":"1331281093494",
+                "value":"1341569340038",
                 "type":"string",
                 "displayName":"Change Token",
                 "cardinality":"single"
@@ -848,7 +848,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:objectId",
                 "localName":"cmis:objectId",
                 "queryName":"cmis:objectId",
-                "value":"167",
+                "value":"191",
                 "type":"id",
                 "displayName":"Object Id",
                 "cardinality":"single"
@@ -884,7 +884,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:lastModificationDate",
                 "localName":"cmis:lastModificationDate",
                 "queryName":"cmis:lastModificationDate",
-                "value":1331281093494,
+                "value":1341569340038,
                 "type":"datetime",
                 "displayName":"Modification Date",
                 "cardinality":"single"

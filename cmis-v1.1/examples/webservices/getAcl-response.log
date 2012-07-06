@@ -1,9 +1,9 @@
 HTTP/1.1 200
-Content-Type: multipart/related;start="<rootpart*3ff72181-9b25-4849-855c-ee54b8bd5573@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:3ff72181-9b25-4849-855c-ee54b8bd5573";start-info="text/xml"
+Content-Type: multipart/related;start="<rootpart*08e4e96b-79c0-4764-80c8-473838af0d04@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:08e4e96b-79c0-4764-80c8-473838af0d04";start-info="text/xml"
 Server: Apache-Chemistry-OpenCMIS/?
 
---uuid:3ff72181-9b25-4849-855c-ee54b8bd5573
-Content-Id: <rootpart*3ff72181-9b25-4849-855c-ee54b8bd5573@example.jaxws.sun.com>
+--uuid:08e4e96b-79c0-4764-80c8-473838af0d04
+Content-Id: <rootpart*08e4e96b-79c0-4764-80c8-473838af0d04@example.jaxws.sun.com>
 Content-Type: application/xop+xml;charset=utf-8;type="text/xml"
 Content-Transfer-Encoding: binary
 
@@ -12,8 +12,8 @@ Content-Transfer-Encoding: binary
     <S:Header>
         <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
             <Timestamp xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
-                <Created>2012-03-09T08:18:10Z</Created>
-                <Expires>2012-03-10T08:18:10Z</Expires>
+                <Created>2012-07-06T10:08:56Z</Created>
+                <Expires>2012-07-07T10:08:56Z</Expires>
             </Timestamp>
         </Security>
     </S:Header>
@@ -23,7 +23,21 @@ Content-Transfer-Encoding: binary
                 <ns2:ACL>
                     <permission>
                         <principal>
-                            <principalId>anyone</principalId>
+                            <principalId>Alice</principalId>
+                        </principal>
+                        <permission>cmis:read</permission>
+                        <direct>true</direct>
+                    </permission>
+                    <permission>
+                        <principal>
+                            <principalId>Bob</principalId>
+                        </principal>
+                        <permission>cmis:write</permission>
+                        <direct>true</direct>
+                    </permission>
+                    <permission>
+                        <principal>
+                            <principalId>admin</principalId>
                         </principal>
                         <permission>cmis:all</permission>
                         <direct>true</direct>
@@ -33,4 +47,4 @@ Content-Transfer-Encoding: binary
         </ns2:getACLResponse>
     </S:Body>
 </S:Envelope>
---uuid:3ff72181-9b25-4849-855c-ee54b8bd5573--
+--uuid:08e4e96b-79c0-4764-80c8-473838af0d04--

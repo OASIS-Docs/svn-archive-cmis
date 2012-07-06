@@ -1,17 +1,14 @@
 HTTP/1.1 201
-Location: http://de05189:8080/inmemory/browser/A1/content?id=171
+Location: http://www.example.org:8080/inmemory/browser/A1/content?id=195
 Content-Type: application/json;charset=UTF-8
 Server: Apache-Chemistry-OpenCMIS/?
 Cache-Control: private, max-age=0
 
 {
     "exampleExtension":{
-        "objectId":"171",
+        "objectId":"195",
         "name":"VersionedDocument"
     },
-    "renditions":[
-        
-    ],
     "properties":{
         "cmis:isLatestMajorVersion":{
             "id":"cmis:isLatestMajorVersion",
@@ -62,7 +59,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:versionSeriesCheckedOutId",
             "localName":"cmis:versionSeriesCheckedOutId",
             "queryName":"cmis:versionSeriesCheckedOutId",
-            "value":"171",
+            "value":"195",
             "type":"id",
             "displayName":"Checked Out Id",
             "cardinality":"single"
@@ -98,7 +95,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:versionSeriesId",
             "localName":"cmis:versionSeriesId",
             "queryName":"cmis:versionSeriesId",
-            "value":"168",
+            "value":"192",
             "type":"id",
             "displayName":"Version Series Id",
             "cardinality":"single"
@@ -107,7 +104,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:creationDate",
             "localName":"cmis:creationDate",
             "queryName":"cmis:creationDate",
-            "value":1331281093544,
+            "value":1341569340194,
             "type":"datetime",
             "displayName":"Creation Date",
             "cardinality":"single"
@@ -116,7 +113,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:changeToken",
             "localName":"cmis:changeToken",
             "queryName":"cmis:changeToken",
-            "value":"1331281093544",
+            "value":"1341569340194",
             "type":"string",
             "displayName":"Change Token",
             "cardinality":"single"
@@ -179,7 +176,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:objectId",
             "localName":"cmis:objectId",
             "queryName":"cmis:objectId",
-            "value":"171",
+            "value":"195",
             "type":"id",
             "displayName":"Object Id",
             "cardinality":"single"
@@ -215,7 +212,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:lastModificationDate",
             "localName":"cmis:lastModificationDate",
             "queryName":"cmis:lastModificationDate",
-            "value":1331281093544,
+            "value":1341569340194,
             "type":"datetime",
             "displayName":"Modification Date",
             "cardinality":"single"

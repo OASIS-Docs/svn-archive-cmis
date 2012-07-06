@@ -5,12 +5,9 @@ Cache-Control: private, max-age=0
 
 {
     "exampleExtension":{
-        "objectId":"166",
+        "objectId":"190",
         "name":"SampleDocument"
     },
-    "renditions":[
-        
-    ],
     "properties":{
         "cmis:isLatestMajorVersion":{
             "id":"cmis:isLatestMajorVersion",
@@ -97,7 +94,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:creationDate",
             "localName":"cmis:creationDate",
             "queryName":"cmis:creationDate",
-            "value":1331281093383,
+            "value":1341569339933,
             "type":"datetime",
             "displayName":"Creation Date",
             "cardinality":"single"
@@ -115,7 +112,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:changeToken",
             "localName":"cmis:changeToken",
             "queryName":"cmis:changeToken",
-            "value":"1331281093383",
+            "value":"1341569339933",
             "type":"string",
             "displayName":"Change Token",
             "cardinality":"single"
@@ -178,7 +175,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:objectId",
             "localName":"cmis:objectId",
             "queryName":"cmis:objectId",
-            "value":"166",
+            "value":"190",
             "type":"id",
             "displayName":"Object Id",
             "cardinality":"single"
@@ -223,7 +220,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:lastModificationDate",
             "localName":"cmis:lastModificationDate",
             "queryName":"cmis:lastModificationDate",
-            "value":1331281093383,
+            "value":1341569339933,
             "type":"datetime",
             "displayName":"Modification Date",
             "cardinality":"single"

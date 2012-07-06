@@ -1,6 +1,6 @@
 HTTP/1.1 201
-Content-Location: http://localhost:8080/inmemory/atom/A1/entry?id=158
-Location: http://localhost:8080/inmemory/atom/A1/entry?id=158
+Content-Location: http://www.example.org:8080/inmemory/atom/A1/entry?id=182
+Location: http://www.example.org:8080/inmemory/atom/A1/entry?id=182
 Content-Type: application/atom+xml;type=entry
 Server: Apache-Chemistry-OpenCMIS/?
 Cache-Control: private, max-age=0
@@ -10,12 +10,12 @@ Cache-Control: private, max-age=0
     <atom:author>
         <atom:name>admin</atom:name>
     </atom:author>
-    <atom:id>http://chemistry.apache.org/MTU4</atom:id>
-    <atom:published>2012-03-14T14:17:36Z</atom:published>
+    <atom:id>http://chemistry.apache.org/MTgy</atom:id>
+    <atom:published>2012-07-06T10:08:38Z</atom:published>
     <atom:title>VersionedDocument</atom:title>
-    <app:edited>2012-03-14T14:17:36Z</app:edited>
-    <atom:updated>2012-03-14T14:17:36Z</atom:updated>
-    <atom:content src="http://localhost:8080/inmemory/atom/A1/content/VersionedDocument?id=158" type="text/plain"/>
+    <app:edited>2012-07-06T10:08:38Z</app:edited>
+    <atom:updated>2012-07-06T10:08:38Z</atom:updated>
+    <atom:content src="http://www.example.org:8080/inmemory/atom/A1/content/data.txt?id=182" type="text/plain"/>
     <cmisra:object xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
         <cmis:properties>
             <cmis:propertyBoolean queryName="cmis:isLatestMajorVersion" displayName="Is Latest Major Version" localName="cmis:isLatestMajorVersion" propertyDefinitionId="cmis:isLatestMajorVersion">
@@ -38,13 +38,13 @@ Cache-Control: private, max-age=0
                 <cmis:value>text/plain</cmis:value>
             </cmis:propertyString>
             <cmis:propertyId queryName="cmis:versionSeriesId" displayName="Version Series Id" localName="cmis:versionSeriesId" propertyDefinitionId="cmis:versionSeriesId">
-                <cmis:value>156</cmis:value>
+                <cmis:value>180</cmis:value>
             </cmis:propertyId>
             <cmis:propertyDateTime queryName="cmis:creationDate" displayName="Creation Date" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                <cmis:value>2012-03-14T14:17:36.277Z</cmis:value>
+                <cmis:value>2012-07-06T10:08:38.577Z</cmis:value>
             </cmis:propertyDateTime>
             <cmis:propertyString queryName="cmis:changeToken" displayName="Change Token" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                <cmis:value>1331734656277</cmis:value>
+                <cmis:value>1341569318577</cmis:value>
             </cmis:propertyString>
             <cmis:propertyString queryName="cmis:versionLabel" displayName="Version Label" localName="cmis:versionLabel" propertyDefinitionId="cmis:versionLabel">
                 <cmis:value>V 2.1</cmis:value>
@@ -65,7 +65,7 @@ Cache-Control: private, max-age=0
                 <cmis:value>Checkin V2.1</cmis:value>
             </cmis:propertyString>
             <cmis:propertyId queryName="cmis:objectId" displayName="Object Id" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
-                <cmis:value>158</cmis:value>
+                <cmis:value>182</cmis:value>
             </cmis:propertyId>
             <cmis:propertyBoolean queryName="cmis:isMajorVersion" displayName="Is Major Version" localName="cmis:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
                 <cmis:value>false</cmis:value>
@@ -77,22 +77,22 @@ Cache-Control: private, max-age=0
                 <cmis:value>cmis:document</cmis:value>
             </cmis:propertyId>
             <cmis:propertyString queryName="cmis:contentStreamFileName" displayName="File Name" localName="cmis:contentStreamFileName" propertyDefinitionId="cmis:contentStreamFileName">
-                <cmis:value>VersionedDocument</cmis:value>
+                <cmis:value>data.txt</cmis:value>
             </cmis:propertyString>
             <cmis:propertyDateTime queryName="cmis:lastModificationDate" displayName="Modification Date" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                <cmis:value>2012-03-14T14:17:36.277Z</cmis:value>
+                <cmis:value>2012-07-06T10:08:38.577Z</cmis:value>
             </cmis:propertyDateTime>
         </cmis:properties>
     </cmisra:object>
-    <atom:link rel="service" href="http://localhost:8080/inmemory/atom/A1?repositoryId=A1" type="application/atomsvc+xml"/>
-    <atom:link rel="self" href="http://localhost:8080/inmemory/atom/A1/entry?id=158" type="application/atom+xml;type=entry" cmisra:id="158"/>
-    <atom:link rel="enclosure" href="http://localhost:8080/inmemory/atom/A1/entry?id=158" type="application/atom+xml;type=entry"/>
-    <atom:link rel="edit" href="http://localhost:8080/inmemory/atom/A1/entry?id=158" type="application/atom+xml;type=entry"/>
-    <atom:link rel="describedby" href="http://localhost:8080/inmemory/atom/A1/type?id=VersionableType" type="application/atom+xml;type=entry"/>
-    <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://localhost:8080/inmemory/atom/A1/allowableactions?id=158" type="application/cmisallowableactions+xml"/>
-    <atom:link rel="up" href="http://localhost:8080/inmemory/atom/A1/parents?id=158" type="application/atom+xml;type=feed"/>
-    <atom:link rel="version-history" href="http://localhost:8080/inmemory/atom/A1/versions?id=158&amp;versionSeries=156" type="application/atom+xml;type=feed"/>
-    <atom:link rel="edit" href="http://localhost:8080/inmemory/atom/A1/entry?id=158&amp;returnVersion=latest" type="application/atom+xml;type=entry"/>
-    <atom:link rel="edit-media" href="http://localhost:8080/inmemory/atom/A1/content?id=158" type="text/plain"/>
-    <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://localhost:8080/inmemory/atom/A1/acl?id=158" type="application/cmisacl+xml"/>
+    <atom:link rel="service" href="http://www.example.org:8080/inmemory/atom/A1?repositoryId=A1" type="application/atomsvc+xml"/>
+    <atom:link rel="self" href="http://www.example.org:8080/inmemory/atom/A1/entry?id=182" type="application/atom+xml;type=entry" cmisra:id="182"/>
+    <atom:link rel="enclosure" href="http://www.example.org:8080/inmemory/atom/A1/entry?id=182" type="application/atom+xml;type=entry"/>
+    <atom:link rel="edit" href="http://www.example.org:8080/inmemory/atom/A1/entry?id=182" type="application/atom+xml;type=entry"/>
+    <atom:link rel="describedby" href="http://www.example.org:8080/inmemory/atom/A1/type?id=VersionableType" type="application/atom+xml;type=entry"/>
+    <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://www.example.org:8080/inmemory/atom/A1/allowableactions?id=182" type="application/cmisallowableactions+xml"/>
+    <atom:link rel="up" href="http://www.example.org:8080/inmemory/atom/A1/parents?id=182" type="application/atom+xml;type=feed"/>
+    <atom:link rel="version-history" href="http://www.example.org:8080/inmemory/atom/A1/versions?id=182&amp;versionSeries=180" type="application/atom+xml;type=feed"/>
+    <atom:link rel="edit" href="http://www.example.org:8080/inmemory/atom/A1/entry?id=182&amp;returnVersion=latest" type="application/atom+xml;type=entry"/>
+    <atom:link rel="edit-media" href="http://www.example.org:8080/inmemory/atom/A1/content?id=182" type="text/plain"/>
+    <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://www.example.org:8080/inmemory/atom/A1/acl?id=182" type="application/cmisacl+xml"/>
 </atom:entry>

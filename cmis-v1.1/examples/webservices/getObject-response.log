@@ -1,9 +1,9 @@
 HTTP/1.1 200
-Content-Type: multipart/related;start="<rootpart*5018e626-dab0-4988-bc0f-8bfd2fe4a816@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:5018e626-dab0-4988-bc0f-8bfd2fe4a816";start-info="text/xml"
+Content-Type: multipart/related;start="<rootpart*b4aa87ff-06e4-4c50-bcf0-880b90d531b3@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:b4aa87ff-06e4-4c50-bcf0-880b90d531b3";start-info="text/xml"
 Server: Apache-Chemistry-OpenCMIS/?
 
---uuid:5018e626-dab0-4988-bc0f-8bfd2fe4a816
-Content-Id: <rootpart*5018e626-dab0-4988-bc0f-8bfd2fe4a816@example.jaxws.sun.com>
+--uuid:b4aa87ff-06e4-4c50-bcf0-880b90d531b3
+Content-Id: <rootpart*b4aa87ff-06e4-4c50-bcf0-880b90d531b3@example.jaxws.sun.com>
 Content-Type: application/xop+xml;charset=utf-8;type="text/xml"
 Content-Transfer-Encoding: binary
 
@@ -12,8 +12,8 @@ Content-Transfer-Encoding: binary
     <S:Header>
         <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
             <Timestamp xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
-                <Created>2012-03-09T08:18:09Z</Created>
-                <Expires>2012-03-10T08:18:09Z</Expires>
+                <Created>2012-07-06T10:08:55Z</Created>
+                <Expires>2012-07-07T10:08:55Z</Expires>
             </Timestamp>
         </Security>
     </S:Header>
@@ -22,7 +22,7 @@ Content-Transfer-Encoding: binary
             <ns2:object>
                 <properties>
                     <propertyInteger queryName="cmis:contentStreamLength" displayName="Content Length" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
-                        <value>34048</value>
+                        <value>33375</value>
                     </propertyInteger>
                     <propertyId queryName="cmis:objectTypeId" displayName="Type-Id" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
                         <value>ComplexType</value>
@@ -70,10 +70,10 @@ Content-Transfer-Encoding: binary
                         <value>My Doc StringProperty 18</value>
                     </propertyString>
                     <propertyDateTime queryName="cmis:creationDate" displayName="Creation Date" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                        <value>2012-03-09T08:14:50.313Z</value>
+                        <value>2012-07-06T09:42:21.776Z</value>
                     </propertyDateTime>
                     <propertyString queryName="cmis:changeToken" displayName="Change Token" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                        <value>1331280890313</value>
+                        <value>1341567741776</value>
                     </propertyString>
                     <propertyDecimal queryName="DecimalPropMV" displayName="Sample Decimal multi-value Property" localName="DecimalPropMV" propertyDefinitionId="DecimalPropMV"/>
                     <propertyDateTime queryName="DateTimeProp" displayName="Sample DateTime Property" localName="DateTimeProp" propertyDefinitionId="DateTimeProp"/>
@@ -96,7 +96,7 @@ Content-Transfer-Encoding: binary
                         <value>data.txt</value>
                     </propertyString>
                     <propertyDateTime queryName="cmis:lastModificationDate" displayName="Modification Date" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                        <value>2012-03-09T08:14:50.313Z</value>
+                        <value>2012-07-06T09:42:21.776Z</value>
                     </propertyDateTime>
                 </properties>
                 <allowableActions>
@@ -133,21 +133,7 @@ Content-Transfer-Encoding: binary
                 <acl>
                     <permission>
                         <principal>
-                            <principalId>Alice</principalId>
-                        </principal>
-                        <permission>cmis:read</permission>
-                        <direct>true</direct>
-                    </permission>
-                    <permission>
-                        <principal>
-                            <principalId>Bob</principalId>
-                        </principal>
-                        <permission>cmis:write</permission>
-                        <direct>true</direct>
-                    </permission>
-                    <permission>
-                        <principal>
-                            <principalId>admin</principalId>
+                            <principalId>anyone</principalId>
                         </principal>
                         <permission>cmis:all</permission>
                         <direct>true</direct>
@@ -161,4 +147,4 @@ Content-Transfer-Encoding: binary
         </ns2:getObjectResponse>
     </S:Body>
 </S:Envelope>
---uuid:5018e626-dab0-4988-bc0f-8bfd2fe4a816--
+--uuid:b4aa87ff-06e4-4c50-bcf0-880b90d531b3--
