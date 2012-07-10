@@ -372,6 +372,10 @@ For each exception, the general intent is listed.
 
 Those services which allow for the setting of ACLs MAY take the optional macro \texttt{cmis:user} which allows the caller to indicate the operation applies to the current authenticated user.
 
+If the repository info provides a value for \texttt{principalAnonymous}, this value can be used to in an ACE to specify permissions for anonymous users.
+
+If the repository info provides a value for \texttt{principalAnyone}, this value can be used to in an ACE to specify permissions for any authenticated user.
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Repository Services
@@ -484,7 +488,7 @@ The Repository Services are used to discover information about the repository, i
 		\end{cmisserviceinout}
 
 		\begin{cmisserviceinout}{Boolean}{changesIncomplete}
-			Indicates whether or not the repository's change log can return all changes ever made to any object in the repository or only changes made after a particular point in time.  Applicable when the repository's optional capability capabilityChanges is not none.
+			Indicates whether or not the repository's change log can return all changes ever made to any object in the repository or only changes made after a particular point in time.  Applicable when the repository's optional capability \texttt{capabilityChanges} is not \texttt{none}.
 			\begin{itemize}
 				\item If FALSE, then the change log can return all changes ever made to every object.
 				\item If TRUE, then the change log includes all changes made since a particular point in time, but not all changes ever made.
@@ -500,20 +504,20 @@ Indicates whether changes are available for base types in the repository.  Valid
 				\item \texttt{cmis:relationship}
 				\item \texttt{cmis:item}
 			\end{itemize*}
-			Note: The base type \texttt{cmis:secondary} MUST NOT be used here. Only the primary base types can be in this list.
+			Note: The base type \texttt{cmis:secondary} MUST NOT be used here. Only primary base types can be in this list.
 		\end{cmisserviceinout}
 
 		\begin{cmisserviceinout}{Enum}{supportedPermissions}
 			Specifies which types of permissions are supported.
 			\begin{description}
-				\item[basic] indicates that the CMIS basic permissions are supported.
+				\item[basic] Indicates that the CMIS basic permissions are supported.
 				\item[repository] Indicates that repository specific permissions are supported.
-				\item[both] indicates that both CMIS basic permissions and repository specific permissions are supported.
+				\item[both] Indicates that both CMIS basic permissions and repository specific permissions are supported.
 			\end{description}
 		\end{cmisserviceinout}
 
 		\begin{cmisserviceinout}{Enum}{propagation}
-			The list of allowed values for \cmisservicelink{applyACL}, which control how non-direct ACEs are handled by the repository. See section \ref{dm:aclcapabilities}~\nameref{dm:aclcapabilities}.
+			The allowed value(s) for \cmisservicelink{applyACL}, which control how non-direct ACEs are handled by the repository. See section \ref{dm:aclcapabilities}~\nameref{dm:aclcapabilities}.
 		\end{cmisserviceinout}
 
 		\begin{cmisserviceinout}{<Array> Permission}{permissions}
@@ -575,7 +579,7 @@ Indicates whether changes are available for base types in the repository.  Valid
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{Boolean}{includePropertyDefinitions}
-				If TRUE, then the repository MUST return the property definitions for each object-type returned.
+				If TRUE, then the repository MUST return the property definitions for each object-type.
 				If FALSE (default), the repository MUST return only the attributes for each object-type. 
 			\end{cmisserviceinout}
 
@@ -654,7 +658,7 @@ Indicates whether changes are available for base types in the repository.  Valid
 			\begin{cmisserviceinout}{Integer}{depth}
 				The number of levels of depth in the type hierarchy from which to return results. Valid values are:
 				\begin{description}
-					\item[1] Return only types that are children of the type.
+					\item[1] Return only types that are children of the type. See also \cmisservicelink{getTypeChildren}.
 					\item[<Integer value greater than 1>] Return only types that are children of the type and descendants up to <value> levels deep.
 					\item[-1] Return ALL descendant types at all depth levels in the CMIS hierarchy.
 				\end{description}
@@ -662,7 +666,7 @@ Indicates whether changes are available for base types in the repository.  Valid
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{Boolean}{includePropertyDefinitions}
-				If TRUE, then the repository MUST return the property definitions for each object-type returned.
+				If TRUE, then the repository MUST return the property definitions for each object-type.
 				If FALSE (default), the repository MUST return only the attributes for each object-type. 
 			\end{cmisserviceinout}
 
@@ -683,7 +687,7 @@ Indicates whether changes are available for base types in the repository.  Valid
 	\begin{cmisserviceexpections}
 		\begin{itemize}
 			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
-			\item \cmisexceptionlink{invalidArgument} If the service is invoked with "depth = 0".
+			\item \cmisexceptionlink{invalidArgument} If the service is invoked with "depth = 0" or "depth < -1".
 		\end{itemize}
 	\end{cmisserviceexpections}
 
@@ -898,7 +902,7 @@ Indicates whether changes are available for base types in the repository.  Valid
 \pagebreak[4]
 \subsection{Navigation Services}
 
-The Navigation Services, are used to traverse the folder hierarchy in a CMIS repository, and to locate documents that are checked out.
+The Navigation Services are used to traverse the folder hierarchy in a CMIS repository, and to locate documents that are checked out.
 
 
 %%% getChildren
@@ -909,7 +913,7 @@ The Navigation Services, are used to traverse the folder hierarchy in a CMIS rep
 	\end{cmisservicedescription}
 
 	\begin{cmisservicedescription}{Notes}
-		If the repository supports the optional "VersionSpecificFiling" capability, then the repository MUST return the document versions filed in the specified folder. Otherwise, the latest version of the documents MUST be returned.
+		If the repository supports the optional capability \texttt{capabilityVersionSpecificFiling}, then the repository MUST return the document versions filed in the specified folder. Otherwise, the latest version or the latest major version of the documents MUST be returned.
 	\end{cmisservicedescription}
 
 	%%% input
@@ -1012,7 +1016,7 @@ The Navigation Services, are used to traverse the folder hierarchy in a CMIS rep
 		\begin{itemize}
 			\item This operation does NOT support paging as defined in the  \ref{dm:paging}~\nameref{dm:paging} section.
 			\item The order in which results are returned is respository-specific.
-			\item If the repository supports the optional capability \texttt{capabilityVersionSpecificFiling}, then the repository MUST return the document versions filed in the specified folder or its descendant folders.  Otherwise, the latest version of the documents MUST be returned.
+			\item If the repository supports the optional capability \texttt{capabilityVersionSpecificFiling}, then the repository MUST return the document versions filed in the specified folder or its descendant folders.  Otherwise, the latest version or latest major version of the documents MUST be returned.
 			\item If the repository supports the optional capability \texttt{capabilityMultifiling} and the same document is encountered multiple times in the hierarchy, then the repository MUST return that document each time it is encountered.
 		\end{itemize}
 	\end{cmisservicedescription}
@@ -1037,7 +1041,7 @@ The Navigation Services, are used to traverse the folder hierarchy in a CMIS rep
 			\begin{cmisserviceinout}{Integer}{depth}
 				The number of levels of depth in the folder hierarchy from which to return results. Valid values are:
 				\begin{description}
-					\item[1] Return only objects that are children of the folder.
+					\item[1] Return only objects that are children of the folder. See also \cmisservicelink{getChildren}.
 					\item[<Integer value greater than 1>] Return only objects that are children of the folder and descendants up to <value> levels deep.
 					\item[-1] Return ALL descendant objects at all depth levels in the CMIS hierarchy.
 				\end{description}
@@ -1090,7 +1094,7 @@ The Navigation Services, are used to traverse the folder hierarchy in a CMIS rep
 			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
 			\item \cmisexceptionlink{filterNotValid} If the property or rendition filter input parameter is not valid.
 			\item \cmisexceptionlink{invalidArgument} If the specified folder is not a folder.
-			\item \cmisexceptionlink{invalidArgument} If the service is invoked with "depth = 0".
+			\item \cmisexceptionlink{invalidArgument} If the service is invoked with "depth = 0" or "depth < -1".
 		\end{itemize}
 	\end{cmisserviceexpections}
 
@@ -1184,7 +1188,7 @@ The Navigation Services, are used to traverse the folder hierarchy in a CMIS rep
 			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
 			\item \cmisexceptionlink{filterNotValid} If the property or rendition filter input parameter is not valid.
 			\item \cmisexceptionlink{invalidArgument} If the specified folder is not a folder.
-			\item \cmisexceptionlink{invalidArgument} If the service is invoked with "depth = 0".
+			\item \cmisexceptionlink{invalidArgument} If the service is invoked with "depth = 0" or "depth < -1".
 		\end{itemize}
 	\end{cmisserviceexpections}
 
@@ -1299,7 +1303,7 @@ The Navigation Services, are used to traverse the folder hierarchy in a CMIS rep
 	\begin{cmisserviceoutputs}
 
 		\begin{cmisserviceinout}{<Array> objects}{objects}
-			A list of the parent folder(s) of the specified objects. Empty for the root folder. Each object result MUST include the following elements if they are requested:
+			A list of the parent folder(s) of the specified objects. Empty for the root folder and unfiled objects. Each object result MUST include the following elements if they are requested:
 			\begin{description}
 				\item[Properties] See section \ref{dm:services:properties}~\nameref{dm:services:properties}.
 				\item[Relationships] See section \ref{dm:services:relationships}~\nameref{dm:services:relationships}.
@@ -1324,8 +1328,6 @@ The Navigation Services, are used to traverse the folder hierarchy in a CMIS rep
 		\begin{itemize}
 			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
 			\item \cmisexceptionlink{filterNotValid} If the property or rendition filter input parameter is not valid.
-			\item \cmisexceptionlink{constraint} If this operation is invoked on an object who object-type definition specifies that it is not fileable. 
-			\item \cmisexceptionlink{invalidArgument} If the specified folder is the root folder.
 		\end{itemize}
 	\end{cmisserviceexpections}
 
@@ -1433,14 +1435,14 @@ The Navigation Services, are used to traverse the folder hierarchy in a CMIS rep
 \pagebreak[4]
 \subsection{Object Services}
 
-CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on objects in a repository. 
+CMIS provides id-based CRUD (Create, Retrieve, Update, Delete) operations on objects in a repository. 
 
 
 %%% createDocument
 \begin{cmisservice}{createDocument}
 
 	\begin{cmisservicedescription}{Description}
-		Creates a document object of the specified type (given by the cmis:objectTypeId property) in the (optionally) specified location. 
+		Creates a document object of the specified type (given by the \texttt{cmis:objectTypeId} property) in the (optionally) specified location. 
 	\end{cmisservicedescription}
 
 	%%% input
@@ -1469,11 +1471,11 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{Enum}{versioningState}
-				An enumeration specifying what the versioning state of the newly-created object MUST be. If the repository does not support versioning, the repository MUST ignore the versioningState parameter.  Valid values are:
+				An enumeration specifying what the versioning state of the newly-created object MUST be. Valid values are:
 				\begin{description}
-					\item[none] The document MUST be created as a non-versionable document.
+					\item[none] (default, if the object-type is not versionable) The document MUST be created as a non-versionable document.
 					\item[checkedout] The document MUST be created in the checked-out state. The checked-out document MAY be visible to other users.
-					\item[major] (default) The document MUST be created as a major version.
+					\item[major] (default, if the object-type is versionable) The document MUST be created as a major version.
 					\item[minor] The document MUST be created as a minor version.
 				\end{description}
 			\end{cmisserviceinout}
@@ -1511,14 +1513,14 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 			\item \cmisexceptionlink{constraint}  If the \texttt{cmis:objectTypeId} property value is NOT in the list of \texttt{AllowedChildObjectTypeIds} of the parent-folder specified by folderId. 
 			\item \cmisexceptionlink{constraint}  If the value of any of the properties violates the constraints (min/max/required/length etc.) specified in the property definition in the object-type.
 			\item \cmisexceptionlink{constraint}  If the \texttt{contentStreamAllowed} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to "required" and no contentStream input parameter is provided.
-			\item \cmisexceptionlink{constraint}  If the \texttt{versionable} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and the value for the versioningState input parameter is provided that is something other than \texttt{none}.
+			\item \cmisexceptionlink{constraint}  If the \texttt{versionable} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and the value for the versioningState input parameter is provided that is something other than \texttt{none} or "not set".
 			\item \cmisexceptionlink{constraint}If the \texttt{versionable} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to TRUE and the value for the versioningState input parameter provided is \texttt{none}.
 			\item \cmisexceptionlink{constraint}  If the \texttt{controllablePolicy} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and at least one policy is provided.
 			\item \cmisexceptionlink{constraint} If the \texttt{controllableACL} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and at least one ACE is provided.
 			\item \cmisexceptionlink{constraint}  If any permission referenced in a provided ACE is not supported by the repository.
 (see also \cmisservicelink{applyACL}).
 			\item \cmisexceptionlink{nameConstraintViolation} If the repository detects a violation with the given \texttt{cmis:name} property value, the repository MAY throw this exception or chose a name which does not conflict.
-			\item \cmisexceptionlink{storage} If the repository is not able to store the object that the user is creating due to an internal storage problem.
+			\item \cmisexceptionlink{storage}  See section \ref{dm:specificexceptions}~\nameref{dm:specificexceptions}.
 			\item \cmisexceptionlink{streamNotSupported} See section \ref{dm:specificexceptions}~\nameref{dm:specificexceptions}.
 		\end{itemize}
 	\end{cmisserviceexpections}
@@ -1559,11 +1561,11 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{Enum}{versioningState}
-				An enumeration specifying what the versioning state of the newly-created object MUST be. If the repository does not support versioning, the repository MUST ignore the versioningState parameter. Valid values are:
+				An enumeration specifying what the versioning state of the newly-created object MUST be. Valid values are:
 				\begin{description}
-					\item[none] The document MUST be created as a non-versionable document.
+					\item[none] (default, if the object-type is not versionable) The document MUST be created as a non-versionable document.
 					\item[checkedout] The document MUST be created in the checked-out state. The checked-out document MAY be visible to other users.
-					\item[major] (default) The document MUST be created as a major version.
+					\item[major] (default, if the object-type is versionable) The document MUST be created as a major version.
 					\item[minor] The document MUST be created as a minor version.
 				\end{description}
 			\end{cmisserviceinout}
@@ -1600,7 +1602,7 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 			\item \cmisexceptionlink{constraint} If the sourceId is not an object whose baseType is \texttt{cmis:documet}.
 			\item \cmisexceptionlink{constraint}  If the \texttt{cmis:objectTypeId} property value is NOT in the list of \texttt{AllowedChildObjectTypeIds} of the parent-folder specified by folderId. 
 			\item \cmisexceptionlink{constraint}  If the value of any of the properties violates the constraints (min/max/required/length etc.) specified in the property definition in the object-type.
-			\item \cmisexceptionlink{constraint}  If the \texttt{versionable} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and the value for the versioningState input parameter is provided that is something other than \texttt{none}.
+			\item \cmisexceptionlink{constraint}  If the \texttt{versionable} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and the value for the versioningState input parameter is provided that is something other than \texttt{none} or "not set".
 			\item \cmisexceptionlink{constraint}If the \texttt{versionable} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to TRUE and the value for the versioningState input parameter provided is \texttt{none}.
 			\item \cmisexceptionlink{constraint}  If the \texttt{controllablePolicy} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and at least one policy is provided.
 			\item \cmisexceptionlink{constraint}  If the \texttt{controllableACL} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and at least one ACE is provided.
@@ -1741,8 +1743,8 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
 			\item \cmisexceptionlink{constraint}  If the \texttt{cmis:objectTypeId} property value is not an object-type whose base type is \texttt{cmis:relationship}.
 			\item \cmisexceptionlink{constraint}  If the value of any of the properties violates the constraints (min/max/required/length etc.) specified in the property definition in the object-type.
-			\item \cmisexceptionlink{constraint}  If the sourceObjectId's object-type is not in the list of "allowedSourceTypes" specified by the object-type definition specified by \texttt{cmis:objectTypeId} property value.
-			\item \cmisexceptionlink{constraint}  If the targetObjectId's object-type is not in the list of "allowedTargetTypes" specified by the object-type definition specified by \texttt{cmis:objectTypeId} property value.
+			\item \cmisexceptionlink{constraint}  If the source object's object-type is not in the list of "allowedSourceTypes" specified by the object-type definition specified by \texttt{cmis:objectTypeId} property value.
+			\item \cmisexceptionlink{constraint}  If the target object's object-type is not in the list of "allowedTargetTypes" specified by the object-type definition specified by \texttt{cmis:objectTypeId} property value.
 			\item \cmisexceptionlink{constraint}  If the \texttt{controllablePolicy} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and at least one policy is provided.
 			\item \cmisexceptionlink{constraint}  If the \texttt{controllableACL} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and at least one ACE is provided.
 			\item \cmisexceptionlink{constraint} If at least one of the specified values for permission in ANY of the ACEs does not match ANY of the permission names returned by the ACL Capabilities in the Repository Info (see section \ref{dm:aclsupportedpermissions}~\nameref{dm:aclsupportedpermissions}) and is not a CMIS basic permission.
@@ -1900,7 +1902,7 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 \begin{cmisservice}{getAllowableActions}
 
 	\begin{cmisservicedescription}{Description}
-		Gets the list of allowable actions for an Object (see section \ref{dm:services:allowableactions}~\nameref{dm:services:allowableactions}).
+		Gets the list of allowable actions for an object (see section \ref{dm:services:allowableactions}~\nameref{dm:services:allowableactions}).
 	\end{cmisservicedescription}
 
 	%%% input
@@ -2236,10 +2238,6 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 		Gets the list of associated renditions for the specified object. Only rendition attributes are returned, not rendition stream.
 	\end{cmisservicedescription}
 
-	\begin{cmisservicedescription}{Notes}
-		Each CMIS protocol binding MAY provide a way for fetching a sub-range within a content stream, in a manner appropriate to that protocol.
-	\end{cmisservicedescription}
-
 	%%% input
 	\begin{cmisserviceinputs}
 
@@ -2354,7 +2352,7 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 			\item \cmisexceptionlink{nameConstraintViolation} If the repository detects a violation with the given \texttt{cmis:name} property value, the repository MAY throw this exception or chose a name which does not conflict.
 			\item \cmisexceptionlink{storage}  See section \ref{dm:specificexceptions}~\nameref{dm:specificexceptions}.
 			\item \cmisexceptionlink{updateConflict}  See section \ref{dm:specificexceptions}~\nameref{dm:specificexceptions}.
-			\item \cmisexceptionlink{versioning}  If the object is not checked out and ANY of the properties being updated are defined in their object-type definition to have an attribute value of Updatability when checked-out.
+			\item \cmisexceptionlink{versioning}  If the object is not checked out and ANY of the properties being updated are defined in their object-type definition to have an attribute value of Updatability whencheckedout.
 			\item \cmisexceptionlink{versioning}  The repository MAY throw this exception if the object is a non-current document version.
 		\end{itemize}
 	\end{cmisserviceexpections}
@@ -2373,7 +2371,7 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 		\begin{itemize}
 			\item A repository MAY automatically create new document versions as part of an update properties operation. Therefore, the objectId output NEED NOT be identical to the objectId input.
 			\item Only properties whose values are different than the original value of the object SHOULD be provided.
-			\item This service is not atomic.
+			\item This service is not atomic. If the update fails, some objects might have been updated and others might not have been updated.
 			\item This service MUST NOT throw an exception if the update of an object fails. If an update fails, the object id of this particular object MUST be omitted from the result.
 		\end{itemize}
 	\end{cmisservicedescription}
@@ -2478,7 +2476,7 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 	\begin{cmisserviceoutputs}
 
 		\begin{cmisserviceinout}{Id}{objectId}
-			The identifier for the object.
+			The identifier for the object. The identifier SHOULD NOT change. If the repository has to change the id, this is the new identifier for the object.
 		\end{cmisserviceinout}
 
 	\end{cmisserviceoutputs}
@@ -2562,7 +2560,7 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 		\begin{itemize}
 			\item A repository MAY attempt to delete child- and descendant-objects of the specified folder in any order. 
 			\item Any child- or descendant-object that the repository cannot delete MUST persist in a valid state in the CMIS domain model. 
-			\item This is not atomic.
+			\item This service is not atomic.
 			\item However, if \texttt{deletesinglefiled} is chosen and some objects fail to delete, then single-filed objects are either deleted or kept, never just unfiled. This is so that a user can call this command again to recover from the error by using the same tree.
 		\end{itemize}
 	\end{cmisservicedescription}
@@ -2585,7 +2583,7 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 		\begin{cmisserviceoptional}
 
 			\begin{cmisserviceinout}{Boolean}{allVersions}
-				 If TRUE (default), then delete all versions of all documents. If FALSE, delete only the document versions referenced in the tree. The repository MUST ignore the value of this parameter when this service isinvoked on any non-document objects or non-versionable document objects.  
+				 If TRUE (default), then delete all versions of all documents. If FALSE, delete only the document versions referenced in the tree. The repository MUST ignore the value of this parameter when this service is invoked on any non-document objects or non-versionable document objects.  
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{Enum}{unfileObjects}
@@ -2636,7 +2634,8 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 	\end{cmisservicedescription}
 
 	\begin{cmisservicedescription}{Notes}
-		A repository MAY automatically create new document versions as part of this service method. Therefore, the objectId output NEED NOT be identical to the objectId input.
+		A repository MAY automatically create new document versions as part of this service operations
+. Therefore, the objectId output NEED NOT be identical to the objectId input.
 	\end{cmisservicedescription}
 
 	%%% input
@@ -2712,7 +2711,8 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 	\begin{cmisservicedescription}{Notes}
 		\begin{itemize}
 			\item A repository MAY automatically create new document versions as part of this service method. Therefore, the objectId output NEED NOT be identical to the objectId input.
-			\item The existing content stream for the specified document may or may not be empty prior to calling this service method. If the existing content stream was empty, this service has the effect of setting the content stream with the value of the input \texttt{contentStream}.
+			\item The document may or may not have a content stream prior to calling this service. If there is no content stream, this service has the effect of setting the content stream with the value of the input \texttt{contentStream}.
+			\item This service is intended to be used by a single client. It should support the upload of very huge content streams. The behavior is repository specific if multiple clients call this service in succession or in parallel for the same document.
 		\end{itemize}
 	\end{cmisservicedescription}
 
@@ -2742,7 +2742,7 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete), operations on ob
 
 				Clients SHOULD always set this parameter but repositories SHOULD be prepared that clients don't provide it.
 
-				Repositories may use this flag to trigger some sort of content processing. For example, only if \texttt{isLastChunk} is TRUE the repsoitory generates renditions of the content.
+				Repositories may use this flag to trigger some sort of content processing. For example, only if \texttt{isLastChunk} is TRUE the repsoitory could generate renditions of the content.
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{String}{changeToken}
@@ -2983,7 +2983,7 @@ The Discovery Services are used to search for query-able objects within the repo
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{String}{statement}
-				CMIS query to be executed. See section \ref{dm:query}~\nameref{dm:query}.
+				CMIS query to be executed. See section \ref{dm:query}~\nameref{dm:query}.\newline Note: The AtomPub and the Browser Binding also use the name \texttt{q}.
 			\end{cmisserviceinout}
 
 		\end{cmisservicerequired}
@@ -3001,7 +3001,7 @@ The Discovery Services are used to search for query-able objects within the repo
 			\begin{cmisserviceinout}{Enum}{includeRelationships}
 				See section \ref{dm:services:relationships}~\nameref{dm:services:relationships}.
 
-				For query statements where the SELECT clause contains properties from only one virtual table reference (i.e. referenced object-type), any value for this enum may be used. If the SELECT clause contains properties from more than one table, then the value of this parameter MUST be \texttt{none}.
+				For query statements where the SELECT clause contains properties from only one virtual table reference (i.e. referenced object-type), any value for this enum may be used. If the SELECT clause contains properties from more than one table, then the value of this parameter MUST be \texttt{none}. Defaults to \texttt{none}.
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{String}{renditionFilter}
@@ -3013,7 +3013,7 @@ The Discovery Services are used to search for query-able objects within the repo
 			\begin{cmisserviceinout}{Boolean}{includeAllowableActions}
 				See section \ref{dm:services:allowableactions}~\nameref{dm:services:allowableactions}.
 
-				For query statements where the SELECT clause contains properties from only one virtual table reference (i.e. referenced object-type), any value for this parameter may be used. If the SELECT clause contains properties from more than one table, then the value of this parameter MUST be "FALSE".
+				For query statements where the SELECT clause contains properties from only one virtual table reference (i.e. referenced object-type), any value for this parameter may be used. If the SELECT clause contains properties from more than one table, then the value of this parameter MUST be "FALSE".  Defaults to FALSE.
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{Integer}{maxItems}
@@ -3056,7 +3056,7 @@ The Discovery Services are used to search for query-able objects within the repo
 	\begin{cmisserviceexpections}
 		\begin{itemize}
 			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
-			\item \cmisexceptionlink{invalidArgument} If the select clause includes properties from more than a single type reference and if includeRelationships is something other than "none" or includeAllowableActions is specified as TRUE.
+			\item \cmisexceptionlink{invalidArgument} If the select clause includes properties from more than a single type reference and if \texttt{includeRelationships} is something other than "none" or \texttt{includeAllowableActions} is specified as TRUE.
 		\end{itemize}
 	\end{cmisserviceexpections}
 
@@ -3100,7 +3100,7 @@ The Discovery Services are used to search for query-able objects within the repo
 			\begin{cmisserviceinout}{Boolean}{includeProperties}
 				If TRUE, then the repository MUST include the updated property values for "updated" change events if the repository supports returning property values as specified by \texttt{capbilityChanges}. 
 				
-				If FALSE (default), then the repository MUST NOT include the updated property values for "updated" change events.  The single exception to this is that the objectId MUST always be included.
+				If FALSE (default), then the repository MUST NOT include the updated property values for "updated" change events.  The single exception to this is that the property \texttt{cmis:objectId} MUST always be included.
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{Boolean}{includePolicyIds}
@@ -3150,7 +3150,7 @@ The Discovery Services are used to search for query-able objects within the repo
 	\begin{cmisserviceexpections}
 		\begin{itemize}
 			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
-			\item \cmisexceptionlink{parameter} if the event corresponding to the change log token provided as an input parameter is no longer available in the change log. (E.g.\ because the change log was truncated).
+			\item \cmisexceptionlink{invalidArgument} if the event corresponding to the change log token provided as an input parameter is no longer available in the change log. (E.g.\ because the change log was truncated).
 		\end{itemize}
 	\end{cmisserviceexpections}
 
@@ -3170,7 +3170,7 @@ The Versioning services are used to navigate or update a document version series
 \begin{cmisservice}{checkOut}
 
 	\begin{cmisservicedescription}{Description}
-		Create a private working copy of the document.
+		Create a private working copy (PWC) of the document. See section \ref{dm:checkout}~\nameref{dm:checkout}.
 	\end{cmisservicedescription}
 
 	%%% input
@@ -3183,7 +3183,7 @@ The Versioning services are used to navigate or update a document version series
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{Id}{objectId}
-				The identifier for the document version object. 
+				The identifier for the document version object that should be checked out. 
 			\end{cmisserviceinout}
 
 		\end{cmisservicerequired}
@@ -3223,7 +3223,7 @@ The Versioning services are used to navigate or update a document version series
 \begin{cmisservice}{cancelCheckOut}
 
 	\begin{cmisservicedescription}{Description}
-		Reverses the effect of a check-out. Removes the private working copy of the checked-out document, allowing other documents in the version series to be checked out again. If the private working copy has been created by \cmisservicelink{createDocument}, \cmisservicelink{cancelCheckOut} MUST delete the created document.
+		Reverses the effect of a check-out (\cmisservicelink{checkOut}). Removes the Private Working Copy of the checked-out document, allowing other documents in the version series to be checked out again. If the private working copy has been created by \cmisservicelink{createDocument}, \cmisservicelink{cancelCheckOut} MUST delete the created document. See section \ref{dm:discardingcheckout}~\nameref{dm:discardingcheckout}.
 	\end{cmisservicedescription}
 
 	%%% input
@@ -3265,12 +3265,12 @@ The Versioning services are used to navigate or update a document version series
 \begin{cmisservice}{checkIn}
 
 	\begin{cmisservicedescription}{Description}
-		Checks-in the Private Working Copy document. 
+		Checks-in the Private Working Copy document. See section \ref{dm:checkin}~\nameref{dm:checkin}.
 	\end{cmisservicedescription}
 
 	\begin{cmisservicedescription}{Notes}
 		\begin{itemize}
-			\item For repositories that do NOT support the optional "capabilityPWCUpdatable" capability, the properties and contentStream input parameters MUST be provided on the checkIn method for updates to happen as part of checkIn.
+			\item For repositories that do NOT support the optional \texttt{capabilityPWCUpdatable} capability, the properties and contentStream input parameters MUST be provided on the \cmisservicelink{checkIn} service for updates to happen as part of checkIn.
 			\item Each CMIS protocol binding MUST specify whether the checkin service MUST always include all updatable properties, or only those properties whose values are different than the original value of the object.
 		\end{itemize}
 	\end{cmisservicedescription}
@@ -3296,7 +3296,7 @@ The Versioning services are used to navigate or update a document version series
 			\begin{cmisserviceinout}{Boolean}{major}
 				TRUE (default) if the checked-in document object MUST be a major version.
 
-				FALSE if the checked-in document object MUST NOT be a major version. 
+				FALSE if the checked-in document object MUST NOT be a major version but a minor version. 
 			\end{cmisserviceinout}
 
 			\begin{cmisserviceinout}{<Array> Property}{properties}
