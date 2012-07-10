@@ -24,7 +24,8 @@ In this relational view a \emph{virtual table} is implicitly defined for each qu
 
 In each virtual table, a virtual column is implicitly defined for each property defined in the object-type definition AND for all properties defined on ANY ancestor-type of the object-type but NOT defined in the object-type definition. Virtual columns for properties defined on ancestor-types of the object-type but NOT defined in the object-Type definition MUST contain the SQL NULL value. Virtual columns for properties whose value is "not set" MUST contain the SQL NULL value.  
 
-An object-type's \emph{queryName} attribute is used as the table name for the corresponding virtual table, and a property's \emph{queryName} attribute is used as the column name for the corresponding table column.  Please see the \hyperref[dm:querynamelimitations]{restrictions on queryName} in the appropriate data model section.
+An object-type's \emph{queryName} attribute is used as the table name for the corresponding virtual table, and a property's \emph{queryName} attribute is used as the column name for the corresponding table column.  Please see the restrictions on queryName in section \ref{dm:querynamelimitations}~\nameref{dm:querynamelimitations}.
+
 
 The virtual column for a multi-valued property MUST contain a single list value that includes all values of the property.  
 
@@ -179,7 +180,7 @@ All column names MUST be valid "queryName" values for properties whose virtual t
 
 The FROM clause identifies which virtual table(s) the query will be run against, as described in the previous section. 
 
-The FROM clause MUST contain only the queryNames of object-types whose queryable attribute value is TRUE. 
+The FROM clause MUST contain only the "queryNames" of object-types whose queryable attribute value is TRUE. For each "queryName" an alias MAY be defined by adding the string " AS " and the name of the alias to the query name. Alias names MUST comply with the rules for query names. (See section \ref{dm:querynamelimitations}~\nameref{dm:querynamelimitations}.)
 
 
 \subparagraph{Join Support}
@@ -237,11 +238,9 @@ ID & =, <>  & String\\
 \hline
 ID (IN) & [NOT] IN & List of strings\\
 \hline
-URI & =, <>  & String\\
+URI & =, <>, [NOT] LIKE  & String\\
 \hline
 URI (IN) & [NOT] IN & List of strings\\
-\hline
-URI & [NOT] LIKE & String\\
 \hline
 \end{tabular}\\\\
 \footnotetext[1]{Comparison is based on chronological before or after date}
@@ -260,7 +259,7 @@ The CMIS query language includes several new non-terminals to expose semantics f
 
 \subparagraph{Multi-valued column references}
 
-\textbf{BNF grammar structure:} <Multi-valued-column reference>, <multi-valued-column name>\\
+\textbf{BNF grammar structure:} <multi-valued-column reference>, <multi-valued-column name>\\
 
 These are non-terminals defined for multi-valued properties whereas SQL-92's <column reference> and <column name> are retained for single-valued properties only. This is to preserve the single-value semantics of a regular "column" in the SQL-92 grammar.
 
@@ -278,9 +277,10 @@ The SQL-92 <row value constructor> is restricted to a literal only.\\
 
 \begin{cmisdescription}{Example}
 \begin{lstlisting}[language=SQL]
-SELECT Y.CLAIM_NUM, X.PROPERTY_ADDRESS, Y.DAMAGE_ESTIMATES, X.RISK.BAND
+SELECT Y.CLAIM_NUM, X.PROPERTY_ADDRESS, Y.DAMAGE_ESTIMATES, Z.BAND
 FROM   ( POLICY AS X JOIN CLAIMS AS Y ON X.POLICY_NUM = Y.POLICY_NUM )
-WHERE  ( 100000 = ANY Y.DAMAGE_ESTIMATES ) AND X.RISK.BAND > 3
+       JOIN RISK AS Z ON X.cmis:objectId = Z.cmis:objectId
+WHERE  ( 100000 = ANY Y.DAMAGE_ESTIMATES ) AND Z.BAND > 3
 \end{lstlisting}
 (Note: DAMAGE\_ESTIMATES is a multi-valued Integer property and RISK is a secondary type.)
 \end{cmisdescription}
@@ -299,17 +299,17 @@ The ANY operation argument MUST be one of the properties found in the comparison
 \begin{lstlisting}[language=SQL]
 SELECT *
 FROM	 CAR_REVIEW
-WHERE	 (MAKE = 'buick' ) OR
-	( ANY FEATURES IN ('NAVIGATION SYSTEM', 'SATELLITE RADIO', 'MP3') ) 
+WHERE	 (MAKE = 'buick') OR
+       (ANY FEATURES IN ('NAVIGATION SYSTEM', 'SATELLITE RADIO', 'MP3')) 
 \end{lstlisting}
 (Note: FEATURES is a multi-valued String property.)
 \end{cmisdescription}
 
 \begin{cmisdescription}{Example 2}
 \begin{lstlisting}[language=SQL]
-SELECT cmis:objectId, cmis:name, ANIMAL.SPECIES
-FROM   cmis:document
-WHERE  ANY ANIMAL.SPECIES IN ('dog', 'cat')
+SELECT d.cmis:objectId, d.cmis:name, a.SPECIES
+FROM   cmis:document AS d JOIN ANIMAL AS a ON d.cmis:objectId = a.cmis:objectId
+WHERE  ANY a.SPECIES IN ('dog', 'cat')
 \end{lstlisting}
 (Note: ANIMAL is a secondary type and ANIMAL.SPECIES is a multi-valued String property.)
 \end{cmisdescription}
@@ -331,12 +331,12 @@ This is a predicate function that encapsulates the full-text search capability t
 
 \begin{cmisdescription}{Inputs}
 \begin{description}
-	\item[<Qualifier>] The value of this optional parameter MUST be the name of one of the virtual tables listed in the FROM clause for the query.
+	\item[<qualifier>] The value of this optional parameter MUST be the name of one of the virtual tables listed in the FROM clause for the query.
 	\begin{itemize}
 		\item If specified, then the predicate SHOULD only be applied to objects in the specified virtual table, but a repository MAY ignore the value of the parameter.  
 		\item If not specified, applies to the single virtual table.  If the query is a join, a server SHOULD throw an exception if the qualifier is not specified.
 	\end{itemize}
-	\item[<Text Search Expression>] The <text search expression> parameter MUST be a character string, specifying the full-text search criteria.
+	\item[<text search expression>] The <text search expression> parameter MUST be a character string, specifying the full-text search criteria.
 	\begin{itemize*}
 		\item The Text Search Expression may be a set of terms or phrases with an optional '-' to signal negation.  A phrase is defined as a word or group of words. A group of words must be surrounded by double quotes to be considered a single phrase.
 		\item Terms may contain wildcards. The wildcard '*' substitutes for zero or more characters. The wildcard '?' substitutes for exactly one character. The characters '\%' and '\_', which are wildcards in LIKE expressions are not considered wildcards in text serach terms.
@@ -371,7 +371,7 @@ The predicate returns a Boolean value.
 \textbf{BNF grammar structure:}  SCORE ()\\
 
 \begin{cmisdescription}{Usage}
-This is a predicate function that encapsulates the full-text search capability that MAY be provided by a repository (See previous section.)
+This is a predicate function that encapsulates the full-text search capability that MAY be provided by a repository. (See previous section.)
 \end{cmisdescription}
 
 \begin{cmisdescription}{Inputs}

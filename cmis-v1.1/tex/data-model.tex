@@ -173,7 +173,7 @@ Commercial ECM repositories vary in their designs. Moreover, some repositories a
 \subsubsection{Implementation Information}
 \label{dm:implementationinformation}
 
-The \cmisservicelink{getRepositoryInfo} service MUST also return implementation information including vendor name, product name, product version, version of CMIS that it supports, the root folder id (see section \ref{dm:folderhierarchy}~\nameref{dm:folderhierarchy}), and MAY include other implementation-specific information. The version of CMIS that the repository supports MUST be expressed as a Decimal that matches the specification version.
+The \cmisservicelink{getRepositoryInfo} service MUST also return implementation information including vendor name, product name, product version, version of CMIS that it supports, the root folder id (see section \ref{dm:folderhierarchy}~\nameref{dm:folderhierarchy}), and MAY include other implementation-specific information. The version of CMIS that the repository supports MUST be expressed as a String that matches the specification version. For this version it is the string "1.1".
 
 
 \subsubsection{Repository Features}
@@ -183,7 +183,7 @@ Repositories MAY provide information about additional features that are supporte
 
 Clients that don't understand this information SHOULD ignore it.
 
-The repository MUST provide a unique id for each feature. This id SHOULD take the form of a URN. The repository MAY also provide a version label as well as a human-readable common name and description for each feature.
+The repository MUST provide a unique id for each feature. This id SHOULD take the form of a URI (see \hyperref[intro:rfc3986]{[RFC3986]}). The repository MAY also provide a version label as well as a human-readable common name and description for each feature.
 
 Furthermore, each feature MAY supply an arbitrary number of key-value pairs.  The semantics and rules for these key-value pairs are not defined by CMIS but MAY be constrained by other specifications.
 
@@ -198,10 +198,10 @@ The entities managed by CMIS are modeled as typed \emph{objects}. There are five
 
 \begin{itemize}
 	\item A \emph{document object} represents a standalone information asset. Document objects are the elementary entities managed by a CMIS repository.
-	\item A \emph{folder object} represents a logical container for a collection of "file-able" objects, which include \emph{folder objects}, \emph{document objects} and \emph{policy objects}. Folder objects are used to organize file-able objects. Whether or not an object is file-able is specified in its object-type definition.
+	\item A \emph{folder object} represents a logical container for a collection of "file-able" objects, which include \emph{folder objects}, \emph{document objects}, \emph{policy objects}, and \emph{item objects}. Folder objects are used to organize file-able objects. Whether or not an object is file-able is specified in its object-type definition.
 	\item A \emph{relationship object} represents an instance of directional relationship between two objects. The support for relationship objects is optional. The \cmisservicelink{getTypeChildren} service when asked for the base object-types MUST return the base relationship object-type if the repository supports relationships.
 	\item A \emph{policy object} represents an administrative policy, which may be "applied" to one or more "controllablePolicy" objects. Whether or not an object is controllable is specified in its object-type definition. The support for policy objects is optional. The \cmisservicelink{getTypeChildren} service when asked for the base object-types MUST return the base policy object-type if the repository supports policies.
-	\item A \emph{item object} represents a generic type of CMIS information asset that is file-able. Item objects are not versionable and do not have content streams like documents but have properties like all other CMIS objects. The support for item objects is optional. The \cmisservicelink{getTypeChildren} service when asked for the base object-types MUST return the base item object-type if the repository supports items.
+	\item A \emph{item object} represents a generic type of CMIS information asset. Item objects are not versionable and do not have content streams like documents but have properties like all other CMIS objects. The support for item objects is optional. The \cmisservicelink{getTypeChildren} service when asked for the base object-types MUST return the base item object-type if the repository supports items.
 \end{itemize} 
 
 Additional object-types MAY be defined in a repository as subtypes of these base types. CMIS services are provided for the discovery of object-types that are defined in a repository. Furthermore, object-type management services are provided to create, modify and delete object-types if that is supported by the repository.
@@ -221,7 +221,7 @@ The support for secondary types is optional, and may be discovered via the \cmis
 
 In addition, a document object MAY have a \emph{content stream}, which may be used to hold a raw digital asset such as an image or a word-processing document. A repository MUST specify, in each object-type definition, whether document objects of that type MAY, MUST, or MUST NOT have a content stream. A document MAY also have one or more \emph{renditions} associated with it. A rendition can be a thumbnail or an alternate representation of the content stream.
 
-Objects MAY have one \emph{Access Control List} (ACL), which controls access to the object. A policy object may also control access to the object. An ACL represents a list of \emph{Access Control Entries} (ACEs). An ACE in turn represents one or more permissions being granted to a principal (a user, group, role, or something similar).
+Objects MAY have one \emph{Access Control List} (ACL), which controls access to the object. A set of policy objects may also control access to the object. An ACL represents a list of \emph{Access Control Entries} (ACEs). An ACE in turn represents one or more permissions being granted to a principal (a user, group, role, or something similar).
 
 The notion of localization of the objects in the data model is entirely repository specific.
 
@@ -238,16 +238,17 @@ If a multi-valued property is not in a "not set" state, its property value MUST 
 
 A multi-valued property is either set or not set in its entirety. An individual value of a multi-valued property MUST NOT be in an individual "value not set" state and hold a position in the list of values. An empty list of values MUST NOT be allowed.
 
-Every property is typed. The property-type defines the data type of the data value(s) held by the property. CMIS specifies the following property-types. They include the following data types defined by "XML Schema Part 2: Datatypes Second Edition" (W3C Recommendation, 28 October 2004, \url{http://www.w3.org/TR/xmlschema-2/}):
+Every property is typed. The property-type defines the data type of the data value(s) held by the property. CMIS specifies the following property-types. They include the following data types defined by "XML Schema Part 2: Datatypes Second Edition" (see \hyperref[intro:xmlschema]{[XMLSchema]}):
+
 \begin{description}
 	\item[string] (xsd:string) 
 	\item[boolean](xsd:boolean) 
-	\item[decimal] (see section \ref{dm:decimalpropertydefinition}~\nameref{dm:decimalpropertydefinition} for attributes specific to Decimal object-type property definitions.) 
-	\item[integer] (xsd:integer) 
-	\item[datetime] (xsd:dateTime and see section \ref{dm:datetimepropertydefinition}~\nameref{dm:datetimepropertydefinition} for attributes specific to DateTime object-type property definitions.) 
+	\item[decimal] (xsd:decimal)\\(see section \ref{dm:decimalpropertydefinition}~\nameref{dm:decimalpropertydefinition} for attributes specific to Decimal object-type property definitions.) 
+	\item[integer] (xsd:integer)\\(see section \ref{dm:integerpropertydefinition}~\nameref{dm:integerpropertydefinition} for attributes specific to Integer object-type property definitions.) 
+	\item[datetime] (xsd:dateTime)\\(see section \ref{dm:datetimepropertydefinition}~\nameref{dm:datetimepropertydefinition} for attributes specific to DateTime object-type property definitions.) 
 	\item[uri] (xsd:anyURI)
 \end{description}
-\hfill \\
+\vspace{0.2in}
 
 \noindent
 In addition, the following property-types are also specified by CMIS:
@@ -261,7 +262,22 @@ Individual protocol bindings MAY override or re-specify these property-types.
 For single valued String, Id and HTML properties, a repository MAY support the distinction between a set value with an empty string (length = 0), and a "not set" value. In this case an empty value element (e.g. \texttt{<cmis:value/>}) inside of a property element will indicate a "set but empty" string property. A property element without a \texttt{<cmis:value/>} will indicate a property in a "not set" state. For repositories that do not support this distinction the latter example (absence of the  \texttt{<cmis:value>} element) should be used for all cases.
 
 
+\paragraph{Id Property}
+\label{dm:idproperty}
+
+An id property holds a system-generated, read-only identifier, such as an object id, an object-type id, etc. (The id property-type is NOT defined by xsd:id.) The lexical representation of an id is an opaque string. As such, an id cannot be assumed to be interpretable syntactically or assumed to be collate-able with other ids, and can only be used in its entirety as a single atomic value. When used in a query predicate, an id can only participate in an "equal" or a "not equal" comparison with a string literal or with another id. 
+
+While all CMIS identities share the same property-type, they do not necessarily share the same address space. Unless explicitly specified, id properties NEED NOT maintain a referential integrity constraint. Therefore, storing the id of one object in another object NEED NOT constrain the behavior of either object. A repository MAY, however, support referential constraint underneath CMIS if the effect on CMIS services remains consistent with an allowable behavior of the CMIS model. For example, a repository MAY return a \cmisexceptionlink{constraint} exception when a CMIS service call violates an underlying referential constraint maintained by the repository. In that case, an error message SHOULD be returned to the application to describe the cause of exception and suggest a remedial action. The content of such messages is outside the scope of CMIS.
+
+
+\paragraph{HTML Property}
+
+An HTML property holds a document or fragment of Hypertext Markup Language (HTML) content. HTML properties are not guaranteed to be validated in any way. The validation behavior is entirely repository specific.
+
+
+\paragraph{Query Names}
 \label{dm:querynamelimitations}
+
 All properties MUST supply a string \texttt{queryName} attribute which is used for query and filter operations on object-types. This is an opaque string with limitations. This string SHOULD NOT contain any characters that negatively interact with the BNF grammar.\\
 The string MUST NOT contain:
 \begin{itemize*}
@@ -275,17 +291,6 @@ The string MUST NOT contain:
 \end{itemize*}
 
 
-\paragraph{Id Property}
-\label{dm:idproperty}
-
-An id property holds a system-generated, read-only identifier, such as an object id, an object-type id, etc. (The id property-type is NOT defined by xsd:id.) The lexical representation of an id is an opaque string. As such, an id cannot be assumed to be interpretable syntactically or assumed to be collate-able with other ids, and can only be used in its entirety as a single atomic value. When used in a query predicate, an id can only participate in an "equal" or a "not equal" comparison with a string literal or with another id. 
-
-While all CMIS identities share the same property-type, they do not necessarily share the same address space. Unless explicitly specified, id properties NEED NOT maintain a referential integrity constraint. Therefore, storing the id of one object in another object NEED NOT constrain the behavior of either object. A repository MAY, however, support referential constraint underneath CMIS if the effect on CMIS services remains consistent with an allowable behavior of the CMIS model. For example, a repository MAY return an exception when a CMIS service call violates an underlying referential constraint maintained by the repository. In that case, an error message SHOULD be returned to the application to describe the cause of exception and suggest a remedial action. The content of such messages is outside the scope of CMIS.
-
-
-\paragraph{HTML Property}
-
-An HTML property holds a document or fragment of Hypertext Markup Language (HTML) content. HTML properties are not guaranteed to be validated in any way. The validation behavior is entirely repository specific.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Object Type
@@ -323,7 +328,7 @@ While a repository MAY define additional object-types beyond the CMIS base objec
 		\item \texttt{cmis:item} object-type
 		\item \texttt{cmis:secondary} object-type
 	\end{itemize}
-	\item Additional base types MUST NOT exist.  Additional object-types MAY be defined as sub-types or descendant types of these six base types. 
+	\item Additional base types MUST NOT exist. Additional object-types MAY be defined as sub-types or descendant types of these six base types. 
 	\item A \emph{base type} does not have a parent type.
 	\item A non-base type has one and only one parent type. An object-type's \emph{parent type} is a part of the object-type definition.
 	\item An object-type definition includes a set of object-type attributes (e.g. fileable, queryable, etc.) and a property schema that will apply to objects of that type.
@@ -370,7 +375,7 @@ Used for presentation by application.
 \end{cmisattribute}
 
 \begin{cmisattribute}{baseId}{Enum}
-A value that indicates whether the base type for this object-type is the document, folder, relationship, policy, or secondary base type.
+A value that indicates whether the base type for this object-type is the document, folder, relationship, policy, item, or secondary base type.
 \end{cmisattribute}
 
 \begin{cmisattribute}{parentId}{Id}
@@ -439,7 +444,7 @@ Property types are defined in section \ref{dm:property}~\nameref{dm:property}.
 All \emph{object-type property definitions} MUST contain the following \emph{attributes}. Optional attributes MUST be defined but MAY have "not set" values.
 
 \begin{cmisattribute}{id}{Id}
-This opaque attribute uniquely identifies the property in the repository.  If two object-types each contain property definitions with the same id, those property definitions are the same. 
+This opaque attribute uniquely identifies the property in the repository. If two object-types each contain property definitions with the same id, the basic property definitions (property type, query name, cardinality) MUST be the same. Other attributes MAY be different for each type.
 \end{cmisattribute}
 
 \begin{cmisattribute}{localName}{String (optional)}
@@ -495,7 +500,7 @@ Indicates whether the property definition is inherited from the parent type when
 This attribute is only applicable to non-system properties, i.e.\ properties whose value is provided by the application. 
 
 If TRUE, then the value of this property MUST never be set to the "not set" state when an object of this type is created/updated.  If not provided during a create or update operation, the repository MUST provide a value for this property.
-If a value is not provided, then the default value defined for the property MUST be set. If no default value is provided and no default value is defined, the repository MUST throw an exception.
+If a value is not provided, then the default value defined for the property MUST be set. If no default value is provided and no default value is defined, the repository MUST throw a \cmisexceptionlink{constraint} exception.
 
 This attribute is not applicable when the "updatability" attribute is "readonly". In that case, "required" SHOULD be set to FALSE. 
 
@@ -597,7 +602,7 @@ This is the resolution supported for values of this property. Valid values for t
 \paragraph{Attributes specific to Decmial Object-Type Property Definitions}
 \label{dm:decimalpropertydefinition}
 
-The following Object attributes MUST only apply to Property-Type definitions whose propertyType is “Decimal”, in addition to the common attributes specified above.  A repository MAY provide additional guidance on what values can be accepted.  If the following attributes are not present the repository behavior is undefined and it MAY throw an exception if a runtime constraint is encountered.
+The following object attributes MUST only apply to property type definitions whose propertyType is "Decimal", in addition to the common attributes specified above.  A repository MAY provide additional guidance on what values can be accepted.  If the following attributes are not present the repository behavior is undefined and it MAY throw an exception if a runtime constraint is encountered.
 
 \begin{cmisattribute}{precision}{Enum}
 This is the precision in bits supported for values of this property. Valid values for this attribute are:
@@ -623,7 +628,7 @@ If an application tries to set the value of this property to a value higher than
 \paragraph{Attributes specific to String Object-Type Property Definitions}
 \label{dm:stringpropertydefinition}
 
-The following Object attributes MUST only apply to property type definitions whose propertyType is “String”, in addition to the common attributes specified above. A repository MAY provide additional guidance on what values can be accepted.  If the following attributes are not present the repository behavior is undefined and it MAY throw an exception if a runtime constraint is encountered.
+The following object attributes MUST only apply to property type definitions whose propertyType is "String", in addition to the common attributes specified above. A repository MAY provide additional guidance on what values can be accepted.  If the following attributes are not present the repository behavior is undefined and it MAY throw an exception if a runtime constraint is encountered.
 
 \begin{cmisattribute}{maxLength}{Integer}
 The maximum length (in characters) allowed for a value of this property.
@@ -669,7 +674,7 @@ The ability to set or delete a content stream is controlled by the \texttt{capab
 \subsubsection{Renditions}
 \label{dm:renditions}
 
-Some ECM repositories provide a facility to retrieve alternative representations of a document. These alternative representations are known as renditions. This could apply to a preview case which would enable the client to preview the content of a document without needing to download the full content. Previews are generally reduced fidelity representations such as thumbnails. Renditions can take on any general form, such as a PDF version of a word document.
+Some ECM repositories provide a facility to retrieve alternative representations of a document. These alternative representations are known as renditions. This could apply to a preview case which would enable the client to preview the content of a document without needing to download the full content. Previews are generally reduced fidelity representations such as thumbnails. Renditions can take on any general form, such as a PDF version of a word processing document.
 
 A CMIS repository MAY expose zero or more renditions for a document or folder in addition to a document's content stream. CMIS provides no capability to create or update renditions accessed through the rendition services. Renditions are specific to the version of the document or folder and may differ between document versions. Each rendition consists of a set of rendition attributes and a rendition stream. Rendition attributes are not object properties, and are not queryable. They can be retrieved using the \cmisservicelink{getRenditions} service. A rendition stream can be retrieved using the \cmisservicelink{getContentStream} service with the rendition's streamId parameter.
 
@@ -695,7 +700,7 @@ Human readable information about the rendition.
 \end{cmisattribute}
 
 \begin{cmisattribute}{kind}{String}
-A categorization String associated with the rendition.
+A categorization String associated with the rendition. See section \ref{dm:renditionkind}~\nameref{dm:renditionkind}.
 \end{cmisattribute}
 
 \begin{cmisattribute}{height}{Integer (optional)}
@@ -714,6 +719,7 @@ If specified, then the rendition can also be accessed as a document object in th
 
 
 \paragraph{Rendition Kind}
+\label{dm:renditionkind}
 
 A rendition may be categorized via its kind. The repository is responsible for assigning kinds to renditions, including custom kinds.  A rendition kind does not necessarily identify a single rendition for a given object.
 
@@ -776,7 +782,7 @@ Notes:
 
 \cmisattributevalue{creatable}{<repository-specific>}
 
-\cmisattributevalue{fileable}{TRUE}
+\cmisattributevalue{fileable}{SHOULD be TRUE}
 
 \cmisattributevalue{queryable}{SHOULD be TRUE}
 
@@ -825,6 +831,7 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{<repository specific>}
 	\cmispropertydetail{Orderable}{<repository specific>}
+	\cmispropertycomment{If the repository doesn't support object descriptions, the Updatability SHOULD be readonly and the repository SHOULD return a "not set" value for this property.}
 \end{cmisproperty}
 
 \begin{cmisproperty}{cmis:objectId}{Id of the object.}
@@ -871,7 +878,7 @@ The document base object-type MUST have the following property definitions, and 
 	\cmispropertydetail{Inherited}{FALSE}
 	\cmispropertydetail{Required}{FALSE}
 	\cmispropertydetail{Cardinality}{multi}
-	\cmispropertydetail{Updatability}{readwrite if secondary types are supported, readonly otherwise}
+	\cmispropertydetail{Updatability}{readwrite if secondary types are supported,\newline readonly otherwise}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
@@ -1157,7 +1164,7 @@ A \emph{file-able} object is one that MAY be "filed" into a folder. That is, it 
 
 \begin{description}
 	\item[cmis:folder] MUST be file-able
-	\item[cmis:document] MUST be file-able
+	\item[cmis:document] MAY be file-able
 	\item[cmis:relationship] MUST NOT be file-able
 	\item[cmis:policy] MAY be file-able
 	\item[cmis:item] MAY be file-able
@@ -1168,7 +1175,7 @@ A \emph{file-able} object is one that MAY be "filed" into a folder. That is, it 
 
 Since document objects are versionable, a document object's membership in a folder MAY be version-specific or version-independent. That is, the folder membership MAY be restricted to that particular version of the document or MAY apply to all versions of the document. Whether or not a repository supports version-specific filing is discoverable via the \cmisservicelink{getRepositoryInfo} service. 
 
-When the child objects of a folder are retrieved, a specific version of a document MAY be returned. If the repository supports version-specific filing, the specific version filed in that folder is returned. If the repository does not support version-specific filing, the latest version of the document is returned. 
+When the child objects of a folder are retrieved, a specific version of a document MAY be returned. If the repository supports version-specific filing, the specific version filed in that folder is returned. If the repository does not support version-specific filing, the latest version or the latest major version of the document is returned. 
 
 Likewise, this version sensitivity in child-binding also affects the behavior of parent retrieval for a document object, as well as the scope of the \texttt{IN\_FOLDER()} and \texttt{IN\_TREE()} function calls in a query. For non-versionable fileable objects, their membership in a folder does not have version sensitivity.
 
@@ -1221,14 +1228,14 @@ A folder hierarchy MAY be represented in a canonical notation such as path.  For
 	\item '/' for the root folder.
 	\item All paths start with the root folder.
 	\item A set of the folder and object path segments separated by '/' in order of closest to the root.
-	\item Folder and object path segments are specified by \texttt{pathSegment} tokens which can be retrieved by all services that take an includePathSegments parameter. 
+	\item Folder and object path segments are specified by \texttt{pathSegment} tokens which can be retrieved by all services that take an \texttt{includePathSegments} parameter (for example \cmisservicelink{getChildren}). 
 	\item A \texttt{pathSegment} token MUST not include a '/' character.\\It is repository specific how a repository chooses the value for \texttt{pathSegment}.  Repositories might choose to use \texttt{cmis:name} or content stream filename for \texttt{pathSegment} token.
-	\item The \texttt{pathSegment token} for each item MUST uniquely identify the item in the folder.
+	\item The \texttt{pathSegment} token for each item MUST uniquely identify the item in the folder.
 \end{itemize}
 
-That is, if folder A is under the root, and folder B is under A, then the path would be /A/B.
+That is, if folder A is under the root, and folder B is under A, then the path would be \texttt{/A/B}.
 
-A path for an object may be calculated by taking the item's parent folder \texttt{cmis:path} property and appending the "/" character and the object's \texttt{pathSegment}.  This constructed path may be given as input to the \cmisservicelink{getObjectByPath} service for object by path retrieval.
+A path for an object may be calculated by taking the item's parent folder \texttt{cmis:path} property and appending the '/' character and the object's \texttt{pathSegment}.  This constructed path may be given as input to the \cmisservicelink{getObjectByPath} service for object by path retrieval.
 
 The \cmisservicelink{getObjectParents} service returns \texttt{relativePathSegment} tokens. These tokens are the \texttt{pathSegment} of the input object relative to the parent folders.
 
@@ -1294,7 +1301,7 @@ The folder base object-type MUST have the following property definitions, and MA
 	\cmispropertydetail{Inherited}{FALSE}
 	\cmispropertydetail{Required}{TRUE}
 	\cmispropertydetail{Cardinality}{single}
-	\cmispropertydetail{Updatability}{SHOULD be readwrite  or whencheckedout}
+	\cmispropertydetail{Updatability}{SHOULD be readwrite}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
@@ -1306,11 +1313,12 @@ The folder base object-type MUST have the following property definitions, and MA
 	\cmispropertydetail{Inherited}{FALSE}
 	\cmispropertydetail{Required}{FALSE}
 	\cmispropertydetail{Cardinality}{single}
-	\cmispropertydetail{Updatability}{SHOULD be readwrite  or whencheckedout}
+	\cmispropertydetail{Updatability}{SHOULD be readwrite}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{<repository specific>}
 	\cmispropertydetail{Orderable}{<repository specific>}
+	\cmispropertycomment{If the repository doesn't support object descriptions, the Updatability SHOULD be readonly and the repository SHOULD return a "not set" value for this property.}
 \end{cmisproperty}
 
 \begin{cmisproperty}{cmis:objectId}{Id of the object.}
@@ -1357,7 +1365,7 @@ The folder base object-type MUST have the following property definitions, and MA
 	\cmispropertydetail{Inherited}{FALSE}
 	\cmispropertydetail{Required}{FALSE}
 	\cmispropertydetail{Cardinality}{multi}
-	\cmispropertydetail{Updatability}{readwrite if secondary types are supported, readonly otherwise}
+	\cmispropertydetail{Updatability}{readwrite if secondary types are supported,\newline readonly otherwise}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
@@ -1585,7 +1593,7 @@ The relationship base object-type MUST have the following property definitions, 
 	\cmispropertydetail{Inherited}{FALSE}
 	\cmispropertydetail{Required}{TRUE}
 	\cmispropertydetail{Cardinality}{single}
-	\cmispropertydetail{Updatability}{SHOULD be readwrite or whencheckedout}
+	\cmispropertydetail{Updatability}{SHOULD be readwrite}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
@@ -1597,11 +1605,12 @@ The relationship base object-type MUST have the following property definitions, 
 	\cmispropertydetail{Inherited}{FALSE}
 	\cmispropertydetail{Required}{FALSE}
 	\cmispropertydetail{Cardinality}{single}
-	\cmispropertydetail{Updatability}{SHOULD be readwrite  or whencheckedout}
+	\cmispropertydetail{Updatability}{SHOULD be readwrite}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{<repository specific>}
 	\cmispropertydetail{Orderable}{<repository specific>}
+	\cmispropertycomment{If the repository doesn't support object descriptions, the Updatability SHOULD be readonly and the repository SHOULD return a "not set" value for this property.}
 \end{cmisproperty}
 
 \begin{cmisproperty}{cmis:objectId}{Id of the object.}
@@ -1648,7 +1657,7 @@ The relationship base object-type MUST have the following property definitions, 
 	\cmispropertydetail{Inherited}{FALSE}
 	\cmispropertydetail{Required}{FALSE}
 	\cmispropertydetail{Cardinality}{multi}
-	\cmispropertydetail{Updatability}{readwrite if secondary types are supported, readonly otherwise}
+	\cmispropertydetail{Updatability}{readwrite if secondary types are supported,\newline readonly otherwise}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
@@ -1822,7 +1831,7 @@ The policy base object-type MUST have the following property definitions, and MA
 	\cmispropertydetail{Inherited}{FALSE}
 	\cmispropertydetail{Required}{TRUE}
 	\cmispropertydetail{Cardinality}{single}
-	\cmispropertydetail{Updatability}{SHOULD be readwrite or whencheckedout}
+	\cmispropertydetail{Updatability}{SHOULD be readwrite}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
@@ -1834,11 +1843,12 @@ The policy base object-type MUST have the following property definitions, and MA
 	\cmispropertydetail{Inherited}{FALSE}
 	\cmispropertydetail{Required}{FALSE}
 	\cmispropertydetail{Cardinality}{single}
-	\cmispropertydetail{Updatability}{SHOULD be readwrite or whencheckedout}
+	\cmispropertydetail{Updatability}{SHOULD be readwrite}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{<repository specific>}
 	\cmispropertydetail{Orderable}{<repository specific>}
+	\cmispropertycomment{If the repository doesn't support object descriptions, the Updatability SHOULD be readonly and the repository SHOULD return a "not set" value for this property.}
 \end{cmisproperty}
 
 \begin{cmisproperty}{cmis:objectId}{Id of the object.}
@@ -1885,7 +1895,7 @@ The policy base object-type MUST have the following property definitions, and MA
 	\cmispropertydetail{Inherited}{FALSE}
 	\cmispropertydetail{Required}{FALSE}
 	\cmispropertydetail{Cardinality}{multi}
-	\cmispropertydetail{Updatability}{readwrite if secondary types are supported, readonly otherwise}
+	\cmispropertydetail{Updatability}{readwrite if secondary types are supported,\newline readonly otherwise}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
@@ -2043,7 +2053,7 @@ The item base object-type MUST have the following property definitions, and MAY 
 	\cmispropertydetail{Inherited}{FALSE}
 	\cmispropertydetail{Required}{TRUE}
 	\cmispropertydetail{Cardinality}{single}
-	\cmispropertydetail{Updatability}{SHOULD be readwrite or whencheckedout}
+	\cmispropertydetail{Updatability}{SHOULD be readwrite}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{SHOULD be TRUE}
@@ -2056,11 +2066,12 @@ The item base object-type MUST have the following property definitions, and MAY 
 	\cmispropertydetail{Inherited}{FALSE}
 	\cmispropertydetail{Required}{FALSE}
 	\cmispropertydetail{Cardinality}{single}
-	\cmispropertydetail{Updatability}{SHOULD be readwrite or whencheckedout}
+	\cmispropertydetail{Updatability}{SHOULD be readwrite}
 	\cmispropertydetail{Choices}{Not Applicable}
 	\cmispropertydetail{Open Choice}{Not Applicable}
 	\cmispropertydetail{Queryable}{<repository specific>}
 	\cmispropertydetail{Orderable}{<repository specific>}
+	\cmispropertycomment{If the repository doesn't support object descriptions, the Updatability SHOULD be readonly and the repository SHOULD return a "not set" value for this property.}
 \end{cmisproperty}
 
 \begin{cmisproperty}{cmis:objectId}{Id of the object.}
@@ -2200,8 +2211,8 @@ The base object-type does not specify any property definitions and its sole purp
 Secondary types can be applied to and removed from an object at any time. An object MAY have zero or more secondary types assigned to it.
 When a secondary type is applied, the object provides the properties that are defined by the secondary type. When a secondary type is removed, it loses these properties and its values.
 
-A repository MAY not allow applying or removing certain secondary object-types to certain objects based on rules that are not determined in this specification. The repository SHOULD return a \cmisexceptionlink{constraint} error if such an operation is not allowed.
-Secondary object-types CANNOT be used as primary object-types. That is, when an object is created, its object-type has to be either one of the other base types or an object-type that is derived from the other base types. Hence, a secondary object-type MUST NOT be creatable.
+A repository MAY not allow applying or removing certain secondary object-types to certain objects based on rules that are not determined in this specification. The repository SHOULD throw a \cmisexceptionlink{constraint} exception if such an operation is not allowed.
+Secondary object-types CAN NOT be used as primary object-types. That is, when an object is created, its object-type has to be either one of the other base types or an object-type that is derived from the other base types. Hence, a secondary object-type MUST NOT be creatable.
 
 Whether an object is fileable, versionable or controllable is determined by its primary object-type. 
 
@@ -2214,7 +2225,7 @@ Secondary types can be applied at creation time by populating the multi-value pr
 
 Secondary types can be added and removed later by changing the \texttt{cmis:secondaryObjectTypeIds} property, either through the \cmisservicelink{updateProperties} service or the \cmisservicelink{checkIn} service. Adding the id of a secondary type to this multi value property adds the secondary type. Removing the id of a secondary type from this multi value property removes the type and all associated properties and values.
 
-A repository MUST return a \cmisexceptionlink{constraint} error if a secondary type cannot be added or removed. 
+A repository MUST throw a \cmisexceptionlink{constraint} exception if a secondary type cannot be added or removed. 
 
 Adding a secondary type and providing values for the associated properties of this secondary type MAY be done in the same call.
 
@@ -2308,7 +2319,7 @@ When a property definition is created the client MUST suggest a property definit
 	\item Return a completely different value.\\e.g. input = amount: returned value = 12AB-23CD
 \end{itemize}
 
-When an object-type is created or updated, the repository returns the created or updated type definition whereby the order of ALL newly created property definitions MUST match the order of the input. This is so that there will be no ambiguity for clients who need to know which property matches a specific suggested Id value for a new property definition. This special ordering is only required for the return value for \cmisservicelink{createType} and \cmisservicelink{updateType}. There is no special ordering of the properties returned for subsequent calls to \cmisservicelink{getTypeDefinition} for this new or modified type.
+When an object-type is created or updated, the repository MUST return the created or updated type definition whereby the order of ALL newly created property definitions MUST match the order of the input. This is so that there will be no ambiguity for clients who need to know which property matches a specific suggested Id value for a new property definition. This special ordering is only required for the return value for \cmisservicelink{createType} and \cmisservicelink{updateType}. There is no special ordering of the properties returned for subsequent calls to \cmisservicelink{getTypeDefinition} for this new or modified type.
 
 When an object-type is updated the following rules MUST be obeyed:
 \begin{itemize}
@@ -2398,7 +2409,7 @@ Whether a repository supports ACLs at all, may be discovered via \texttt{capabil
 
 If the value of the \texttt{capabilityACL} attribute is \texttt{discover} or \texttt{manage}, additional information about the repository's permission model and how ACL modifications are handled are provided by the \cmisservicelink{getRepositoryInfo} service:
 \begin{description}
-	\item[<Set> Enum propagation] specifies how non-direct ACEs can be handled by the repository using the following values (see section \cmisserviceref{applyACL}):
+	\item[Enum propagation] specifies how non-direct ACEs can be handled by the repository using the following values (see section \cmisserviceref{applyACL}):
 	\begin{description}
 		\item[objectonly] indicates that the repository is able to apply ACEs to an object without changing the ACLs of other objects.
 		\item[propagate] indicates that the ACEs might be inherited by other objects. \texttt{propagate} includes the support for  \texttt{objectonly}.
@@ -2892,7 +2903,7 @@ TRUE if the document object is a Private Working Copy.  FALSE otherwise.
 \end{cmisversionproperty}
 
 \begin{cmisversionproperty}{cmis:isLatestVersion}{Boolean}
-TRUE if the document object is the \texttt{latest version} (most recent last modification date) in its version series.  FALSE otherwise. MUST be TRUE for Private Working Copy objects.
+TRUE if the document object is the latest version (most recent last modification date) in its version series.  FALSE otherwise. MUST be FALSE for Private Working Copy objects.
 \end{cmisversionproperty}
 
 \begin{cmisversionproperty}{cmis:isMajorVersion}{Boolean}
@@ -3045,7 +3056,7 @@ A repository that supports the change log capability MUST expose at least the fo
 	\begin{description}
 		\item[created] The object was created.
 		\item[updated] The object was updated.
-		\item[deleted] The object was deleted 
+		\item[deleted] The object was deleted.
 		\item[security] The access control or security policy for the object were changed.
 	\end{description}
 	\item[<Properties> properties] Additionally, for events of changeType "updated", the repository MAY optionally include the new values of properties on the object (if any).
@@ -3068,11 +3079,11 @@ Retentions and Holds can be used to protect documents from being deleted or modi
 	\item Holds
 \end{itemize}
  
-If a repository does not support one of the predefined types for Retention and Hold management, the corresponding secondary type MUST NOT be returned by a getTypeChildren service call.
+If a repository does not support one of the predefined types for Retention and Hold management, the corresponding secondary type SHOULD NOT be returned by a \cmisservicelink{getTypeChildren} service call.
  
 All secondary types for retention and hold management SHOULD be able to be applied to objects derived from the \texttt{cmis:document} base type. Applying such types to other CMIS objects and its behavior is repository specific. A repository MUST throw a \cmisexceptionlink{constraint} exception if the operation is not supported.
  
-Retentions and Holds are applied to document versions. How this affects the version series is repository specfic.
+Retentions and Holds are applied to document versions. How this affects other versions in the version series is repository specfic.
 
 
 \subsubsection{Repository Managed Retentions}
@@ -3160,7 +3171,7 @@ If a repository supports Client Managed Retentions, it exposes the secondary typ
 \end{description}
 
 
-A repository may define its own secondary types for Client Managed Retentions with additional properties. Those types MUST be derived from the type \texttt{cmis:rm\_clientMgtRetention}.
+A repository MAY define its own secondary types for Client Managed Retentions with additional properties. Those types MUST be derived from the type \texttt{cmis:rm\_clientMgtRetention}.
 
 \begin{sloppypar}
 
@@ -3186,23 +3197,24 @@ A secondary type hierarchy for Client Managed Retentions could look like this (w
 
 \paragraph{Semantics and Rules to be checked for the Expiration Date Property}
 
-The property \texttt{cmis:rm\_expirationDate} either contains a concrete date or (if not known yet) is in the state not-set. In the first case ("specific expiration date"), the affected object MUST NOT be deletable until the specified date (including the specified date). That does NOT imply that the object is being automatically deleted by the storage system after it expired.
-In the second case (expiration date not-set), the affected object MUST NOT be deletable at all.
+The property \texttt{cmis:rm\_expirationDate} either contains a concrete date or (if not known yet) is in the state "not set". In the first case ("specific expiration date"), the affected object MUST NOT be deletable until the specified date (including the specified date). That does NOT imply that the object is being automatically deleted by the storage system after it expired.
+In the second case (expiration date "not set"), the affected object MUST NOT be deletable at all.
 If a new expiration date is applied to an object, the following rules MUST be obeyed:
 
 \textbf{Assignment rule:}
 
 \begin{enumerate}
-	\item A specific expiration date MUST NOT be removable or replaced by an expiration date not-set. The reverse MUST be allowed. That is, it MUST be possible to set a specific expiration date as long as the expiration date is not set.
-	\item Moreover, a new expiration date SHALL only be applicable if the expiration date does not lie in the past. Only an expiration date with a current or a future date MUST be assignable to an object.
+	\item A specific expiration date MUST NOT be removable or replaced by an expiration date "not set". The reverse MUST be allowed. That is, it MUST be possible to set a specific expiration date as long as the expiration date is not set.
+	\item A new expiration date SHALL only be applicable if the expiration date does not lie in the past. Only an expiration date with a current or a future date MUST be assignable to an object.
 \end{enumerate}
 
 \textbf{Prolongation rule:}
 
 \begin{enumerate}
 	\item In case an object has already an expiration date assigned, the repository SHALL check whether the new expiration date is equal or greater than the one already assigned. The repository MUST prevent a client from shortening the retention time.
-	\item Finally, once a Client Managed Retention has been set (with a specific expiration date or expiration date not-set) the Client Managed Retention MUST NOT be removable, even if the expiration date is expired.
+	\item Once a Client Managed Retention has been set (with a specific expiration date or expiration date "not set") the Client Managed Retention MUST NOT be removable, even if the expiration date is expired.
 A violation of any aspect of these rules MUST result in a \cmisexceptionlink{constraint} exception. A prolongation of an expiration date MUST succeed regardless of whether the previous expiration date is expired or not.
+	\item The destruction date, if set, MUST always be the same as the expiration date or greater than the expiration date. When the retention is prolonged, the destruction date may have to be adjusted as well by the client. The repository SHOULD NOT automatically adjust the destruction date.
 \end{enumerate}
 
 Whether a user is allowed to apply a Client Managed Retention or Destruction Retention is repository specific. If the user has no permission to do so, a \cmisexceptionlink{permissionDenied} exception MUST be thrown. In case of others constraints, a \cmisexceptionlink{constraint} exception MUST be thrown.
@@ -3342,12 +3354,12 @@ The Destruction Retention object-type MUST have the following property definitio
 
 \subsubsection{Holds}
 
-A "hold" assures that a document can be restored to the state it was in when the hold has been applied (usually by protecting the document from being deleted or modified). Support for other objects than documents is repository specific.
+A Hold assures that a document can be restored to the state it was in when the hold has been applied (usually by protecting the document from being deleted or modified). Support for other objects than documents is repository specific.
 
 If a repository supports holds, it exposes the secondary type \texttt{cmis:rm\_hold}. This type defines the multi-valued property 
 \texttt{cmis:rm\_holdIds} which contains a list of identifiers for the affected litigations or audits.
 
-As long as the property \texttt{cmis:rm\_holdIds} does not contain any value, the document is not protected by a hold. To protect a document, this property must contain at least one value. The hold type CANNOT be removed from an object if the property \texttt{cmis:rm\_holdIds} contains values.
+As long as the property \texttt{cmis:rm\_holdIds} is "not set", the document is not protected by a hold. To protect a document, this property must contain at least one value. The hold type CANNOT be removed from an object as long as the property \texttt{cmis:rm\_holdIds} contains values.
 
 A repository MAY define its own secondary types for holds with additional properties. Those types MUST be derived from \texttt{cmis:rm\_hold}.
 

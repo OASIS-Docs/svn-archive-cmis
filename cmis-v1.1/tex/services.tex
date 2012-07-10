@@ -81,7 +81,7 @@ All services that allow for the retrieval of properties for CMIS objects have a 
 	\begin{description}
 		\item[Not set] The set of properties to be returned MUST be determined by the repository.
 		\item[A comma-delimited list of property definition queryNames] The properties listed MUST be returned.
-		\item["*"] All properties MUST be returned for all objects.
+		\item[*] All properties MUST be returned for all objects.
 	\end{description}
 \end{description}
 \end{cmisdescription}
@@ -104,7 +104,7 @@ Used to retrieve the relationships in which the object(s) are participating.
 \begin{description}
 	\item[Enum \texttt{includeRelationships}] Value indicating what relationships in which the objects returned participate MUST be returned, if any. Values are:
 	\begin{description} 
-		\item[none] No relationships MUST be returned. (Default). 
+		\item[none] No relationships MUST be returned. (Default)
 		\item[source] Only relationships in which the objects returned are the source MUST be returned.
 		\item[target] Only relationships in which the objects returned are the target MUST be returned.
 		\item[both] Relationships in which the objects returned are the source or the target MUST be returned.
@@ -178,15 +178,15 @@ The Rendition Filter grammar is defined as follows:
 
 \begin{cmisdescription}{An inclusion pattern allows}
 \begin{description}
-	\item["*"] Include all associated Renditions.
+	\item[*] Include all associated renditions.
 	\item[Comma-separated list of Rendition kinds or mimetypes] Include only those renditions that match one of the specified kinds or mimetypes.
-	\item["cmis:none" (Default)] Exclude all associated renditions.
+	\item[cmis:none] Exclude all associated renditions. (Default)
 \end{description}
 \end{cmisdescription}
 
 \begin{cmisdescription}{Examples}
 \begin{itemize*}
-	\item \texttt{*} (include all Renditions)
+	\item \texttt{*} (include all renditions)
 	\item \texttt{cmis:thumbnail} (include only thumbnails)
 	\item \texttt{image/*} (include all image renditions)
 	\item \texttt{application/pdf,application/x-shockwave-flash} (include web ready renditions)
@@ -213,6 +213,9 @@ Used to retrieve the ACLs for the object(s) described in the service response.
 	\item[<Array> ACEs] The list of access control entries of the ACL for the object.
 \end{description}
 \end{cmisdescription}
+
+If the repository does not support ACLs, it should not return an error if \texttt{includeACL} is set to TRUE but ignore this parameter.
+
 
 
 \paragraph{Allowable Actions}
@@ -301,7 +304,7 @@ The following set of properties SHOULD be supported by the repository if the opt
 
 The CMIS base object-type definitions include an opaque string \texttt{cmis:changeToken} property that a repository MAY use for optimistic locking and/or concurrency checking to ensure that user updates do not conflict. 
 
-If a repository provides values for the \texttt{cmis:changeToken} property for an object, then all invocations of the "update" methods on that object (\cmisservicelink{updateProperties}, \cmisservicelink{bulkUpdateProperties}, \cmisservicelink{setContentStream}, \cmisservicelink{deleteContentStream}) MUST provide the value of the \texttt{cmis:changeToken} property as an input parameter, and the repository MUST throw an \texttt{updateConflictException} if the value specified for the change token does NOT match the change token value for the object being updated. 
+If a repository provides a value for the \texttt{cmis:changeToken} property for an object, then all invocations of the "update" methods on that object (\cmisservicelink{updateProperties}, \cmisservicelink{bulkUpdateProperties}, \cmisservicelink{setContentStream}, \cmisservicelink{appendContentStream}, \cmisservicelink{deleteContentStream}, etc.) MUST provide the value of the \texttt{cmis:changeToken} property as an input parameter, and the repository MUST throw an \texttt{updateConflictException} if the value specified for the change token does NOT match the change token value for the object being updated. 
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -355,7 +358,8 @@ For each exception, the general intent is listed.
 	\item[streamNotSupported]\phantomsection\label{dm:exception:streamNotSupported}\hfill\\
 		Intent: The operation is attempting to get or set a content stream for a document whose object-type specifies that a content stream is not allowed for document's of that type.
 	\item[updateConflict]\phantomsection\label{dm:exception:updateConflict}\hfill\\
-		Intent: The operation is attempting to update an object that is no longer current (as determined by the repository).
+		Intent: The operation is attempting to update an object that is no longer current (as determined by the repository). See also section 
+\ref{dm:changetokens}~\nameref{dm:changetokens}.
 	\item[versioning]\phantomsection\label{dm:exception:versioning}\hfill\\
 		Intent: The operation is attempting to perform an action on a non-current version of a document that cannot be performed on a non-current version.
 \end{description}
