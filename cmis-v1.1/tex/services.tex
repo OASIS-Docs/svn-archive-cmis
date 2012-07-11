@@ -248,6 +248,8 @@ If the optional capability \texttt{capabilityOrderBy} is "none" and this paramet
 
 If the optional capability \texttt{capabilityOrderBy} is "common" and this parameter contains a query name that is not in the set of common properties (see below), the repository SHOULD return an \cmisexceptionlink{invalidArgument} error.
 
+If a repository only supports a certain number of \texttt{orderBy} properties, it SHOULD ignore all additional properties.
+
 If this parameter contains a query name that is unknown or a query name that belongs to a property that is not queryable, the repository SHOULD ignore it.
 
  The query names of secondary type properties MUST follow this pattern: \texttt{<secondaryTypeQueryName>.<propertyQueryName>}
@@ -794,7 +796,7 @@ Indicates whether changes are available for base types in the repository.  Valid
 	\end{cmisservicedescription}
 
 	\begin{cmisservicedescription}{Notes}
-		You can add an optional property to a type in error. There is no way to remove it/correct it - without deleting the type.
+		If you add an optional property to a type in error. There is no way to remove it/correct it - without deleting the type.
 		See section \ref{dm:typemutability}~\nameref{dm:typemutability} for further details.
 	\end{cmisservicedescription}
 
@@ -3617,8 +3619,8 @@ The Relationship Services are used to retrieve the dependent relationship object
  				An enumeration specifying whether the repository MUST return relationships where the specified object is the source of the relationship, the target of the relationship, or both. Valid values are:
 				\begin{description}
 					\item[source] (default) The repository MUST return only relationship objects where the specified object is the source object. 
-					\item[target] The Repository MUST return only relationship objects where the specified object is the target object. 
-					\item[either] The Repository MUST return relationship objects where the specified object is either the source or the target object. 
+					\item[target] The repository MUST return only relationship objects where the specified object is the target object. 
+					\item[either] The repository MUST return relationship objects where the specified object is either the source or the target object. 
 				\end{description}
 			\end{cmisserviceinout}
 
@@ -3883,7 +3885,7 @@ such as inheritance. A respoitory MAY merge the ACEs provided with the ACEs of t
 				Specifies how ACEs should be handled. Valid values are:
 				\begin{description}
 					\item[objectonly] ACEs must be applied without changing the ACLs of other objects.
-					\item[objectonly] ACEs must be applied by propagate the changes to all "inheriting" objects.
+					\item[propagate] ACEs must be applied by propagate the changes to all "inheriting" objects.
 					\item[repositorydetermined]  (default)  Indicates that the client leaves the behavior to the repository. 
 				\end{description}
 			\end{cmisserviceinout}
@@ -3896,7 +3898,7 @@ such as inheritance. A respoitory MAY merge the ACEs provided with the ACEs of t
 	\begin{cmisserviceoutputs}
 
 		\begin{cmisserviceinout}{<Array> AccessControlEntryType}{acl}
-			The list of access control entries of the ACL for the object after the new ACEs have been applied. The repository MAY return an empty list if the user has no permissions to access the ACL of this object.
+			The list of access control entries of the ACL for the object after the new ACEs have been applied. The repository MAY return an empty list if the user has no permissions to access the ACL of this object anymore after calling this service.
 		\end{cmisserviceinout}
 
 		\begin{cmisserviceinout}{Boolean}{exact}

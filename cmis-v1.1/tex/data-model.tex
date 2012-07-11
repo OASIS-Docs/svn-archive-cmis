@@ -1989,7 +1989,7 @@ The policy base object-type MUST have the following property definitions, and MA
 
 The item object is an extension point for repositories that want to expose other object types via CMIS that do not fit the definition for document, folder, relationship or policy. For example an independently persistable collection of properties that that was not versionable and did not have content. Another example could be a base identity object for users and groups.
 
-A repository may create subtypes of this base type to support different kinds of generic base objects more specifically. If a repository does not support item objects, the item base object-type SHOULD NOT be returned by a \cmisservicelink{getTypeChildren} service call. Item objects are not versionable and do not have content. Item objects are manipulated with the basic CRUD operations as well as with \cmisservicelink{query} if the repository has them marked as queryable. 
+A repository may create subtypes of this base type to support different kinds of generic base objects more specifically. If a repository does not support item objects, the item base object-type SHOULD NOT be returned by a \cmisservicelink{getTypeChildren} service call. Like the other CMIS objects (document, folder, policy and relationship), item objects are not versionable and do not have content. Item objects are manipulated with the basic CRUD operations as well as with \cmisservicelink{query} if the repository has them marked as queryable. 
 
 
 \subsubsection{Item Object-Type Definition}

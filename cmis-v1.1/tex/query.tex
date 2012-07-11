@@ -36,7 +36,7 @@ The relational view projection of the CMIS Data Model ensures that the virtual t
 
 Additionally, an object-type definition's \texttt{includedInSupertypeQuery} specifies whether objects of that object-type MUST be included in the virtual table for any of its ancestor types. If the \texttt{includedInSupertypeQuery} attribute of the object-type is FALSE, then objects of that object-type MUST NOT be included in the virtual table for any of its ancestor types. 
 
-In each virtual table, a virtual column is implicitly defined for each property defined in the object-type definition AND also for each property defined on ANY ancestor-type of the object-type but NOT defined (inherited) in the object-type definition. In addition, the virtual table for a secondary object type has one more virtual column for the \texttt{cmis:objectId} property defined by each object's primary type. Virtual columns for properties defined on ancestor-types of the object-type but NOT defined (inherited) in the object-type definition MUST contain the SQL NULL value. Virtual columns for properties whose value is "not set" MUST contain the SQL NULL value. The rows of a virtual table corresponding to a queryable primary type represent the objects of that type. The rows of a virtual table corresponding to a queryable secondary type represent objects of various primary types (which may or may not be queryable) that the secondary type is applied to. To query on both an object's primary type properties and its secondary type properties, a SQL JOIN of the respective tables on the \texttt{cmis:objectId} column may be performed. 
+In each virtual table, a virtual column is implicitly defined for each property defined in the object-type definition. In addition, a virtual column is also implicitly defined for each property defined on ANY ancestor-type of this object-type but NOT defined in this object-type definition. In addition, the virtual table for a secondary object type has one more virtual column for the \texttt{cmis:objectId} property defined by each object's primary type. Virtual columns for properties defined on ancestor-types of the object-type but NOT defined (inherited) in the object-type definition MUST contain the SQL NULL value. Virtual columns for properties whose value is "not set" MUST contain the SQL NULL value. The rows of a virtual table corresponding to a queryable primary type represent the objects of that type. The rows of a virtual table corresponding to a queryable secondary type represent objects of various primary types (which may or may not be queryable) that the secondary type is applied to. To query on both an object's primary type properties and its secondary type properties, a SQL JOIN of the respective tables on the \texttt{cmis:objectId} column may be performed. 
 
 
 \cmisgraphics{searchscope}{width=1\textwidth}{Query Search Scope}
@@ -289,7 +289,7 @@ WHERE  ( 100000 = ANY Y.DAMAGE_ESTIMATES ) AND Z.BAND > 3
 %%%
 \subparagraph*{IN/ANY Predicate}
 
-CMIS-SQL exposes a new IN predicate defined for a multi-valued property. It is modeled after the SQL-92 IN predicate, but since the entire predicate is different semantically, it has its own production rule in the BNF grammar below. 
+CMIS-SQL exposes a new IN predicate defined for a multi-valued property. It is modeled after the SQL-92 IN predicate, but since the entire predicate is different semantically, it has its own production rule in the BNF grammar. 
 
 The quantifier is restricted to ANY. The predicate MUST be evaluated to TRUE if at least one of the property's values is (or, is not, if NOT is specified) among the given list of literal values. Otherwise the predicate is evaluated to FALSE.
 
@@ -390,7 +390,7 @@ The \texttt{SCORE()} predicate function returns a decimal value in the interval 
 \begin{cmisdescription}{Constraints}
 \begin{itemize}
 	\item The \texttt{SCORE()} function MUST only be used in queries that also include a \texttt{CONTAINS()} predicate function.
-	\item The \texttt{SCORE()} function MUST only be used in the SELECT clause of a query. It MUST NOT be used in the WHERE clause or in the ORDER BY clauses. 
+	\item The \texttt{SCORE()} function MUST only be used in the SELECT clause of a query. It MUST NOT be used in the WHERE clause or in the ORDER BY clause. 
 	\item An alias column name defined for the \texttt{SCORE()} function call in the SELECT clause (i.e., \texttt{SELECT SCORE() AS column\_name ...}) may be used in the ORDER BY clause. 
 	\item If \texttt{SCORE()} is included in the SELECT clause and an alias column name is not provided, then a query name of \texttt{SEARCH\_SCORE} is used for the query output, and the property definition id is repository-specific.
 \end{itemize}
@@ -411,7 +411,7 @@ This is a predicate function that tests whether or not a candidate object is a c
 	\item[<qualifier>] The value of this optional parameter MUST be the name of one of the virtual tables listed in the FROM clause for the query.
 	\begin{itemize}
 		\item If specified, then the predicate SHOULD only be applied to objects in the specified virtual table, but a repository MAY ignore the value of the parameter.  
-		\item If not specified, applies to the single virtual table.  If the query is a join, a server SHOULD throw an exception if the qualifier is not specified. 
+		\item If the query is a join, a server SHOULD throw an exception if the qualifier is not specified. 
 	\end{itemize}
 	\item[<folder id>] The value of this parameter MUST be the id of a folder object in the repository.
 \end{description}
@@ -440,7 +440,7 @@ This is a predicate function that tests whether or not a candidate object is a d
 	\item[<qualifier>] The value of this optional parameter MUST be the name of one of the virtual tables listed in the FROM clause for the query.
 	\begin{itemize} 
 		\item If specified, then the predicate SHOULD only be applied to objects in the specified virtual table, but a repository MAY ignore the value of the parameter.  
-		\item If not specified, applies to the single virtual table.  If the query is a join, a server SHOULD throw an exception if the qualifier is not specified. 
+		\item If the query is a join, a server SHOULD throw an exception if the qualifier is not specified. 
 	\end{itemize}
 	\item[<folder id>] The value of this parameter MUST be the id of a folder object in the repository.
 \end{description}
@@ -470,7 +470,7 @@ Collation rules for the ORDER BY clause are repository specific.
 
 Character escaping for character strings differs from SQL-92's escaping. A repository MUST support the escaping of certain literal characters in a character string, or in a text search expression, using a backslash character (\textbackslash) in the following manner.  For a <character string literal>, which MUST BE a string enclosed in single-quotes according to the SQL-92 grammar, any occurrence of the single-quote character (') and the escape character (\textbackslash) in the string MUST BE escaped. This applies to <folder id>, which is a <character string literal>. Furthermore, when a <character string literal> is used in a LIKE predicate, any occurrence of the percent character (\%) and the underscore character (\_) in the string as a literal MUST BE escaped also. Therefore, within a quoted string in a query:
 \begin{itemize}
-	\item The double character '' represents a literal single-quote (') character.
+	\item The double character \textbackslash' represents a literal single-quote (') character.
 	\item The double character \textbackslash\textbackslash{} represents a literal backslash (\textbackslash) character.
 	\item Within a LIKE string, the double characters \textbackslash\% and \textbackslash\_ represent a literal percent (\%) character and a literal underscore (\_) character respectively.
 	\item Within a CONTAINS text search expression, the double characters \textbackslash * and \textbackslash ? represent a literal asterisk (*) character and a literal question mark (?) character respectively.
@@ -478,7 +478,7 @@ Character escaping for character strings differs from SQL-92's escaping. A repos
 \end{itemize}
 Using double single-quotes ('') as a SQL-92 way to escape a literal single-quote (') character SHOULD BE supported as an allowable alternative to the double character \textbackslash'.
 
-For a <text search expression>, a second-level character escaping is required so that the <text search expression> sub-grammar is isolatable from the query statement-level grammar. When a text search expression is composed for a query according to the <text search expression> sub-grammar, any occurrence of the following three characters in the expression as a literal character MUST BE escaped: double-quote ("), hyphen (-), single-quote ('), and the escape character (\textbackslash). Then, before this expression is enclosed in single-quotes and inserted into a CONTAINS() predicate, the query statement-level escaping rules described in the above MUST BE applied. This two-level character escaping allows a query statement parser, using statement-level escaping rules, to correctly extract a <text search expression> as a character string literal independent of the <text search expression> sub-grammar. This extracted <text search expression> can then be correctly interpreted by a full-text search parser independent of the query-statement grammar, using second-level escaping rules. Since the <text search expression> sub-grammar is isolated from the SQL-92 grammar, double single-quotes is not a valid way to escape a literal single-quote character for second-level character escaping.
+For a <text search expression>, a second-level character escaping is required so that the <text search expression> sub-grammar is isolatable from the query statement-level grammar. When a text search expression is composed for a query according to the <text search expression> sub-grammar, any occurrence of the following four characters in the expression as a literal character MUST BE escaped: double-quote ("), hyphen (-), single-quote ('), and the escape character (\textbackslash). Then, before this expression is enclosed in single-quotes and inserted into a CONTAINS() predicate, the query statement-level escaping rules described in the above MUST BE applied. This two-level character escaping allows a query statement parser, using statement-level escaping rules, to correctly extract a <text search expression> as a character string literal independent of the <text search expression> sub-grammar. This extracted <text search expression> can then be correctly interpreted by a full-text search parser independent of the query-statement grammar, using second-level escaping rules. Since the <text search expression> sub-grammar is isolated from the SQL-92 grammar, double single-quotes is not a valid way to escape a literal single-quote character for second-level character escaping.
 
 An <identifier> in a query statement MUST conform to the SQL-92 identifier syntax, and MUST NOT require character escaping.\\
 
