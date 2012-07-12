@@ -1,0 +1,129 @@
+HTTP/1.1 200
+Content-Type: multipart/related;start="<rootpart*bf6168b3-ab36-4ae0-b0ca-94ce003558a3@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:bf6168b3-ab36-4ae0-b0ca-94ce003558a3";start-info="text/xml"
+Server: Apache-Chemistry-OpenCMIS/?
+
+--uuid:bf6168b3-ab36-4ae0-b0ca-94ce003558a3
+Content-Id: <rootpart*bf6168b3-ab36-4ae0-b0ca-94ce003558a3@example.jaxws.sun.com>
+Content-Type: application/xop+xml;charset=utf-8;type="text/xml"
+Content-Transfer-Encoding: binary
+
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+    <S:Header>
+        <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
+            <Timestamp xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+                <Created>2012-07-12T13:15:24Z</Created>
+                <Expires>2012-07-13T13:15:24Z</Expires>
+            </Timestamp>
+        </Security>
+    </S:Header>
+    <S:Body>
+        <ns2:getObjectParentsResponse xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:parents>
+                <ns2:object>
+                    <properties>
+                        <propertyId queryName="cmis:allowedChildObjectTypeIds" displayName="Allowed Child Types" localName="cmis:allowedChildObjectTypeIds" propertyDefinitionId="cmis:allowedChildObjectTypeIds">
+                            <value>*</value>
+                        </propertyId>
+                        <propertyString queryName="cmis:path" displayName="Path" localName="cmis:path" propertyDefinitionId="cmis:path">
+                            <value>/My_Folder-0-0/MultifiledFolder1</value>
+                        </propertyString>
+                        <propertyString queryName="cmis:lastModifiedBy" displayName="Modified By" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                            <value>admin</value>
+                        </propertyString>
+                        <propertyId queryName="cmis:objectTypeId" displayName="Type-Id" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                            <value>cmis:folder</value>
+                        </propertyId>
+                        <propertyString queryName="cmis:createdBy" displayName="Created By" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                            <value>admin</value>
+                        </propertyString>
+                        <propertyString queryName="cmis:name" displayName="Name" localName="cmis:name" propertyDefinitionId="cmis:name">
+                            <value>MultifiledFolder1</value>
+                        </propertyString>
+                        <propertyId queryName="cmis:objectId" displayName="Object Id" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                            <value>169</value>
+                        </propertyId>
+                        <propertyDateTime queryName="cmis:creationDate" displayName="Creation Date" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                            <value>2012-07-12T13:15:23.818Z</value>
+                        </propertyDateTime>
+                        <propertyString queryName="cmis:changeToken" displayName="Change Token" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                            <value>1342098923818</value>
+                        </propertyString>
+                        <propertyId queryName="cmis:baseTypeId" displayName="Base-Type-Id" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                            <value>cmis:folder</value>
+                        </propertyId>
+                        <propertyId queryName="cmis:parentId" displayName="Parent Id" localName="cmis:parentId" propertyDefinitionId="cmis:parentId">
+                            <value>101</value>
+                        </propertyId>
+                        <propertyDateTime queryName="cmis:lastModificationDate" displayName="Modification Date" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                            <value>2012-07-12T13:15:23.818Z</value>
+                        </propertyDateTime>
+                    </properties>
+                    <acl>
+                        <permission>
+                            <principal>
+                                <principalId>anyone</principalId>
+                            </principal>
+                            <permission>cmis:all</permission>
+                            <direct>true</direct>
+                        </permission>
+                    </acl>
+                </ns2:object>
+                <ns2:relativePathSegment>MultifiledDocument</ns2:relativePathSegment>
+            </ns2:parents>
+            <ns2:parents>
+                <ns2:object>
+                    <properties>
+                        <propertyId queryName="cmis:allowedChildObjectTypeIds" displayName="Allowed Child Types" localName="cmis:allowedChildObjectTypeIds" propertyDefinitionId="cmis:allowedChildObjectTypeIds">
+                            <value>*</value>
+                        </propertyId>
+                        <propertyString queryName="cmis:path" displayName="Path" localName="cmis:path" propertyDefinitionId="cmis:path">
+                            <value>/My_Folder-0-0/MultifiledFolder2</value>
+                        </propertyString>
+                        <propertyString queryName="cmis:lastModifiedBy" displayName="Modified By" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                            <value>admin</value>
+                        </propertyString>
+                        <propertyId queryName="cmis:objectTypeId" displayName="Type-Id" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                            <value>cmis:folder</value>
+                        </propertyId>
+                        <propertyString queryName="cmis:createdBy" displayName="Created By" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                            <value>admin</value>
+                        </propertyString>
+                        <propertyString queryName="cmis:name" displayName="Name" localName="cmis:name" propertyDefinitionId="cmis:name">
+                            <value>MultifiledFolder2</value>
+                        </propertyString>
+                        <propertyId queryName="cmis:objectId" displayName="Object Id" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                            <value>170</value>
+                        </propertyId>
+                        <propertyDateTime queryName="cmis:creationDate" displayName="Creation Date" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                            <value>2012-07-12T13:15:23.835Z</value>
+                        </propertyDateTime>
+                        <propertyString queryName="cmis:changeToken" displayName="Change Token" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                            <value>1342098923835</value>
+                        </propertyString>
+                        <propertyId queryName="cmis:baseTypeId" displayName="Base-Type-Id" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                            <value>cmis:folder</value>
+                        </propertyId>
+                        <propertyId queryName="cmis:parentId" displayName="Parent Id" localName="cmis:parentId" propertyDefinitionId="cmis:parentId">
+                            <value>101</value>
+                        </propertyId>
+                        <propertyDateTime queryName="cmis:lastModificationDate" displayName="Modification Date" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                            <value>2012-07-12T13:15:23.835Z</value>
+                        </propertyDateTime>
+                    </properties>
+                    <acl>
+                        <permission>
+                            <principal>
+                                <principalId>anyone</principalId>
+                            </principal>
+                            <permission>cmis:all</permission>
+                            <direct>true</direct>
+                        </permission>
+                    </acl>
+                </ns2:object>
+                <ns2:relativePathSegment>MultifiledDocument</ns2:relativePathSegment>
+            </ns2:parents>
+        </ns2:getObjectParentsResponse>
+    </S:Body>
+</S:Envelope>
+--uuid:bf6168b3-ab36-4ae0-b0ca-94ce003558a3--

@@ -10,16 +10,16 @@ Cache-Control: private, max-age=0
     </atom:author>
     <atom:id>http://chemistry.apache.org/RG9jdW1lbnRUb3BMZXZlbA==</atom:id>
     <atom:title>Document type with properties, Level 1</atom:title>
-    <app:edited>2012-07-06T10:08:38Z</app:edited>
-    <atom:updated>2012-07-06T10:08:38Z</atom:updated>
+    <app:edited>2012-07-12T13:15:19Z</app:edited>
+    <atom:updated>2012-07-12T13:15:19Z</atom:updated>
     <cmisra:numItems>1</cmisra:numItems>
-    <atom:link rel="service" href="http://www.example.org:8080/inmemory/atom/A1?repositoryId=A1" type="application/atomsvc+xml"/>
-    <atom:link rel="self" href="http://www.example.org:8080/inmemory/atom/A1/types?typeId=DocumentTopLevel&amp;includePropertyDefinitions=true" type="application/atom+xml;type=entry" cmisra:id="DocumentTopLevel"/>
-    <atom:link rel="via" href="http://www.example.org:8080/inmemory/atom/A1/type?id=DocumentTopLevel" type="application/atom+xml;type=entry"/>
-    <atom:link rel="down" href="http://www.example.org:8080/inmemory/atom/A1/typedesc?typeId=DocumentTopLevel" type="application/cmistree+xml"/>
-    <atom:link rel="up" href="http://www.example.org:8080/inmemory/atom/A1/type?id=cmis%3Adocument" type="application/atom+xml;type=entry"/>
-    <atom:link rel="next" href="http://www.example.org:8080/inmemory/atom/A1/types?typeId=DocumentTopLevel&amp;includePropertyDefinitions=true&amp;skipCount=100&amp;maxItems=100" type="application/atom+xml;type=feed"/>
-    <app:collection href="http://www.example.org:8080/inmemory/atom/A1/types?typeId=DocumentTopLevel">
+    <atom:link rel="service" href="http://www.example.com:8080/inmemory/atom/A1?repositoryId=A1" type="application/atomsvc+xml"/>
+    <atom:link rel="self" href="http://www.example.com:8080/inmemory/atom/A1/types?typeId=DocumentTopLevel&amp;includePropertyDefinitions=true" type="application/atom+xml;type=entry" cmisra:id="DocumentTopLevel"/>
+    <atom:link rel="via" href="http://www.example.com:8080/inmemory/atom/A1/type?id=DocumentTopLevel" type="application/atom+xml;type=entry"/>
+    <atom:link rel="down" href="http://www.example.com:8080/inmemory/atom/A1/typedesc?typeId=DocumentTopLevel" type="application/cmistree+xml"/>
+    <atom:link rel="up" href="http://www.example.com:8080/inmemory/atom/A1/type?id=cmis%3Adocument" type="application/atom+xml;type=entry"/>
+    <atom:link rel="next" href="http://www.example.com:8080/inmemory/atom/A1/types?typeId=DocumentTopLevel&amp;includePropertyDefinitions=true&amp;skipCount=100&amp;maxItems=100" type="application/atom+xml;type=feed"/>
+    <app:collection href="http://www.example.com:8080/inmemory/atom/A1/types?typeId=DocumentTopLevel">
         <atom:title type="text">Types Collection</atom:title>
         <app:accept/>
     </app:collection>
@@ -29,8 +29,8 @@ Cache-Control: private, max-age=0
         </atom:author>
         <atom:id>http://chemistry.apache.org/RG9jdW1lbnRMZXZlbDE=</atom:id>
         <atom:title>Document type with inherited properties, Level 2</atom:title>
-        <app:edited>2012-07-06T10:08:38Z</app:edited>
-        <atom:updated>2012-07-06T10:08:38Z</atom:updated>
+        <app:edited>2012-07-12T13:15:19Z</app:edited>
+        <atom:updated>2012-07-12T13:15:19Z</atom:updated>
         <cmisra:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/" xsi:type="cmis:cmisTypeDocumentDefinitionType">
             <cmis:id>DocumentLevel1</cmis:id>
             <cmis:localName>DocumentLevel1</cmis:localName>
@@ -450,12 +450,12 @@ Cache-Control: private, max-age=0
             <cmis:versionable>false</cmis:versionable>
             <cmis:contentStreamAllowed>allowed</cmis:contentStreamAllowed>
         </cmisra:type>
-        <atom:link rel="service" href="http://www.example.org:8080/inmemory/atom/A1?repositoryId=A1" type="application/atomsvc+xml"/>
-        <atom:link rel="self" href="http://www.example.org:8080/inmemory/atom/A1/type?id=DocumentLevel1" type="application/atom+xml;type=entry" cmisra:id="DocumentLevel1"/>
-        <atom:link rel="enclosure" href="http://www.example.org:8080/inmemory/atom/A1/type?id=DocumentLevel1" type="application/atom+xml;type=entry"/>
-        <atom:link rel="up" href="http://www.example.org:8080/inmemory/atom/A1/type?id=DocumentTopLevel" type="application/atom+xml;type=entry"/>
-        <atom:link rel="down" href="http://www.example.org:8080/inmemory/atom/A1/types?typeId=DocumentLevel1" type="application/atom+xml;type=feed"/>
-        <atom:link rel="down" href="http://www.example.org:8080/inmemory/atom/A1/typedesc?typeId=DocumentLevel1" type="application/cmistree+xml"/>
-        <atom:link rel="describedby" href="http://www.example.org:8080/inmemory/atom/A1/type?id=cmis%3Adocument" type="application/atom+xml;type=entry"/>
+        <atom:link rel="service" href="http://www.example.com:8080/inmemory/atom/A1?repositoryId=A1" type="application/atomsvc+xml"/>
+        <atom:link rel="self" href="http://www.example.com:8080/inmemory/atom/A1/type?id=DocumentLevel1" type="application/atom+xml;type=entry" cmisra:id="DocumentLevel1"/>
+        <atom:link rel="enclosure" href="http://www.example.com:8080/inmemory/atom/A1/type?id=DocumentLevel1" type="application/atom+xml;type=entry"/>
+        <atom:link rel="up" href="http://www.example.com:8080/inmemory/atom/A1/type?id=DocumentTopLevel" type="application/atom+xml;type=entry"/>
+        <atom:link rel="down" href="http://www.example.com:8080/inmemory/atom/A1/types?typeId=DocumentLevel1" type="application/atom+xml;type=feed"/>
+        <atom:link rel="down" href="http://www.example.com:8080/inmemory/atom/A1/typedesc?typeId=DocumentLevel1" type="application/cmistree+xml"/>
+        <atom:link rel="describedby" href="http://www.example.com:8080/inmemory/atom/A1/type?id=cmis%3Adocument" type="application/atom+xml;type=entry"/>
     </atom:entry>
 </atom:feed>

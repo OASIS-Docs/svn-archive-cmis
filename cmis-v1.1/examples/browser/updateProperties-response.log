@@ -5,7 +5,7 @@ Cache-Control: private, max-age=0
 
 {
     "exampleExtension":{
-        "objectId":"190",
+        "objectId":"180",
         "name":"RenamedDocument"
     },
     "properties":{
@@ -94,7 +94,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:creationDate",
             "localName":"cmis:creationDate",
             "queryName":"cmis:creationDate",
-            "value":1341569339933,
+            "value":1342098928273,
             "type":"datetime",
             "displayName":"Creation Date",
             "cardinality":"single"
@@ -112,7 +112,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:changeToken",
             "localName":"cmis:changeToken",
             "queryName":"cmis:changeToken",
-            "value":"1341569339933",
+            "value":"1342098928273",
             "type":"string",
             "displayName":"Change Token",
             "cardinality":"single"
@@ -175,7 +175,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:objectId",
             "localName":"cmis:objectId",
             "queryName":"cmis:objectId",
-            "value":"190",
+            "value":"180",
             "type":"id",
             "displayName":"Object Id",
             "cardinality":"single"
@@ -220,7 +220,7 @@ Cache-Control: private, max-age=0
             "id":"cmis:lastModificationDate",
             "localName":"cmis:lastModificationDate",
             "queryName":"cmis:lastModificationDate",
-            "value":1341569339933,
+            "value":1342098928273,
             "type":"datetime",
             "displayName":"Modification Date",
             "cardinality":"single"

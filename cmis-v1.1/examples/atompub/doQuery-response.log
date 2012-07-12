@@ -1,5 +1,5 @@
 HTTP/1.1 201
-Location: http://www.example.org:8080/inmemory/atom/A1/query?q=SELECT+*+from+cmis%3Adocument+WHERE+IN_FOLDER%28%27100%27%29&searchAllVersions=false&includeAllowableActions=true&includeRelationships=none&skipCount=0
+Location: http://www.example.com:8080/inmemory/atom/A1/query?q=SELECT+*+from+cmis%3Adocument+WHERE+IN_FOLDER%28%27100%27%29&searchAllVersions=false&includeAllowableActions=true&includeRelationships=none&skipCount=0
 Content-Type: application/atom+xml;type=feed
 Server: Apache-Chemistry-OpenCMIS/?
 Cache-Control: private, max-age=0
@@ -11,23 +11,23 @@ Cache-Control: private, max-age=0
     </atom:author>
     <atom:id>http://chemistry.apache.org/cXVlcnk=</atom:id>
     <atom:title>Query</atom:title>
-    <app:edited>2012-07-06T10:08:38Z</app:edited>
-    <atom:updated>2012-07-06T10:08:38Z</atom:updated>
-    <cmisra:numItems>3</cmisra:numItems>
-    <atom:link rel="service" href="http://www.example.org:8080/inmemory/atom/A1?repositoryId=A1" type="application/atomsvc+xml"/>
+    <app:edited>2012-07-12T13:15:20Z</app:edited>
+    <atom:updated>2012-07-12T13:15:20Z</atom:updated>
+    <cmisra:numItems>4</cmisra:numItems>
+    <atom:link rel="service" href="http://www.example.com:8080/inmemory/atom/A1?repositoryId=A1" type="application/atomsvc+xml"/>
     <atom:entry>
         <atom:author>
             <atom:name/>
         </atom:author>
         <atom:id>http://chemistry.apache.org/aWQtMQ==</atom:id>
-        <atom:published>2012-07-06T10:08:38Z</atom:published>
+        <atom:published>2012-07-12T13:15:20Z</atom:published>
         <atom:title>Query Result id-1</atom:title>
-        <app:edited>2012-07-06T10:08:38Z</app:edited>
-        <atom:updated>2012-07-06T10:08:38Z</atom:updated>
+        <app:edited>2012-07-12T13:15:20Z</app:edited>
+        <atom:updated>2012-07-12T13:15:20Z</atom:updated>
         <cmisra:object xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
             <cmis:properties>
                 <cmis:propertyInteger queryName="cmis:contentStreamLength" displayName="Content Length" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
-                    <cmis:value>33746</cmis:value>
+                    <cmis:value>33561</cmis:value>
                 </cmis:propertyInteger>
                 <cmis:propertyString queryName="cmis:versionSeriesCheckedOutBy" displayName="Checked Out By" localName="cmis:versionSeriesCheckedOutBy" propertyDefinitionId="cmis:versionSeriesCheckedOutBy"/>
                 <cmis:propertyId queryName="cmis:objectTypeId" displayName="Type-Id" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
@@ -65,10 +65,10 @@ Cache-Control: private, max-age=0
                     <cmis:value>My Doc StringProperty 19</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyDateTime queryName="cmis:creationDate" displayName="Creation Date" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                    <cmis:value>2012-07-06T09:42:21.814Z</cmis:value>
+                    <cmis:value>2012-07-12T13:11:24.865Z</cmis:value>
                 </cmis:propertyDateTime>
                 <cmis:propertyString queryName="cmis:changeToken" displayName="Change Token" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                    <cmis:value>1341567741814</cmis:value>
+                    <cmis:value>1342098684865</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyString queryName="cmis:checkinComment" displayName="Checkin Comment" localName="cmis:checkinComment" propertyDefinitionId="cmis:checkinComment"/>
                 <cmis:propertyId queryName="cmis:objectId" displayName="Object Id" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
@@ -87,7 +87,7 @@ Cache-Control: private, max-age=0
                     <cmis:value>data.txt</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyDateTime queryName="cmis:lastModificationDate" displayName="Modification Date" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                    <cmis:value>2012-07-06T09:42:21.814Z</cmis:value>
+                    <cmis:value>2012-07-12T13:11:24.865Z</cmis:value>
                 </cmis:propertyDateTime>
             </cmis:properties>
             <cmis:allowableActions>
@@ -137,14 +137,134 @@ Cache-Control: private, max-age=0
             <atom:name/>
         </atom:author>
         <atom:id>http://chemistry.apache.org/aWQtMg==</atom:id>
-        <atom:published>2012-07-06T10:08:38Z</atom:published>
+        <atom:published>2012-07-12T13:15:20Z</atom:published>
         <atom:title>Query Result id-2</atom:title>
-        <app:edited>2012-07-06T10:08:38Z</app:edited>
-        <atom:updated>2012-07-06T10:08:38Z</atom:updated>
+        <app:edited>2012-07-12T13:15:20Z</app:edited>
+        <atom:updated>2012-07-12T13:15:20Z</atom:updated>
+        <cmisra:object xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <cmis:properties>
+                <cmis:propertyBoolean queryName="cmis:isLatestMajorVersion" displayName="Is Latest Major Version" localName="cmis:isLatestMajorVersion" propertyDefinitionId="cmis:isLatestMajorVersion">
+                    <cmis:value>true</cmis:value>
+                </cmis:propertyBoolean>
+                <cmis:propertyInteger queryName="cmis:contentStreamLength" displayName="Content Length" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
+                    <cmis:value>32768</cmis:value>
+                </cmis:propertyInteger>
+                <cmis:propertyString queryName="cmis:contentStreamId" displayName="Stream Id" localName="cmis:contentStreamId" propertyDefinitionId="cmis:contentStreamId"/>
+                <cmis:propertyId queryName="cmis:objectTypeId" displayName="Type-Id" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
+                    <cmis:value>VersionableType</cmis:value>
+                </cmis:propertyId>
+                <cmis:propertyString queryName="cmis:versionSeriesCheckedOutBy" displayName="Checked Out By" localName="cmis:versionSeriesCheckedOutBy" propertyDefinitionId="cmis:versionSeriesCheckedOutBy"/>
+                <cmis:propertyId queryName="cmis:versionSeriesCheckedOutId" displayName="Checked Out Id" localName="cmis:versionSeriesCheckedOutId" propertyDefinitionId="cmis:versionSeriesCheckedOutId"/>
+                <cmis:propertyString queryName="cmis:name" displayName="Name" localName="cmis:name" propertyDefinitionId="cmis:name">
+                    <cmis:value>VersionedDocument</cmis:value>
+                </cmis:propertyString>
+                <cmis:propertyString queryName="cmis:contentStreamMimeType" displayName="Mime Type" localName="cmis:contentStreamMimeType" propertyDefinitionId="cmis:contentStreamMimeType">
+                    <cmis:value>text/plain</cmis:value>
+                </cmis:propertyString>
+                <cmis:propertyString queryName="VersionedStringProp" displayName="Sample String Property" localName="VersionedStringProp" propertyDefinitionId="VersionedStringProp">
+                    <cmis:value>updated value</cmis:value>
+                </cmis:propertyString>
+                <cmis:propertyId queryName="cmis:versionSeriesId" displayName="Version Series Id" localName="cmis:versionSeriesId" propertyDefinitionId="cmis:versionSeriesId">
+                    <cmis:value>141</cmis:value>
+                </cmis:propertyId>
+                <cmis:propertyDateTime queryName="cmis:creationDate" displayName="Creation Date" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
+                    <cmis:value>2012-07-12T13:11:50.341Z</cmis:value>
+                </cmis:propertyDateTime>
+                <cmis:propertyString queryName="cmis:changeToken" displayName="Change Token" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
+                    <cmis:value>1342098710341</cmis:value>
+                </cmis:propertyString>
+                <cmis:propertyBoolean queryName="cmis:isLatestVersion" displayName="Is Latest Version" localName="cmis:isLatestVersion" propertyDefinitionId="cmis:isLatestVersion">
+                    <cmis:value>true</cmis:value>
+                </cmis:propertyBoolean>
+                <cmis:propertyString queryName="cmis:versionLabel" displayName="Version Label" localName="cmis:versionLabel" propertyDefinitionId="cmis:versionLabel">
+                    <cmis:value>V 7.0</cmis:value>
+                </cmis:propertyString>
+                <cmis:propertyBoolean queryName="cmis:isVersionSeriesCheckedOut" displayName="Checked Out" localName="cmis:isVersionSeriesCheckedOut" propertyDefinitionId="cmis:isVersionSeriesCheckedOut">
+                    <cmis:value>false</cmis:value>
+                </cmis:propertyBoolean>
+                <cmis:propertyString queryName="cmis:lastModifiedBy" displayName="Modified By" localName="cmis:lastModifiedBy" propertyDefinitionId="cmis:lastModifiedBy">
+                    <cmis:value>admin</cmis:value>
+                </cmis:propertyString>
+                <cmis:propertyString queryName="cmis:createdBy" displayName="Created By" localName="cmis:createdBy" propertyDefinitionId="cmis:createdBy">
+                    <cmis:value>admin</cmis:value>
+                </cmis:propertyString>
+                <cmis:propertyString queryName="cmis:checkinComment" displayName="Checkin Comment" localName="cmis:checkinComment" propertyDefinitionId="cmis:checkinComment">
+                    <cmis:value>final version in series</cmis:value>
+                </cmis:propertyString>
+                <cmis:propertyId queryName="cmis:objectId" displayName="Object Id" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
+                    <cmis:value>160</cmis:value>
+                </cmis:propertyId>
+                <cmis:propertyBoolean queryName="cmis:isImmutable" displayName="Immutable" localName="cmis:isImmutable" propertyDefinitionId="cmis:isImmutable">
+                    <cmis:value>false</cmis:value>
+                </cmis:propertyBoolean>
+                <cmis:propertyBoolean queryName="cmis:isMajorVersion" displayName="Is Major Version" localName="cmis:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
+                    <cmis:value>true</cmis:value>
+                </cmis:propertyBoolean>
+                <cmis:propertyId queryName="cmis:baseTypeId" displayName="Base-Type-Id" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
+                    <cmis:value>cmis:document</cmis:value>
+                </cmis:propertyId>
+                <cmis:propertyDateTime queryName="cmis:lastModificationDate" displayName="Modification Date" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
+                    <cmis:value>2012-07-12T13:11:50.341Z</cmis:value>
+                </cmis:propertyDateTime>
+                <cmis:propertyString queryName="cmis:contentStreamFileName" displayName="File Name" localName="cmis:contentStreamFileName" propertyDefinitionId="cmis:contentStreamFileName">
+                    <cmis:value>data.txt</cmis:value>
+                </cmis:propertyString>
+            </cmis:properties>
+            <cmis:allowableActions>
+                <cmis:canDeleteObject>true</cmis:canDeleteObject>
+                <cmis:canUpdateProperties>true</cmis:canUpdateProperties>
+                <cmis:canGetFolderTree>false</cmis:canGetFolderTree>
+                <cmis:canGetProperties>true</cmis:canGetProperties>
+                <cmis:canGetObjectRelationships>false</cmis:canGetObjectRelationships>
+                <cmis:canGetObjectParents>true</cmis:canGetObjectParents>
+                <cmis:canGetFolderParent>false</cmis:canGetFolderParent>
+                <cmis:canGetDescendants>false</cmis:canGetDescendants>
+                <cmis:canMoveObject>true</cmis:canMoveObject>
+                <cmis:canDeleteContentStream>true</cmis:canDeleteContentStream>
+                <cmis:canCheckOut>true</cmis:canCheckOut>
+                <cmis:canCancelCheckOut>false</cmis:canCancelCheckOut>
+                <cmis:canCheckIn>false</cmis:canCheckIn>
+                <cmis:canSetContentStream>false</cmis:canSetContentStream>
+                <cmis:canGetAllVersions>true</cmis:canGetAllVersions>
+                <cmis:canAddObjectToFolder>true</cmis:canAddObjectToFolder>
+                <cmis:canRemoveObjectFromFolder>true</cmis:canRemoveObjectFromFolder>
+                <cmis:canGetContentStream>true</cmis:canGetContentStream>
+                <cmis:canApplyPolicy>false</cmis:canApplyPolicy>
+                <cmis:canGetAppliedPolicies>false</cmis:canGetAppliedPolicies>
+                <cmis:canRemovePolicy>false</cmis:canRemovePolicy>
+                <cmis:canGetChildren>false</cmis:canGetChildren>
+                <cmis:canCreateDocument>false</cmis:canCreateDocument>
+                <cmis:canCreateFolder>false</cmis:canCreateFolder>
+                <cmis:canCreateRelationship>false</cmis:canCreateRelationship>
+                <cmis:canDeleteTree>false</cmis:canDeleteTree>
+                <cmis:canGetRenditions>false</cmis:canGetRenditions>
+                <cmis:canGetACL>false</cmis:canGetACL>
+                <cmis:canApplyACL>false</cmis:canApplyACL>
+            </cmis:allowableActions>
+            <cmis:acl>
+                <cmis:permission>
+                    <cmis:principal>
+                        <cmis:principalId>anyone</cmis:principalId>
+                    </cmis:principal>
+                    <cmis:permission>cmis:all</cmis:permission>
+                    <cmis:direct>true</cmis:direct>
+                </cmis:permission>
+            </cmis:acl>
+        </cmisra:object>
+    </atom:entry>
+    <atom:entry>
+        <atom:author>
+            <atom:name/>
+        </atom:author>
+        <atom:id>http://chemistry.apache.org/aWQtMw==</atom:id>
+        <atom:published>2012-07-12T13:15:20Z</atom:published>
+        <atom:title>Query Result id-3</atom:title>
+        <app:edited>2012-07-12T13:15:20Z</app:edited>
+        <atom:updated>2012-07-12T13:15:20Z</atom:updated>
         <cmisra:object xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
             <cmis:properties>
                 <cmis:propertyInteger queryName="cmis:contentStreamLength" displayName="Content Length" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
-                    <cmis:value>33375</cmis:value>
+                    <cmis:value>33260</cmis:value>
                 </cmis:propertyInteger>
                 <cmis:propertyString queryName="cmis:versionSeriesCheckedOutBy" displayName="Checked Out By" localName="cmis:versionSeriesCheckedOutBy" propertyDefinitionId="cmis:versionSeriesCheckedOutBy"/>
                 <cmis:propertyId queryName="cmis:objectTypeId" displayName="Type-Id" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
@@ -182,10 +302,10 @@ Cache-Control: private, max-age=0
                     <cmis:value>My Doc StringProperty 18</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyDateTime queryName="cmis:creationDate" displayName="Creation Date" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                    <cmis:value>2012-07-06T09:42:21.776Z</cmis:value>
+                    <cmis:value>2012-07-12T13:11:24.829Z</cmis:value>
                 </cmis:propertyDateTime>
                 <cmis:propertyString queryName="cmis:changeToken" displayName="Change Token" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                    <cmis:value>1341567741776</cmis:value>
+                    <cmis:value>1342098684829</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyString queryName="cmis:checkinComment" displayName="Checkin Comment" localName="cmis:checkinComment" propertyDefinitionId="cmis:checkinComment"/>
                 <cmis:propertyId queryName="cmis:objectId" displayName="Object Id" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
@@ -204,7 +324,7 @@ Cache-Control: private, max-age=0
                     <cmis:value>data.txt</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyDateTime queryName="cmis:lastModificationDate" displayName="Modification Date" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                    <cmis:value>2012-07-06T09:42:21.776Z</cmis:value>
+                    <cmis:value>2012-07-12T13:11:24.829Z</cmis:value>
                 </cmis:propertyDateTime>
             </cmis:properties>
             <cmis:allowableActions>
@@ -253,15 +373,15 @@ Cache-Control: private, max-age=0
         <atom:author>
             <atom:name/>
         </atom:author>
-        <atom:id>http://chemistry.apache.org/aWQtMw==</atom:id>
-        <atom:published>2012-07-06T10:08:38Z</atom:published>
-        <atom:title>Query Result id-3</atom:title>
-        <app:edited>2012-07-06T10:08:38Z</app:edited>
-        <atom:updated>2012-07-06T10:08:38Z</atom:updated>
+        <atom:id>http://chemistry.apache.org/aWQtNA==</atom:id>
+        <atom:published>2012-07-12T13:15:20Z</atom:published>
+        <atom:title>Query Result id-4</atom:title>
+        <app:edited>2012-07-12T13:15:20Z</app:edited>
+        <atom:updated>2012-07-12T13:15:20Z</atom:updated>
         <cmisra:object xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
             <cmis:properties>
                 <cmis:propertyInteger queryName="cmis:contentStreamLength" displayName="Content Length" localName="cmis:contentStreamLength" propertyDefinitionId="cmis:contentStreamLength">
-                    <cmis:value>33807</cmis:value>
+                    <cmis:value>33625</cmis:value>
                 </cmis:propertyInteger>
                 <cmis:propertyString queryName="cmis:versionSeriesCheckedOutBy" displayName="Checked Out By" localName="cmis:versionSeriesCheckedOutBy" propertyDefinitionId="cmis:versionSeriesCheckedOutBy"/>
                 <cmis:propertyId queryName="cmis:objectTypeId" displayName="Type-Id" localName="cmis:objectTypeId" propertyDefinitionId="cmis:objectTypeId">
@@ -299,10 +419,10 @@ Cache-Control: private, max-age=0
                     <cmis:value>My Doc StringProperty 20</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyDateTime queryName="cmis:creationDate" displayName="Creation Date" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                    <cmis:value>2012-07-06T09:42:21.851Z</cmis:value>
+                    <cmis:value>2012-07-12T13:11:24.904Z</cmis:value>
                 </cmis:propertyDateTime>
                 <cmis:propertyString queryName="cmis:changeToken" displayName="Change Token" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                    <cmis:value>1341567741851</cmis:value>
+                    <cmis:value>1342098684904</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyString queryName="cmis:checkinComment" displayName="Checkin Comment" localName="cmis:checkinComment" propertyDefinitionId="cmis:checkinComment"/>
                 <cmis:propertyId queryName="cmis:objectId" displayName="Object Id" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
@@ -321,7 +441,7 @@ Cache-Control: private, max-age=0
                     <cmis:value>data.txt</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyDateTime queryName="cmis:lastModificationDate" displayName="Modification Date" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                    <cmis:value>2012-07-06T09:42:21.851Z</cmis:value>
+                    <cmis:value>2012-07-12T13:11:24.904Z</cmis:value>
                 </cmis:propertyDateTime>
             </cmis:properties>
             <cmis:allowableActions>
