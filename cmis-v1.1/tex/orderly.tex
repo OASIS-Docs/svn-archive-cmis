@@ -272,6 +272,25 @@ union {
 A key syntactic feature to note is the supported (required?) ommission of property names where they would be meaningless.
 
 
+\subsection{Maps}
+
+Associative arrays are neither defined in Orderly nor in JSONSchema. The CMIS Browser Binding introduces associative arrays (“maps”) to describe a collection of unique keys and a collection of values. 
+
+Maps describe JSON objects without fixing the property names and the number of properties. 
+The keys become JSON object property names and have to be non-null strings. Keys can be restricted, for example, by defining a min and max length, regular expressions, an enum, etc.
+The values data type can be defined by any unnamed entry including null. 
+
+Maps are specified using the map type specifier. Key and value types are defined within curly braces. The key type first, followed by “=>”, followed by the value type:
+
+For example:
+
+\begin{lstlisting}[language=Orderly]
+map { string => boolean } isAllowed;
+map { string{2,10} => union { string; integer; null; } } things;
+map { string [ "happy", "sad", "meh" ] => integer } intMapping; 
+\end{lstlisting}
+
+
 \subsection{Extensions or Extra Properties}
 
 Orderly is capable of concisely representing a subset of JSONSchema, however at times it might be desirable to be able to represent properties in JSONSchema that are not supported natively in Orderly. For this reason the backtick operators will allow you to encode a JSON object as part of an Orderly schema.  
@@ -308,25 +327,6 @@ object {
     array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/permissionDefinition" } permissions;
     ref "http://docs.oasis-open.org/ns/cmis/browser/201103/permissionMapping" mapping?;
  }*;
-\end{lstlisting}
-
-
-\subsection{Maps}
-
-Associative arrays are neither defined in Orderly nor in JSONSchema. The CMIS Browser Binding introduces associative arrays (“maps”) to describe a collection of unique keys and a collection of values. 
-
-Maps describe JSON objects without fixing the property names and the number of properties. 
-The keys become JSON object property names and have to be non-null strings. Keys can be restricted, for example, by defining a min and max length, regular expressions, an enum, etc.
-The values data type can be defined by any unnamed entry including null. 
-
-Maps are specified using the map type specifier. Key and value types are defined within curly braces. The key type first, followed by “=>”, followed by the value type:
-
-For example:
-
-\begin{lstlisting}[language=Orderly]
-map { string => boolean } isAllowed;
-map { string{2,10} => union { string; integer; null; } } things;
-map { string [ "happy", "sad", "meh" ] => integer } intMapping; 
 \end{lstlisting}
 
 

@@ -964,12 +964,12 @@ URI templates are simple replacement of the template parameter with the specifie
 
 For example, if the URI template that supports the variable \texttt{\{id\}} is:
 \begin{verbatim}
-http://example.org/rep1/getbyid/{id}
+http://example.com/rep1/getbyid/{id}
 \end{verbatim}
 
 If the client wants to find the entry for an object with an id of 'obj\_1' then the URI would be:
 \begin{verbatim}
-http://example.org/rep1/getbyid/obj_1
+http://example.com/rep1/getbyid/obj_1
 \end{verbatim}
 
 URI Templates MUST only be used with HTTP GET.
@@ -1288,9 +1288,8 @@ If the Atom Entry POSTed has a valid \texttt{cmis:objectId} property, \cmisservi
 	\item \texttt{Location}
 \end{cmisatompubitems}
 
+\cmisexample{atompub/removeObjectFromFolder}
 
-\todo{Example}
-%%\cmisexample{atompub/remove from folder}
 
 %%
 \subsection{Type Children Collection}
@@ -2118,7 +2117,7 @@ This represents a type definition in the repository. This is enclosed as an Atom
 
 This updates the object-type.
 
-The updated object-type entry MUST be returned.
+The updated object-type entry MUST be returned. See section \ref{dm:typemutability}~\nameref{dm:typemutability} for details.
 
 \begin{cmisatompubitems}{CMIS Services}
 	\item \cmisservicelink{updateType}
@@ -2242,10 +2241,14 @@ This does a replacement of the Atom entry with the Atom entry document specified
 
 \subsubsection{HTTP DELETE}
 
-This removes the document.
+This removes the document or all versions of the version series.
 
 \begin{cmisatompubitems}{CMIS Services}
 	\item \cmisservicelink{deleteObject}
+\end{cmisatompubitems}
+
+\begin{cmisatompubitems}{Arguments}
+	\item allVersions
 \end{cmisatompubitems}
 
 \begin{cmisatompubitems}{Success Status Codes}
@@ -2405,7 +2408,7 @@ This is a CMIS Folder instance.
 	\item 200 OK
 \end{cmisatompubitems}
 
-\cmisatompubhttp{Example server response}{folderentry-response.txt}
+%\cmisatompubhttp{Example server response}{folderentry-response.txt}
 
 
 
@@ -2470,7 +2473,6 @@ This is a CMIS relationship instance.  These objects are exposed via 'relationsh
 	\item includePolicyIds
 	\item includeACL
 	\item filter
-	\item renditionFilter
 \end{cmisatompubitems}
 
 \begin{cmisatompubitems}{Media Type}
@@ -2482,9 +2484,7 @@ This is a CMIS relationship instance.  These objects are exposed via 'relationsh
 	\item[self] Points to an URI that returns the Atom entry for this relationship.  Please see Atom for more information.
 	\item[edit] Points to an URI that accepts PUT of Atom entry.  Please see AtomPub for more information.
 	\item[describedby] Points to the type definition as an Atom entry for the type of this relationship.
-	\item[alternate] This is used to identify the renditions available for the specified object.  Please see section \ref{atom:renditions}~\nameref{atom:renditions}.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions] Points to the allowable actions document for this object.
-	\item[http://docs.oasis-open.org/ns/cmis/link/200908/relationships] Points to the relationships feed for this object.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/policies] Points to the policies feed for this object.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/acl] Points to the ACL document for this object.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/source] Points to the Atom entry of the source object.
@@ -2499,7 +2499,7 @@ This is a CMIS relationship instance.  These objects are exposed via 'relationsh
 	\item 200 OK
 \end{cmisatompubitems}
 
-\cmisatompubhttp{Example server response}{relationshipentry-response.txt}
+%\cmisatompubhttp{Example server response}{relationshipentry-response.txt}
 
 
 
@@ -2560,7 +2560,6 @@ This is a CMIS policy instance.
 	\item includePolicyIds
 	\item includeACL
 	\item filter
-	\item renditionFilter
 \end{cmisatompubitems}
 
 \begin{cmisatompubitems}{Media Type}
@@ -2572,7 +2571,6 @@ This is a CMIS policy instance.
 	\item[self] Points to an URI that returns the Atom entry for this policy.  Please see Atom for more information.
 	\item[edit] Points to an URI that accepts PUT of Atom entry.  Please see AtomPub for more information.
 	\item[describedby] Points to the type definition as an Atom entry for the type of this policy.
-	\item[alternate] This is used to identify the renditions available for the specified object.  Please see section \ref{atom:renditions}~\nameref{atom:renditions}.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions] Points to the allowable actions document for this object.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/relationships] Points to the relationships feed for this object.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/acl] Points to the ACL document for this object.
@@ -2586,7 +2584,7 @@ This is a CMIS policy instance.
 	\item 200 OK
 \end{cmisatompubitems}
 
-\cmisatompubhttp{Example server response}{policyentry-response.txt}
+%\cmisatompubhttp{Example server response}{policyentry-response.txt}
 
 
 \subsubsection{HTTP PUT}
@@ -2646,7 +2644,6 @@ This is a CMIS item instance.
 	\item includePolicyIds
 	\item includeACL
 	\item filter
-	\item renditionFilter
 \end{cmisatompubitems}
 
 \begin{cmisatompubitems}{Media Type}
@@ -2658,7 +2655,6 @@ This is a CMIS item instance.
 	\item[self] Points to an URI that returns the Atom entry for this item.  Please see Atom for more information.
 	\item[edit] Points to an URI that accepts PUT of Atom entry.  Please see AtomPub for more information.
 	\item[describedby] Points to the type definition as an Atom entry for the type of this item.
-	\item[alternate] This is used to identify the renditions available for the specified object.  Please see section \ref{atom:renditions}~\nameref{atom:renditions}.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions] Points to the allowable actions document for this object.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/relationships] Points to the relationships feed for this object.
 	\item[http://docs.oasis-open.org/ns/cmis/link/200908/acl] Points to the ACL document for this object.
@@ -2724,7 +2720,7 @@ This is the content stream portion of the document object.
 
 This returns the content stream.  
 
-It is RECOMMENDED that HTTP Range requests are supported on this resource. Please see \hyperref[intro:rfc2616]{[RFC2616]} for more information on HTTP Range requests.  It is RECOMMENDED that HTTP compression is also supported.  
+It is RECOMMENDED that HTTP Range requests are supported on this resource. Please see \hyperref[intro:rfc2616]{[RFC2616]} for more information on HTTP Range requests. It is RECOMMENDED that HTTP compression is also supported.  
 
 \begin{cmisatompubitems}{CMIS Services}
 	\item \cmisservicelink{getContentStream}
@@ -2739,7 +2735,7 @@ It is RECOMMENDED that HTTP Range requests are supported on this resource. Pleas
 	\item 206 Partial Content
 \end{cmisatompubitems}
 
-
+0
 \subsubsection{HTTP PUT}
 
 Sets or replaces the content stream or appends a chunk of content to the existing content stream.

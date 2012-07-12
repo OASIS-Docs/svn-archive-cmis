@@ -34,6 +34,7 @@ Browser applications are typically written in JavaScript. A popular lightweight 
 
 
 \subsection{Schema}
+\label{browser:schema}
 
 This specification provides a formal definition of the CMIS JSON elements. The formal definition is short and precise and allows implementations to validate CMIS JSON at runtime. 
 
@@ -59,7 +60,7 @@ JSON only defines a few types, including Object, String, Number, Boolean, Null a
 
 \subsection{URL Patterns}
 
-The URLs used by the Browser Binding are meant to be predictable in order to simplify client development. The URL patterns allow objects to be referenced by either object ID or path. Section \ref{browser:urls}~\nameref{browser:urls} provides the details of how clients can construct these URLs.
+The URLs used by the Browser Binding are meant to be predictable in order to simplify client development. The URL patterns allow objects to be referenced by either object Id or path. Section \ref{browser:urls}~\nameref{browser:urls} provides the details of how clients can construct these URLs.
 
 
 \subsection{Multipart Forms}
@@ -75,11 +76,50 @@ The JSON value "null" MUST be used by the server when returning values that have
 \subsection{Callback}
 \label{browser:callback}
 
-Modern browsers restrict a JavaScript function from making HTTP calls to servers other than the one on which the function originated. This set of restrictions is called the "same-origin policy" (see \hyperref[intro:sameoriginpolicy]{[SameOriginPolicy]}). A CMIS client web application and the CMIS repositories it uses may often be deployed to different servers. This specification allows JavaScript clients to access repositories on other servers, within the constraints of the same-origin policy, by using the JSON with Padding (JSONP) pattern.
+Modern browsers restrict a JavaScript function from making HTTP calls to servers other than the one on which the function originated. This set of restrictions is called the "same-origin policy" (see \hyperref[intro:sameoriginpolicy]{[SameOriginPolicy]}). A CMIS client web application and the CMIS repositories it uses may often be deployed to different servers. This specification allows JavaScript clients to access repositories on other servers, within the constraints of the same-origin policy, by using the "JSON with Padding" (JSONP) pattern.
 
 This binding introduces a parameter called \texttt{callback} to allow CMIS clients to use this pattern. 
 
 The \texttt{callback} MAY be included by clients on read operations defined by this protocol that answer a JSON object. The server MUST respond to valid read requests containing this token by answering the token, followed by an open parenthesis, followed by the JSON object returned, followed by a close parenthesis. If the parameter is included in a request, the server MUST validate that its value is not empty but the server MUST NOT do any additional validation of the token, such as, for example, assuring it conforms to JavaScript function naming conventions. If the parameter value is empty, or if the parameter is used on a service for which it is not allowed, then the \cmisexceptionlink{invalidArgument} exception MUST be used to signal the error.
+
+Example:
+\begin{lstlisting}[language=CMISJSONHTTP]
+showRepositoryInfo (
+{
+    "A1":{
+        "repositoryId":"A1",        
+        "repositoryDescription":"A Repository",
+        "vendorName":"OASIS",
+        "productName":"Repository Server",
+        "productVersion":"1.0",
+        "cmisVersionSupported":"1.1",
+        "changesIncomplete":true,
+        "rootFolderUrl":"http:\/\/example.com\/cmis\/repository\/123\/root",
+        "latestChangeLogToken":"0",
+        "rootFolderId":"100",
+        "repositoryName":"Apache Chemistry OpenCMIS InMemory Repository",
+        "repositoryUrl":"http:\/\/example.com\/cmis\/repository\/123",
+        "changesOnType":[].
+        "capabilities":{
+            "capabilityContentStreamUpdatability":"anytime",
+            "capabilityPWCSearchable":false,
+            "capabilityQuery":"bothcombined",
+            "capabilityRenditions":"none",
+            "capabilityACL":"none",
+            "capabilityGetFolderTree":true,
+            "capabilityGetDescendants":true,
+            "capabilityVersionSpecificFiling":false,
+            "capabilityUnfiling":true,
+            "capabilityJoin":"none",
+            "capabilityAllVersionsSearchable":false,
+            "capabilityMultifiling":true,
+            "capabilityChanges":"none",
+            "capabilityPWCUpdatable":true
+        },
+    }
+}
+) 
+\end{lstlisting}
 
 
 \subsection{Authentication}
@@ -135,7 +175,7 @@ The function takes a callback function. It is called when the login process has 
 	\item[cmisLogout(callback)] This function triggers the logout process. How the logout works is repository specific. After a successful logout, \texttt{cmisNextToken()} MUST NOT return a valid token. The application MAY call \texttt{cmisLogin()} again to trigger a new login.
 
 The function takes a callback function. It is called when the logout process has been completed. The callback function MUST accept a boolean parameter. The repository MUST provide TRUE if the logout process was successful and FALSE if it was not successful.
-	\item[cmisNextToken(callback)] This function calls the provided callback function with a new token. How this token is generated and obtained is repository specific. Whether the repository returns unique tokens or the same token for a user or for all users is repository specific. The repository SHOULD signal an invalid state (e.g. no logged in user) with an empty token (=empty string).
+	\item[cmisNextToken(callback)] This function calls the provided callback function with a new token. How this token is generated and obtained is repository specific. Whether the repository returns unique tokens or the same token for a user or for all users is repository specific. The repository SHOULD signal an invalid state (e.g. no logged in user) with an empty token (empty string).
 \end{description}
 
 
@@ -202,18 +242,18 @@ This binding also introduces an object to return additional information about th
 Example: 
 
 \begin{lstlisting}
-GET /cmis/repository/123/myFolder?foo=bar&maxItems=20 HTTP/1.1
+GET /cmis/repository/123/myFolder?maxItems=abc HTTP/1.1
 Host: www.example.com
 User-Agent: Mozilla/5.0
 
 
-HTTP/1.1 400 OK
+HTTP/1.1 400 Bad Request
 Content-Type: application/json
 Content-Length: xxxx
 
 {
   "exception": "invalidArgument",
-  "message": "The parameter 'foo' is not valid."
+  "message": "The parameter 'maxItems' is not valid."
 }
 \end{lstlisting}
 
@@ -223,7 +263,7 @@ If the query parameter \texttt{suppressResponseCodes=true} is set, the repositor
 Example: 
 
 \begin{lstlisting}
-GET /cmis/repository/123/myFolder?foo=bar&maxItems=20&suppressResponseCodes=true HTTP/1.1
+GET /cmis/repository/123/myFolder?maxItems=abc&suppressResponseCodes=true HTTP/1.1
 Host: www.example.com
 User-Agent: Mozilla/5.0
 
@@ -234,7 +274,7 @@ Content-Length: xxxx
 
 {
   "exception": "invalidArgument",
-  "message": "The parameter 'foo' is not valid."
+  "message": "The parameter 'maxItems' is not valid."
 }
 \end{lstlisting}
 
@@ -256,7 +296,7 @@ The Service URL MUST return the repository infos of all available repositories (
 
 \begin{itemize}
 	\item The \nameref{browser:repositoryurl} (repository info property: \texttt{repositoryUrl}) 
-	\item The \nameref{browser:rooturl} (repository info property: \texttt{rootUrl}) 
+	\item The \nameref{browser:rootfolderurl} (repository info property: \texttt{rootFolderUrl}) 
 \end{itemize}
 
 
@@ -266,23 +306,23 @@ The Service URL MUST return the repository infos of all available repositories (
 The Repository URL provides access to data that is independent of the folder hierarchy such as type definitions, query and content changes. It can be obtained using the \cmisservicelink{getRepositories} or \cmisservicelink{getRepositoryInfo} services.
 
 
-\subsection{Root URL}
-\label{browser:rooturl}
+\subsection{Root Folder URL}
+\label{browser:rootfolderurl}
 
-The Root URL is used to build Object URLs (see section \ref{browser:objecturls}~\nameref{browser:objecturls}).  It can be obtained using the \cmisservicelink{getRepositories} or \cmisservicelink{getRepositoryInfo} services.
+The Root Folder URL is used to build Object URLs (see section \ref{browser:objecturls}~\nameref{browser:objecturls}).  It can be obtained using the \cmisservicelink{getRepositories} or \cmisservicelink{getRepositoryInfo} services.
 
 
 \subsection{Object URLs}
 \label{browser:objecturls}
 
-An object is either identified by a parameter "objectId" added to the \nameref{browser:rooturl} or by a path that is appended to the \nameref{browser:rooturl}. If the parameter "objectId" is set, it takes precedence over the path.
+An object is either identified by a parameter \texttt{objectId} added to the \nameref{browser:rootfolderurl} or by a path that is appended to the \nameref{browser:rootfolderurl}. If the parameter \texttt{objectId} is set, it takes precedence over the path.
 
 The two forms of an Object URL are:
 \begin{itemize}
 	\item \texttt{<root>}?objectId=\texttt{<objectId>}\\
-		where \texttt{<objectId>} is a CMIS object id.
+		where \texttt{<root>} is the Root Folder URL and \texttt{<objectId>} is a CMIS object id.
 	\item \texttt{<root>}/\texttt{<path>}\\
-		where \texttt{<path>} is an absolute CMIS path to an object. 
+		where \texttt{<root>} is the Root Folder URL and \texttt{<path>} is an absolute CMIS path to an object. 
 \end{itemize}
 
 
@@ -290,10 +330,10 @@ Examples:
 
 \begin{sloppypar}
 \begin{itemize}
-	\item If the Root URL is \path{http://myrepository/cmis/repository/123} and the object id is \texttt{1a2b-3c4d-5e6f} then the Object URL is:\\
-		\path{http://myrepository/cmis/repository/123?objectId=1a2b-3c4d-5e6f}
-	\item If the Root URL is \path{http://myrepository/cmis/repository/123} and the object path is \texttt{/myFolder/myDocument} then the Object URL is:\\
-		\path{http://myrepository/cmis/repository/123/myFolder/myDocument}
+	\item If the Root Folder URL is \path{http://example.com/cmis/repository/123} and the object id is \texttt{1a2b-3c4d-5e6f} then the Object URL is:\\
+		\path{http://example.com/cmis/repository/123?objectId=1a2b-3c4d-5e6f}
+	\item If the Root Folder URL is \path{http://example.com/cmis/repository/123} and the object path is \texttt{/myFolder/myDocument} then the Object URL is:\\
+		\path{http://example.com/cmis/repository/123/myFolder/myDocument}
 \end{itemize}
 \end{sloppypar}
 
@@ -304,9 +344,9 @@ Examples:
 \section{Services}
 \label{browser:services}
 
-Read operations use HTTP GET.  The particular data that is returned by a read operation is determined by the query parameter "cmisselector".
+Read operations use HTTP GET.  The particular data that is returned by a read operation is determined by the query parameter \texttt{cmisselector}.
 
-If the "cmisselector" parameter is absent, the following default values are used: 
+If the \texttt{cmisselector} parameter is absent, the following default values are used: 
 
 \begin{tabular}{p{1.3in}p{4.8in}}
 	\textbf{Base Type} & \textbf{cmisselector}\\
@@ -317,11 +357,13 @@ If the "cmisselector" parameter is absent, the following default values are used
 	cmis:item & \texttt{object}
 \end{tabular}
 
-The value of the "cmisselector" parameter is case insensitive.
+The value of the \texttt{cmisselector} parameter is case insensitive.
 
-All operations that create, modify or delete objects or change the state of the repository in any way use HTTP POST. Since this binding is optimized for use in browser applications, the format of the transferred data is aligned to the capabilities of HTML forms and described in this specification in HTML terms. See section \ref{browser:htmlforms}~\nameref{browser:htmlforms} for a description of how HTML forms are used for CMIS services.
+All operations that create, modify, or delete objects or change the state of the repository in any way use HTTP POST. Since this binding is optimized for use in browser applications, the format of the transferred data is aligned to the capabilities of HTML forms and described in this specification in HTML terms. See section \ref{browser:htmlforms}~\nameref{browser:htmlforms} for a description of how HTML forms are used for CMIS services.
 
 All operations that return the HTTP status code 201 SHOULD also return a HTTP Location header.
+
+The Schema Elements mentioned in the following sections refer to the CMIS Orderly schema. See also section \ref{browser:schema}~\nameref{browser:schema}.
 
 
 \subsection{Service URL}
@@ -336,7 +378,7 @@ All operations that return the HTTP status code 201 SHOULD also return a HTTP Lo
 {JSON representation of the repository infos of all repositories}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/repositories}
 
-The service URL has no selector.
+The Service URL has no selector.
 
 \cmisexample{browser/getRepositoryInfos}
 
@@ -559,6 +601,8 @@ The service URL has no selector.
 {http://docs.oasis-open.org/ns/cmis/browser/201103/queryResultList}
 {200 OK}
 
+\cmisexample{browser/doQuery}
+
 
 \cmisbrowserGET{getContentChanges}
 {contentChanges}
@@ -714,6 +758,8 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 }
 {JSON representation of the folders that are the parents of the specified object}
 {<Array>http://docs.oasis-open.org/ns/cmis/browser/201103/objectParentList}
+
+\cmisexample{browser/getObjectParents}
 
 
 \cmisbrowserGET{getCheckedOutDocs}
@@ -977,7 +1023,7 @@ To control if the web brower should load and show the content or offer it for do
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
-{\textit{empty} if successfull. A list of Ids otherwise.}
+{\textit{empty} if successfull. A list of Ids if at least one object could not been deleted.}
 {}
 {200 OK}
 
@@ -1053,6 +1099,8 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {http://docs.oasis-open.org/ns/cmis/browser/201103/object}
 {201 Created}
 
+\cmisexample{browser/removeObjectFromFolder}
+
 
 \cmisbrowserPOST{checkOut}
 {checkOut}{
@@ -1060,7 +1108,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 	\item token
 \end{itemize*}
 }
-{JSON representation of the private working copy\newline Note: The \texttt{contentCopied} flag is not returned. Clients may check content related properties such as the \texttt{cmis:contentStreamLength} property if the the private working copy has a content stream.}
+{JSON representation of the Private Working Copy\newline Note: The \texttt{contentCopied} flag is not returned. Clients may check content related properties such as the \texttt{cmis:contentStreamLength} property if the the Private Working Copy has a content stream.}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/object}
 {201 Created}
 
@@ -1293,7 +1341,7 @@ An array of three properties looks like this in a HTML form:
 <input name="propertyValue[2]" type="text"   value="42" />
 \end{lstlisting}
 
-If a client sends invalid, incomplete or inconsistent data the repository SHOULD return an \cmisexceptionlink{invalidArgument} error.
+If a client sends invalid, incomplete or inconsistent data the repository SHOULD throw an \cmisexceptionlink{invalidArgument} exception.
 
 
 \subsubsection{CMIS Controls}
@@ -1450,7 +1498,7 @@ Example:
 \paragraph{Multi-value Properties}
 \label{browser:control:multivalueproperties}
 
-A multi-value property is made up of a \texttt{propertyId} control and a series of \texttt{propertyValue} controls with the same \texttt{<propIndex>}. To unset the property, no \texttt{propertyValue} control MUST be present.
+A multi-value property is made up of a \texttt{propertyId} control and a series of \texttt{propertyValue} controls with the same \texttt{<propIndex>}. The \texttt{propertyValue} controls MUST have a second index \texttt{<seqIndex>}. This array MUST also always start with the index 0 and MUST be gapless. To unset the property, NO \texttt{propertyValue} control MUST be present. 
 
 \texttt{<propIndex>} does not imply any order, but \texttt{<seqIndex>} defines the order of the values.
 
@@ -1527,7 +1575,7 @@ In order to add an ACE to a CMIS object, a client passes a control named \texttt
 
 \subparagraph{Permission}
 
-\cmisbrowsercontrol{addACEPermission[<addACEIndex>]}{Permission String}
+\cmisbrowsercontrol{addACEPermission[<addACEIndex>][<permIndex>]}{Permission String}
 
 Example:
 
@@ -1556,7 +1604,7 @@ In order to remove an ACE to a CMIS object, a client passes a control named \tex
 
 \subparagraph{Permission}
 
-\cmisbrowsercontrol{removeACEPermission[<removeACEIndex>]}{Permission String}
+\cmisbrowsercontrol{removeACEPermission[<removeACEIndex>][<permIndex>]}{Permission String}
 
 Example:
 
@@ -1757,7 +1805,7 @@ A CMIS query can be constructed using a control named \texttt{statement} and set
 
 \subparagraph{Statement}
 
-\cmisbrowsercontrol{q}{CMIS query statement}
+\cmisbrowsercontrol{statement}{CMIS query statement}
 
 
 \subparagraph{Search all versions}
@@ -1792,7 +1840,7 @@ A CMIS query can be constructed using a control named \texttt{statement} and set
 Example:
 
 \begin{lstlisting}[language=XML]
-<input name="statement" type="text"  value="SELECT * FROM cmis:document" />
+<input name="statement" type="text"   value="SELECT * FROM cmis:document" />
 <input name="searchAllVersions"       type="hidden" value="false" />
 <input name="includeRelationships"    type="hidden" value="none" />
 <input name="renditionFilter"         type="hidden" value="cmis:none" />
@@ -1805,7 +1853,7 @@ Example:
 \paragraph{Content}
 \label{browser:control:content}
 
-A file select control SHOULD be used to attach content.   
+A "file" select control SHOULD be used to attach content. See \hyperref[intro:rfc1867]{[RFC1867]}.
 
 \cmisbrowsercontrol{content}{\textit{none}}
 
@@ -1875,15 +1923,15 @@ To make it possible for a browser client to access the JSON content answered fro
 
 To correlate the result of a CMIS request with the later call to retrieve the result of that request, the "token" is used (see section \ref{browser:authenticationtoken}~\nameref{browser:authenticationtoken}).
 
-After the operation has been performed, the client can retrieve the result by sending a HTTP GET requested to the \nameref{browser:repositoryurl} with the selector set to \texttt{lastResult} and an attribute "token" which is set to the same token string previously sent with the form.
+After the operation has been performed, the client can retrieve the result by sending a HTTP GET requested to the \nameref{browser:repositoryurl} with the selector set to \texttt{lastResult} and an parameter \texttt{token} which is set to the same token string previously sent with the form.
 
 The result details MUST be answered as a JSON object containing these elements.
 
 \begin{description}
 	\item[integer \texttt{code}] An integer containing the HTTP status code for the operation.
-	\item[string \texttt{objectId}] A string containing the id of the object, if the operation was successful.   If the operation was not successful, the value of this string is undefined.
-	\item[string \texttt{exception}] A string containing the exception, if the operation was unsuccessful.   If the operation was successful, the value of this string is undefined.
-	\item[string \texttt{message}] A string containing the error message, if the operation was unsuccessful.   If the operation was successful, the value of this string is undefined.
+	\item[string \texttt{objectId}] A string containing the id of the object, if the operation was successful. If the operation was not successful, the value of this string is undefined.
+	\item[string \texttt{exception}] A string containing the exception, if the operation was not successful. If the operation was successful, the value of this string is undefined.
+	\item[string \texttt{message}] A string containing the error message, if the operation was not successful. If the operation was successful, the value of this string is undefined.
 \end{description}
 
 The result details SHOULD 
@@ -1893,11 +1941,11 @@ The result details SHOULD
 	\item only be retrievable once. That is, a second attempt SHOULD return an \cmisexceptionlink{invalidArgument} error (code = 0).
 \end{itemize}
 
-If the value of the parameter "token" is invalid, the "code" field of this JSON object MUST be set to 0.
+If the value of the parameter \texttt{token} is invalid, the "code" field of this JSON object MUST be set to 0.
 
-If the "token" control is not specified in the form, the repository does not need to keep the result details because there is no way for the client to retrieve them. Note that in this case some other form of authentication SHOULD be in place.
+If the \texttt{token} control is not specified in the form, the repository does not need to keep the result details because there is no way for the client to retrieve them. Note that in this case some other form of authentication SHOULD be in place.
 
-If the "token" control is specified, the repository MUST return the HTTP status code 200 and a HTML page. This is necessary to avoid problems with certain web browsers, which cannot display a JSON response or ask the end user to save the JSON response. Since the purpose of  this method is to fetch the result of the request at a later point in time, the immediate response doesn't matter and can be empty.
+If the \texttt{token} control is specified, the repository MUST return the HTTP status code 200 and a HTML page. This is necessary to avoid problems with certain web browsers, which cannot display a JSON response or ask the end user to save the JSON response. Since the purpose of  this method is to fetch the result of the request at a later point in time, the immediate response doesn't matter and can be empty.
 
 Example:
 
@@ -1917,17 +1965,17 @@ When the client submits the HTML form, it can include a form control with the na
 
 Soon thereafter, the client could retrieve the results of the form post by making a request like this
 
-\path{http://localhost:8080/opencmis/browser/A1?cmisselector=lastResult&}
-\path{callback=showNewDocumentId&token=e45ab575d6fe4aab901e9}
+\path{http://example.com/cmis/repository/123?cmisselector=lastResult&}\\ 
+\hfill\path{callback=showNewDocumentId&token=e45ab575d6fe4aab901e9}
 
 and then, the repository would answer a JSON object that contains the result details, like
 
 \begin{lstlisting}
 {
-   code : 201,
-   objectId : "21983210980-2132-23-objectId",
-   exception : null,
-   message : null
+   "code" : 201,
+   "objectId" : "1234-abcd-5678",
+   "exception" : null,
+   "message" : null
 }
 \end{lstlisting}
 
@@ -1935,9 +1983,9 @@ The client can then retrieve the details for the object using its objectId.
 
 
 \paragraph{Client Implementation Hints}
-Whenever the "token" control is used, the repository must respond with a HTML page. The content of this page is not defined in this specification and might be empty. In general, the response is not useful for an end-user.
+Whenever the \texttt{token} control is used, the repository must respond with a HTML page. The content of this page is not defined in this specification and might be empty. In general, the response is not useful for an end-user.
 
-Therefore, clients should redirect the response to a hidden iframe. The iframe's \texttt{onLoad} event can be used as an operation status notification. When it is triggered the operation is complete on the repository side and it is safe then to retrieve the results. 
+Therefore, clients should redirect the response to a hidden HTML iframe. The iframe's \texttt{onLoad} event can be used as an operation status notification. When it is triggered the operation is complete on the repository side and it is safe then to retrieve the results. 
 
 
 \paragraph{Server Implementation Hints}
@@ -1955,83 +2003,8 @@ When a repository receives a \texttt{lastResult} request it should check the IP 
 
 The state can be managed on the client side using browser cookies, which keeps the repository stateless. 
 
-When a "cmistransaction" control is sent with the form data, the repository can attach a cookie to its POST response. The cookie name is derived from the "cmistransaction" value and the cookie value would contain the result details.
+When a \texttt{token} control is sent with the form data, the repository can attach a cookie to its POST response. The cookie name is derived from the \texttt{token} value and the cookie value would contain the result details.
 
-When the repository receives a \texttt{lastResult} request, it also receives the cookies from the browser. So, if the repository can find a cookie that matches the "token" parameter value it can send back the cookie value and delete the cookie. If there is no corresponding cookie, it can reply with an error message.  
+When the repository receives a \texttt{lastResult} request, it also receives the cookies from the browser. So, if the repository can find a cookie that matches the \texttt{token} parameter value it can send back the cookie value and delete the cookie. If there is no corresponding cookie, it can reply with an error message.  
 
 Since the browser takes care of the cookie expiration and cookies can only be sent from the originating client, there are no new additional security and lifecycle issues for the repository to handle.
-
-
-\subsection{Browser Binding Examples}
-\label{browser:examples}
-
-
-\subparagraph{Client Token Example}
-
-As described in dection \ref{browser:callback}, a client token can be passed into a CMIS read service request to simplify the handling of the returned JSON object. Here is an example of how that can be used in a \cmisservicelink{getRepositories} request.
-
-Suppose an HTTP GET of 
-
-\texttt{http://www.example.com/cmis/getRepositories}
-
-answered a JSON response like this:
-
-\begin{lstlisting}[language=CMISJSONHTTP]
-{"A1":
-  {
-      "repositoryDescription":"InMemory Test Repository",
-      "repositoryId":"A1",
-      "repositoryName":"InMemory Repository"
-  } 
-}
-\end{lstlisting}
-
-
-Note that the contents of the response are abbreviated for brevity. 
-
-Adding the \texttt{callback} parameter to the request like this 
-
-\texttt{http://www.example.com/cmis/getRepositories?callback=showRepositoryInfo}
-
-would result in this response:
-
-\begin{lstlisting}[language=CMISJSONHTTP]
-showRepositoryInfo (
-  {"A1":
-    {
-      "repositoryDescription":"InMemory Test Repository",
-      "repositoryId":"A1",
-      "repositoryName":"InMemory Repository"
-    } 
-  }
-) 
-\end{lstlisting}
-
-On the client side, the result is a call to the JavaScript function, \texttt{showRepositoryInfo}, with the JSON object passed as a parameter.
-
-
-\subparagraph{Creating a Document}
-
-\todo{TODO}
-
-
-\subparagraph{Query Example}
-
-
-A CMIS query can be run using either GET or POST.   Here is an example of a query by POSTing a simple HTML form with the cmisaction control set to 'query' and the query string set in the control named 'statement'. 
-
-\begin{lstlisting}[language=XML]
-<form id="queryForm" action="" method="POST">
-<input name="cmisaction" type="hidden" value="query" />
-Query: 
-<input name="statement" type="text" value="SELECT * FROM cmis:document" /><br/>
-Max Items: 
-<input name="maxItems" type="text" value="100" /><br/>
-Skip Count:
-<input name="skipCount" type="text" value="0" /><br/>
-<input type="submit" value="Go" />
-</form>
-\end{lstlisting}
-
-\cmisexample{browser/doQuery}
-
