@@ -192,6 +192,7 @@ Furthermore, each feature MAY supply an arbitrary number of key-value pairs.  Th
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Object
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
 \subsection{Object}
 
 The entities managed by CMIS are modeled as typed \emph{objects}. There are five primary base types of objects: \emph{document objects}, \emph{folder objects}, \emph{relationship objects}, \emph{policy objects}, and \emph{item objects}. 
@@ -295,6 +296,7 @@ The string MUST NOT contain:
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Object Type
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
 \subsection{Object-Type}
 \label{dm:objecttypes}
 
@@ -640,6 +642,7 @@ If an application attempts to set the value of this property to a string longer 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Document Object
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
 \subsection{Document Object}
 \label{dm:documetobject}
 
@@ -1150,6 +1153,7 @@ The document base object-type MUST have the following property definitions, and 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Folder Object
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
 \subsection{Folder Object}
 \label{dm:folderobject}
 
@@ -1480,6 +1484,7 @@ The folder base object-type MUST have the following property definitions, and MA
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Relationship Object
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
 \subsection{Relationship Object}
 \label{dm:relationshipobject}
 
@@ -1760,6 +1765,7 @@ The relationship base object-type MUST have the following property definitions, 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Policy Object
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
 \subsection{Policy Object}
 \label{dm:policyobject}
 
@@ -1984,6 +1990,7 @@ The policy base object-type MUST have the following property definitions, and MA
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Item Object
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
 \subsection{Item Object}
 \label{dm:itemobject}
 
@@ -2195,6 +2202,7 @@ The item base object-type MUST have the following property definitions, and MAY 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Secondary Object-Types
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
 \subsection{Secondary Object-Types}
 \label{dm:secondarytypes}
 
@@ -2284,6 +2292,7 @@ The secondary base object-type has no properties. Repositories MAY provide custo
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Object-Type Creation, Modification and Deletion
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
 \subsection{Object-Type Creation, Modification and Deletion}
 \label{dm:typemutability}
 
@@ -2324,7 +2333,7 @@ When an object-type is created or updated, the repository MUST return the create
 When an object-type is updated the following rules MUST be obeyed:
 \begin{itemize}
 	\item Inherited properties MUST NOT be modified. This includes constraints of any kind.
-	\item Properties defined by the CMIS specifiction MUST NOT be modified. This includes constraints of any kind.
+	\item Properties defined by the CMIS specification MUST NOT be modified. This includes constraints of any kind.
 	\item Only leaf types may be modified. That is, if a type already has child types defined then it (and all of its properties and constraints) MUST be considered read only.
 	\item Any added properties marked as "required" MUST have a default value.
 	\item Required properties MAY be changed to optional. 
@@ -2368,6 +2377,7 @@ The following diagrams illustrate the CMIS object model. Please note that they o
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Access Control
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
 \subsection{Access Control}
 \label{dm:accesscontrol}
 
@@ -2772,6 +2782,7 @@ For convenience, the list groups all mapping entries by the underlying allowable
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Versioning
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
 \subsection{Versioning}
 \label{dm:versioning}
 
@@ -3069,10 +3080,11 @@ Repositories MUST indicate whether they include properties for "updated" change 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Retentions and Holds 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
 \subsection{Retentions and Holds}
 \label{dm:renditionsandholds}
 
-Retentions and Holds can be used to protect documents from being deleted or modified. A Retention usually describes a period of time where the document must not be deleted, while a Hold just marks the document as protected as long as the Hold is applied to a document. Retentions and Holds can be applied to documents by applying predefined secondary types for Retentions and Holds. CMIS specifies secondary types for:
+Retentions and Holds can be used to protect documents from being deleted or modified. A Retention describes a period of time where the document must not be deleted, while a Hold just marks the document as protected as long as the Hold is applied to a document. Retentions and Holds can be applied to documents by applying predefined secondary types for Retentions and Holds. CMIS specifies secondary types for:
 
 \begin{itemize}
 	\item Repository Managed Retentions
@@ -3080,7 +3092,7 @@ Retentions and Holds can be used to protect documents from being deleted or modi
 	\item Holds
 \end{itemize}
  
-If a repository does not support one of the predefined types for Retention and Hold management, the corresponding secondary type SHOULD NOT be returned by a \cmisservicelink{getTypeChildren} service call.
+If a repository does not support one of the predefined types for Retention and Hold management, the corresponding secondary type MUST NOT be returned by a \cmisservicelink{getTypeChildren} service call.
  
 All secondary types for retention and hold management SHOULD be able to be applied to objects derived from the \texttt{cmis:document} base type. Applying such types to other CMIS objects and its behavior is repository specific. A repository MUST throw a \cmisexceptionlink{constraint} exception if the operation is not supported.
  
@@ -3106,7 +3118,7 @@ Support for Repository Managed Retentions is optional. A repository that does no
 
 The usage of Repository Managed Retentions allows to support advanced scenarios where the retention period is not fixed at creation time, but managed more dynamically (e.g. depending on certain property changes like "3 years after setting status to released"). The capabilities what kind of rules are supported and how they are enforced varies widely between repository implementations. Some may do this automatically, some may require manually triggered batch runs, require an approval or workflow for certain actions etc. This model has minimal requirements for the application but can use much of the functionality that a repository provides.
 
-This specification only defines the classification process, that is applying a Repository Managed Retention to a document. Creation and managing the rules and how rules are mapped to file plan categories is out-of-scope and repository specific. Which set of Repository Managed Retentions can be assigned to which objects is also repository specific.
+This specification only defines the classification process, that is applying a Repository Managed Retention to a document. Creating and managing the rules and how rules are mapped to file plan categories is out-of-scope and repository specific. Which set of Repository Managed Retentions can be assigned to which objects is also repository specific.
 
 Whether a user is allowed to apply a Repository Managed Retention is repository specific. If the user has no permission to do so, a \cmisexceptionlink{permissionDenied} exception MUST be thrown. In case of others constraints, a \cmisexceptionlink{constraint} exception MUST be thrown.
 
@@ -3338,7 +3350,7 @@ The Destruction Retention object-type MUST have the following attribute values.
 
 \subparagraph{Property Definitions}
 
-The Destruction Retention object-type MUST have the following property definitions, inherits all property defintions from \texttt{cmis:rm\_clientMgtRetention}, and MAY include additional property definitions. Any attributes not specified for the property definition are repository specific. The repository MUST have the following property definitions on the Destruction Retentions object-type:\\
+The Destruction Retention object-type MUST have the following property definition, inherits all property defintions from \texttt{cmis:rm\_clientMgtRetention}, and MAY include additional property definitions. Any attributes not specified for the property definition are repository specific. The repository MUST have the following property definitions on the Destruction Retentions object-type:\\
 
 \begin{cmisproperty}{cmis:rm\_destructionDate}{Destruction date.}
 	\cmispropertydetail{Property Type}{DateTime}
@@ -3422,7 +3434,7 @@ The Hold object-type MUST have the following attribute values.
 
 \subparagraph{Property Definitions}
 
-The hold object-type MUST have the following property definitions, and MAY include additional property definitions. Any attributes not specified for the property definition are repository specific. The repository MUST have the following property definitions on the hold object-type:\\
+The hold object-type MUST have the following property definitions, and MAY include additional property definition. Any attributes not specified for the property definition are repository specific. The repository MUST have the following property definitions on the hold object-type:\\
 
 \begin{cmisproperty}{cmis:rm\_holdIds}{Hold Identifiers.}
 	\cmispropertydetail{Property Type}{String}
