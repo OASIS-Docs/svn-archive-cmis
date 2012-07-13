@@ -1,5 +1,5 @@
 POST /inmemory/services/ObjectService HTTP/1.1
-Content-type: multipart/related;start="<rootpart*db302720-66b7-4093-bad0-45d81eda454d@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:db302720-66b7-4093-bad0-45d81eda454d";start-info="text/xml"
+Content-type: multipart/related;start="<rootpart*2009b866-41ac-422d-8979-019bb4bd7704@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:2009b866-41ac-422d-8979-019bb4bd7704";start-info="text/xml"
 X-cmis-client: Apache Chemistry OpenCMIS/?
 Authorization: Basic YWRtaW46YWRtaW4=
 Soapaction: ""
@@ -9,8 +9,8 @@ Host: www.example.com:8080
 Connection: keep-alive
 Transfer-encoding: chunked
 
---uuid:db302720-66b7-4093-bad0-45d81eda454d
-Content-Id: <rootpart*db302720-66b7-4093-bad0-45d81eda454d@example.jaxws.sun.com>
+--uuid:2009b866-41ac-422d-8979-019bb4bd7704
+Content-Id: <rootpart*2009b866-41ac-422d-8979-019bb4bd7704@example.jaxws.sun.com>
 Content-Type: application/xop+xml;charset=utf-8;type="text/xml"
 Content-Transfer-Encoding: binary
 
@@ -19,22 +19,22 @@ Content-Transfer-Encoding: binary
     <S:Header>
         <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
             <Timestamp xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
-                <Created>2012-07-12T13:15:25Z</Created>
-                <Expires>2012-07-13T13:15:25Z</Expires>
+                <Created>2012-07-13T06:15:22Z</Created>
+                <Expires>2012-07-14T06:15:22Z</Expires>
             </Timestamp>
             <UsernameToken>
                 <Username>admin</Username>
                 <Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">admin</Password>
-                <Created xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">2012-07-12T13:15:25Z</Created>
+                <Created xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">2012-07-13T06:15:22Z</Created>
             </UsernameToken>
         </Security>
     </S:Header>
     <S:Body>
         <ns2:deleteObject xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
             <ns2:repositoryId>A1</ns2:repositoryId>
-            <ns2:objectId>172</ns2:objectId>
+            <ns2:objectId>148</ns2:objectId>
             <ns2:allVersions>true</ns2:allVersions>
         </ns2:deleteObject>
     </S:Body>
 </S:Envelope>
---uuid:db302720-66b7-4093-bad0-45d81eda454d--
+--uuid:2009b866-41ac-422d-8979-019bb4bd7704--

@@ -8,7 +8,25 @@ Cache-Control: private, max-age=0
         {
             "isDirect":true,
             "principal":{
-                "principalId":"anyone"
+                "principalId":"Alice"
+            },
+            "permissions":[
+                "cmis:read"
+            ]
+        },
+        {
+            "isDirect":true,
+            "principal":{
+                "principalId":"Bob"
+            },
+            "permissions":[
+                "cmis:write"
+            ]
+        },
+        {
+            "isDirect":true,
+            "principal":{
+                "principalId":"admin"
             },
             "permissions":[
                 "cmis:all"

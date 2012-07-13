@@ -1,4 +1,5 @@
-HTTP/1.1 200
+HTTP/1.1 201
+Location: http://www.example.com:8080/inmemory/atom/A1/entry?id=138
 Content-Type: application/atom+xml;type=entry
 Server: Apache-Chemistry-OpenCMIS/?
 Cache-Control: private, max-age=0
@@ -8,12 +9,11 @@ Cache-Control: private, max-age=0
     <atom:author>
         <atom:name>admin</atom:name>
     </atom:author>
-    <atom:id>http://chemistry.apache.org/MTYz</atom:id>
-    <atom:published>2012-07-12T13:15:20Z</atom:published>
+    <atom:id>http://chemistry.apache.org/MTM4</atom:id>
     <atom:title>MultifiledDocument</atom:title>
-    <app:edited>2012-07-12T13:15:20Z</app:edited>
-    <atom:updated>2012-07-12T13:15:20Z</atom:updated>
-    <atom:content src="http://www.example.com:8080/inmemory/atom/A1/content/data.txt?id=163" type="text/plain"/>
+    <app:edited>2012-07-13T06:14:04Z</app:edited>
+    <atom:updated>2012-07-13T06:14:04Z</atom:updated>
+    <atom:content src="http://www.example.com:8080/inmemory/atom/A1/content/data.txt?id=138" type="text/plain"/>
     <cmisra:object xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
         <cmis:properties>
             <cmis:propertyBoolean queryName="cmis:isLatestMajorVersion" displayName="Is Latest Major Version" localName="cmis:isLatestMajorVersion" propertyDefinitionId="cmis:isLatestMajorVersion">
@@ -36,10 +36,10 @@ Cache-Control: private, max-age=0
             </cmis:propertyString>
             <cmis:propertyId queryName="cmis:versionSeriesId" displayName="Version Series Id" localName="cmis:versionSeriesId" propertyDefinitionId="cmis:versionSeriesId"/>
             <cmis:propertyDateTime queryName="cmis:creationDate" displayName="Creation Date" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                <cmis:value>2012-07-12T13:15:20.228Z</cmis:value>
+                <cmis:value>2012-07-13T06:14:04.840Z</cmis:value>
             </cmis:propertyDateTime>
             <cmis:propertyString queryName="cmis:changeToken" displayName="Change Token" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                <cmis:value>1342098920228</cmis:value>
+                <cmis:value>1342160044840</cmis:value>
             </cmis:propertyString>
             <cmis:propertyString queryName="cmis:versionLabel" displayName="Version Label" localName="cmis:versionLabel" propertyDefinitionId="cmis:versionLabel"/>
             <cmis:propertyBoolean queryName="cmis:isLatestVersion" displayName="Is Latest Version" localName="cmis:isLatestVersion" propertyDefinitionId="cmis:isLatestVersion">
@@ -56,7 +56,7 @@ Cache-Control: private, max-age=0
             </cmis:propertyString>
             <cmis:propertyString queryName="cmis:checkinComment" displayName="Checkin Comment" localName="cmis:checkinComment" propertyDefinitionId="cmis:checkinComment"/>
             <cmis:propertyId queryName="cmis:objectId" displayName="Object Id" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
-                <cmis:value>163</cmis:value>
+                <cmis:value>138</cmis:value>
             </cmis:propertyId>
             <cmis:propertyBoolean queryName="cmis:isMajorVersion" displayName="Is Major Version" localName="cmis:isMajorVersion" propertyDefinitionId="cmis:isMajorVersion">
                 <cmis:value>true</cmis:value>
@@ -68,24 +68,56 @@ Cache-Control: private, max-age=0
                 <cmis:value>cmis:document</cmis:value>
             </cmis:propertyId>
             <cmis:propertyDateTime queryName="cmis:lastModificationDate" displayName="Modification Date" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                <cmis:value>2012-07-12T13:15:20.228Z</cmis:value>
+                <cmis:value>2012-07-13T06:14:04.840Z</cmis:value>
             </cmis:propertyDateTime>
             <cmis:propertyString queryName="cmis:contentStreamFileName" displayName="File Name" localName="cmis:contentStreamFileName" propertyDefinitionId="cmis:contentStreamFileName">
                 <cmis:value>data.txt</cmis:value>
             </cmis:propertyString>
         </cmis:properties>
+        <cmis:allowableActions>
+            <cmis:canDeleteObject>true</cmis:canDeleteObject>
+            <cmis:canUpdateProperties>true</cmis:canUpdateProperties>
+            <cmis:canGetFolderTree>false</cmis:canGetFolderTree>
+            <cmis:canGetProperties>true</cmis:canGetProperties>
+            <cmis:canGetObjectRelationships>false</cmis:canGetObjectRelationships>
+            <cmis:canGetObjectParents>true</cmis:canGetObjectParents>
+            <cmis:canGetFolderParent>false</cmis:canGetFolderParent>
+            <cmis:canGetDescendants>false</cmis:canGetDescendants>
+            <cmis:canMoveObject>true</cmis:canMoveObject>
+            <cmis:canDeleteContentStream>true</cmis:canDeleteContentStream>
+            <cmis:canCheckOut>false</cmis:canCheckOut>
+            <cmis:canCancelCheckOut>false</cmis:canCancelCheckOut>
+            <cmis:canCheckIn>false</cmis:canCheckIn>
+            <cmis:canSetContentStream>true</cmis:canSetContentStream>
+            <cmis:canGetAllVersions>false</cmis:canGetAllVersions>
+            <cmis:canAddObjectToFolder>true</cmis:canAddObjectToFolder>
+            <cmis:canRemoveObjectFromFolder>true</cmis:canRemoveObjectFromFolder>
+            <cmis:canGetContentStream>true</cmis:canGetContentStream>
+            <cmis:canApplyPolicy>false</cmis:canApplyPolicy>
+            <cmis:canGetAppliedPolicies>false</cmis:canGetAppliedPolicies>
+            <cmis:canRemovePolicy>false</cmis:canRemovePolicy>
+            <cmis:canGetChildren>false</cmis:canGetChildren>
+            <cmis:canCreateDocument>false</cmis:canCreateDocument>
+            <cmis:canCreateFolder>false</cmis:canCreateFolder>
+            <cmis:canCreateRelationship>false</cmis:canCreateRelationship>
+            <cmis:canDeleteTree>false</cmis:canDeleteTree>
+            <cmis:canGetRenditions>false</cmis:canGetRenditions>
+            <cmis:canGetACL>false</cmis:canGetACL>
+            <cmis:canApplyACL>false</cmis:canApplyACL>
+        </cmis:allowableActions>
+        <cmis:policyIds/>
         <exampleExtension:exampleExtension xmlns="http://apache.org/opencmis/inmemory" xmlns:exampleExtension="http://apache.org/opencmis/inmemory">
-            <objectId xmlns:ns0="http://apache.org/opencmis/inmemory" ns0:type="cmis:document">163</objectId>
+            <objectId xmlns:ns0="http://apache.org/opencmis/inmemory" ns0:type="cmis:document">138</objectId>
             <name>MultifiledDocument</name>
         </exampleExtension:exampleExtension>
     </cmisra:object>
     <atom:link rel="service" href="http://www.example.com:8080/inmemory/atom/A1?repositoryId=A1" type="application/atomsvc+xml"/>
-    <atom:link rel="self" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=163" type="application/atom+xml;type=entry" cmisra:id="163"/>
-    <atom:link rel="enclosure" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=163" type="application/atom+xml;type=entry"/>
-    <atom:link rel="edit" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=163" type="application/atom+xml;type=entry"/>
+    <atom:link rel="self" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=138" type="application/atom+xml;type=entry" cmisra:id="138"/>
+    <atom:link rel="enclosure" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=138" type="application/atom+xml;type=entry"/>
+    <atom:link rel="edit" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=138" type="application/atom+xml;type=entry"/>
     <atom:link rel="describedby" href="http://www.example.com:8080/inmemory/atom/A1/type?id=cmis%3Adocument" type="application/atom+xml;type=entry"/>
-    <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://www.example.com:8080/inmemory/atom/A1/allowableactions?id=163" type="application/cmisallowableactions+xml"/>
-    <atom:link rel="up" href="http://www.example.com:8080/inmemory/atom/A1/parents?id=163" type="application/atom+xml;type=feed"/>
-    <atom:link rel="edit-media" href="http://www.example.com:8080/inmemory/atom/A1/content?id=163" type="text/plain"/>
-    <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://www.example.com:8080/inmemory/atom/A1/acl?id=163" type="application/cmisacl+xml"/>
+    <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://www.example.com:8080/inmemory/atom/A1/allowableactions?id=138" type="application/cmisallowableactions+xml"/>
+    <atom:link rel="up" href="http://www.example.com:8080/inmemory/atom/A1/parents?id=138" type="application/atom+xml;type=feed"/>
+    <atom:link rel="edit-media" href="http://www.example.com:8080/inmemory/atom/A1/content?id=138" type="text/plain"/>
+    <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://www.example.com:8080/inmemory/atom/A1/acl?id=138" type="application/cmisacl+xml"/>
 </atom:entry>

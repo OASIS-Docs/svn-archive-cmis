@@ -1,9 +1,9 @@
 HTTP/1.1 200
-Content-Type: multipart/related;start="<rootpart*37076a88-6b00-4334-84f1-9a447dca8169@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:37076a88-6b00-4334-84f1-9a447dca8169";start-info="text/xml"
+Content-Type: multipart/related;start="<rootpart*dc4f1e9d-8346-490e-9caf-67993ade1dda@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:dc4f1e9d-8346-490e-9caf-67993ade1dda";start-info="text/xml"
 Server: Apache-Chemistry-OpenCMIS/?
 
---uuid:37076a88-6b00-4334-84f1-9a447dca8169
-Content-Id: <rootpart*37076a88-6b00-4334-84f1-9a447dca8169@example.jaxws.sun.com>
+--uuid:dc4f1e9d-8346-490e-9caf-67993ade1dda
+Content-Id: <rootpart*dc4f1e9d-8346-490e-9caf-67993ade1dda@example.jaxws.sun.com>
 Content-Type: application/xop+xml;charset=utf-8;type="text/xml"
 Content-Transfer-Encoding: binary
 
@@ -12,8 +12,8 @@ Content-Transfer-Encoding: binary
     <S:Header>
         <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
             <Timestamp xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
-                <Created>2012-07-12T13:15:22Z</Created>
-                <Expires>2012-07-13T13:15:22Z</Expires>
+                <Created>2012-07-13T06:15:18Z</Created>
+                <Expires>2012-07-14T06:15:18Z</Expires>
             </Timestamp>
         </Security>
     </S:Header>
@@ -230,4 +230,4 @@ Content-Transfer-Encoding: binary
         </ns2:getTypeDefinitionResponse>
     </S:Body>
 </S:Envelope>
---uuid:37076a88-6b00-4334-84f1-9a447dca8169--
+--uuid:dc4f1e9d-8346-490e-9caf-67993ade1dda--

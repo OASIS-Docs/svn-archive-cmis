@@ -8,21 +8,21 @@ Cache-Control: private, max-age=0
     <atom:author>
         <atom:name>admin</atom:name>
     </atom:author>
-    <atom:id>http://chemistry.apache.org/MTYz</atom:id>
+    <atom:id>http://chemistry.apache.org/MTM4</atom:id>
     <atom:title>MultifiledDocument</atom:title>
-    <app:edited>2012-07-12T13:15:20Z</app:edited>
-    <atom:updated>2012-07-12T13:15:20Z</atom:updated>
+    <app:edited>2012-07-13T06:14:04Z</app:edited>
+    <atom:updated>2012-07-13T06:14:04Z</atom:updated>
     <atom:link rel="service" href="http://www.example.com:8080/inmemory/atom/A1?repositoryId=A1" type="application/atomsvc+xml"/>
-    <atom:link rel="self" href="http://www.example.com:8080/inmemory/atom/A1/parents?id=163" type="application/atom+xml;type=entry"/>
+    <atom:link rel="self" href="http://www.example.com:8080/inmemory/atom/A1/parents?id=138" type="application/atom+xml;type=entry"/>
     <atom:entry>
         <atom:author>
             <atom:name>admin</atom:name>
         </atom:author>
-        <atom:id>http://chemistry.apache.org/MTYx</atom:id>
-        <atom:published>2012-07-12T13:15:20Z</atom:published>
+        <atom:id>http://chemistry.apache.org/MTM2</atom:id>
+        <atom:published>2012-07-13T06:14:04Z</atom:published>
         <atom:title>MultifiledFolder1</atom:title>
-        <app:edited>2012-07-12T13:15:20Z</app:edited>
-        <atom:updated>2012-07-12T13:15:20Z</atom:updated>
+        <app:edited>2012-07-13T06:14:04Z</app:edited>
+        <atom:updated>2012-07-13T06:14:04Z</atom:updated>
         <cmisra:object xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
             <cmis:properties>
                 <cmis:propertyId queryName="cmis:allowedChildObjectTypeIds" displayName="Allowed Child Types" localName="cmis:allowedChildObjectTypeIds" propertyDefinitionId="cmis:allowedChildObjectTypeIds">
@@ -44,13 +44,13 @@ Cache-Control: private, max-age=0
                     <cmis:value>MultifiledFolder1</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyId queryName="cmis:objectId" displayName="Object Id" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
-                    <cmis:value>161</cmis:value>
+                    <cmis:value>136</cmis:value>
                 </cmis:propertyId>
                 <cmis:propertyDateTime queryName="cmis:creationDate" displayName="Creation Date" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                    <cmis:value>2012-07-12T13:15:20.104Z</cmis:value>
+                    <cmis:value>2012-07-13T06:14:04.759Z</cmis:value>
                 </cmis:propertyDateTime>
                 <cmis:propertyString queryName="cmis:changeToken" displayName="Change Token" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                    <cmis:value>1342098920104</cmis:value>
+                    <cmis:value>1342160044759</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyId queryName="cmis:baseTypeId" displayName="Base-Type-Id" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
                     <cmis:value>cmis:folder</cmis:value>
@@ -59,7 +59,7 @@ Cache-Control: private, max-age=0
                     <cmis:value>101</cmis:value>
                 </cmis:propertyId>
                 <cmis:propertyDateTime queryName="cmis:lastModificationDate" displayName="Modification Date" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                    <cmis:value>2012-07-12T13:15:20.104Z</cmis:value>
+                    <cmis:value>2012-07-13T06:14:04.759Z</cmis:value>
                 </cmis:propertyDateTime>
             </cmis:properties>
             <cmis:acl>
@@ -74,26 +74,26 @@ Cache-Control: private, max-age=0
         </cmisra:object>
         <cmisra:relativePathSegment>MultifiledDocument</cmisra:relativePathSegment>
         <atom:link rel="service" href="http://www.example.com:8080/inmemory/atom/A1?repositoryId=A1" type="application/atomsvc+xml"/>
-        <atom:link rel="self" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=161" type="application/atom+xml;type=entry" cmisra:id="161"/>
-        <atom:link rel="enclosure" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=161" type="application/atom+xml;type=entry"/>
-        <atom:link rel="edit" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=161" type="application/atom+xml;type=entry"/>
+        <atom:link rel="self" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=136" type="application/atom+xml;type=entry" cmisra:id="136"/>
+        <atom:link rel="enclosure" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=136" type="application/atom+xml;type=entry"/>
+        <atom:link rel="edit" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=136" type="application/atom+xml;type=entry"/>
         <atom:link rel="describedby" href="http://www.example.com:8080/inmemory/atom/A1/type?id=cmis%3Afolder" type="application/atom+xml;type=entry"/>
-        <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://www.example.com:8080/inmemory/atom/A1/allowableactions?id=161" type="application/cmisallowableactions+xml"/>
-        <atom:link rel="up" href="http://www.example.com:8080/inmemory/atom/A1/parents?id=161" type="application/atom+xml;type=feed"/>
-        <atom:link rel="down" href="http://www.example.com:8080/inmemory/atom/A1/children?id=161" type="application/atom+xml;type=feed"/>
-        <atom:link rel="down" href="http://www.example.com:8080/inmemory/atom/A1/descendants?id=161" type="application/cmistree+xml"/>
-        <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://www.example.com:8080/inmemory/atom/A1/foldertree?id=161" type="application/cmistree+xml"/>
-        <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://www.example.com:8080/inmemory/atom/A1/acl?id=161" type="application/cmisacl+xml"/>
+        <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://www.example.com:8080/inmemory/atom/A1/allowableactions?id=136" type="application/cmisallowableactions+xml"/>
+        <atom:link rel="up" href="http://www.example.com:8080/inmemory/atom/A1/parents?id=136" type="application/atom+xml;type=feed"/>
+        <atom:link rel="down" href="http://www.example.com:8080/inmemory/atom/A1/children?id=136" type="application/atom+xml;type=feed"/>
+        <atom:link rel="down" href="http://www.example.com:8080/inmemory/atom/A1/descendants?id=136" type="application/cmistree+xml"/>
+        <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://www.example.com:8080/inmemory/atom/A1/foldertree?id=136" type="application/cmistree+xml"/>
+        <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://www.example.com:8080/inmemory/atom/A1/acl?id=136" type="application/cmisacl+xml"/>
     </atom:entry>
     <atom:entry>
         <atom:author>
             <atom:name>admin</atom:name>
         </atom:author>
-        <atom:id>http://chemistry.apache.org/MTYy</atom:id>
-        <atom:published>2012-07-12T13:15:20Z</atom:published>
+        <atom:id>http://chemistry.apache.org/MTM3</atom:id>
+        <atom:published>2012-07-13T06:14:04Z</atom:published>
         <atom:title>MultifiledFolder2</atom:title>
-        <app:edited>2012-07-12T13:15:20Z</app:edited>
-        <atom:updated>2012-07-12T13:15:20Z</atom:updated>
+        <app:edited>2012-07-13T06:14:04Z</app:edited>
+        <atom:updated>2012-07-13T06:14:04Z</atom:updated>
         <cmisra:object xmlns:ns3="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
             <cmis:properties>
                 <cmis:propertyId queryName="cmis:allowedChildObjectTypeIds" displayName="Allowed Child Types" localName="cmis:allowedChildObjectTypeIds" propertyDefinitionId="cmis:allowedChildObjectTypeIds">
@@ -115,13 +115,13 @@ Cache-Control: private, max-age=0
                     <cmis:value>MultifiledFolder2</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyId queryName="cmis:objectId" displayName="Object Id" localName="cmis:objectId" propertyDefinitionId="cmis:objectId">
-                    <cmis:value>162</cmis:value>
+                    <cmis:value>137</cmis:value>
                 </cmis:propertyId>
                 <cmis:propertyDateTime queryName="cmis:creationDate" displayName="Creation Date" localName="cmis:creationDate" propertyDefinitionId="cmis:creationDate">
-                    <cmis:value>2012-07-12T13:15:20.112Z</cmis:value>
+                    <cmis:value>2012-07-13T06:14:04.769Z</cmis:value>
                 </cmis:propertyDateTime>
                 <cmis:propertyString queryName="cmis:changeToken" displayName="Change Token" localName="cmis:changeToken" propertyDefinitionId="cmis:changeToken">
-                    <cmis:value>1342098920112</cmis:value>
+                    <cmis:value>1342160044769</cmis:value>
                 </cmis:propertyString>
                 <cmis:propertyId queryName="cmis:baseTypeId" displayName="Base-Type-Id" localName="cmis:baseTypeId" propertyDefinitionId="cmis:baseTypeId">
                     <cmis:value>cmis:folder</cmis:value>
@@ -130,7 +130,7 @@ Cache-Control: private, max-age=0
                     <cmis:value>101</cmis:value>
                 </cmis:propertyId>
                 <cmis:propertyDateTime queryName="cmis:lastModificationDate" displayName="Modification Date" localName="cmis:lastModificationDate" propertyDefinitionId="cmis:lastModificationDate">
-                    <cmis:value>2012-07-12T13:15:20.112Z</cmis:value>
+                    <cmis:value>2012-07-13T06:14:04.769Z</cmis:value>
                 </cmis:propertyDateTime>
             </cmis:properties>
             <cmis:acl>
@@ -145,15 +145,15 @@ Cache-Control: private, max-age=0
         </cmisra:object>
         <cmisra:relativePathSegment>MultifiledDocument</cmisra:relativePathSegment>
         <atom:link rel="service" href="http://www.example.com:8080/inmemory/atom/A1?repositoryId=A1" type="application/atomsvc+xml"/>
-        <atom:link rel="self" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=162" type="application/atom+xml;type=entry" cmisra:id="162"/>
-        <atom:link rel="enclosure" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=162" type="application/atom+xml;type=entry"/>
-        <atom:link rel="edit" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=162" type="application/atom+xml;type=entry"/>
+        <atom:link rel="self" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=137" type="application/atom+xml;type=entry" cmisra:id="137"/>
+        <atom:link rel="enclosure" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=137" type="application/atom+xml;type=entry"/>
+        <atom:link rel="edit" href="http://www.example.com:8080/inmemory/atom/A1/entry?id=137" type="application/atom+xml;type=entry"/>
         <atom:link rel="describedby" href="http://www.example.com:8080/inmemory/atom/A1/type?id=cmis%3Afolder" type="application/atom+xml;type=entry"/>
-        <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://www.example.com:8080/inmemory/atom/A1/allowableactions?id=162" type="application/cmisallowableactions+xml"/>
-        <atom:link rel="up" href="http://www.example.com:8080/inmemory/atom/A1/parents?id=162" type="application/atom+xml;type=feed"/>
-        <atom:link rel="down" href="http://www.example.com:8080/inmemory/atom/A1/children?id=162" type="application/atom+xml;type=feed"/>
-        <atom:link rel="down" href="http://www.example.com:8080/inmemory/atom/A1/descendants?id=162" type="application/cmistree+xml"/>
-        <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://www.example.com:8080/inmemory/atom/A1/foldertree?id=162" type="application/cmistree+xml"/>
-        <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://www.example.com:8080/inmemory/atom/A1/acl?id=162" type="application/cmisacl+xml"/>
+        <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions" href="http://www.example.com:8080/inmemory/atom/A1/allowableactions?id=137" type="application/cmisallowableactions+xml"/>
+        <atom:link rel="up" href="http://www.example.com:8080/inmemory/atom/A1/parents?id=137" type="application/atom+xml;type=feed"/>
+        <atom:link rel="down" href="http://www.example.com:8080/inmemory/atom/A1/children?id=137" type="application/atom+xml;type=feed"/>
+        <atom:link rel="down" href="http://www.example.com:8080/inmemory/atom/A1/descendants?id=137" type="application/cmistree+xml"/>
+        <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/foldertree" href="http://www.example.com:8080/inmemory/atom/A1/foldertree?id=137" type="application/cmistree+xml"/>
+        <atom:link rel="http://docs.oasis-open.org/ns/cmis/link/200908/acl" href="http://www.example.com:8080/inmemory/atom/A1/acl?id=137" type="application/cmisacl+xml"/>
     </atom:entry>
 </atom:feed>

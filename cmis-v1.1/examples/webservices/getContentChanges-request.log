@@ -1,5 +1,5 @@
 POST /inmemory/services/DiscoveryService HTTP/1.1
-Content-type: multipart/related;start="<rootpart*fc109070-6db5-4caf-a0d3-39c706476547@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:fc109070-6db5-4caf-a0d3-39c706476547";start-info="text/xml"
+Content-type: multipart/related;start="<rootpart*386e90ed-294a-411d-917f-89f4c0f11228@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:386e90ed-294a-411d-917f-89f4c0f11228";start-info="text/xml"
 X-cmis-client: Apache Chemistry OpenCMIS/?
 Authorization: Basic YWRtaW46YWRtaW4=
 Soapaction: ""
@@ -9,8 +9,8 @@ Host: www.example.com:8080
 Connection: keep-alive
 Content-length: 1468
 
---uuid:fc109070-6db5-4caf-a0d3-39c706476547
-Content-Id: <rootpart*fc109070-6db5-4caf-a0d3-39c706476547@example.jaxws.sun.com>
+--uuid:386e90ed-294a-411d-917f-89f4c0f11228
+Content-Id: <rootpart*386e90ed-294a-411d-917f-89f4c0f11228@example.jaxws.sun.com>
 Content-Type: application/xop+xml;charset=utf-8;type="text/xml"
 Content-Transfer-Encoding: binary
 
@@ -19,13 +19,13 @@ Content-Transfer-Encoding: binary
     <S:Header>
         <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
             <Timestamp xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
-                <Created>2012-07-12T13:15:26Z</Created>
-                <Expires>2012-07-13T13:15:26Z</Expires>
+                <Created>2012-07-13T06:15:23Z</Created>
+                <Expires>2012-07-14T06:15:23Z</Expires>
             </Timestamp>
             <UsernameToken>
                 <Username>admin</Username>
                 <Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">admin</Password>
-                <Created xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">2012-07-12T13:15:26Z</Created>
+                <Created xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">2012-07-13T06:15:23Z</Created>
             </UsernameToken>
         </Security>
     </S:Header>
@@ -40,4 +40,4 @@ Content-Transfer-Encoding: binary
         </ns2:getContentChanges>
     </S:Body>
 </S:Envelope>
---uuid:fc109070-6db5-4caf-a0d3-39c706476547--
+--uuid:386e90ed-294a-411d-917f-89f4c0f11228--

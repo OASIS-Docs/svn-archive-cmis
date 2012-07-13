@@ -6,2022 +6,6 @@ Cache-Control: private, max-age=0
 [
     {
         "exampleExtension":{
-            "objectId":"184",
-            "name":"VersionedDocument"
-        },
-        "properties":{
-            "cmis:isLatestMajorVersion":{
-                "id":"cmis:isLatestMajorVersion",
-                "localName":"cmis:isLatestMajorVersion",
-                "queryName":"cmis:isLatestMajorVersion",
-                "value":true,
-                "type":"boolean",
-                "displayName":"Is Latest Major Version",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamLength":{
-                "id":"cmis:contentStreamLength",
-                "localName":"cmis:contentStreamLength",
-                "queryName":"cmis:contentStreamLength",
-                "value":32768,
-                "type":"integer",
-                "displayName":"Content Length",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamId":{
-                "id":"cmis:contentStreamId",
-                "localName":"cmis:contentStreamId",
-                "queryName":"cmis:contentStreamId",
-                "value":null,
-                "type":"id",
-                "displayName":"Stream Id",
-                "cardinality":"single"
-            },
-            "cmis:objectTypeId":{
-                "id":"cmis:objectTypeId",
-                "localName":"cmis:objectTypeId",
-                "queryName":"cmis:objectTypeId",
-                "value":"VersionableType",
-                "type":"id",
-                "displayName":"Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutBy":{
-                "id":"cmis:versionSeriesCheckedOutBy",
-                "localName":"cmis:versionSeriesCheckedOutBy",
-                "queryName":"cmis:versionSeriesCheckedOutBy",
-                "value":null,
-                "type":"string",
-                "displayName":"Checked Out By",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutId":{
-                "id":"cmis:versionSeriesCheckedOutId",
-                "localName":"cmis:versionSeriesCheckedOutId",
-                "queryName":"cmis:versionSeriesCheckedOutId",
-                "value":null,
-                "type":"id",
-                "displayName":"Checked Out Id",
-                "cardinality":"single"
-            },
-            "cmis:name":{
-                "id":"cmis:name",
-                "localName":"cmis:name",
-                "queryName":"cmis:name",
-                "value":"VersionedDocument",
-                "type":"string",
-                "displayName":"Name",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamMimeType":{
-                "id":"cmis:contentStreamMimeType",
-                "localName":"cmis:contentStreamMimeType",
-                "queryName":"cmis:contentStreamMimeType",
-                "value":"text\/plain",
-                "type":"string",
-                "displayName":"Mime Type",
-                "cardinality":"single"
-            },
-            "VersionedStringProp":{
-                "id":"VersionedStringProp",
-                "localName":"VersionedStringProp",
-                "queryName":"VersionedStringProp",
-                "value":"updated value",
-                "type":"string",
-                "displayName":"Sample String Property",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesId":{
-                "id":"cmis:versionSeriesId",
-                "localName":"cmis:versionSeriesId",
-                "queryName":"cmis:versionSeriesId",
-                "value":"141",
-                "type":"id",
-                "displayName":"Version Series Id",
-                "cardinality":"single"
-            },
-            "cmis:creationDate":{
-                "id":"cmis:creationDate",
-                "localName":"cmis:creationDate",
-                "queryName":"cmis:creationDate",
-                "value":1342098928734,
-                "type":"datetime",
-                "displayName":"Creation Date",
-                "cardinality":"single"
-            },
-            "cmis:changeToken":{
-                "id":"cmis:changeToken",
-                "localName":"cmis:changeToken",
-                "queryName":"cmis:changeToken",
-                "value":"1342098928734",
-                "type":"string",
-                "displayName":"Change Token",
-                "cardinality":"single"
-            },
-            "cmis:isLatestVersion":{
-                "id":"cmis:isLatestVersion",
-                "localName":"cmis:isLatestVersion",
-                "queryName":"cmis:isLatestVersion",
-                "value":true,
-                "type":"boolean",
-                "displayName":"Is Latest Version",
-                "cardinality":"single"
-            },
-            "cmis:versionLabel":{
-                "id":"cmis:versionLabel",
-                "localName":"cmis:versionLabel",
-                "queryName":"cmis:versionLabel",
-                "value":"V 13.0",
-                "type":"string",
-                "displayName":"Version Label",
-                "cardinality":"single"
-            },
-            "cmis:isVersionSeriesCheckedOut":{
-                "id":"cmis:isVersionSeriesCheckedOut",
-                "localName":"cmis:isVersionSeriesCheckedOut",
-                "queryName":"cmis:isVersionSeriesCheckedOut",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Checked Out",
-                "cardinality":"single"
-            },
-            "cmis:lastModifiedBy":{
-                "id":"cmis:lastModifiedBy",
-                "localName":"cmis:lastModifiedBy",
-                "queryName":"cmis:lastModifiedBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Modified By",
-                "cardinality":"single"
-            },
-            "cmis:createdBy":{
-                "id":"cmis:createdBy",
-                "localName":"cmis:createdBy",
-                "queryName":"cmis:createdBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Created By",
-                "cardinality":"single"
-            },
-            "cmis:checkinComment":{
-                "id":"cmis:checkinComment",
-                "localName":"cmis:checkinComment",
-                "queryName":"cmis:checkinComment",
-                "value":"final version in series",
-                "type":"string",
-                "displayName":"Checkin Comment",
-                "cardinality":"single"
-            },
-            "cmis:objectId":{
-                "id":"cmis:objectId",
-                "localName":"cmis:objectId",
-                "queryName":"cmis:objectId",
-                "value":"184",
-                "type":"id",
-                "displayName":"Object Id",
-                "cardinality":"single"
-            },
-            "cmis:isImmutable":{
-                "id":"cmis:isImmutable",
-                "localName":"cmis:isImmutable",
-                "queryName":"cmis:isImmutable",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Immutable",
-                "cardinality":"single"
-            },
-            "cmis:isMajorVersion":{
-                "id":"cmis:isMajorVersion",
-                "localName":"cmis:isMajorVersion",
-                "queryName":"cmis:isMajorVersion",
-                "value":true,
-                "type":"boolean",
-                "displayName":"Is Major Version",
-                "cardinality":"single"
-            },
-            "cmis:baseTypeId":{
-                "id":"cmis:baseTypeId",
-                "localName":"cmis:baseTypeId",
-                "queryName":"cmis:baseTypeId",
-                "value":"cmis:document",
-                "type":"id",
-                "displayName":"Base-Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:lastModificationDate":{
-                "id":"cmis:lastModificationDate",
-                "localName":"cmis:lastModificationDate",
-                "queryName":"cmis:lastModificationDate",
-                "value":1342098928734,
-                "type":"datetime",
-                "displayName":"Modification Date",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamFileName":{
-                "id":"cmis:contentStreamFileName",
-                "localName":"cmis:contentStreamFileName",
-                "queryName":"cmis:contentStreamFileName",
-                "value":"data.txt",
-                "type":"string",
-                "displayName":"File Name",
-                "cardinality":"single"
-            }
-        }
-    },
-    {
-        "exampleExtension":{
-            "objectId":"183",
-            "name":"VersionedDocument"
-        },
-        "properties":{
-            "cmis:isLatestMajorVersion":{
-                "id":"cmis:isLatestMajorVersion",
-                "localName":"cmis:isLatestMajorVersion",
-                "queryName":"cmis:isLatestMajorVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Latest Major Version",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamLength":{
-                "id":"cmis:contentStreamLength",
-                "localName":"cmis:contentStreamLength",
-                "queryName":"cmis:contentStreamLength",
-                "value":32768,
-                "type":"integer",
-                "displayName":"Content Length",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamId":{
-                "id":"cmis:contentStreamId",
-                "localName":"cmis:contentStreamId",
-                "queryName":"cmis:contentStreamId",
-                "value":null,
-                "type":"id",
-                "displayName":"Stream Id",
-                "cardinality":"single"
-            },
-            "cmis:objectTypeId":{
-                "id":"cmis:objectTypeId",
-                "localName":"cmis:objectTypeId",
-                "queryName":"cmis:objectTypeId",
-                "value":"VersionableType",
-                "type":"id",
-                "displayName":"Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutBy":{
-                "id":"cmis:versionSeriesCheckedOutBy",
-                "localName":"cmis:versionSeriesCheckedOutBy",
-                "queryName":"cmis:versionSeriesCheckedOutBy",
-                "value":null,
-                "type":"string",
-                "displayName":"Checked Out By",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutId":{
-                "id":"cmis:versionSeriesCheckedOutId",
-                "localName":"cmis:versionSeriesCheckedOutId",
-                "queryName":"cmis:versionSeriesCheckedOutId",
-                "value":null,
-                "type":"id",
-                "displayName":"Checked Out Id",
-                "cardinality":"single"
-            },
-            "cmis:name":{
-                "id":"cmis:name",
-                "localName":"cmis:name",
-                "queryName":"cmis:name",
-                "value":"VersionedDocument",
-                "type":"string",
-                "displayName":"Name",
-                "cardinality":"single"
-            },
-            "VersionedStringProp":{
-                "id":"VersionedStringProp",
-                "localName":"VersionedStringProp",
-                "queryName":"VersionedStringProp",
-                "value":null,
-                "type":"string",
-                "displayName":"Sample String Property",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamMimeType":{
-                "id":"cmis:contentStreamMimeType",
-                "localName":"cmis:contentStreamMimeType",
-                "queryName":"cmis:contentStreamMimeType",
-                "value":"text\/plain",
-                "type":"string",
-                "displayName":"Mime Type",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesId":{
-                "id":"cmis:versionSeriesId",
-                "localName":"cmis:versionSeriesId",
-                "queryName":"cmis:versionSeriesId",
-                "value":"141",
-                "type":"id",
-                "displayName":"Version Series Id",
-                "cardinality":"single"
-            },
-            "cmis:creationDate":{
-                "id":"cmis:creationDate",
-                "localName":"cmis:creationDate",
-                "queryName":"cmis:creationDate",
-                "value":1342098928724,
-                "type":"datetime",
-                "displayName":"Creation Date",
-                "cardinality":"single"
-            },
-            "cmis:changeToken":{
-                "id":"cmis:changeToken",
-                "localName":"cmis:changeToken",
-                "queryName":"cmis:changeToken",
-                "value":"1342098928724",
-                "type":"string",
-                "displayName":"Change Token",
-                "cardinality":"single"
-            },
-            "cmis:isLatestVersion":{
-                "id":"cmis:isLatestVersion",
-                "localName":"cmis:isLatestVersion",
-                "queryName":"cmis:isLatestVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Latest Version",
-                "cardinality":"single"
-            },
-            "cmis:versionLabel":{
-                "id":"cmis:versionLabel",
-                "localName":"cmis:versionLabel",
-                "queryName":"cmis:versionLabel",
-                "value":"V 12.1",
-                "type":"string",
-                "displayName":"Version Label",
-                "cardinality":"single"
-            },
-            "cmis:isVersionSeriesCheckedOut":{
-                "id":"cmis:isVersionSeriesCheckedOut",
-                "localName":"cmis:isVersionSeriesCheckedOut",
-                "queryName":"cmis:isVersionSeriesCheckedOut",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Checked Out",
-                "cardinality":"single"
-            },
-            "cmis:lastModifiedBy":{
-                "id":"cmis:lastModifiedBy",
-                "localName":"cmis:lastModifiedBy",
-                "queryName":"cmis:lastModifiedBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Modified By",
-                "cardinality":"single"
-            },
-            "cmis:createdBy":{
-                "id":"cmis:createdBy",
-                "localName":"cmis:createdBy",
-                "queryName":"cmis:createdBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Created By",
-                "cardinality":"single"
-            },
-            "cmis:checkinComment":{
-                "id":"cmis:checkinComment",
-                "localName":"cmis:checkinComment",
-                "queryName":"cmis:checkinComment",
-                "value":"Checkin V2.1",
-                "type":"string",
-                "displayName":"Checkin Comment",
-                "cardinality":"single"
-            },
-            "cmis:objectId":{
-                "id":"cmis:objectId",
-                "localName":"cmis:objectId",
-                "queryName":"cmis:objectId",
-                "value":"183",
-                "type":"id",
-                "displayName":"Object Id",
-                "cardinality":"single"
-            },
-            "cmis:isImmutable":{
-                "id":"cmis:isImmutable",
-                "localName":"cmis:isImmutable",
-                "queryName":"cmis:isImmutable",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Immutable",
-                "cardinality":"single"
-            },
-            "cmis:isMajorVersion":{
-                "id":"cmis:isMajorVersion",
-                "localName":"cmis:isMajorVersion",
-                "queryName":"cmis:isMajorVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Major Version",
-                "cardinality":"single"
-            },
-            "cmis:baseTypeId":{
-                "id":"cmis:baseTypeId",
-                "localName":"cmis:baseTypeId",
-                "queryName":"cmis:baseTypeId",
-                "value":"cmis:document",
-                "type":"id",
-                "displayName":"Base-Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:lastModificationDate":{
-                "id":"cmis:lastModificationDate",
-                "localName":"cmis:lastModificationDate",
-                "queryName":"cmis:lastModificationDate",
-                "value":1342098928724,
-                "type":"datetime",
-                "displayName":"Modification Date",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamFileName":{
-                "id":"cmis:contentStreamFileName",
-                "localName":"cmis:contentStreamFileName",
-                "queryName":"cmis:contentStreamFileName",
-                "value":"data.txt",
-                "type":"string",
-                "displayName":"File Name",
-                "cardinality":"single"
-            }
-        }
-    },
-    {
-        "exampleExtension":{
-            "objectId":"182",
-            "name":"VersionedDocument"
-        },
-        "properties":{
-            "cmis:isLatestMajorVersion":{
-                "id":"cmis:isLatestMajorVersion",
-                "localName":"cmis:isLatestMajorVersion",
-                "queryName":"cmis:isLatestMajorVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Latest Major Version",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamLength":{
-                "id":"cmis:contentStreamLength",
-                "localName":"cmis:contentStreamLength",
-                "queryName":"cmis:contentStreamLength",
-                "value":32768,
-                "type":"integer",
-                "displayName":"Content Length",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamId":{
-                "id":"cmis:contentStreamId",
-                "localName":"cmis:contentStreamId",
-                "queryName":"cmis:contentStreamId",
-                "value":null,
-                "type":"id",
-                "displayName":"Stream Id",
-                "cardinality":"single"
-            },
-            "cmis:objectTypeId":{
-                "id":"cmis:objectTypeId",
-                "localName":"cmis:objectTypeId",
-                "queryName":"cmis:objectTypeId",
-                "value":"VersionableType",
-                "type":"id",
-                "displayName":"Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutBy":{
-                "id":"cmis:versionSeriesCheckedOutBy",
-                "localName":"cmis:versionSeriesCheckedOutBy",
-                "queryName":"cmis:versionSeriesCheckedOutBy",
-                "value":null,
-                "type":"string",
-                "displayName":"Checked Out By",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutId":{
-                "id":"cmis:versionSeriesCheckedOutId",
-                "localName":"cmis:versionSeriesCheckedOutId",
-                "queryName":"cmis:versionSeriesCheckedOutId",
-                "value":null,
-                "type":"id",
-                "displayName":"Checked Out Id",
-                "cardinality":"single"
-            },
-            "cmis:name":{
-                "id":"cmis:name",
-                "localName":"cmis:name",
-                "queryName":"cmis:name",
-                "value":"VersionedDocument",
-                "type":"string",
-                "displayName":"Name",
-                "cardinality":"single"
-            },
-            "VersionedStringProp":{
-                "id":"VersionedStringProp",
-                "localName":"VersionedStringProp",
-                "queryName":"VersionedStringProp",
-                "value":null,
-                "type":"string",
-                "displayName":"Sample String Property",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamMimeType":{
-                "id":"cmis:contentStreamMimeType",
-                "localName":"cmis:contentStreamMimeType",
-                "queryName":"cmis:contentStreamMimeType",
-                "value":"text\/plain",
-                "type":"string",
-                "displayName":"Mime Type",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesId":{
-                "id":"cmis:versionSeriesId",
-                "localName":"cmis:versionSeriesId",
-                "queryName":"cmis:versionSeriesId",
-                "value":"141",
-                "type":"id",
-                "displayName":"Version Series Id",
-                "cardinality":"single"
-            },
-            "cmis:creationDate":{
-                "id":"cmis:creationDate",
-                "localName":"cmis:creationDate",
-                "queryName":"cmis:creationDate",
-                "value":1342098928699,
-                "type":"datetime",
-                "displayName":"Creation Date",
-                "cardinality":"single"
-            },
-            "cmis:changeToken":{
-                "id":"cmis:changeToken",
-                "localName":"cmis:changeToken",
-                "queryName":"cmis:changeToken",
-                "value":"1342098928699",
-                "type":"string",
-                "displayName":"Change Token",
-                "cardinality":"single"
-            },
-            "cmis:isLatestVersion":{
-                "id":"cmis:isLatestVersion",
-                "localName":"cmis:isLatestVersion",
-                "queryName":"cmis:isLatestVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Latest Version",
-                "cardinality":"single"
-            },
-            "cmis:versionLabel":{
-                "id":"cmis:versionLabel",
-                "localName":"cmis:versionLabel",
-                "queryName":"cmis:versionLabel",
-                "value":"V 12.0",
-                "type":"string",
-                "displayName":"Version Label",
-                "cardinality":"single"
-            },
-            "cmis:isVersionSeriesCheckedOut":{
-                "id":"cmis:isVersionSeriesCheckedOut",
-                "localName":"cmis:isVersionSeriesCheckedOut",
-                "queryName":"cmis:isVersionSeriesCheckedOut",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Checked Out",
-                "cardinality":"single"
-            },
-            "cmis:lastModifiedBy":{
-                "id":"cmis:lastModifiedBy",
-                "localName":"cmis:lastModifiedBy",
-                "queryName":"cmis:lastModifiedBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Modified By",
-                "cardinality":"single"
-            },
-            "cmis:createdBy":{
-                "id":"cmis:createdBy",
-                "localName":"cmis:createdBy",
-                "queryName":"cmis:createdBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Created By",
-                "cardinality":"single"
-            },
-            "cmis:checkinComment":{
-                "id":"cmis:checkinComment",
-                "localName":"cmis:checkinComment",
-                "queryName":"cmis:checkinComment",
-                "value":"Checkin V2.0",
-                "type":"string",
-                "displayName":"Checkin Comment",
-                "cardinality":"single"
-            },
-            "cmis:objectId":{
-                "id":"cmis:objectId",
-                "localName":"cmis:objectId",
-                "queryName":"cmis:objectId",
-                "value":"182",
-                "type":"id",
-                "displayName":"Object Id",
-                "cardinality":"single"
-            },
-            "cmis:isImmutable":{
-                "id":"cmis:isImmutable",
-                "localName":"cmis:isImmutable",
-                "queryName":"cmis:isImmutable",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Immutable",
-                "cardinality":"single"
-            },
-            "cmis:isMajorVersion":{
-                "id":"cmis:isMajorVersion",
-                "localName":"cmis:isMajorVersion",
-                "queryName":"cmis:isMajorVersion",
-                "value":true,
-                "type":"boolean",
-                "displayName":"Is Major Version",
-                "cardinality":"single"
-            },
-            "cmis:baseTypeId":{
-                "id":"cmis:baseTypeId",
-                "localName":"cmis:baseTypeId",
-                "queryName":"cmis:baseTypeId",
-                "value":"cmis:document",
-                "type":"id",
-                "displayName":"Base-Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:lastModificationDate":{
-                "id":"cmis:lastModificationDate",
-                "localName":"cmis:lastModificationDate",
-                "queryName":"cmis:lastModificationDate",
-                "value":1342098928699,
-                "type":"datetime",
-                "displayName":"Modification Date",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamFileName":{
-                "id":"cmis:contentStreamFileName",
-                "localName":"cmis:contentStreamFileName",
-                "queryName":"cmis:contentStreamFileName",
-                "value":"data.txt",
-                "type":"string",
-                "displayName":"File Name",
-                "cardinality":"single"
-            }
-        }
-    },
-    {
-        "exampleExtension":{
-            "objectId":"176",
-            "name":"VersionedDocument"
-        },
-        "properties":{
-            "cmis:isLatestMajorVersion":{
-                "id":"cmis:isLatestMajorVersion",
-                "localName":"cmis:isLatestMajorVersion",
-                "queryName":"cmis:isLatestMajorVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Latest Major Version",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamLength":{
-                "id":"cmis:contentStreamLength",
-                "localName":"cmis:contentStreamLength",
-                "queryName":"cmis:contentStreamLength",
-                "value":32768,
-                "type":"integer",
-                "displayName":"Content Length",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamId":{
-                "id":"cmis:contentStreamId",
-                "localName":"cmis:contentStreamId",
-                "queryName":"cmis:contentStreamId",
-                "value":null,
-                "type":"id",
-                "displayName":"Stream Id",
-                "cardinality":"single"
-            },
-            "cmis:objectTypeId":{
-                "id":"cmis:objectTypeId",
-                "localName":"cmis:objectTypeId",
-                "queryName":"cmis:objectTypeId",
-                "value":"VersionableType",
-                "type":"id",
-                "displayName":"Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutBy":{
-                "id":"cmis:versionSeriesCheckedOutBy",
-                "localName":"cmis:versionSeriesCheckedOutBy",
-                "queryName":"cmis:versionSeriesCheckedOutBy",
-                "value":null,
-                "type":"string",
-                "displayName":"Checked Out By",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutId":{
-                "id":"cmis:versionSeriesCheckedOutId",
-                "localName":"cmis:versionSeriesCheckedOutId",
-                "queryName":"cmis:versionSeriesCheckedOutId",
-                "value":null,
-                "type":"id",
-                "displayName":"Checked Out Id",
-                "cardinality":"single"
-            },
-            "cmis:name":{
-                "id":"cmis:name",
-                "localName":"cmis:name",
-                "queryName":"cmis:name",
-                "value":"VersionedDocument",
-                "type":"string",
-                "displayName":"Name",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamMimeType":{
-                "id":"cmis:contentStreamMimeType",
-                "localName":"cmis:contentStreamMimeType",
-                "queryName":"cmis:contentStreamMimeType",
-                "value":"text\/plain",
-                "type":"string",
-                "displayName":"Mime Type",
-                "cardinality":"single"
-            },
-            "VersionedStringProp":{
-                "id":"VersionedStringProp",
-                "localName":"VersionedStringProp",
-                "queryName":"VersionedStringProp",
-                "value":"updated value",
-                "type":"string",
-                "displayName":"Sample String Property",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesId":{
-                "id":"cmis:versionSeriesId",
-                "localName":"cmis:versionSeriesId",
-                "queryName":"cmis:versionSeriesId",
-                "value":"141",
-                "type":"id",
-                "displayName":"Version Series Id",
-                "cardinality":"single"
-            },
-            "cmis:creationDate":{
-                "id":"cmis:creationDate",
-                "localName":"cmis:creationDate",
-                "queryName":"cmis:creationDate",
-                "value":1342098927604,
-                "type":"datetime",
-                "displayName":"Creation Date",
-                "cardinality":"single"
-            },
-            "cmis:changeToken":{
-                "id":"cmis:changeToken",
-                "localName":"cmis:changeToken",
-                "queryName":"cmis:changeToken",
-                "value":"1342098927604",
-                "type":"string",
-                "displayName":"Change Token",
-                "cardinality":"single"
-            },
-            "cmis:isLatestVersion":{
-                "id":"cmis:isLatestVersion",
-                "localName":"cmis:isLatestVersion",
-                "queryName":"cmis:isLatestVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Latest Version",
-                "cardinality":"single"
-            },
-            "cmis:versionLabel":{
-                "id":"cmis:versionLabel",
-                "localName":"cmis:versionLabel",
-                "queryName":"cmis:versionLabel",
-                "value":"V 11.0",
-                "type":"string",
-                "displayName":"Version Label",
-                "cardinality":"single"
-            },
-            "cmis:isVersionSeriesCheckedOut":{
-                "id":"cmis:isVersionSeriesCheckedOut",
-                "localName":"cmis:isVersionSeriesCheckedOut",
-                "queryName":"cmis:isVersionSeriesCheckedOut",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Checked Out",
-                "cardinality":"single"
-            },
-            "cmis:lastModifiedBy":{
-                "id":"cmis:lastModifiedBy",
-                "localName":"cmis:lastModifiedBy",
-                "queryName":"cmis:lastModifiedBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Modified By",
-                "cardinality":"single"
-            },
-            "cmis:createdBy":{
-                "id":"cmis:createdBy",
-                "localName":"cmis:createdBy",
-                "queryName":"cmis:createdBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Created By",
-                "cardinality":"single"
-            },
-            "cmis:checkinComment":{
-                "id":"cmis:checkinComment",
-                "localName":"cmis:checkinComment",
-                "queryName":"cmis:checkinComment",
-                "value":"final version in series",
-                "type":"string",
-                "displayName":"Checkin Comment",
-                "cardinality":"single"
-            },
-            "cmis:objectId":{
-                "id":"cmis:objectId",
-                "localName":"cmis:objectId",
-                "queryName":"cmis:objectId",
-                "value":"176",
-                "type":"id",
-                "displayName":"Object Id",
-                "cardinality":"single"
-            },
-            "cmis:isImmutable":{
-                "id":"cmis:isImmutable",
-                "localName":"cmis:isImmutable",
-                "queryName":"cmis:isImmutable",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Immutable",
-                "cardinality":"single"
-            },
-            "cmis:isMajorVersion":{
-                "id":"cmis:isMajorVersion",
-                "localName":"cmis:isMajorVersion",
-                "queryName":"cmis:isMajorVersion",
-                "value":true,
-                "type":"boolean",
-                "displayName":"Is Major Version",
-                "cardinality":"single"
-            },
-            "cmis:baseTypeId":{
-                "id":"cmis:baseTypeId",
-                "localName":"cmis:baseTypeId",
-                "queryName":"cmis:baseTypeId",
-                "value":"cmis:document",
-                "type":"id",
-                "displayName":"Base-Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:lastModificationDate":{
-                "id":"cmis:lastModificationDate",
-                "localName":"cmis:lastModificationDate",
-                "queryName":"cmis:lastModificationDate",
-                "value":1342098927604,
-                "type":"datetime",
-                "displayName":"Modification Date",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamFileName":{
-                "id":"cmis:contentStreamFileName",
-                "localName":"cmis:contentStreamFileName",
-                "queryName":"cmis:contentStreamFileName",
-                "value":"data.txt",
-                "type":"string",
-                "displayName":"File Name",
-                "cardinality":"single"
-            }
-        }
-    },
-    {
-        "exampleExtension":{
-            "objectId":"175",
-            "name":"VersionedDocument"
-        },
-        "properties":{
-            "cmis:isLatestMajorVersion":{
-                "id":"cmis:isLatestMajorVersion",
-                "localName":"cmis:isLatestMajorVersion",
-                "queryName":"cmis:isLatestMajorVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Latest Major Version",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamLength":{
-                "id":"cmis:contentStreamLength",
-                "localName":"cmis:contentStreamLength",
-                "queryName":"cmis:contentStreamLength",
-                "value":32768,
-                "type":"integer",
-                "displayName":"Content Length",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamId":{
-                "id":"cmis:contentStreamId",
-                "localName":"cmis:contentStreamId",
-                "queryName":"cmis:contentStreamId",
-                "value":null,
-                "type":"id",
-                "displayName":"Stream Id",
-                "cardinality":"single"
-            },
-            "cmis:objectTypeId":{
-                "id":"cmis:objectTypeId",
-                "localName":"cmis:objectTypeId",
-                "queryName":"cmis:objectTypeId",
-                "value":"VersionableType",
-                "type":"id",
-                "displayName":"Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutBy":{
-                "id":"cmis:versionSeriesCheckedOutBy",
-                "localName":"cmis:versionSeriesCheckedOutBy",
-                "queryName":"cmis:versionSeriesCheckedOutBy",
-                "value":null,
-                "type":"string",
-                "displayName":"Checked Out By",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutId":{
-                "id":"cmis:versionSeriesCheckedOutId",
-                "localName":"cmis:versionSeriesCheckedOutId",
-                "queryName":"cmis:versionSeriesCheckedOutId",
-                "value":null,
-                "type":"id",
-                "displayName":"Checked Out Id",
-                "cardinality":"single"
-            },
-            "cmis:name":{
-                "id":"cmis:name",
-                "localName":"cmis:name",
-                "queryName":"cmis:name",
-                "value":"VersionedDocument",
-                "type":"string",
-                "displayName":"Name",
-                "cardinality":"single"
-            },
-            "VersionedStringProp":{
-                "id":"VersionedStringProp",
-                "localName":"VersionedStringProp",
-                "queryName":"VersionedStringProp",
-                "value":null,
-                "type":"string",
-                "displayName":"Sample String Property",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamMimeType":{
-                "id":"cmis:contentStreamMimeType",
-                "localName":"cmis:contentStreamMimeType",
-                "queryName":"cmis:contentStreamMimeType",
-                "value":"text\/plain",
-                "type":"string",
-                "displayName":"Mime Type",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesId":{
-                "id":"cmis:versionSeriesId",
-                "localName":"cmis:versionSeriesId",
-                "queryName":"cmis:versionSeriesId",
-                "value":"141",
-                "type":"id",
-                "displayName":"Version Series Id",
-                "cardinality":"single"
-            },
-            "cmis:creationDate":{
-                "id":"cmis:creationDate",
-                "localName":"cmis:creationDate",
-                "queryName":"cmis:creationDate",
-                "value":1342098927584,
-                "type":"datetime",
-                "displayName":"Creation Date",
-                "cardinality":"single"
-            },
-            "cmis:changeToken":{
-                "id":"cmis:changeToken",
-                "localName":"cmis:changeToken",
-                "queryName":"cmis:changeToken",
-                "value":"1342098927584",
-                "type":"string",
-                "displayName":"Change Token",
-                "cardinality":"single"
-            },
-            "cmis:isLatestVersion":{
-                "id":"cmis:isLatestVersion",
-                "localName":"cmis:isLatestVersion",
-                "queryName":"cmis:isLatestVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Latest Version",
-                "cardinality":"single"
-            },
-            "cmis:versionLabel":{
-                "id":"cmis:versionLabel",
-                "localName":"cmis:versionLabel",
-                "queryName":"cmis:versionLabel",
-                "value":"V 10.1",
-                "type":"string",
-                "displayName":"Version Label",
-                "cardinality":"single"
-            },
-            "cmis:isVersionSeriesCheckedOut":{
-                "id":"cmis:isVersionSeriesCheckedOut",
-                "localName":"cmis:isVersionSeriesCheckedOut",
-                "queryName":"cmis:isVersionSeriesCheckedOut",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Checked Out",
-                "cardinality":"single"
-            },
-            "cmis:lastModifiedBy":{
-                "id":"cmis:lastModifiedBy",
-                "localName":"cmis:lastModifiedBy",
-                "queryName":"cmis:lastModifiedBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Modified By",
-                "cardinality":"single"
-            },
-            "cmis:createdBy":{
-                "id":"cmis:createdBy",
-                "localName":"cmis:createdBy",
-                "queryName":"cmis:createdBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Created By",
-                "cardinality":"single"
-            },
-            "cmis:checkinComment":{
-                "id":"cmis:checkinComment",
-                "localName":"cmis:checkinComment",
-                "queryName":"cmis:checkinComment",
-                "value":"Checkin V2.1",
-                "type":"string",
-                "displayName":"Checkin Comment",
-                "cardinality":"single"
-            },
-            "cmis:objectId":{
-                "id":"cmis:objectId",
-                "localName":"cmis:objectId",
-                "queryName":"cmis:objectId",
-                "value":"175",
-                "type":"id",
-                "displayName":"Object Id",
-                "cardinality":"single"
-            },
-            "cmis:isImmutable":{
-                "id":"cmis:isImmutable",
-                "localName":"cmis:isImmutable",
-                "queryName":"cmis:isImmutable",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Immutable",
-                "cardinality":"single"
-            },
-            "cmis:isMajorVersion":{
-                "id":"cmis:isMajorVersion",
-                "localName":"cmis:isMajorVersion",
-                "queryName":"cmis:isMajorVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Major Version",
-                "cardinality":"single"
-            },
-            "cmis:baseTypeId":{
-                "id":"cmis:baseTypeId",
-                "localName":"cmis:baseTypeId",
-                "queryName":"cmis:baseTypeId",
-                "value":"cmis:document",
-                "type":"id",
-                "displayName":"Base-Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:lastModificationDate":{
-                "id":"cmis:lastModificationDate",
-                "localName":"cmis:lastModificationDate",
-                "queryName":"cmis:lastModificationDate",
-                "value":1342098927584,
-                "type":"datetime",
-                "displayName":"Modification Date",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamFileName":{
-                "id":"cmis:contentStreamFileName",
-                "localName":"cmis:contentStreamFileName",
-                "queryName":"cmis:contentStreamFileName",
-                "value":"data.txt",
-                "type":"string",
-                "displayName":"File Name",
-                "cardinality":"single"
-            }
-        }
-    },
-    {
-        "exampleExtension":{
-            "objectId":"174",
-            "name":"VersionedDocument"
-        },
-        "properties":{
-            "cmis:isLatestMajorVersion":{
-                "id":"cmis:isLatestMajorVersion",
-                "localName":"cmis:isLatestMajorVersion",
-                "queryName":"cmis:isLatestMajorVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Latest Major Version",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamLength":{
-                "id":"cmis:contentStreamLength",
-                "localName":"cmis:contentStreamLength",
-                "queryName":"cmis:contentStreamLength",
-                "value":32768,
-                "type":"integer",
-                "displayName":"Content Length",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamId":{
-                "id":"cmis:contentStreamId",
-                "localName":"cmis:contentStreamId",
-                "queryName":"cmis:contentStreamId",
-                "value":null,
-                "type":"id",
-                "displayName":"Stream Id",
-                "cardinality":"single"
-            },
-            "cmis:objectTypeId":{
-                "id":"cmis:objectTypeId",
-                "localName":"cmis:objectTypeId",
-                "queryName":"cmis:objectTypeId",
-                "value":"VersionableType",
-                "type":"id",
-                "displayName":"Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutBy":{
-                "id":"cmis:versionSeriesCheckedOutBy",
-                "localName":"cmis:versionSeriesCheckedOutBy",
-                "queryName":"cmis:versionSeriesCheckedOutBy",
-                "value":null,
-                "type":"string",
-                "displayName":"Checked Out By",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutId":{
-                "id":"cmis:versionSeriesCheckedOutId",
-                "localName":"cmis:versionSeriesCheckedOutId",
-                "queryName":"cmis:versionSeriesCheckedOutId",
-                "value":null,
-                "type":"id",
-                "displayName":"Checked Out Id",
-                "cardinality":"single"
-            },
-            "cmis:name":{
-                "id":"cmis:name",
-                "localName":"cmis:name",
-                "queryName":"cmis:name",
-                "value":"VersionedDocument",
-                "type":"string",
-                "displayName":"Name",
-                "cardinality":"single"
-            },
-            "VersionedStringProp":{
-                "id":"VersionedStringProp",
-                "localName":"VersionedStringProp",
-                "queryName":"VersionedStringProp",
-                "value":null,
-                "type":"string",
-                "displayName":"Sample String Property",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamMimeType":{
-                "id":"cmis:contentStreamMimeType",
-                "localName":"cmis:contentStreamMimeType",
-                "queryName":"cmis:contentStreamMimeType",
-                "value":"text\/plain",
-                "type":"string",
-                "displayName":"Mime Type",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesId":{
-                "id":"cmis:versionSeriesId",
-                "localName":"cmis:versionSeriesId",
-                "queryName":"cmis:versionSeriesId",
-                "value":"141",
-                "type":"id",
-                "displayName":"Version Series Id",
-                "cardinality":"single"
-            },
-            "cmis:creationDate":{
-                "id":"cmis:creationDate",
-                "localName":"cmis:creationDate",
-                "queryName":"cmis:creationDate",
-                "value":1342098927563,
-                "type":"datetime",
-                "displayName":"Creation Date",
-                "cardinality":"single"
-            },
-            "cmis:changeToken":{
-                "id":"cmis:changeToken",
-                "localName":"cmis:changeToken",
-                "queryName":"cmis:changeToken",
-                "value":"1342098927563",
-                "type":"string",
-                "displayName":"Change Token",
-                "cardinality":"single"
-            },
-            "cmis:isLatestVersion":{
-                "id":"cmis:isLatestVersion",
-                "localName":"cmis:isLatestVersion",
-                "queryName":"cmis:isLatestVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Latest Version",
-                "cardinality":"single"
-            },
-            "cmis:versionLabel":{
-                "id":"cmis:versionLabel",
-                "localName":"cmis:versionLabel",
-                "queryName":"cmis:versionLabel",
-                "value":"V 10.0",
-                "type":"string",
-                "displayName":"Version Label",
-                "cardinality":"single"
-            },
-            "cmis:isVersionSeriesCheckedOut":{
-                "id":"cmis:isVersionSeriesCheckedOut",
-                "localName":"cmis:isVersionSeriesCheckedOut",
-                "queryName":"cmis:isVersionSeriesCheckedOut",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Checked Out",
-                "cardinality":"single"
-            },
-            "cmis:lastModifiedBy":{
-                "id":"cmis:lastModifiedBy",
-                "localName":"cmis:lastModifiedBy",
-                "queryName":"cmis:lastModifiedBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Modified By",
-                "cardinality":"single"
-            },
-            "cmis:createdBy":{
-                "id":"cmis:createdBy",
-                "localName":"cmis:createdBy",
-                "queryName":"cmis:createdBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Created By",
-                "cardinality":"single"
-            },
-            "cmis:checkinComment":{
-                "id":"cmis:checkinComment",
-                "localName":"cmis:checkinComment",
-                "queryName":"cmis:checkinComment",
-                "value":"Checkin V2.0",
-                "type":"string",
-                "displayName":"Checkin Comment",
-                "cardinality":"single"
-            },
-            "cmis:objectId":{
-                "id":"cmis:objectId",
-                "localName":"cmis:objectId",
-                "queryName":"cmis:objectId",
-                "value":"174",
-                "type":"id",
-                "displayName":"Object Id",
-                "cardinality":"single"
-            },
-            "cmis:isImmutable":{
-                "id":"cmis:isImmutable",
-                "localName":"cmis:isImmutable",
-                "queryName":"cmis:isImmutable",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Immutable",
-                "cardinality":"single"
-            },
-            "cmis:isMajorVersion":{
-                "id":"cmis:isMajorVersion",
-                "localName":"cmis:isMajorVersion",
-                "queryName":"cmis:isMajorVersion",
-                "value":true,
-                "type":"boolean",
-                "displayName":"Is Major Version",
-                "cardinality":"single"
-            },
-            "cmis:baseTypeId":{
-                "id":"cmis:baseTypeId",
-                "localName":"cmis:baseTypeId",
-                "queryName":"cmis:baseTypeId",
-                "value":"cmis:document",
-                "type":"id",
-                "displayName":"Base-Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:lastModificationDate":{
-                "id":"cmis:lastModificationDate",
-                "localName":"cmis:lastModificationDate",
-                "queryName":"cmis:lastModificationDate",
-                "value":1342098927563,
-                "type":"datetime",
-                "displayName":"Modification Date",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamFileName":{
-                "id":"cmis:contentStreamFileName",
-                "localName":"cmis:contentStreamFileName",
-                "queryName":"cmis:contentStreamFileName",
-                "value":"data.txt",
-                "type":"string",
-                "displayName":"File Name",
-                "cardinality":"single"
-            }
-        }
-    },
-    {
-        "exampleExtension":{
-            "objectId":"168",
-            "name":"VersionedDocument"
-        },
-        "properties":{
-            "cmis:isLatestMajorVersion":{
-                "id":"cmis:isLatestMajorVersion",
-                "localName":"cmis:isLatestMajorVersion",
-                "queryName":"cmis:isLatestMajorVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Latest Major Version",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamLength":{
-                "id":"cmis:contentStreamLength",
-                "localName":"cmis:contentStreamLength",
-                "queryName":"cmis:contentStreamLength",
-                "value":32768,
-                "type":"integer",
-                "displayName":"Content Length",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamId":{
-                "id":"cmis:contentStreamId",
-                "localName":"cmis:contentStreamId",
-                "queryName":"cmis:contentStreamId",
-                "value":null,
-                "type":"id",
-                "displayName":"Stream Id",
-                "cardinality":"single"
-            },
-            "cmis:objectTypeId":{
-                "id":"cmis:objectTypeId",
-                "localName":"cmis:objectTypeId",
-                "queryName":"cmis:objectTypeId",
-                "value":"VersionableType",
-                "type":"id",
-                "displayName":"Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutBy":{
-                "id":"cmis:versionSeriesCheckedOutBy",
-                "localName":"cmis:versionSeriesCheckedOutBy",
-                "queryName":"cmis:versionSeriesCheckedOutBy",
-                "value":null,
-                "type":"string",
-                "displayName":"Checked Out By",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutId":{
-                "id":"cmis:versionSeriesCheckedOutId",
-                "localName":"cmis:versionSeriesCheckedOutId",
-                "queryName":"cmis:versionSeriesCheckedOutId",
-                "value":null,
-                "type":"id",
-                "displayName":"Checked Out Id",
-                "cardinality":"single"
-            },
-            "cmis:name":{
-                "id":"cmis:name",
-                "localName":"cmis:name",
-                "queryName":"cmis:name",
-                "value":"VersionedDocument",
-                "type":"string",
-                "displayName":"Name",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamMimeType":{
-                "id":"cmis:contentStreamMimeType",
-                "localName":"cmis:contentStreamMimeType",
-                "queryName":"cmis:contentStreamMimeType",
-                "value":"text\/plain",
-                "type":"string",
-                "displayName":"Mime Type",
-                "cardinality":"single"
-            },
-            "VersionedStringProp":{
-                "id":"VersionedStringProp",
-                "localName":"VersionedStringProp",
-                "queryName":"VersionedStringProp",
-                "value":"updated value",
-                "type":"string",
-                "displayName":"Sample String Property",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesId":{
-                "id":"cmis:versionSeriesId",
-                "localName":"cmis:versionSeriesId",
-                "queryName":"cmis:versionSeriesId",
-                "value":"141",
-                "type":"id",
-                "displayName":"Version Series Id",
-                "cardinality":"single"
-            },
-            "cmis:creationDate":{
-                "id":"cmis:creationDate",
-                "localName":"cmis:creationDate",
-                "queryName":"cmis:creationDate",
-                "value":1342098920739,
-                "type":"datetime",
-                "displayName":"Creation Date",
-                "cardinality":"single"
-            },
-            "cmis:changeToken":{
-                "id":"cmis:changeToken",
-                "localName":"cmis:changeToken",
-                "queryName":"cmis:changeToken",
-                "value":"1342098920739",
-                "type":"string",
-                "displayName":"Change Token",
-                "cardinality":"single"
-            },
-            "cmis:isLatestVersion":{
-                "id":"cmis:isLatestVersion",
-                "localName":"cmis:isLatestVersion",
-                "queryName":"cmis:isLatestVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Latest Version",
-                "cardinality":"single"
-            },
-            "cmis:versionLabel":{
-                "id":"cmis:versionLabel",
-                "localName":"cmis:versionLabel",
-                "queryName":"cmis:versionLabel",
-                "value":"V 9.0",
-                "type":"string",
-                "displayName":"Version Label",
-                "cardinality":"single"
-            },
-            "cmis:isVersionSeriesCheckedOut":{
-                "id":"cmis:isVersionSeriesCheckedOut",
-                "localName":"cmis:isVersionSeriesCheckedOut",
-                "queryName":"cmis:isVersionSeriesCheckedOut",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Checked Out",
-                "cardinality":"single"
-            },
-            "cmis:lastModifiedBy":{
-                "id":"cmis:lastModifiedBy",
-                "localName":"cmis:lastModifiedBy",
-                "queryName":"cmis:lastModifiedBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Modified By",
-                "cardinality":"single"
-            },
-            "cmis:createdBy":{
-                "id":"cmis:createdBy",
-                "localName":"cmis:createdBy",
-                "queryName":"cmis:createdBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Created By",
-                "cardinality":"single"
-            },
-            "cmis:checkinComment":{
-                "id":"cmis:checkinComment",
-                "localName":"cmis:checkinComment",
-                "queryName":"cmis:checkinComment",
-                "value":"final version in series",
-                "type":"string",
-                "displayName":"Checkin Comment",
-                "cardinality":"single"
-            },
-            "cmis:objectId":{
-                "id":"cmis:objectId",
-                "localName":"cmis:objectId",
-                "queryName":"cmis:objectId",
-                "value":"168",
-                "type":"id",
-                "displayName":"Object Id",
-                "cardinality":"single"
-            },
-            "cmis:isImmutable":{
-                "id":"cmis:isImmutable",
-                "localName":"cmis:isImmutable",
-                "queryName":"cmis:isImmutable",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Immutable",
-                "cardinality":"single"
-            },
-            "cmis:isMajorVersion":{
-                "id":"cmis:isMajorVersion",
-                "localName":"cmis:isMajorVersion",
-                "queryName":"cmis:isMajorVersion",
-                "value":true,
-                "type":"boolean",
-                "displayName":"Is Major Version",
-                "cardinality":"single"
-            },
-            "cmis:baseTypeId":{
-                "id":"cmis:baseTypeId",
-                "localName":"cmis:baseTypeId",
-                "queryName":"cmis:baseTypeId",
-                "value":"cmis:document",
-                "type":"id",
-                "displayName":"Base-Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:lastModificationDate":{
-                "id":"cmis:lastModificationDate",
-                "localName":"cmis:lastModificationDate",
-                "queryName":"cmis:lastModificationDate",
-                "value":1342098920739,
-                "type":"datetime",
-                "displayName":"Modification Date",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamFileName":{
-                "id":"cmis:contentStreamFileName",
-                "localName":"cmis:contentStreamFileName",
-                "queryName":"cmis:contentStreamFileName",
-                "value":"data.txt",
-                "type":"string",
-                "displayName":"File Name",
-                "cardinality":"single"
-            }
-        }
-    },
-    {
-        "exampleExtension":{
-            "objectId":"167",
-            "name":"VersionedDocument"
-        },
-        "properties":{
-            "cmis:isLatestMajorVersion":{
-                "id":"cmis:isLatestMajorVersion",
-                "localName":"cmis:isLatestMajorVersion",
-                "queryName":"cmis:isLatestMajorVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Latest Major Version",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamLength":{
-                "id":"cmis:contentStreamLength",
-                "localName":"cmis:contentStreamLength",
-                "queryName":"cmis:contentStreamLength",
-                "value":32768,
-                "type":"integer",
-                "displayName":"Content Length",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamId":{
-                "id":"cmis:contentStreamId",
-                "localName":"cmis:contentStreamId",
-                "queryName":"cmis:contentStreamId",
-                "value":null,
-                "type":"id",
-                "displayName":"Stream Id",
-                "cardinality":"single"
-            },
-            "cmis:objectTypeId":{
-                "id":"cmis:objectTypeId",
-                "localName":"cmis:objectTypeId",
-                "queryName":"cmis:objectTypeId",
-                "value":"VersionableType",
-                "type":"id",
-                "displayName":"Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutBy":{
-                "id":"cmis:versionSeriesCheckedOutBy",
-                "localName":"cmis:versionSeriesCheckedOutBy",
-                "queryName":"cmis:versionSeriesCheckedOutBy",
-                "value":null,
-                "type":"string",
-                "displayName":"Checked Out By",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutId":{
-                "id":"cmis:versionSeriesCheckedOutId",
-                "localName":"cmis:versionSeriesCheckedOutId",
-                "queryName":"cmis:versionSeriesCheckedOutId",
-                "value":null,
-                "type":"id",
-                "displayName":"Checked Out Id",
-                "cardinality":"single"
-            },
-            "cmis:name":{
-                "id":"cmis:name",
-                "localName":"cmis:name",
-                "queryName":"cmis:name",
-                "value":"VersionedDocument",
-                "type":"string",
-                "displayName":"Name",
-                "cardinality":"single"
-            },
-            "VersionedStringProp":{
-                "id":"VersionedStringProp",
-                "localName":"VersionedStringProp",
-                "queryName":"VersionedStringProp",
-                "value":null,
-                "type":"string",
-                "displayName":"Sample String Property",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamMimeType":{
-                "id":"cmis:contentStreamMimeType",
-                "localName":"cmis:contentStreamMimeType",
-                "queryName":"cmis:contentStreamMimeType",
-                "value":"text\/plain",
-                "type":"string",
-                "displayName":"Mime Type",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesId":{
-                "id":"cmis:versionSeriesId",
-                "localName":"cmis:versionSeriesId",
-                "queryName":"cmis:versionSeriesId",
-                "value":"141",
-                "type":"id",
-                "displayName":"Version Series Id",
-                "cardinality":"single"
-            },
-            "cmis:creationDate":{
-                "id":"cmis:creationDate",
-                "localName":"cmis:creationDate",
-                "queryName":"cmis:creationDate",
-                "value":1342098920723,
-                "type":"datetime",
-                "displayName":"Creation Date",
-                "cardinality":"single"
-            },
-            "cmis:changeToken":{
-                "id":"cmis:changeToken",
-                "localName":"cmis:changeToken",
-                "queryName":"cmis:changeToken",
-                "value":"1342098920723",
-                "type":"string",
-                "displayName":"Change Token",
-                "cardinality":"single"
-            },
-            "cmis:isLatestVersion":{
-                "id":"cmis:isLatestVersion",
-                "localName":"cmis:isLatestVersion",
-                "queryName":"cmis:isLatestVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Latest Version",
-                "cardinality":"single"
-            },
-            "cmis:versionLabel":{
-                "id":"cmis:versionLabel",
-                "localName":"cmis:versionLabel",
-                "queryName":"cmis:versionLabel",
-                "value":"V 8.1",
-                "type":"string",
-                "displayName":"Version Label",
-                "cardinality":"single"
-            },
-            "cmis:isVersionSeriesCheckedOut":{
-                "id":"cmis:isVersionSeriesCheckedOut",
-                "localName":"cmis:isVersionSeriesCheckedOut",
-                "queryName":"cmis:isVersionSeriesCheckedOut",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Checked Out",
-                "cardinality":"single"
-            },
-            "cmis:lastModifiedBy":{
-                "id":"cmis:lastModifiedBy",
-                "localName":"cmis:lastModifiedBy",
-                "queryName":"cmis:lastModifiedBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Modified By",
-                "cardinality":"single"
-            },
-            "cmis:createdBy":{
-                "id":"cmis:createdBy",
-                "localName":"cmis:createdBy",
-                "queryName":"cmis:createdBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Created By",
-                "cardinality":"single"
-            },
-            "cmis:checkinComment":{
-                "id":"cmis:checkinComment",
-                "localName":"cmis:checkinComment",
-                "queryName":"cmis:checkinComment",
-                "value":"Checkin V2.1",
-                "type":"string",
-                "displayName":"Checkin Comment",
-                "cardinality":"single"
-            },
-            "cmis:objectId":{
-                "id":"cmis:objectId",
-                "localName":"cmis:objectId",
-                "queryName":"cmis:objectId",
-                "value":"167",
-                "type":"id",
-                "displayName":"Object Id",
-                "cardinality":"single"
-            },
-            "cmis:isImmutable":{
-                "id":"cmis:isImmutable",
-                "localName":"cmis:isImmutable",
-                "queryName":"cmis:isImmutable",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Immutable",
-                "cardinality":"single"
-            },
-            "cmis:isMajorVersion":{
-                "id":"cmis:isMajorVersion",
-                "localName":"cmis:isMajorVersion",
-                "queryName":"cmis:isMajorVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Major Version",
-                "cardinality":"single"
-            },
-            "cmis:baseTypeId":{
-                "id":"cmis:baseTypeId",
-                "localName":"cmis:baseTypeId",
-                "queryName":"cmis:baseTypeId",
-                "value":"cmis:document",
-                "type":"id",
-                "displayName":"Base-Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:lastModificationDate":{
-                "id":"cmis:lastModificationDate",
-                "localName":"cmis:lastModificationDate",
-                "queryName":"cmis:lastModificationDate",
-                "value":1342098920723,
-                "type":"datetime",
-                "displayName":"Modification Date",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamFileName":{
-                "id":"cmis:contentStreamFileName",
-                "localName":"cmis:contentStreamFileName",
-                "queryName":"cmis:contentStreamFileName",
-                "value":"data.txt",
-                "type":"string",
-                "displayName":"File Name",
-                "cardinality":"single"
-            }
-        }
-    },
-    {
-        "exampleExtension":{
-            "objectId":"166",
-            "name":"VersionedDocument"
-        },
-        "properties":{
-            "cmis:isLatestMajorVersion":{
-                "id":"cmis:isLatestMajorVersion",
-                "localName":"cmis:isLatestMajorVersion",
-                "queryName":"cmis:isLatestMajorVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Latest Major Version",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamLength":{
-                "id":"cmis:contentStreamLength",
-                "localName":"cmis:contentStreamLength",
-                "queryName":"cmis:contentStreamLength",
-                "value":32768,
-                "type":"integer",
-                "displayName":"Content Length",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamId":{
-                "id":"cmis:contentStreamId",
-                "localName":"cmis:contentStreamId",
-                "queryName":"cmis:contentStreamId",
-                "value":null,
-                "type":"id",
-                "displayName":"Stream Id",
-                "cardinality":"single"
-            },
-            "cmis:objectTypeId":{
-                "id":"cmis:objectTypeId",
-                "localName":"cmis:objectTypeId",
-                "queryName":"cmis:objectTypeId",
-                "value":"VersionableType",
-                "type":"id",
-                "displayName":"Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutBy":{
-                "id":"cmis:versionSeriesCheckedOutBy",
-                "localName":"cmis:versionSeriesCheckedOutBy",
-                "queryName":"cmis:versionSeriesCheckedOutBy",
-                "value":null,
-                "type":"string",
-                "displayName":"Checked Out By",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesCheckedOutId":{
-                "id":"cmis:versionSeriesCheckedOutId",
-                "localName":"cmis:versionSeriesCheckedOutId",
-                "queryName":"cmis:versionSeriesCheckedOutId",
-                "value":null,
-                "type":"id",
-                "displayName":"Checked Out Id",
-                "cardinality":"single"
-            },
-            "cmis:name":{
-                "id":"cmis:name",
-                "localName":"cmis:name",
-                "queryName":"cmis:name",
-                "value":"VersionedDocument",
-                "type":"string",
-                "displayName":"Name",
-                "cardinality":"single"
-            },
-            "VersionedStringProp":{
-                "id":"VersionedStringProp",
-                "localName":"VersionedStringProp",
-                "queryName":"VersionedStringProp",
-                "value":null,
-                "type":"string",
-                "displayName":"Sample String Property",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamMimeType":{
-                "id":"cmis:contentStreamMimeType",
-                "localName":"cmis:contentStreamMimeType",
-                "queryName":"cmis:contentStreamMimeType",
-                "value":"text\/plain",
-                "type":"string",
-                "displayName":"Mime Type",
-                "cardinality":"single"
-            },
-            "cmis:versionSeriesId":{
-                "id":"cmis:versionSeriesId",
-                "localName":"cmis:versionSeriesId",
-                "queryName":"cmis:versionSeriesId",
-                "value":"141",
-                "type":"id",
-                "displayName":"Version Series Id",
-                "cardinality":"single"
-            },
-            "cmis:creationDate":{
-                "id":"cmis:creationDate",
-                "localName":"cmis:creationDate",
-                "queryName":"cmis:creationDate",
-                "value":1342098920702,
-                "type":"datetime",
-                "displayName":"Creation Date",
-                "cardinality":"single"
-            },
-            "cmis:changeToken":{
-                "id":"cmis:changeToken",
-                "localName":"cmis:changeToken",
-                "queryName":"cmis:changeToken",
-                "value":"1342098920702",
-                "type":"string",
-                "displayName":"Change Token",
-                "cardinality":"single"
-            },
-            "cmis:isLatestVersion":{
-                "id":"cmis:isLatestVersion",
-                "localName":"cmis:isLatestVersion",
-                "queryName":"cmis:isLatestVersion",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Is Latest Version",
-                "cardinality":"single"
-            },
-            "cmis:versionLabel":{
-                "id":"cmis:versionLabel",
-                "localName":"cmis:versionLabel",
-                "queryName":"cmis:versionLabel",
-                "value":"V 8.0",
-                "type":"string",
-                "displayName":"Version Label",
-                "cardinality":"single"
-            },
-            "cmis:isVersionSeriesCheckedOut":{
-                "id":"cmis:isVersionSeriesCheckedOut",
-                "localName":"cmis:isVersionSeriesCheckedOut",
-                "queryName":"cmis:isVersionSeriesCheckedOut",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Checked Out",
-                "cardinality":"single"
-            },
-            "cmis:lastModifiedBy":{
-                "id":"cmis:lastModifiedBy",
-                "localName":"cmis:lastModifiedBy",
-                "queryName":"cmis:lastModifiedBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Modified By",
-                "cardinality":"single"
-            },
-            "cmis:createdBy":{
-                "id":"cmis:createdBy",
-                "localName":"cmis:createdBy",
-                "queryName":"cmis:createdBy",
-                "value":"admin",
-                "type":"string",
-                "displayName":"Created By",
-                "cardinality":"single"
-            },
-            "cmis:checkinComment":{
-                "id":"cmis:checkinComment",
-                "localName":"cmis:checkinComment",
-                "queryName":"cmis:checkinComment",
-                "value":"Checkin V2.0",
-                "type":"string",
-                "displayName":"Checkin Comment",
-                "cardinality":"single"
-            },
-            "cmis:objectId":{
-                "id":"cmis:objectId",
-                "localName":"cmis:objectId",
-                "queryName":"cmis:objectId",
-                "value":"166",
-                "type":"id",
-                "displayName":"Object Id",
-                "cardinality":"single"
-            },
-            "cmis:isImmutable":{
-                "id":"cmis:isImmutable",
-                "localName":"cmis:isImmutable",
-                "queryName":"cmis:isImmutable",
-                "value":false,
-                "type":"boolean",
-                "displayName":"Immutable",
-                "cardinality":"single"
-            },
-            "cmis:isMajorVersion":{
-                "id":"cmis:isMajorVersion",
-                "localName":"cmis:isMajorVersion",
-                "queryName":"cmis:isMajorVersion",
-                "value":true,
-                "type":"boolean",
-                "displayName":"Is Major Version",
-                "cardinality":"single"
-            },
-            "cmis:baseTypeId":{
-                "id":"cmis:baseTypeId",
-                "localName":"cmis:baseTypeId",
-                "queryName":"cmis:baseTypeId",
-                "value":"cmis:document",
-                "type":"id",
-                "displayName":"Base-Type-Id",
-                "cardinality":"single"
-            },
-            "cmis:lastModificationDate":{
-                "id":"cmis:lastModificationDate",
-                "localName":"cmis:lastModificationDate",
-                "queryName":"cmis:lastModificationDate",
-                "value":1342098920702,
-                "type":"datetime",
-                "displayName":"Modification Date",
-                "cardinality":"single"
-            },
-            "cmis:contentStreamFileName":{
-                "id":"cmis:contentStreamFileName",
-                "localName":"cmis:contentStreamFileName",
-                "queryName":"cmis:contentStreamFileName",
-                "value":"data.txt",
-                "type":"string",
-                "displayName":"File Name",
-                "cardinality":"single"
-            }
-        }
-    },
-    {
-        "exampleExtension":{
             "objectId":"160",
             "name":"VersionedDocument"
         },
@@ -2030,7 +14,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:isLatestMajorVersion",
                 "localName":"cmis:isLatestMajorVersion",
                 "queryName":"cmis:isLatestMajorVersion",
-                "value":false,
+                "value":true,
                 "type":"boolean",
                 "displayName":"Is Latest Major Version",
                 "cardinality":"single"
@@ -2120,7 +104,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:creationDate",
                 "localName":"cmis:creationDate",
                 "queryName":"cmis:creationDate",
-                "value":1342098710341,
+                "value":1342160128954,
                 "type":"datetime",
                 "displayName":"Creation Date",
                 "cardinality":"single"
@@ -2129,7 +113,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:changeToken",
                 "localName":"cmis:changeToken",
                 "queryName":"cmis:changeToken",
-                "value":"1342098710341",
+                "value":"1342160128954",
                 "type":"string",
                 "displayName":"Change Token",
                 "cardinality":"single"
@@ -2138,7 +122,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:isLatestVersion",
                 "localName":"cmis:isLatestVersion",
                 "queryName":"cmis:isLatestVersion",
-                "value":false,
+                "value":true,
                 "type":"boolean",
                 "displayName":"Is Latest Version",
                 "cardinality":"single"
@@ -2228,7 +212,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:lastModificationDate",
                 "localName":"cmis:lastModificationDate",
                 "queryName":"cmis:lastModificationDate",
-                "value":1342098710341,
+                "value":1342160128954,
                 "type":"datetime",
                 "displayName":"Modification Date",
                 "cardinality":"single"
@@ -2344,7 +328,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:creationDate",
                 "localName":"cmis:creationDate",
                 "queryName":"cmis:creationDate",
-                "value":1342098710331,
+                "value":1342160128942,
                 "type":"datetime",
                 "displayName":"Creation Date",
                 "cardinality":"single"
@@ -2353,7 +337,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:changeToken",
                 "localName":"cmis:changeToken",
                 "queryName":"cmis:changeToken",
-                "value":"1342098710331",
+                "value":"1342160128942",
                 "type":"string",
                 "displayName":"Change Token",
                 "cardinality":"single"
@@ -2452,7 +436,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:lastModificationDate",
                 "localName":"cmis:lastModificationDate",
                 "queryName":"cmis:lastModificationDate",
-                "value":1342098710331,
+                "value":1342160128942,
                 "type":"datetime",
                 "displayName":"Modification Date",
                 "cardinality":"single"
@@ -2568,7 +552,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:creationDate",
                 "localName":"cmis:creationDate",
                 "queryName":"cmis:creationDate",
-                "value":1342098710319,
+                "value":1342160128932,
                 "type":"datetime",
                 "displayName":"Creation Date",
                 "cardinality":"single"
@@ -2577,7 +561,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:changeToken",
                 "localName":"cmis:changeToken",
                 "queryName":"cmis:changeToken",
-                "value":"1342098710319",
+                "value":"1342160128932",
                 "type":"string",
                 "displayName":"Change Token",
                 "cardinality":"single"
@@ -2676,7 +660,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:lastModificationDate",
                 "localName":"cmis:lastModificationDate",
                 "queryName":"cmis:lastModificationDate",
-                "value":1342098710319,
+                "value":1342160128932,
                 "type":"datetime",
                 "displayName":"Modification Date",
                 "cardinality":"single"
@@ -2792,7 +776,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:creationDate",
                 "localName":"cmis:creationDate",
                 "queryName":"cmis:creationDate",
-                "value":1342098709231,
+                "value":1342160124471,
                 "type":"datetime",
                 "displayName":"Creation Date",
                 "cardinality":"single"
@@ -2801,7 +785,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:changeToken",
                 "localName":"cmis:changeToken",
                 "queryName":"cmis:changeToken",
-                "value":"1342098709231",
+                "value":"1342160124471",
                 "type":"string",
                 "displayName":"Change Token",
                 "cardinality":"single"
@@ -2900,7 +884,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:lastModificationDate",
                 "localName":"cmis:lastModificationDate",
                 "queryName":"cmis:lastModificationDate",
-                "value":1342098709231,
+                "value":1342160124471,
                 "type":"datetime",
                 "displayName":"Modification Date",
                 "cardinality":"single"
@@ -3016,7 +1000,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:creationDate",
                 "localName":"cmis:creationDate",
                 "queryName":"cmis:creationDate",
-                "value":1342098709210,
+                "value":1342160124449,
                 "type":"datetime",
                 "displayName":"Creation Date",
                 "cardinality":"single"
@@ -3025,7 +1009,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:changeToken",
                 "localName":"cmis:changeToken",
                 "queryName":"cmis:changeToken",
-                "value":"1342098709210",
+                "value":"1342160124449",
                 "type":"string",
                 "displayName":"Change Token",
                 "cardinality":"single"
@@ -3124,7 +1108,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:lastModificationDate",
                 "localName":"cmis:lastModificationDate",
                 "queryName":"cmis:lastModificationDate",
-                "value":1342098709210,
+                "value":1342160124449,
                 "type":"datetime",
                 "displayName":"Modification Date",
                 "cardinality":"single"
@@ -3240,7 +1224,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:creationDate",
                 "localName":"cmis:creationDate",
                 "queryName":"cmis:creationDate",
-                "value":1342098709187,
+                "value":1342160124420,
                 "type":"datetime",
                 "displayName":"Creation Date",
                 "cardinality":"single"
@@ -3249,7 +1233,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:changeToken",
                 "localName":"cmis:changeToken",
                 "queryName":"cmis:changeToken",
-                "value":"1342098709187",
+                "value":"1342160124420",
                 "type":"string",
                 "displayName":"Change Token",
                 "cardinality":"single"
@@ -3348,7 +1332,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:lastModificationDate",
                 "localName":"cmis:lastModificationDate",
                 "queryName":"cmis:lastModificationDate",
-                "value":1342098709187,
+                "value":1342160124420,
                 "type":"datetime",
                 "displayName":"Modification Date",
                 "cardinality":"single"
@@ -3464,7 +1448,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:creationDate",
                 "localName":"cmis:creationDate",
                 "queryName":"cmis:creationDate",
-                "value":1342098702052,
+                "value":1342160046170,
                 "type":"datetime",
                 "displayName":"Creation Date",
                 "cardinality":"single"
@@ -3473,7 +1457,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:changeToken",
                 "localName":"cmis:changeToken",
                 "queryName":"cmis:changeToken",
-                "value":"1342098702052",
+                "value":"1342160046170",
                 "type":"string",
                 "displayName":"Change Token",
                 "cardinality":"single"
@@ -3572,7 +1556,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:lastModificationDate",
                 "localName":"cmis:lastModificationDate",
                 "queryName":"cmis:lastModificationDate",
-                "value":1342098702052,
+                "value":1342160046170,
                 "type":"datetime",
                 "displayName":"Modification Date",
                 "cardinality":"single"
@@ -3688,7 +1672,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:creationDate",
                 "localName":"cmis:creationDate",
                 "queryName":"cmis:creationDate",
-                "value":1342098702032,
+                "value":1342160046147,
                 "type":"datetime",
                 "displayName":"Creation Date",
                 "cardinality":"single"
@@ -3697,7 +1681,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:changeToken",
                 "localName":"cmis:changeToken",
                 "queryName":"cmis:changeToken",
-                "value":"1342098702032",
+                "value":"1342160046147",
                 "type":"string",
                 "displayName":"Change Token",
                 "cardinality":"single"
@@ -3796,7 +1780,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:lastModificationDate",
                 "localName":"cmis:lastModificationDate",
                 "queryName":"cmis:lastModificationDate",
-                "value":1342098702032,
+                "value":1342160046147,
                 "type":"datetime",
                 "displayName":"Modification Date",
                 "cardinality":"single"
@@ -3912,7 +1896,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:creationDate",
                 "localName":"cmis:creationDate",
                 "queryName":"cmis:creationDate",
-                "value":1342098702010,
+                "value":1342160046124,
                 "type":"datetime",
                 "displayName":"Creation Date",
                 "cardinality":"single"
@@ -3921,7 +1905,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:changeToken",
                 "localName":"cmis:changeToken",
                 "queryName":"cmis:changeToken",
-                "value":"1342098702010",
+                "value":"1342160046124",
                 "type":"string",
                 "displayName":"Change Token",
                 "cardinality":"single"
@@ -4020,7 +2004,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:lastModificationDate",
                 "localName":"cmis:lastModificationDate",
                 "queryName":"cmis:lastModificationDate",
-                "value":1342098702010,
+                "value":1342160046124,
                 "type":"datetime",
                 "displayName":"Modification Date",
                 "cardinality":"single"
@@ -4136,7 +2120,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:creationDate",
                 "localName":"cmis:creationDate",
                 "queryName":"cmis:creationDate",
-                "value":1342098701988,
+                "value":1342160046095,
                 "type":"datetime",
                 "displayName":"Creation Date",
                 "cardinality":"single"
@@ -4145,7 +2129,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:changeToken",
                 "localName":"cmis:changeToken",
                 "queryName":"cmis:changeToken",
-                "value":"1342098701988",
+                "value":"1342160046095",
                 "type":"string",
                 "displayName":"Change Token",
                 "cardinality":"single"
@@ -4244,7 +2228,7 @@ Cache-Control: private, max-age=0
                 "id":"cmis:lastModificationDate",
                 "localName":"cmis:lastModificationDate",
                 "queryName":"cmis:lastModificationDate",
-                "value":1342098701988,
+                "value":1342160046095,
                 "type":"datetime",
                 "displayName":"Modification Date",
                 "cardinality":"single"
