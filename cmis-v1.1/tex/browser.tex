@@ -460,6 +460,8 @@ The Service URL has no selector.
 {JSON representation of the documents that have been checked out in the repository}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/objectList}
 
+\cmisexample{browser/checkOut}
+
 
 \cmisbrowserPOST{createDocument}
 {createDocument}
@@ -478,6 +480,8 @@ The Service URL has no selector.
 {JSON representation of the newly created, unfiled document}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/object}
 {201 Created}
+
+\cmisexample{browser/createDocument}
 
 
 \cmisbrowserPOST{createDocumentFromSource}
@@ -618,6 +622,8 @@ The Service URL has no selector.
 }
 {JSON representation of the changed objects. The list object SHOULD contain the next change log token.}
 {http://docs.oasis-open.org/ns/cmis/browser/201103/objectList}
+
+\cmisexample{browser/getContentChanges}
 
 
 \cmisbrowserPOST{createType}
@@ -951,7 +957,7 @@ If the request is not authenticated (no authentication HTTP header, no token, et
 
 How the login works is repository specific. If the user can be logged on, the repository either returns the requested document content directly or redirects to a URL that provides the document content.
 
-To control if the web brower should load and show the content or offer it for download, an application can ask the repository to set the HTTP header \texttt{Content-Disposition} (see \hyperref[intro:rfc6266]{[RFC6266]}) by setting the \texttt{download} parameter. Valid values are \texttt{inline} (default) and \texttt{attachment}. These values correspond to the \texttt{disposition-type} in \hyperref[intro:rfc6266]{[RFC6266]}. If the \texttt{download} parameter is not provides, the repository SHOULD set a \texttt{Content-Disposition} header with the disposition type \texttt{inline}.
+To control if the web browser should load and show the content or offer it for download, an application can ask the repository to set the HTTP header \texttt{Content-Disposition} (see \hyperref[intro:rfc6266]{[RFC6266]}) by setting the \texttt{download} parameter. Valid values are \texttt{inline} (default) and \texttt{attachment}. These values correspond to the \texttt{disposition-type} in \hyperref[intro:rfc6266]{[RFC6266]}. If the \texttt{download} parameter is not provides, the repository SHOULD set a \texttt{Content-Disposition} header with the disposition type \texttt{inline}.
 
 \cmisbrowserGET{getRenditions}
 {renditions}
@@ -1023,7 +1029,7 @@ To control if the web brower should load and show the content or offer it for do
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
-{\textit{empty} if successfull. A list of Ids if at least one object could not been deleted.}
+{\textit{empty} if successful. A list of Ids if at least one object could not been deleted.}
 {}
 {200 OK}
 
@@ -1728,7 +1734,7 @@ Example:
 \paragraph{Overwrite Flag}
 \label{browser:control:overwriteflag}
 
-Indicates if \cmisservicelink{setContentStream} should overwirte the existing content.
+Indicates if \cmisservicelink{setContentStream} should overwrite the existing content.
 
 \cmisbrowsercontrol{overwriteFlag}{Boolean ("true", "false")}
 

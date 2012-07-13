@@ -1424,7 +1424,7 @@ The Navigation Services are used to traverse the folder hierarchy in a CMIS repo
 		\begin{itemize}
 			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
 			\item \cmisexceptionlink{filterNotValid} If the property or rendition filter input parameter is not valid.
-			\item \cmisexceptionlink{invalidArgument}  If a folder is specified but the the folder is not a folder.
+			\item \cmisexceptionlink{invalidArgument}  If a folder is specified but the folder is not a folder.
 		\end{itemize}
 	\end{cmisserviceexpections}
 
@@ -1601,7 +1601,7 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete) operations on obj
 	\begin{cmisserviceexpections}
 		\begin{itemize}
 			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
-			\item \cmisexceptionlink{constraint} If the sourceId is not an object whose baseType is \texttt{cmis:documet}.
+			\item \cmisexceptionlink{constraint} If the sourceId is not an object whose baseType is \texttt{cmis:document}.
 			\item \cmisexceptionlink{constraint}  If the \texttt{cmis:objectTypeId} property value is NOT in the list of \texttt{AllowedChildObjectTypeIds} of the parent-folder specified by folderId. 
 			\item \cmisexceptionlink{constraint}  If the value of any of the properties violates the constraints (min/max/required/length etc.) specified in the property definition in the object-type.
 			\item \cmisexceptionlink{constraint}  If the \texttt{versionable} attribute of the object-type definition specified by the \texttt{cmis:objectTypeId} property value is set to FALSE and the value for the versioningState input parameter is provided that is something other than \texttt{none} or "not set".
@@ -2600,7 +2600,7 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete) operations on obj
 			\begin{cmisserviceinout}{Boolean}{continueOnFailure}
 				If TRUE, then the repository SHOULD continue attempting to perform this operation even if deletion of a child- or descendant-object in the specified folder cannot be deleted.
 
-				If FALSE (default), then the repository SHOULD abort this method when it fails to delete a single child- or descendant-object.
+				If FALSE (default), then the repository SHOULD abort this method when it fails to delete a single child object or descendant object.
 			\end{cmisserviceinout}
 
 		\end{cmisserviceoptional}
@@ -3853,7 +3853,7 @@ The ACL Services are used to discover and manage Access Control Lists.
 		How ACEs are added or removed to or from the object is repository specific – with respect to the \texttt{ACLPropagation} parameter. 
 
 		Some ACEs that make up an object's ACL may not be set directly on the object, but determined in other ways, 
-such as inheritance. A respoitory MAY merge the ACEs provided with the ACEs of the ACL already applied to the object (i.e. the ACEs provided MAY not be completely added or removed from the effective ACL for the object).
+such as inheritance. A repository MAY merge the ACEs provided with the ACEs of the ACL already applied to the object (i.e. the ACEs provided MAY not be completely added or removed from the effective ACL for the object).
 	\end{cmisservicedescription}
 
 	%%% input

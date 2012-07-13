@@ -112,7 +112,7 @@ The following services are not exposed in this binding:
 	\item Adding and removing ACEs on Create or CheckIn operations: This is not possible with the AtomPub binding. The Create or CheckIn operation must be performed first. Then the dependent resource, ACL, must be retrieved and updated.  
 	\item \cmisservicelink{setContentStream}: This does not return the new object id and change token as specified by the domain model.  This is not possible without introducing a new HTTP header.
 	\item \cmisservicelink{deleteContentStream}: This does not return the new object id and change token as specified by the domain model.  This is not possible without introducing a new HTTP header.
-	\item \cmisservicelink{checkOut}: This does not return whether or not content was copied.  This is not possible without introducing a new HTTP header. Clients may check content related properties such as the \texttt{cmis:contentStreamLength} property if the the Private Working Copy has a content stream.
+	\item \cmisservicelink{checkOut}: This does not return whether or not content was copied.  This is not possible without introducing a new HTTP header. Clients may check content related properties such as the \texttt{cmis:contentStreamLength} property if the Private Working Copy has a content stream.
 	\item \cmisservicelink{deleteTree}: This does not return which objects have not been deleted. If the deletion of a folder fails, the client can call \cmisservicelink{getChildren} or \cmisservicelink{getDescendants} to determine which objects could not been deleted. 
 \end{itemize}
 \end{sloppypar}
@@ -1223,7 +1223,7 @@ When an Atom Entry is POSTed to this collection, the document will be checked ou
 \end{cmisatompubitems}
 
 \begin{cmisatompubitems}{Media Type}
-	\item \texttt{application/atom+xml;type=enrty}
+	\item \texttt{application/atom+xml;type=entry}
 \end{cmisatompubitems}
 
 \begin{cmisatompubitems}{Success Status Codes}
@@ -1277,7 +1277,7 @@ If the Atom Entry POSTed has a valid \texttt{cmis:objectId} property, \cmisservi
 \end{cmisatompubitems}
 
 \begin{cmisatompubitems}{Media Type}
-	\item \texttt{application/atom+xml;type=enrty}
+	\item \texttt{application/atom+xml;type=entry}
 \end{cmisatompubitems}
 
 \begin{cmisatompubitems}{Success Status Codes}
@@ -1412,8 +1412,8 @@ The POSTed entry MUST include a CMIS Atom extension element \texttt{cmisra:bulkU
 
 The returned object entries MUST follow these rules:
 \begin{itemize}
-	\item The property \texttt{cmis:objectId} MUST be set. The value MUST be the orignal object id even if the repository created a new version and therefore generated a new object id. New object ids are not exposed by this binding.
-	\item The property \texttt{cmis:changeToken} MUST be set if the repostory supports change tokens.
+	\item The property \texttt{cmis:objectId} MUST be set. The value MUST be the original object id even if the repository created a new version and therefore generated a new object id. New object ids are not exposed by this binding.
+	\item The property \texttt{cmis:changeToken} MUST be set if the repository supports change tokens.
 	\item All other properties are optional.
 \end{itemize}
 
@@ -1508,9 +1508,9 @@ The server MUST return the appropriate status code if the \texttt{cmis:objectTyp
 	\item \texttt{Location}
 \end{cmisatompubitems}
 
-\cmisatompubhttp{Example client request}{relationships-request.txt}
+% \cmisatompubhttp{Example client request}{relationships-request.txt}
 
-\cmisatompubhttp{Example server response}{relationships-response.txt}
+% \cmisatompubhttp{Example server response}{relationships-response.txt}
 
 
 %%
@@ -1596,7 +1596,7 @@ For documents:
 	\begin{itemize}
 		\item As part of the Atom entry via the \texttt{src} attribute on the content element. Implementers MAY support external references to content. If the URI in the \texttt{src} attribute is not reachable, then an appropriate HTTP status code should be returned.
 		\item As part of the Atom entry inlining via the AtomPub \texttt{content} element. Please see the AtomPub specification \hyperref[intro:rfc5023]{[RFC5023]} for the processing model of the content element.
-		\item If the \texttt{cmisra:content} is provided by the client inside the \texttt{atom:entry}, the  \texttt{cmisra:content} element MUST take precendence over the  \texttt{atom:content} element. This element  \texttt{cmisra:content} contains the content base64 encoded.
+		\item If the \texttt{cmisra:content} is provided by the client inside the \texttt{atom:entry}, the  \texttt{cmisra:content} element MUST take precedence over the  \texttt{atom:content} element. This element  \texttt{cmisra:content} contains the content base64 encoded.
 		\item At a later time by replacing the \texttt{edit-media} link with a new content.
 	\end{itemize}
 	\item The optional argument versioningState MAY specify additional versioning behavior such as checkin.
@@ -1786,10 +1786,8 @@ This is the set of parents for a specific object.
 	\item 200 OK
 \end{cmisatompubitems}
 
+\cmisexample{atompub/getObjectParents}
 
-\todo{Example}
-
-%\cmisexample{atompub/getObjectParents}
 %\cmisatompubhttp{Example server response}{parents-response.txt}
 
 
@@ -1842,7 +1840,10 @@ If the next changes does not exist yet, the link relation next MAY be available.
 	\item 200 OK
 \end{cmisatompubitems}
 
-\cmisatompubhttp{Example server response}{changes-response.txt}
+
+\cmisexample{atompub/getContentChanges}
+
+%\cmisatompubhttp{Example server response}{changes-response.txt}
 
 
 %%
@@ -2066,7 +2067,7 @@ Types are nested using the CMIS hierarchy extension. Please see section \ref{ato
 	\item 200 OK
 \end{cmisatompubitems}
 
-\cmisatompubhttp{Example server response}{typedescendants-response.txt}
+%\cmisatompubhttp{Example server response}{typedescendants-response.txt}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
