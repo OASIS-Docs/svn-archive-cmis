@@ -668,7 +668,7 @@ The Service URL has no selector.
 \end{itemize*}
 }
 {See section \ref{browser:responsecontent}~\nameref{browser:responsecontent}}
-{}
+{http://docs.oasis-open.org/ns/cmis/browser/201103/transaction}
 
 
 \subsection{Object URL}
@@ -1912,7 +1912,7 @@ A "file" select control SHOULD be used to attach content. See \hyperref[intro:rf
 
 JSON response content is subject to the same security constraints as any other kind of JavaScript which means that a browser will not allow JavaScript in a page to access JSON objects included in an HTML Form response if that response came from a different domain than the rest of the page content. For example, suppose a browser displayed an HTML Form from Web Server \texttt{foo.example.com} to create a document in a CMIS repository on server \texttt{bar.example.com}. When the user submits the form, there is no way for the page to access the JSON object representing the new document created as a response to the submitted form.   
 
-\cmisgraphics{transaction1}{width=0.8\textwidth}{Web application cannot retrieve the JSON object returned by the repository}
+\cmisgraphics{transaction1}{width=1\textwidth}{Web application cannot retrieve the JSON object returned by the repository}
 %\begin{figure}[htb]
 %\centering
 %\includegraphics[width=0.8\textwidth]{transaction1.pdf}
@@ -1949,8 +1949,8 @@ If the \texttt{token} control is specified, the repository MUST return the HTTP 
 
 Example:
 
-\cmisgraphics{transaction2}{width=0.8\textwidth}{Selector "lastResult" returns the last service result from the repository}
-\todo{update figure 5.2}
+\cmisgraphics{transaction2}{width=1\textwidth}{Selector "lastResult" returns the last service result from the repository}
+
 %\begin{figure}[htb]
 %\centering
 %\includegraphics[width=0.8\textwidth]{transaction2.pdf}

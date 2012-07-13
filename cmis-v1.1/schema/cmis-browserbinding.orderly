@@ -834,5 +834,6 @@ object {
     id "http://docs.oasis-open.org/ns/cmis/browser/201103/transaction";
     int code;
     union { string; null } objectId;
+    union { string; null } exception;    
     union { string; null } message;
 }*;
