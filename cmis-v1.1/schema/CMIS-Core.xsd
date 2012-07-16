@@ -16,7 +16,6 @@
 			<xs:enumeration value="64" />
 		</xs:restriction>
 	</xs:simpleType>
-
 	<xs:simpleType name="enumContentStreamAllowed">
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="notallowed" />
@@ -90,7 +89,6 @@
 			<xs:enumeration value="none" />
 		</xs:restriction>
 	</xs:simpleType>
-
 	<xs:simpleType name="enumVersioningState">
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="none" />
@@ -99,7 +97,6 @@
 			<xs:enumeration value="major" />
 		</xs:restriction>
 	</xs:simpleType>
-
 	<xs:simpleType name="enumUnfileObject">
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="unfile" />
@@ -127,9 +124,11 @@
 	<xs:simpleType name="enumPropertiesBase">
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="cmis:name" />
+			<xs:enumeration value="cmis:description" />
 			<xs:enumeration value="cmis:objectId" />
 			<xs:enumeration value="cmis:objectTypeId" />
 			<xs:enumeration value="cmis:baseTypeId" />
+			<xs:enumeration value="cmis:secondaryObjectTypeIds" />
 			<xs:enumeration value="cmis:createdBy" />
 			<xs:enumeration value="cmis:creationDate" />
 			<xs:enumeration value="cmis:lastModifiedBy" />
@@ -144,6 +143,7 @@
 			<xs:enumeration value="cmis:isLatestVersion" />
 			<xs:enumeration value="cmis:isMajorVersion" />
 			<xs:enumeration value="cmis:isLatestMajorVersion" />
+			<xs:enumeration value="cmis:isPrivateWorkingCopy" />			
 			<xs:enumeration value="cmis:versionLabel" />
 			<xs:enumeration value="cmis:versionSeriesId" />
 			<xs:enumeration value="cmis:isVersionSeriesCheckedOut" />
@@ -171,6 +171,7 @@
 			<xs:enumeration value="cmis:targetId" />
 		</xs:restriction>
 	</xs:simpleType>
+	
 	<xs:simpleType name="enumPropertiesPolicy">
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="cmis:policyText" />
@@ -186,6 +187,7 @@
 		<xs:sequence>
 			<xs:element name="properties" type="cmis:cmisPropertiesType"
 				minOccurs="0" maxOccurs="1" />
+
 			<xs:element name="allowableActions" type="cmis:cmisAllowableActionsType"
 				minOccurs="0" maxOccurs="1" />
 
@@ -220,8 +222,6 @@
 
 
 	<!-- property bag -->
-	<xs:attribute name="key" type="xs:string" />
-	<xs:attribute name="index" type="xs:integer" />
 
 	<xs:complexType name="cmisPropertiesType">
 		<xs:sequence>
@@ -261,12 +261,9 @@
 			<xs:annotation>
 				<xs:documentation>
 					This is the property definition id for this
-					property instance. This is
-					not required to be set when used as a
-					default value. This is
-					required to be set when used for query result
-					set or returning
-					properties on an object.
+					property instance. This is not required to be set when used
+					as a default value. This is required to be set when used for 
+					query result set or returning properties on an object.
 				</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
@@ -274,7 +271,7 @@
 			<xs:annotation>
 				<xs:documentation>
 					This is the localname as defined by the property
-					definition
+					definition.
 				</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
@@ -282,7 +279,7 @@
 			<xs:annotation>
 				<xs:documentation>
 					This is the displayname as defined by the property
-					definition
+					definition.
 				</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
@@ -297,6 +294,7 @@
 		</xs:attribute>
 		<xs:attributeGroup ref="cmis:cmisUndefinedAttribute" />
 	</xs:complexType>
+	
 	<xs:complexType name="cmisPropertyBoolean">
 		<xs:complexContent>
 			<xs:extension base="cmis:cmisProperty">
@@ -309,6 +307,7 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
+	
 	<xs:complexType name="cmisPropertyId">
 		<xs:complexContent>
 			<xs:extension base="cmis:cmisProperty">
@@ -321,6 +320,7 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
+	
 	<xs:complexType name="cmisPropertyInteger">
 		<xs:complexContent>
 			<xs:extension base="cmis:cmisProperty">
@@ -333,6 +333,7 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
+	
 	<xs:complexType name="cmisPropertyDateTime">
 		<xs:complexContent>
 			<xs:extension base="cmis:cmisProperty">
@@ -345,6 +346,7 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
+	
 	<xs:complexType name="cmisPropertyDecimal">
 		<xs:complexContent>
 			<xs:extension base="cmis:cmisProperty">
@@ -357,6 +359,7 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
+	
 	<xs:complexType name="cmisPropertyHtml">
 		<xs:complexContent>
 			<xs:extension base="cmis:cmisProperty">
@@ -370,7 +373,6 @@
 		</xs:complexContent>
 	</xs:complexType>
 
-
 	<xs:complexType name="cmisPropertyString">
 		<xs:complexContent>
 			<xs:extension base="cmis:cmisProperty">
@@ -383,6 +385,7 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
+	
 	<xs:complexType name="cmisPropertyUri">
 		<xs:complexContent>
 			<xs:extension base="cmis:cmisProperty">
@@ -675,7 +678,6 @@
 						type="cmis:cmisPropertyBoolean" />
 					<xs:element minOccurs="0" maxOccurs="unbounded" name="choice"
 						type="cmis:cmisChoiceBoolean" />
-
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>
@@ -688,7 +690,6 @@
 						type="cmis:cmisPropertyId" />
 					<xs:element minOccurs="0" maxOccurs="unbounded" name="choice"
 						type="cmis:cmisChoiceId" />
-
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>
@@ -705,7 +706,6 @@
 						maxOccurs="1" />
 					<xs:element minOccurs="0" maxOccurs="unbounded" name="choice"
 						type="cmis:cmisChoiceInteger" />
-
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>
@@ -720,7 +720,6 @@
 						type="cmis:enumDateTimeResolution" />
 					<xs:element minOccurs="0" maxOccurs="unbounded" name="choice"
 						type="cmis:cmisChoiceDateTime" />
-
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>
@@ -739,7 +738,6 @@
 						minOccurs="0" maxOccurs="1" />
 					<xs:element minOccurs="0" maxOccurs="unbounded" name="choice"
 						type="cmis:cmisChoiceDecimal" />
-
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>
@@ -752,7 +750,6 @@
 						type="cmis:cmisPropertyHtml" />
 					<xs:element minOccurs="0" maxOccurs="unbounded" name="choice"
 						type="cmis:cmisChoiceHtml" />
-
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>
@@ -767,7 +764,6 @@
 						minOccurs="0" maxOccurs="1" />
 					<xs:element minOccurs="0" maxOccurs="unbounded" name="choice"
 						type="cmis:cmisChoiceString" />
-
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>
@@ -780,7 +776,6 @@
 						type="cmis:cmisPropertyUri" />
 					<xs:element minOccurs="0" maxOccurs="unbounded" name="choice"
 						type="cmis:cmisChoiceUri" />
-
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>
@@ -813,9 +808,8 @@
 				maxOccurs="1">
 				<xs:annotation>
 					<xs:documentation>
-						This is the id for the parent type definition. If
-						this is a base type,
-						this is not present.
+						This is the id for the parent type definition.
+						If this is a base type, this is MUST NOT be present.
 					</xs:documentation>
 				</xs:annotation>
 			</xs:element>
@@ -850,8 +844,7 @@
 					</xs:appinfo>
 				</xs:annotation>
 				<xs:element name="propertyBooleanDefinition" type="cmis:cmisPropertyBooleanDefinitionType" />
-				<xs:element name="propertyDateTimeDefinition"
-					type="cmis:cmisPropertyDateTimeDefinitionType" />
+				<xs:element name="propertyDateTimeDefinition" type="cmis:cmisPropertyDateTimeDefinitionType" />
 				<xs:element name="propertyDecimalDefinition" type="cmis:cmisPropertyDecimalDefinitionType" />
 				<xs:element name="propertyIdDefinition" type="cmis:cmisPropertyIdDefinitionType" />
 				<xs:element name="propertyIntegerDefinition" type="cmis:cmisPropertyIntegerDefinitionType" />
@@ -969,9 +962,10 @@
 				maxOccurs="1" />
 			<xs:element name="productVersion" type="xs:string"
 				minOccurs="1" maxOccurs="1" />
-			<xs:element name="rootFolderId" type="xs:string" />
+			<xs:element name="rootFolderId" type="xs:string" minOccurs="1"
+				maxOccurs="1"/>
 			<xs:element name="latestChangeLogToken" type="xs:string"
-				minOccurs="0" />
+				minOccurs="0" maxOccurs="1" />
 			<xs:element name="capabilities" type="cmis:cmisRepositoryCapabilitiesType"
 				minOccurs="1" maxOccurs="1" />
 			<xs:element name="aclCapability" type="cmis:cmisACLCapabilityType"
@@ -990,11 +984,9 @@
 				<xs:annotation>
 					<xs:documentation>
 						If set, this field holds the principal who is
-						used for anonymous
-						access. This principal can then be passed to the
-						ACL services to
-						specify what permissions anonymous users should
-						have
+						used for anonymous access. This principal can then be 
+						passed to the ACL services to specify what permissions
+						anonymous users should have.
 					</xs:documentation>
 				</xs:annotation>
 			</xs:element>
@@ -1004,11 +996,9 @@
 				<xs:annotation>
 					<xs:documentation>
 						If set, this field holds the principal who is
-						used for everyone's access. This principal can then be passed to
-						the
-						ACL services to
-						specify what permissions everyone should
-						have
+						used for everyone's access. This principal can then be 
+						passed to the ACL services to specify what permissions
+						everyone should have.
 					</xs:documentation>
 				</xs:annotation>
 			</xs:element>
@@ -1158,9 +1148,8 @@
 				<xs:annotation>
 					<xs:documentation>
 						Multiple entries are OR'ed together. Any
-						permission that specified is
-						sufficient to provide rights required
-						in key
+						permission that specified is sufficient to 
+						provide rights required in key
 					</xs:documentation>
 				</xs:annotation>
 			</xs:element>

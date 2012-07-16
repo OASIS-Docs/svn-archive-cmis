@@ -368,7 +368,7 @@ This attribute represents the underlying repository's name for the object-type. 
 This attribute allows repositories to represent the internal namespace of the underlying repository's name for the object-type.
 \end{cmisattribute}
 
-\begin{cmisattribute}{queryName}{String}
+\begin{cmisattribute}{queryName}{String (optional)}
 Used for query and filter operations on object-types. This is an opaque string with limitations. See \ref{dm:querynamelimitations}~\nameref{dm:querynamelimitations} for details.
 \end{cmisattribute}
 
@@ -418,15 +418,15 @@ For example: if \texttt{Invoice} is a sub-type of \texttt{cmis:document}, if thi
 If this attribute is FALSE, no instances of \texttt{Invoice} will be returned even if they match the query.
 \end{cmisattribute}
 
-\begin{cmisattribute}{typeMutability.create}{Boolean}
+\begin{cmisattribute}{typeMutability.create}{Boolean (optional)}
 Indicates whether new child types may be created with this type as the parent. 
 \end{cmisattribute}
 
-\begin{cmisattribute}{typeMutability.update}{Boolean}
+\begin{cmisattribute}{typeMutability.update}{Boolean (optional)}
 Indicates whether clients may make changes to this type per the constraints defined in this specification.  
 \end{cmisattribute}
 
-\begin{cmisattribute}{typeMutability.delete}{Boolean}
+\begin{cmisattribute}{typeMutability.delete}{Boolean (optional)}
 Indicates whether clients may delete this type if there are no instances of it in the repository.
 \end{cmisattribute}
 
@@ -457,7 +457,7 @@ This attribute represents the underlying repository's name for the property.  Th
 This attribute allows repositories to represent the internal namespace of the underlying repository's name for the property.
 \end{cmisattribute}
 
-\begin{cmisattribute}{queryName}{String}
+\begin{cmisattribute}{queryName}{String (optional)}
 Used for query operations on properties. This is an opaque string with limitations. See \ref{dm:querynamelimitations}~\nameref{dm:querynamelimitations} for details.
 \end{cmisattribute}
 
@@ -521,7 +521,7 @@ Indicates whether the property can appear in the ORDER BY clause of a CMIS query
 This property MUST be FALSE for any property whose cardinality is "multi".
 \end{cmisattribute}
 
-\begin{cmisattribute}{choices}{<PropertyChoiceType list> (multi-valued)}
+\begin{cmisattribute}{choices}{<PropertyChoiceType list> (multi-valued, optional)}
 Indicates an explicit ordered set of single values allowed for this property.
 
 If the cardinatity of the property definition is "single" and the "openChoice" attribute is FALSE, then the property value MUST be at most one of the values listed in this attribute. 
@@ -553,13 +553,13 @@ Choices MAY be hierarchically presented. For example: a value of "choices" for a
 \end{itemize*}
 \end{cmisattribute}
 
-\begin{cmisattribute}{openChoice}{Boolean}
+\begin{cmisattribute}{openChoice}{Boolean (optional if \texttt{choices} is not set)}
 This attribute is only applicable to properties that provide a value for the "Choices" attribute. 
 
 If FALSE, then the data value for the property MUST only be one of the values specified in the "Choices" attribute. If TRUE, then values other than those included in the "Choices" attribute may be set for the property.
 \end{cmisattribute}
 
-\begin{cmisattribute}{defaultValue}{<PropertyType>}
+\begin{cmisattribute}{defaultValue}{<PropertyType> (optional)}
 The value that the repository MUST set for the property if a value is not provided by an application when the object is created. 
 
 If no default value is specified and an application creates an object of this type without setting a value for the property, the repository MUST attempt to store a "not set" property value.  If this occurs for a property that is defined to be required, then the creation attempt MUST throw an exception.

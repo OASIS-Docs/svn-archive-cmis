@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 	<!--
-		$Revision: 172 $ $Date: 2010-02-12 03:32:39 +0000 (Fri, 12 Feb 2010) $
-		$Author: albertcbrown $ $HeadURL:
-		http://tools.oasis-open.org/version-control/svn/cmis/trunk/SchemaProject/schema/CMIS-RestAtom.xsd
-		$
+		CMIS 1.1 AtomPub
 	-->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
 	elementFormDefault="qualified"
@@ -43,9 +40,9 @@
 		<xs:annotation>
 			<xs:documentation>
 				This is the AtomPub extension element that will be
-				used to contain CMIS repository information
-				inside an AtomPub
-				workspace element inside an AtomPub Service document
+				used to contain CMIS repository information inside an
+				AtomPub workspace element inside an AtomPub Service
+				document.
 			</xs:documentation>
 		</xs:annotation>
 	</xs:element>
@@ -55,14 +52,10 @@
 			<xs:documentation>
 				This is the AtomPub extension element that will be
 				used to express the CMIS collection type.
-				This is only valid inside
-				an app:collection element.
-				Valid values are in
-				enumCollectionType. If
+				This is only valid inside an app:collection element.
+				Valid values are in enumCollectionType. If
 				the value is not in enumCollectionType, then
-				it denotes a
-				repository-specific relationship.
-				
+				it denotes a repository-specific relationship.
 			</xs:documentation>
 		</xs:annotation>
 	</xs:element>
@@ -71,8 +64,8 @@
 		<xs:annotation>
 			<xs:documentation>
 				This is the Atom extension element that will be
-				used to contain a type definition (document, folder, relationship,
-				or policy) inside an atom entry element.
+				used to contain a type definition (document, folder, 
+				relationship, policy, or item) inside an atom entry element.
 			</xs:documentation>
 		</xs:annotation>
 	</xs:element>
@@ -90,8 +83,8 @@
 		<xs:annotation>
 			<xs:documentation>
 				This is the Atom extension element that will be
-				used to contain a feed inside an atom entry element. This element
-				MUST contain an atom:feed element.
+				used to contain a feed inside an atom entry element. 
+				This element MUST contain an atom:feed element.
 			</xs:documentation>
 		</xs:annotation>
 	</xs:element>
@@ -101,12 +94,7 @@
 			<xs:documentation>
 				This is the Atom extension element that will be
 				used to express the number of items in a feed if known.
-
-				This may only
-				be used as an extension to the Feed.
-
-				Reference - numItems from Part
-				I.
+				This may only be used as an extension to the Feed.
 			</xs:documentation>
 		</xs:annotation>
 	</xs:element>
@@ -127,7 +115,6 @@
 			<xs:enumeration value="checkedout" />
 			<xs:enumeration value="types" />
 			<xs:enumeration value="query" />
-			<xs:enumeration value="changes" />
 		</xs:restriction>
 	</xs:simpleType>
 
@@ -160,11 +147,13 @@
 			</xs:documentation>
 		</xs:annotation>
 	</xs:element>
+
 	<xs:element name="object" type="cmis:cmisObjectType">
 		<xs:annotation>
 			<xs:documentation>
 				This is the AtomPub extension element that will be
-				used to contain a CMIS object instance inside an Atom entry element.
+				used to contain a CMIS object instance inside an 
+				Atom entry element.
 			</xs:documentation>
 		</xs:annotation>
 	</xs:element>
@@ -183,16 +172,14 @@
 		<xs:annotation>
 			<xs:documentation>
 				This is the AtomPub extension element that will be
-				used to contain the path segment for this object for the particular
-				folder returned in the Object Parents feed.
-				Unlike pathSegment which
-				is set on the atom entry when contained in a feed for a folder, this
-				is set on an atom entry representing a folder for a parents feed on
-				the object.
+				used to contain the path segment for this object for the
+				particular folder returned in the Object Parents feed.
+				Unlike pathSegment which is set on the atom entry when contained
+				in a feed for a folder, this is set on an atom entry representing
+				a folder for a parents feed on the object.
 
 				This element MAY only be specified in an atom:entry
-				representing a folder
-				inside an object parents feed.
+				representing a folder inside an object parents feed.
 			</xs:documentation>
 		</xs:annotation>
 	</xs:element>
@@ -213,9 +200,8 @@
 				This is the AtomPub extension element that will be
 				used to contain the base64 content inside an atom entry.
 
-				This is used
-				to convey the content on creation or update via AtomPub as
-				an alternate mechanism.
+				This is used to convey the content on creation or update
+				via AtomPub as an alternate mechanism.
 			</xs:documentation>
 		</xs:annotation>
 	</xs:element>
@@ -280,7 +266,6 @@
 			<xs:enumeration value="next" />
 			<xs:enumeration value="previous" />
 
-
 			<xs:enumeration
 				value="http://docs.oasis-open.org/ns/cmis/link/200908/allowableactions">
 				<xs:annotation>
@@ -298,7 +283,6 @@
 					</xs:appinfo>
 				</xs:annotation>
 			</xs:enumeration>
-
 
 			<xs:enumeration
 				value="http://docs.oasis-open.org/ns/cmis/link/200908/source">
@@ -323,15 +307,6 @@
 				<xs:annotation>
 					<xs:appinfo>
 						<jaxb:typesafeEnumMember name="CMIS_POLICIES" />
-					</xs:appinfo>
-				</xs:annotation>
-			</xs:enumeration>
-			
-			<xs:enumeration
-				value="http://docs.oasis-open.org/ns/cmis/link/200908/items">
-				<xs:annotation>
-					<xs:appinfo>
-						<jaxb:typesafeEnumMember name="CMIS_ITEMS" />
 					</xs:appinfo>
 				</xs:annotation>
 			</xs:enumeration>
@@ -367,7 +342,6 @@
 			</xs:enumeration>
 
 
-
 			<!--  types descendants -->
 			<xs:enumeration
 				value="http://docs.oasis-open.org/ns/cmis/link/200908/typedescendants">
@@ -387,7 +361,6 @@
 				</xs:annotation>
 			</xs:enumeration>
 
-
 		</xs:restriction>
 	</xs:simpleType>
 
@@ -395,8 +368,9 @@
 	<xs:simpleType name="enumArguments">
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="allVersions" />
-			<xs:enumeration value="childTypes" />
+			<xs:enumeration value="append" />
 			<xs:enumeration value="continueOnFailure" />
+			<xs:enumeration value="changeLogToken" />
 			<xs:enumeration value="checkin" />
 			<xs:enumeration value="checkinComment" />
 			<xs:enumeration value="depth" />
@@ -413,9 +387,9 @@
 			<xs:enumeration value="includeRelationships" />
 			<xs:enumeration value="includeSubRelationshipTypes" />
 			<xs:enumeration value="isLastChunk" />
-			<xs:enumeration value="length" />
 			<xs:enumeration value="major" />
 			<xs:enumeration value="maxItems" />
+			<xs:enumeration value="onlyBasicPermissions" />
 			<xs:enumeration value="orderBy" />
 			<xs:enumeration value="overwriteFlag" />
 			<xs:enumeration value="relationshipDirection" />
@@ -428,9 +402,7 @@
 			<xs:enumeration value="sourceFolderId" />
 			<xs:enumeration value="streamId" />
 			<xs:enumeration value="targetFolderId" />
-			<xs:enumeration value="thisVersion" />
 			<xs:enumeration value="typeId" />
-			<xs:enumeration value="types" />
 			<xs:enumeration value="unfileObjects" />
 			<xs:enumeration value="versioningState" />
 		</xs:restriction>
