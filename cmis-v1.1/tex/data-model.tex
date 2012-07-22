@@ -202,7 +202,7 @@ The entities managed by CMIS are modeled as typed \emph{objects}. There are five
 	\item A \emph{folder object} represents a logical container for a collection of "file-able" objects, which include \emph{folder objects}, \emph{document objects}, \emph{policy objects}, and \emph{item objects}. Folder objects are used to organize file-able objects. Whether or not an object is file-able is specified in its object-type definition.
 	\item A \emph{relationship object} represents an instance of directional relationship between two objects. The support for relationship objects is optional. The \cmisservicelink{getTypeChildren} service when asked for the base object-types MUST return the base relationship object-type if the repository supports relationships.
 	\item A \emph{policy object} represents an administrative policy, which may be "applied" to one or more "controllablePolicy" objects. Whether or not an object is controllable is specified in its object-type definition. The support for policy objects is optional. The \cmisservicelink{getTypeChildren} service when asked for the base object-types MUST return the base policy object-type if the repository supports policies.
-	\item A \emph{item object} represents a generic type of CMIS information asset. Item objects are not versionable and do not have content streams like documents but have properties like all other CMIS objects. The support for item objects is optional. The \cmisservicelink{getTypeChildren} service when asked for the base object-types MUST return the base item object-type if the repository supports items.
+	\item An \emph{item object} represents a generic type of CMIS information asset. Item objects are not versionable and do not have content streams like documents but have properties like all other CMIS objects. The support for item objects is optional. The \cmisservicelink{getTypeChildren} service when asked for the base object-types MUST return the base item object-type if the repository supports items.
 \end{itemize} 
 
 Additional object-types MAY be defined in a repository as subtypes of these base types. CMIS services are provided for the discovery of object-types that are defined in a repository. Furthermore, object-type management services are provided to create, modify and delete object-types if that is supported by the repository.
@@ -2208,7 +2208,7 @@ The item base object-type MUST have the following property definitions, and MAY 
 
 A secondary type defines a set of properties that can be dynamically added to and removed from objects. That is, an object can get and lose additional properties that are not defined by its primary type during its lifetime. Multiple secondary types can be applied to the same object at the same time.
 
-Secondary types can be simple markers without properties. Or they can contain technical information about an object. For example, a repository might analyse the content of a document, detects a photo and adds a secondary type that adds EXIF data to the document. Applications might want to attach temporary data to an object such the state of the object in a workflow. Secondary types may also change the behaviour of the repository. 
+Secondary types can be simple markers without properties. Alternatively, they can contain technical information about an object. For example, a repository might analyze the content of a document, detects a photo and adds a secondary type that adds EXIF data to the document. Applications might want to attach temporary data to an object such the state of the object in a workflow. Secondary types may also change the behaviour of the repository. 
 
 The CMIS specification does not define the semantics of secondary types with the exception of secondary types for retentions and holds (see section \ref{dm:renditionsandholds}~\nameref{dm:renditionsandholds}). CMIS provides a way to apply and remove secondary types to/from an object. Additionally, CMIS provides an optional ability to create, update and remove secondary types.
 
@@ -2235,7 +2235,7 @@ Secondary types can be added and removed later by changing the \texttt{cmis:seco
 
 A repository MUST throw a \cmisexceptionlink{constraint} exception if a secondary type cannot be added or removed. 
 
-Adding a secondary type and providing values for the associated properties of this secondary type MAY be done in the same call.
+Adding a secondary type and providing values for the associated properties of this secondary type MAY be done in the same operation.
 
 
 \subsubsection{Secondary Object-Type Definition}
@@ -2346,7 +2346,7 @@ When an object-type is updated the following rules MUST be obeyed:
 		\item Choices MAY be added or removed if 'open choice' is TRUE.
 		\item Choices MUST NOT be removed if 'open choice' is FALSE.
 	\end{itemize*}
-	\item Validation constraints (min/max length, min/max value, etc.) on existing properties MAY be relaxed but they MUST NOT be further restricted. For example, an integer property value who originally had a minimum constraint of 100 and a maximum constraint of 1000 could change as follows:
+	\item Validation constraints (min/max length, min/max value, etc.) on existing properties MAY be relaxed but they MUST NOT be further restricted. For example, an integer property value that originally had a minimum constraint of 100 and a maximum constraint of 1000 could change as follows:
 	\begin{itemize*}
 		\item A new minimum could be changed to 50 but could not be changed to 150. 
 		\item A new maximum could be changed to 1100 but could not be changed to 900.  
