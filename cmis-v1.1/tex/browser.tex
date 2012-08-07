@@ -279,6 +279,36 @@ Content-Length: xxxx
 \end{lstlisting}
 
 
+\subsection{Succinct Representation of Properties}
+\label{browser:succinct}
+
+The default representation of properties may contain redundant information such as the display name, property type, cardinality, etc. to simplify JavaScript code in a web application. This extra data is superfluous for clients that cache type and property definitions. In order to reduce the message sizes, the Browser Binding supports a parameter, which advises the repository to send a compact form of the properties.
+
+\begin{sloppypar}
+A client MAY add the query parameter \texttt{succinct} (HTTP GET) or the control \texttt{succinct} (HTTP POST) with the value "true" to a request. If this is set, the repository MUST return properties in a succinct format. That is, whenever the repository renders an object or a query result, it MUST populate the \texttt{succinctProperties} value and MUST NOT populate the \texttt{properties} value. See the schema elements \texttt{http://docs.oasis-open.org/ns/cmis/browser/201103/object} and \texttt{http://docs.oasis-open.org/ns/cmis/browser/201103/queryResult}.
+\end{sloppypar}
+
+Example of a folder representation with \texttt{succinct} flag set to "true":
+
+\begin{lstlisting}[language=CMISJSONHTTP]
+{
+  "succinctProperties" : {
+    "cmis:allowedChildObjectTypeIds" : ["*"],
+    "cmis:objectTypeId" : "cmis:folder",
+    "cmis:lastModifiedBy" : "unknown",
+    "cmis:path" : "\/My_Folder-0-0\/My_Folder-1-0",
+    "cmis:name" : "My_Folder-1-0",
+    "cmis:createdBy" : "unknown",
+    "cmis:objectId" : "102",
+    "cmis:creationDate" : 1342160009207,
+    "cmis:changeToken" : "1342160009207",
+    "cmis:baseTypeId" : "cmis:folder",
+    "cmis:lastModificationDate" : 1342160009207,
+    "cmis:parentId" : "101"
+  }
+}
+\end{lstlisting}
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% URLs
@@ -454,6 +484,7 @@ The Service URL has no selector.
 	\item renditionFilter 
 	\item includeAllowableActions
 	\item includeRelationships
+	\item succinct
 	\item token
 \end{itemize*}
 }
@@ -474,6 +505,7 @@ The Service URL has no selector.
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -496,6 +528,7 @@ The Service URL has no selector.
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -513,6 +546,7 @@ The Service URL has no selector.
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -530,6 +564,7 @@ The Service URL has no selector.
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -547,6 +582,7 @@ The Service URL has no selector.
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -584,6 +620,7 @@ The Service URL has no selector.
 	\item includeAllowableActions
 	\item includeRelationships
 	\item renditionFilter
+	\item succinct
 	\item token
 \end{itemize*}
 }
@@ -598,6 +635,7 @@ The Service URL has no selector.
 {
 \begin{itemize*}
 	\item \nameref{browser:control:query}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -617,6 +655,7 @@ The Service URL has no selector.
 	\item includePolicyIds
 	\item includeACL
 	\item maxItems
+	\item succinct
 	\item token
 \end{itemize*}
 }
@@ -691,6 +730,7 @@ The Service URL has no selector.
 	\item renditionFilter
 	\item orderBy
 	\item includePathSegment
+	\item succinct
 	\item token
 \end{itemize*}
 }
@@ -712,6 +752,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item includeRelationships
 	\item renditionFilter
 	\item includePathSegment
+	\item succinct
 	\item token
 \end{itemize*}
 }
@@ -731,6 +772,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item includeRelationships
 	\item renditionFilter
 	\item includePathSegment
+	\item succinct
 	\item token
 \end{itemize*}
 }
@@ -743,6 +785,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 {
 \begin{itemize*}
 	\item filter
+	\item succinct
 	\item token
 \end{itemize*}
 }
@@ -759,6 +802,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item renditionFilter
 	\item includeAllowableActions
 	\item includeRelativePathSegment
+	\item succinct
 	\item token
 \end{itemize*}
 }
@@ -779,6 +823,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item renditionFilter 
 	\item includeAllowableActions
 	\item includeRelationships
+	\item succinct
 	\item token
 \end{itemize*}
 }
@@ -797,6 +842,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -819,6 +865,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -836,6 +883,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -853,6 +901,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -870,6 +919,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -901,6 +951,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item renditionFilter
 	\item includeACL
 	\item includeAllowableActions
+	\item succinct
 	\item token
 \end{itemize*}
 }
@@ -915,6 +966,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 {
 \begin{itemize*}
 	\item filter
+	\item succinct
 	\item token	
 \end{itemize*}
 }
@@ -932,6 +984,7 @@ The selector can be omitted since \cmisservicelink{getChildren} only works on fo
 	\item renditionFilter
 	\item includeACL
 	\item includeAllowableActions
+	\item succinct
 	\item token
 \end{itemize*}
 }
@@ -980,6 +1033,7 @@ To control if the web browser should load and show the content or offer it for d
 	\item \nameref{browser:control:singlevalueproperties}
 	\item \nameref{browser:control:multivalueproperties}
 	\item \nameref{browser:control:changetoken}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -996,6 +1050,7 @@ To control if the web browser should load and show the content or offer it for d
 \begin{itemize*}
 	\item \nameref{browser:control:targetfolderid}
 	\item \nameref{browser:control:sourcefolderid}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -1043,6 +1098,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 	\item \nameref{browser:control:overwriteflag}
 	\item \nameref{browser:control:changetoken}
 	\item \nameref{browser:control:content}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -1058,6 +1114,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 	\item \nameref{browser:control:islastchunk}
 	\item \nameref{browser:control:changetoken}
 	\item \nameref{browser:control:content}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -1071,6 +1128,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {
 \begin{itemize*}
 	\item \nameref{browser:control:changetoken}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -1085,6 +1143,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 \begin{itemize*}
 	\item \nameref{browser:control:folderid} 
 	\item \nameref{browser:control:allversions}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -1098,6 +1157,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {
 \begin{itemize*}
 	\item \nameref{browser:control:folderid} 
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -1111,6 +1171,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 \cmisbrowserPOST{checkOut}
 {checkOut}{
 \begin{itemize*}
+	\item succinct
 	\item token
 \end{itemize*}
 }
@@ -1145,6 +1206,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 	\item \nameref{browser:control:policies}
 	\item \nameref{browser:control:addaces}
 	\item \nameref{browser:control:removeaces}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -1171,6 +1233,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 		\item If the value is 'latest' \cmisservicelink{getObjectOfLatestVersion} MUST be called with the parameter \texttt{major} set to FALSE.
 		\item If the value is 'latestmajor' \cmisservicelink{getObjectOfLatestVersion} MUST be called with the parameter \texttt{major} set to TRUE.
 	\end{itemize*}
+	\item succinct
 	\item token
 \end{itemize*}
 }
@@ -1189,6 +1252,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 		\item If the value is 'latest' \cmisservicelink{getPropertiesOfLatestVersion} MUST be called with the parameter \texttt{major} set to FALSE.
 		\item If the value is 'latestmajor' \cmisservicelink{getPropertiesOfLatestVersion} MUST be called with the parameter \texttt{major} set to TRUE.
 	\end{itemize*}
+	\item succinct
 	\item token
 \end{itemize*}
 }
@@ -1202,6 +1266,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 \begin{itemize*}
 	\item filter
 	\item includeAllowableActions
+	\item succinct
 	\item token
 \end{itemize*}
 }
@@ -1221,6 +1286,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 	\item skipCount
 	\item filter
 	\item includeAllowableActions
+	\item succinct
 	\item token
 \end{itemize*}
 }
@@ -1232,6 +1298,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {
 \begin{itemize*}
 	\item filter
+	\item succinct
 	\item token
 \end{itemize*}
 }
@@ -1244,6 +1311,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {
 \begin{itemize*}
 	\item \nameref{browser:control:policyid}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -1257,6 +1325,7 @@ When the operation fails, meaning that some objects in the tree are not deleted,
 {
 \begin{itemize*}
 	\item \nameref{browser:control:policyid}
+	\item \nameref{browser:control:succinct}
 	\item \nameref{browser:control:token}
 \end{itemize*}
 }
@@ -1353,6 +1422,20 @@ If a client sends invalid, incomplete or inconsistent data the repository SHOULD
 \subsubsection{CMIS Controls}
 
 This section lists all HTML form controls used by CMIS services.
+
+\paragraph{Succinct}
+\label{browser:control:succinct}
+
+This flag indicates that the property presentation must be succinct. See section \ref{browser:succinct}~\nameref{browser:succinct}.
+
+\cmisbrowsercontrol{succinct}{"true" or not set}
+
+Example:
+
+\begin{lstlisting}[language=XML]
+<input name="succinct" type="hidden" value="true" />
+\end{lstlisting}
+
 
 \paragraph{Token}
 \label{browser:control:token}

@@ -110,7 +110,7 @@ Commercial ECM repositories vary in their designs. Moreover, some repositories a
 \item[Query Capabilities] \hfill
 \begin{description}
 	\item[capabilityQuery] \hfill \\
-	Indicates the types of queries that the repository has the ability to fulfill. Query support levels are:
+	Indicates the types of queries that the Repository has the ability to fulfill. Query support levels are:
 	\begin{description}
 		\item[none] No queries of any kind can be fulfilled.
 		\item[metadataonly] Only queries that filter based on object properties can be fulfilled. Specifically, the CONTAINS() predicate function is not supported.
@@ -123,7 +123,7 @@ Commercial ECM repositories vary in their designs. Moreover, some repositories a
 	\item[capabilityJoin] \hfill \\
 	Indicates the types of JOIN keywords that the Repository can fulfill in queries. Support levels are:\
 	\begin{description}
-		\item[none] The repository cannot fulfill any queries that include any JOIN clauses.
+		\item[none] The repository cannot fulfill any queries that include any JOIN clauses on two primary types. If the Repository supports secondary types, JOINs on secondary types SHOULD be supported, even is the support level is \texttt{none}.
 		\item[inneronly] The repository can fulfill queries that include an INNER JOIN clause, but cannot fulfill queries that include other types of JOIN clauses.
 		\item[innerandouter] The repository can fulfill queries that include any type of JOIN clause defined by the CMIS query grammar.
 	\end{description} 
@@ -200,7 +200,7 @@ The entities managed by CMIS are modeled as typed \emph{objects}. There are five
 \begin{itemize}
 	\item A \emph{document object} represents a standalone information asset. Document objects are the elementary entities managed by a CMIS repository.
 	\item A \emph{folder object} represents a logical container for a collection of "file-able" objects, which include \emph{folder objects}, \emph{document objects}, \emph{policy objects}, and \emph{item objects}. Folder objects are used to organize file-able objects. Whether or not an object is file-able is specified in its object-type definition.
-	\item A \emph{relationship object} represents an instance of directional relationship between two objects. The support for relationship objects is optional. The \cmisservicelink{getTypeChildren} service when asked for the base object-types MUST return the base relationship object-type if the repository supports relationships.
+	\item A \emph{relationship object} represents an instance of a directional relationship between two objects. The support for relationship objects is optional. The \cmisservicelink{getTypeChildren} service when asked for the base object-types MUST return the base relationship object-type if the repository supports relationships.
 	\item A \emph{policy object} represents an administrative policy, which may be "applied" to one or more "controllablePolicy" objects. Whether or not an object is controllable is specified in its object-type definition. The support for policy objects is optional. The \cmisservicelink{getTypeChildren} service when asked for the base object-types MUST return the base policy object-type if the repository supports policies.
 	\item An \emph{item object} represents a generic type of CMIS information asset. Item objects are not versionable and do not have content streams like documents but have properties like all other CMIS objects. The support for item objects is optional. The \cmisservicelink{getTypeChildren} service when asked for the base object-types MUST return the base item object-type if the repository supports items.
 \end{itemize} 
@@ -268,7 +268,7 @@ For single valued String, Id and HTML properties, a repository MAY support the d
 
 An id property holds a system-generated, read-only identifier, such as an object id, an object-type id, etc. (The id property-type is NOT defined by xsd:id.) The lexical representation of an id is an opaque string. As such, an id cannot be assumed to be interpretable syntactically or assumed to be collate-able with other ids, and can only be used in its entirety as a single atomic value. When used in a query predicate, an id can only participate in an "equal" or a "not equal" comparison with a string literal or with another id. 
 
-While all CMIS identities share the same property-type, they do not necessarily share the same address space. Unless explicitly specified, id properties NEED NOT maintain a referential integrity constraint. Therefore, storing the id of one object in another object NEED NOT constrain the behavior of either object. A repository MAY, however, support referential constraint underneath CMIS if the effect on CMIS services remains consistent with an allowable behavior of the CMIS model. For example, a repository MAY return a \cmisexceptionlink{constraint} exception when a CMIS service call violates an underlying referential constraint maintained by the repository. In that case, an error message SHOULD be returned to the application to describe the cause of exception and suggest a remedial action. The content of such messages is outside the scope of CMIS.
+While all CMIS identities share the same property-type, they do not necessarily share the same address space. Unless explicitly specified, id properties NEED NOT maintain a referential integrity constraint. Therefore, storing the id of one object in another object NEED NOT constrain the behavior of either object. A repository MAY, however, support referential constraint underneath CMIS if the effect on CMIS services remains consistent with an allowable behavior of the CMIS model. For example, a repository MAY return a \cmisexceptionlink{constraint} exception when a CMIS service call violates an underlying referential constraint maintained by the repository. In that case, an error message SHOULD be returned to the application to describe the cause of the exception and suggest a remedial action. The content of such messages is outside the scope of CMIS.
 
 
 \paragraph{HTML Property}
@@ -728,7 +728,7 @@ A rendition may be categorized via its kind. The repository is responsible for a
 
 CMIS defines the following kind:
 \begin{description}
-	\item[cmis:thumbnail] A rendition whose purpose is to a provide an image preview of the document without requiring the client to download the full document content stream. Thumbnails are generally reduced fidelity representations.
+	\item[cmis:thumbnail] A rendition whose purpose is to provide an image preview of the document without requiring the client to download the full document content stream. Thumbnails are generally reduced fidelity representations.
 \end{description}
 
 
@@ -1210,7 +1210,7 @@ With these constraints, the folder objects in a CMIS repository necessarily form
 
 The child objects of a given folder object, their child objects, and grandchild objects, etc., are called \emph{descendant objects} of the given folder object. A folder object together with all its descendant objects are collectively called a \emph{tree} rooted at that folder object.
 
-A non-folder object does not have any descendant object. Thus, a \emph{folder graph} that consists of all fileable objects as nodes, and all the implicit folder containment relationships as directed edges from parent to child, is a directed acyclic graph, possibly with some disconnected (orphan) nodes. It follows that the tree rooted at any given folder object is also a directed acyclic graph, although a non-folder object in the tree MAY have ancestors that are not ancestors of the rooted folder.
+A non-folder object does not have any descendant objects. Thus, a \emph{folder graph} that consists of all fileable objects as nodes, and all the implicit folder containment relationships as directed edges from parent to child, is a directed acyclic graph, possibly with some disconnected (orphan) nodes. It follows that the tree rooted at any given folder object is also a directed acyclic graph, although a non-folder object in the tree MAY have ancestors that are not ancestors of the rooted folder.
 
 \cmisgraphics{folders}{width=0.6\textwidth}{Folder Graph}
 %\begin{figure}[htb]

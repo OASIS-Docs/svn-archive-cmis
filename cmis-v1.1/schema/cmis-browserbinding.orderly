@@ -171,6 +171,7 @@ object {
 object {
     id "http://docs.oasis-open.org/ns/cmis/browser/201103/object";
     ref "http://docs.oasis-open.org/ns/cmis/browser/201103/properties"          properties?;
+    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/succinctProperties"  succinctProperties?;
     ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertiesExtension" propertiesExtension?;
     ref "http://docs.oasis-open.org/ns/cmis/browser/201103/allowableActions"    allowableActions?;
     array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/object" }    relationships?;
@@ -194,7 +195,21 @@ map { // property id -> property
             ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyUri";
             ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyId";
             ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyHtml"
-        } property;  
+        };  
+};
+
+
+map { // property id -> property value
+    id "http://docs.oasis-open.org/ns/cmis/browser/201103/succinctProperties";
+    string => 
+        union {
+            null;
+            boolean;
+            string;
+            integer;
+            number;
+            array { boolean; string; integer; number; }
+        };
 };
 
 
@@ -483,7 +498,7 @@ object {
                 ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyUriDefinitionType";
                 ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyIdDefinitionType";
                 ref "http://docs.oasis-open.org/ns/cmis/browser/201103/propertyHtmlDefinitionType"
-            } propertyDefinition;
+            };
     } propertyDefinitions;
 }*;
 
@@ -783,10 +798,11 @@ object {
   
 object {
     id "http://docs.oasis-open.org/ns/cmis/browser/201103/queryResult";
-    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/queryProperties" properties?;
-    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/allowableActions" allowableActions?;
-    array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/object" } relationships?;
-    array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/rendition" } renditions?;
+    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/queryProperties"         properties?;
+    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/succinctQueryProperties" succinctProperties?;
+    ref "http://docs.oasis-open.org/ns/cmis/browser/201103/allowableActions"        allowableActions?;
+    array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/object" }        relationships?;
+    array { ref "http://docs.oasis-open.org/ns/cmis/browser/201103/rendition" }     renditions?;
 }*;
 
  
@@ -814,6 +830,20 @@ object {
         array { boolean; string; integer; number; }
     } value;
 }*; 
+
+
+map { // query name or alias -> property value
+    id "http://docs.oasis-open.org/ns/cmis/browser/201103/succinctQueryProperties";
+    string => 
+        union {
+            null;
+            boolean;
+            string;
+            integer;
+            number;
+            array { boolean; string; integer; number; }
+        };
+};
 
 
 ####################################################################################################
