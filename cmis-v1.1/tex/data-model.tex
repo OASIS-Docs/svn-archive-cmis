@@ -123,7 +123,7 @@ Commercial ECM repositories vary in their designs. Moreover, some repositories a
 	\item[capabilityJoin] \hfill \\
 	Indicates the types of JOIN keywords that the Repository can fulfill in queries. Support levels are:\
 	\begin{description}
-		\item[none] The repository cannot fulfill any queries that include any JOIN clauses on two primary types. If the Repository supports secondary types, JOINs on secondary types SHOULD be supported, even is the support level is \texttt{none}.
+		\item[none] The repository cannot fulfill any queries that include any JOIN clauses on two primary types. If the Repository supports secondary types, JOINs on secondary types SHOULD be supported, even if the support level is \texttt{none}.
 		\item[inneronly] The repository can fulfill queries that include an INNER JOIN clause, but cannot fulfill queries that include other types of JOIN clauses.
 		\item[innerandouter] The repository can fulfill queries that include any type of JOIN clause defined by the CMIS query grammar.
 	\end{description} 

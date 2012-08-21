@@ -1,4 +1,5 @@
 \begin{titlepage}
+\thispagestyle{fancy}
 
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr}
 	\includegraphics[height=0.55in]{images/oasis.png} & \includegraphics[height=0.55in]{images/cmis.png}\\
@@ -6,41 +7,39 @@
 \end{tabular*}
 
 \oasistitle{Content Management\\Interoperability Services (CMIS)\\Version 1.1}
-\oasisstagelabel{Working Draft \cmisworkingdraft\\}
+\oasisstagelabel{Committee Specification Draft \cmisworkingdraft\\}
 \oasisstagelabel{\cmisworkingdraftdate}
 
 \vfill
 
-\oasisspecificationuris{Specification URIs:}
+\oasisspecificationuris{Specification URIs}
 
 \begin{oasistitlesection}{This version}
-\url{http://docs.oasis-open.org/cmis/CMIS/v1.1/xxx/\cmisspecfile.pdf} (Authoritative)\newline
-\url{http://docs.oasis-open.org/cmis/CMIS/v1.1/xxx/\cmisspecfile.html}
+\url{http://docs.oasis-open.org/cmis/CMIS/v1.1/csd01/\cmisspecfile.pdf} (Authoritative)\newline
+\url{http://docs.oasis-open.org/cmis/CMIS/v1.1/csd01/\cmisspecfile.html}
 \end{oasistitlesection}
 
 \begin{oasistitlesection}{Previous version}
-\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/cmis-spec-v1.0.doc} (Authoritative)\newline
-\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/cmis-spec-v1.0.html}\newline
-\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/cmis-spec-v1.0.pdf}
+N/A
 \end{oasistitlesection}
 
 \begin{oasistitlesection}{Latest version}
-\url{http://docs.oasis-open.org/cmis/CMIS/v1.1/cmis-spec-v1.1.pdf} (Authoritative)\newline
-\url{http://docs.oasis-open.org/cmis/CMIS/v1.1/cmis-spec-v1.1.html} 
+\url{http://docs.oasis-open.org/cmis/CMIS/v1.1/CMIS-v1.1.pdf} (Authoritative)\newline
+\url{http://docs.oasis-open.org/cmis/CMIS/v1.1/CMIS-v1.1.html} 
 \end{oasistitlesection}
 
 \begin{oasistitlesection}{Technical Committee}
-\href{http://www.oasis-open.org/committees/cmis}{OASIS Content Management Interoperability Services (CMIS) TC}
+\href{http://www.oasis-open.org/committees/cmis/}{OASIS Content Management Interoperability Services (CMIS) TC}
 \end{oasistitlesection}
 
 \begin{oasistitlesection}{Chair}
-David Choy, (\href{mailto:david.choy500@gmail.com}{david.choy500@gmail.com}), Individual
+David Choy (\href{mailto:david.choy500@gmail.com}{david.choy500@gmail.com}), Individual
 \end{oasistitlesection}
 
 \begin{oasistitlesection}{Editors}
-Florian Müller, (\href{mailto:florian.mueller02@sap.com}{florian.mueller02@sap.com}), \href{http://www.sap.com/}{SAP}\newline
-Ryan McVeigh, (\href{mailto:rmcveigh@ziaconsulting.com}{rmcveigh@ziaconsulting.com}), \href{http://www.ziaconsulting.com/}{Zia Consulting}\newline
-Jens Hübel, (\href{mailto:j.huebel@sap.com}{j.huebel@sap.com}), \href{http://www.sap.com/}{SAP}
+Florian Müller (\href{mailto:florian.mueller02@sap.com}{florian.mueller02@sap.com}), \href{http://www.sap.com/}{SAP}\newline
+Ryan McVeigh (\href{mailto:rmcveigh@ziaconsulting.com}{rmcveigh@ziaconsulting.com}), \href{http://www.ziaconsulting.com/}{Zia Consulting}\newline
+Jens Hübel (\href{mailto:j.huebel@sap.com}{j.huebel@sap.com}), \href{http://www.sap.com/}{SAP}
 \end{oasistitlesection}
 
 
@@ -48,9 +47,9 @@ Jens Hübel, (\href{mailto:j.huebel@sap.com}{j.huebel@sap.com}), \href{http://ww
 This prose specification is one component of a Work Product which also includes:
 \begin{itemize*}
 	\item XML schemas, WSDL and Orderly schema:\newline
-	\url{http://docs.oasis-open.org/cmis/CMIS/v1.1/xxx/schema/}
+	\url{http://docs.oasis-open.org/cmis/CMIS/v1.1/csd01/schema/}
 	\item XML and JSON examples:\newline
-	\url{http://docs.oasis-open.org/cmis/CMIS/v1.1/xxx/examples/}
+	\url{http://docs.oasis-open.org/cmis/CMIS/v1.1/csd01/examples/}
 \end{itemize*}
 \end{oasistitlesection}
 \vspace{-0.2in}
@@ -59,9 +58,9 @@ This prose specification is one component of a Work Product which also includes:
 This specification supersedes:
 \begin{itemize*}
 	\item Content Management Interoperability Services (CMIS) Version 1.0. OASIS Standard:\newline
-	\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/cmis-spec-v1.0.doc}
+	\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/cmis-spec-v1.0.html}
 	\item Content Management Interoperability Services (CMIS) Version 1.0 Errata 01:\newline
-	\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/errata-01/cmis-spec-v1.0-errata-01.doc}
+	\url{http://docs.oasis-open.org/cmis/CMIS/v1.0/errata-01/cmis-spec-v1.0-errata-01.html}
 \end{itemize*}
 \end{oasistitlesection}
 \vspace{-0.2in}
@@ -69,11 +68,11 @@ This specification supersedes:
 \begin{oasistitlesection}{Declared XML namespaces}
 \vspace{-0.1in}
 \begin{itemize*}
-	\item http://docs.oasis-open.org/ns/cmis/core/200908/
-	\item http://docs.oasis-open.org/ns/cmis/restatom/200908/
-	\item http://docs.oasis-open.org/ns/cmis/messaging/200908/
-	\item http://docs.oasis-open.org/ns/cmis/ws/200908/
-	\item http://docs.oasis-open.org/ns/cmis/link/200908/
+	\item \url{http://docs.oasis-open.org/ns/cmis/core/200908/}
+	\item \url{http://docs.oasis-open.org/ns/cmis/restatom/200908/}
+	\item \url{http://docs.oasis-open.org/ns/cmis/messaging/200908/}
+	\item \url{http://docs.oasis-open.org/ns/cmis/ws/200908/}
+	\item \url{http://docs.oasis-open.org/ns/cmis/link/200908/}
 \end{itemize*}
 \end{oasistitlesection}
 
@@ -87,7 +86,7 @@ The CMIS interface is designed to be layered on top of existing Content Manageme
 \end{oasistitlesection}
 
 \begin{oasistitlesection}{Status}
-This document was last revised or approved by the \href{http://www.oasis-open.org/committees/cmis/}{OASIS Content Management Interoperability Services (CMIS) TC} on the above date. The level of approval is also listed above. Check the "Latest version" location noted above for possible later revisions of this document.
+This document was last revised or approved by the OASIS Content Management Interoperability Services (CMIS) TC on the above date. The level of approval is also listed above. Check the "Latest version" location noted above for possible later revisions of this document.
 
 Technical Committee members should send comments on this specification to the Technical Committee’s email list. Others should send comments to the Technical Committee by using the "\href{http://www.oasis-open.org/committees/comments/form.php?wg_abbrev=cmis}{Send A Comment}" button on the Technical Committee’s web page at \url{http://www.oasis-open.org/committees/cmis/}.
 
@@ -98,7 +97,7 @@ For information on whether any patents have been disclosed that may be essential
 When referencing this specification the following citation format should be used:\newline
 
 \textbf{[CMIS-v1.1]}\newline
-\textit{Content Management Interoperability Services (CMIS) Version 1.1}. \cmisworkingdraftdate. Working Draft \cmisworkingdraft. \url{http://docs.oasis-open.org/cmis/CMIS/v1.1/cmis-spec-v1.1.pdf}
+\textit{Content Management Interoperability Services (CMIS) Version 1.1}. \cmisworkingdraftdate. Committee Specification Draft \cmisworkingdraft. \url{http://docs.oasis-open.org/cmis/CMIS/v1.1/csd01/CMIS-v1.1-csd01.pdf}
 \end{oasistitlesection}
 
 
@@ -110,7 +109,7 @@ Copyright © OASIS Open 2012. All Rights Reserved.
 
 All capitalized terms in the following text have the meanings assigned
 to them in the OASIS Intellectual Property Rights Policy (the "OASIS
-IPR Policy"). The full Policy may be found at the OASIS website.
+IPR Policy"). The full \href{http://www.oasis-open.org/policies-guidelines/ipr}{Policy} may be found at the OASIS website.
 
 This document and translations of it may be copied and furnished to
 others, and derivative works that comment on or otherwise explain it
@@ -173,7 +172,7 @@ this specification, and should be used only to refer to the
 organization and its official outputs. OASIS welcomes reference to,
 and implementation and use of, specifications, while reserving the
 right to enforce its marks against misleading uses. Please see
-\url{http://www.oasis-open.org/who/trademark.php} for above guidance.
+\url{http://www.oasis-open.org/policies-guidelines/trademark} for above guidance.
 
 
 \end{titlepage}
