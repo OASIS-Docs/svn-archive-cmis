@@ -2637,8 +2637,7 @@ CMIS provides id-based CRUD (Create, Retrieve, Update, Delete) operations on obj
 	\end{cmisservicedescription}
 
 	\begin{cmisservicedescription}{Notes}
-		A repository MAY automatically create new document versions as part of this service operations
-. Therefore, the objectId output NEED NOT be identical to the objectId input.
+		A repository MAY automatically create new document versions as part of this service operations. Therefore, the objectId output NEED NOT be identical to the objectId input.
 	\end{cmisservicedescription}
 
 	%%% input
@@ -2954,6 +2953,7 @@ This service is NOT used to create or delete objects in the repository.
 	\begin{cmisserviceexpections}
 		\begin{itemize}
 			\item See section \ref{dm:generalexceptions}~\nameref{dm:generalexceptions}.
+			\item \cmisexceptionlink{constraint} If the repository does not support unfiled objects (\texttt{capabilityUnfiling} = false) and this operation would unfile the object from the last folder.
 		\end{itemize}
 	\end{cmisserviceexpections}
 

@@ -1239,7 +1239,15 @@ A folder hierarchy MAY be represented in a canonical notation such as path.  For
 
 That is, if folder A is under the root, and folder B is under A, then the path would be \texttt{/A/B}.
 
-A path for an object may be calculated by taking the item's parent folder \texttt{cmis:path} property and appending the '/' character and the object's \texttt{pathSegment}.  This constructed path may be given as input to the \cmisservicelink{getObjectByPath} service for object by path retrieval.
+A path for an object may be calculated in the following way:
+\begin{itemize}
+	\item If the object is the root folder, the path is '/'.
+	\item If the object is a direct child of the root folder, the path is the object's \texttt{pathSegment} prefixed by '/'.
+	\item If the object is not a direct child of the root folder, the path is item's parent folder \texttt{cmis:path} property appended by '/' and the object's \texttt{pathSegment}.
+\end{itemize}
+
+
+This constructed path may be given as input to the \cmisservicelink{getObjectByPath} service for object by path retrieval.
 
 The \cmisservicelink{getObjectParents} service returns \texttt{relativePathSegment} tokens. These tokens are the \texttt{pathSegment} of the input object relative to the parent folders.
 
