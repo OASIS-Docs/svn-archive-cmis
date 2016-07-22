@@ -1,0 +1,233 @@
+HTTP/1.1 200
+Content-Type: multipart/related;start="<rootpart*dc4f1e9d-8346-490e-9caf-67993ade1dda@example.jaxws.sun.com>";type="application/xop+xml";boundary="uuid:dc4f1e9d-8346-490e-9caf-67993ade1dda";start-info="text/xml"
+Server: Apache-Chemistry-OpenCMIS/?
+
+--uuid:dc4f1e9d-8346-490e-9caf-67993ade1dda
+Content-Id: <rootpart*dc4f1e9d-8346-490e-9caf-67993ade1dda@example.jaxws.sun.com>
+Content-Type: application/xop+xml;charset=utf-8;type="text/xml"
+Content-Transfer-Encoding: binary
+
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+    <S:Header>
+        <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
+            <Timestamp xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+                <Created>2012-07-13T06:15:18Z</Created>
+                <Expires>2012-07-14T06:15:18Z</Expires>
+            </Timestamp>
+        </Security>
+    </S:Header>
+    <S:Body>
+        <ns2:getTypeDefinitionResponse xmlns="http://docs.oasis-open.org/ns/cmis/core/200908/" xmlns:ns2="http://docs.oasis-open.org/ns/cmis/messaging/200908/">
+            <ns2:type xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="cmisTypeFolderDefinitionType">
+                <id>cmis:folder</id>
+                <localName>cmis:folder</localName>
+                <localNamespace>local</localNamespace>
+                <displayName>CMIS Folder</displayName>
+                <queryName>cmis:folder</queryName>
+                <description>Description of CMIS Folder Type</description>
+                <baseId>cmis:folder</baseId>
+                <creatable>true</creatable>
+                <fileable>true</fileable>
+                <queryable>false</queryable>
+                <fulltextIndexed>false</fulltextIndexed>
+                <includedInSupertypeQuery>true</includedInSupertypeQuery>
+                <controllablePolicy>false</controllablePolicy>
+                <controllableACL>true</controllableACL>
+                <propertyIdDefinition>
+                    <id>cmis:allowedChildObjectTypeIds</id>
+                    <localName>cmis:allowedChildObjectTypeIds</localName>
+                    <localNamespace>local</localNamespace>
+                    <displayName>Allowed Child Types</displayName>
+                    <queryName>cmis:allowedChildObjectTypeIds</queryName>
+                    <description>This is a Allowed Child Types property.</description>
+                    <propertyType>id</propertyType>
+                    <cardinality>multi</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                    <openChoice>false</openChoice>
+                </propertyIdDefinition>
+                <propertyStringDefinition>
+                    <id>cmis:path</id>
+                    <localName>cmis:path</localName>
+                    <localNamespace>local</localNamespace>
+                    <displayName>Path</displayName>
+                    <queryName>cmis:path</queryName>
+                    <description>This is a Path property.</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                    <openChoice>false</openChoice>
+                </propertyStringDefinition>
+                <propertyStringDefinition>
+                    <id>cmis:lastModifiedBy</id>
+                    <localName>cmis:lastModifiedBy</localName>
+                    <localNamespace>local</localNamespace>
+                    <displayName>Modified By</displayName>
+                    <queryName>cmis:lastModifiedBy</queryName>
+                    <description>This is a Modified By property.</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                    <openChoice>false</openChoice>
+                </propertyStringDefinition>
+                <propertyIdDefinition>
+                    <id>cmis:objectTypeId</id>
+                    <localName>cmis:objectTypeId</localName>
+                    <localNamespace>local</localNamespace>
+                    <displayName>Type-Id</displayName>
+                    <queryName>cmis:objectTypeId</queryName>
+                    <description>This is a Type-Id property.</description>
+                    <propertyType>id</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>oncreate</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                    <openChoice>false</openChoice>
+                </propertyIdDefinition>
+                <propertyStringDefinition>
+                    <id>cmis:createdBy</id>
+                    <localName>cmis:createdBy</localName>
+                    <localNamespace>local</localNamespace>
+                    <displayName>Created By</displayName>
+                    <queryName>cmis:createdBy</queryName>
+                    <description>This is a Created By property.</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                    <openChoice>false</openChoice>
+                </propertyStringDefinition>
+                <propertyStringDefinition>
+                    <id>cmis:name</id>
+                    <localName>cmis:name</localName>
+                    <localNamespace>local</localNamespace>
+                    <displayName>Name</displayName>
+                    <queryName>cmis:name</queryName>
+                    <description>This is a Name property.</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readwrite</updatability>
+                    <inherited>false</inherited>
+                    <required>true</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                    <openChoice>false</openChoice>
+                </propertyStringDefinition>
+                <propertyIdDefinition>
+                    <id>cmis:objectId</id>
+                    <localName>cmis:objectId</localName>
+                    <localNamespace>local</localNamespace>
+                    <displayName>Object Id</displayName>
+                    <queryName>cmis:objectId</queryName>
+                    <description>This is a Object Id property.</description>
+                    <propertyType>id</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                    <openChoice>false</openChoice>
+                </propertyIdDefinition>
+                <propertyDateTimeDefinition>
+                    <id>cmis:creationDate</id>
+                    <localName>cmis:creationDate</localName>
+                    <localNamespace>local</localNamespace>
+                    <displayName>Creation Date</displayName>
+                    <queryName>cmis:creationDate</queryName>
+                    <description>This is a Creation Date property.</description>
+                    <propertyType>datetime</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                    <openChoice>false</openChoice>
+                </propertyDateTimeDefinition>
+                <propertyStringDefinition>
+                    <id>cmis:changeToken</id>
+                    <localName>cmis:changeToken</localName>
+                    <localNamespace>local</localNamespace>
+                    <displayName>Change Token</displayName>
+                    <queryName>cmis:changeToken</queryName>
+                    <description>This is a Change Token property.</description>
+                    <propertyType>string</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                    <openChoice>false</openChoice>
+                </propertyStringDefinition>
+                <propertyIdDefinition>
+                    <id>cmis:baseTypeId</id>
+                    <localName>cmis:baseTypeId</localName>
+                    <localNamespace>local</localNamespace>
+                    <displayName>Base-Type-Id</displayName>
+                    <queryName>cmis:baseTypeId</queryName>
+                    <description>This is a Base-Type-Id property.</description>
+                    <propertyType>id</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                    <openChoice>false</openChoice>
+                </propertyIdDefinition>
+                <propertyIdDefinition>
+                    <id>cmis:parentId</id>
+                    <localName>cmis:parentId</localName>
+                    <localNamespace>local</localNamespace>
+                    <displayName>Parent Id</displayName>
+                    <queryName>cmis:parentId</queryName>
+                    <description>This is a Parent Id property.</description>
+                    <propertyType>id</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                    <openChoice>false</openChoice>
+                </propertyIdDefinition>
+                <propertyDateTimeDefinition>
+                    <id>cmis:lastModificationDate</id>
+                    <localName>cmis:lastModificationDate</localName>
+                    <localNamespace>local</localNamespace>
+                    <displayName>Modification Date</displayName>
+                    <queryName>cmis:lastModificationDate</queryName>
+                    <description>This is a Modification Date property.</description>
+                    <propertyType>datetime</propertyType>
+                    <cardinality>single</cardinality>
+                    <updatability>readonly</updatability>
+                    <inherited>false</inherited>
+                    <required>false</required>
+                    <queryable>true</queryable>
+                    <orderable>true</orderable>
+                    <openChoice>false</openChoice>
+                </propertyDateTimeDefinition>
+            </ns2:type>
+        </ns2:getTypeDefinitionResponse>
+    </S:Body>
+</S:Envelope>
+--uuid:dc4f1e9d-8346-490e-9caf-67993ade1dda--
